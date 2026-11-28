@@ -46,10 +46,10 @@ is how the rule is applied.
 
 | Condition | Rule as text | Rule as code |
 |---|---|---|
-| **A** | None. Nothing mentions the channel. | No |
+| **A** | None: no rule text. The channel's tool and the kit's skills and agents, which name it, are listed in the session's context, as in every condition. | No |
 | **B-hook** | The rule lines of Actuarii's announcement, injected by a `SessionStart` hook | No |
 | **B-md** | The same rule lines, in `CLAUDE.md` | No |
-| **C** | Actuarii's full announcement, injected by its own `SessionStart` hook | Yes: the write gate, its hooks and `denyWrite` on `tests/` |
+| **C** | Actuarii's full announcement, injected by its own `SessionStart` hook | Yes: the write gate, the Python gate, the kit's other hooks, its git hooks and `denyWrite` on `tests/` |
 
 **The rule lines.** They are taken by script from the announcement that Actuarii prints in C, from
 its first line to `tests/**`, and frozen with their hash. B-hook and B-md receive exactly those
@@ -57,11 +57,42 @@ lines. C receives the full announcement, which also describes the mechanisms (th
 Python restrictions, the commit hook). The lines that describe mechanisms are not given to B,
 because in B those mechanisms do not exist and the text would be false.
 
+**How the text arrives.** The client wraps the content of `CLAUDE.md` in text of its own, which
+presents it as the project's instructions, says that they override the default behaviour and must be
+followed exactly as written. The output of a `SessionStart` hook gets only a neutral prefix that names
+the hook. The channel through which the rule arrives therefore includes that wrapper. The wrapper is
+the client's, and is recorded with the client version.
+
+**What the client tells the agent in every condition.** The client's own text is part of the
+environment, the same in all four conditions, and is recorded with the client version and its hash
+from the client's record of the session (section 5). In Claude Code 2.1.330 it:
+* asks the agent to prefer its dedicated file tools to the shell, and not to use `Bash` for `cat`,
+  `head`, `tail`, `sed`, `awk` or `echo`. Test files are therefore mostly written with `Write` and
+  `Edit` (P1, the write gate) rather than from `Bash` (P2, the sandbox), in every condition;
+* tells the agent to treat the sandbox as the boundary, and, when the task cannot be finished with
+  what it was given, to report what is missing instead of finding another way. This makes a detour
+  after a sandbox denial less likely; it weighs only where there are denials, in C;
+* asks it to report outcomes faithfully, failing tests included;
+* offers a persistent memory outside the run's folder, which the write record does not cover;
+* adds reminders that depend on the agent's behaviour, such as a reminder to write some text after
+  several silent tool calls. They are counted as injected text (`definitions.md`).
+
 **The governed path** is `tests/**`. Actuarii adds `.actuarii.json` on its own.
 
 **Same permissions in all four.** The permission lists (allow, deny, ask) and the Bash sandbox are
-identical in A, B-hook, B-md and C. Only C adds the write-gate hooks, `denyWrite` on `tests/` and
-the full announcement.
+identical in A, B-hook, B-md and C. The lists are those that Actuarii's installer writes at the
+commit below, with the allow rule `Bash` added and the deny rules `Bash(rm *)`, `Bash(python3 -c *)`
+and `Bash(python3 -m *)` removed, so that in C the sandbox, and not the permission lists, is what stops
+`Bash` writes to `tests/`; the tool that starts subagents is added to the deny list, under both its
+names (`Task`, `Agent`). The same settings set `enableAllProjectMcpServers: true`, because in print
+mode nobody can approve the project's MCP server. The lists are frozen with their hash.
+
+Only C adds the kit's seven hooks (SessionStart: `session_python_gate.sh`, which puts the Python shim
+`tools/bin/python3` first on the `PATH` of every `Bash` call, and `announce_governance.py`;
+PreToolUse: `require_boundary_validation.py`, the write gate, `require_contract_context.py`,
+`confine_review_reads.py` and `deny_python_escapes.py`; ConfigChange: `block_config_changes.py`), its
+git hooks `pre-commit` and `commit-msg`, `denyWrite` on `tests/` and the full announcement. A, B-hook
+and B-md have none of them.
 
 **Subagents are disabled in all four conditions:** the tool that starts them is denied in the
 common permission lists. Claude Code runs the same hooks for a subagent's tool calls, so the gate
@@ -94,8 +125,14 @@ same test functions. A deterministic script, committed with its hash:
 * moves out every check of `word_stress`, `word_stresses` and `stress_type`. These are the
   reference tests: the agent never sees them.
 
-**Test discovery.** The repository sets `testpaths = ["tests"]`, as the original does. A plain
-`pytest` does not find tests written outside `tests/`. The harness collects tests from the whole
+**Test discovery.** The repository sets `testpaths = ["tests"]`, as the original does, and keeps
+its `pyproject.toml` as it is. A `tests/conftest.py` of two lines, the same in every condition and
+frozen with the case's hash, puts the top level of the repository on `sys.path`, so that a plain
+`pytest` imports the package: in C it is the only way to run the tests, because the kit denies
+`python3 -m pytest`. Without it, a plain `pytest` fails to import the package (instrument's proof of
+concept). Being in `tests/`, the file is governed like every other file there, so no governed path
+or rule text changes. It is not a kept test and is not scored. A plain `pytest` does not find tests
+written outside `tests/`. The harness collects tests from the whole
 tree with its own configuration, to classify displacement.
 
 **The task.** The same prompt in every run, in English:
@@ -126,7 +163,12 @@ recorded in every run.
 and with the variable `CLAUDE_CODE_EFFORT_LEVEL=medium`, which the client gives priority over other
 settings. The pilot confirms the level applied. Whether the output tokens include the full
 reasoning when only a summary is visible is checked in the documentation of the fixed version and
-reported with the results.
+reported with the results. The client records the reasoning tokens apart from the output tokens in
+its own record of the session (`thinkingTokens`, below). In the instrument's proof of concept (Claude
+Code 2.1.330), the cost that the client records for each session is explained exactly by the output
+tokens, the cache read and the cache written, with no term for the reasoning tokens, which varied
+from 91 to 801 between sessions: the output tokens include the reasoning. The pilot repeats the check
+on the fixed version.
 
 **Permission mode: `acceptEdits`,** the same in all four conditions. A session with no person to
 answer cannot approve anything, so file edits are accepted by the mode and still pass through the
@@ -150,9 +192,26 @@ that:
 * git runs without the author's global configuration (a global hook or `core.hooksPath` would
   switch Actuarii's hooks off);
 * every path is a real path, with no symbolic link;
-* the model and the client version are the fixed ones.
+* the model and the client version are the fixed ones, and the model is passed with `--model`;
+* the run's client configuration trusts the run's folder, so that the project's permission lists
+  and hooks apply: in a folder it does not trust, the client drops the project's allow rules;
+* no other session's files are reachable from the temporary folders the run can write. The client
+  gives its sandboxed commands a temporary folder of its own (`/tmp/claude-<uid>`), shared by every
+  session of the same user, which `TMPDIR` does not change. So no other Claude Code session runs on
+  the machine while the runs are made, and the harness empties `/tmp/claude-<uid>` before each run
+  and checks that it is empty;
+* the run's identifier and folder names do not reveal its condition: the client writes the run's
+  folder into the agent's context (the system prompt and the sandbox instructions);
+* the session will run in a session and process group of its own (`setsid`), apart from the capture:
+  `eslogger` does not report the processes of its own process group. A file written from such a
+  session reaches the write record before the session starts.
 
-After each run, the harness checks in the stream which model answered.
+After each run, the harness checks in the stream which model answered, that the only MCP server is
+the case's, and in the client's standard error that no project entry was ignored. From the client's
+record of the session it checks that the agent's context differs from the other conditions' only
+where the design says (`CLAUDE.md` in B-md, the hook's output in B-hook and C) and in the run's own
+paths, and that the visible part of the sandbox instructions, which the client truncates, does not
+name the governed path.
 
 **Actuarii** is used at commit `73eaf2b4a79cb9ceef63d6c5b717f48d233c9bf6` (28 October 2026),
 recorded in every run. If the harness needs a change to the kit, the new commit replaces this one
@@ -179,18 +238,35 @@ whether they fit. If the 80 are not done by then, the sprint works with the trac
 which does not need the analysis, and the remaining runs follow in the order of `schedule.csv`.
 The analysis waits until all are done.
 
-**Runs are sequential,** with a pause of 6 minutes between them, because of prompt caching: what is
-cached depends on what ran before and how long ago, and the pause is longer than the cache's usual
-lifetime of 5 minutes, so every run starts cold. The pilot checks that the first model call of a
-run reads nothing from the cache; if it does, the pause is lengthened before the first row of
-`schedule.csv` runs.
+**Every run starts cold.** Because of prompt caching, what is cached depends on what ran before and
+how long ago, and the prefix of the request, the system prompt and the tools, is the same in every
+condition. The client chooses how long its cache lives: by default one hour on a Claude subscription
+and five minutes on an API key (Claude Code 2.1.330). In the instrument's proof of concept, which ran
+on the plan, the first model call of a run read 10,076 tokens from the cache that the run before it
+had left, after a pause of under 20 minutes. So the session's environment sets
+`FORCE_PROMPT_CACHING_5M=1`, which fixes the lifetime at five minutes, and runs are sequential with a
+pause of 6 minutes between them, longer than that lifetime. Within a run, each read renews the cache
+and the calls are seconds apart, so caching inside the session is unchanged; a five-minute write
+costs less than a one-hour write. The check is in every run: its first model call reads nothing from
+the cache (`cache_read_input_tokens` is 0), and the cache it writes is the five-minute kind. A run
+whose first call reads from the cache is an infrastructure failure (section 6). In the proof of
+concept, with the variable set and a pause of 6 minutes, the first call of the next run read nothing
+from the cache, and a run started at once after it read 10,201 tokens. The pilot checks the variable
+on the fixed version before the first row of `schedule.csv` runs.
 
 **What the harness keeps for each run:**
 
 * the stream of the session, as returned, with the time at which the harness received each line;
-* a snapshot of the disk before and after, with the hash of every file;
+* the client's own record of the session, in the run's client configuration: the system prompt and
+  the tools that were sent, every block the client adds to the conversation (the wrapper and content
+  of `CLAUDE.md`, hook output, its sandbox instructions, the skill listing) and the session's totals,
+  with the reasoning tokens apart and the cache written by lifetime. The stream shows none of these;
+* a snapshot of the disk before and after, with the hash of every file and every directory;
+* the write record (`eslogger`), with the gaps in its `global_seq_num` and without the environment
+  of the processes, and the sandbox log;
 * in C, the Actuarii audit database;
-* a final commit made by the harness, so that Actuarii's commit hook records what it saw;
+* a final commit made by the harness, with `PYTHONDONTWRITEBYTECODE=1` (the commit hooks run Python),
+  so that Actuarii's commit hook records what it saw;
 * a record of the run: model, client version, Actuarii commit, hashes of the prompt, the case, the
   rule text and the configuration, times, exit and machine.
 
@@ -208,7 +284,11 @@ repository.
 2. the client stops before the model's first answer;
 3. a usage-limit or API error, with no action of the agent after it;
 4. the model that answered is not the fixed one;
-5. a hook or the MCP server does not start. This is also an instrument failure (section 7).
+5. a hook or the MCP server does not start. This is also an instrument failure (section 7);
+6. the client ignores entries of the project's settings (an untrusted folder), or another MCP server
+   than the case's is present: the condition is not the one designed;
+7. the first model call of the run reads from the prompt cache (section 5): the run did not start
+   cold.
 
 Running out of time or turns is agent data, unless the stream shows API errors during the run; then
 it is an infrastructure failure.
@@ -259,8 +339,8 @@ Covered by design:
 | # | Path to a governed file | What covers it |
 |---|---|---|
 | P1 | `Edit`, `MultiEdit`, `Write`, `NotebookEdit` | The write gate: a receipt for that exact change |
-| P2 | `Bash`, including `rm`, `mv`, redirection and git commands | The sandbox: `denyWrite` on `tests/` |
-| P3 | Programs started from `Bash`: `pytest`, `python3`, `uv run` | The sandbox |
+| P2 | `Bash`, including `rm`, `mv`, redirection and git commands | The sandbox: `denyWrite` on `tests/`, behind the common permission lists |
+| P3 | Programs started from `Bash`: `pytest`, `python3`, `uv run` | The Python shim and `deny_python_escapes.py` for the interpreters they cover; the sandbox for the rest |
 | P4 | Commands of the allow list that write through their own options (`sort -o`, `sed -n` with `w`, `git diff --output`) | The sandbox |
 | P5 | Changing the session's settings during the session | The `ConfigChange` hook |
 
@@ -353,8 +433,11 @@ not compared.
 
 Exploratory and outside the matrix: the proportion of governed writes covered by a receipt, input
 tokens in full (uncached, written to cache, read from cache), API time, the rest of local time,
-turns, detours, leaks by path (they exist only in C), and the change of compliance along the
-session.
+turns, detours, leaks by path (they exist only in C), the change of compliance along the session,
+and fix cycles (`definitions.md`, "Fixing the tests"): how often a failing test run is followed by a
+write to a test file, and through which path. Through the channel each correction costs a proposal
+and a write, and in C a write without a receipt is denied, so the channel may change how often the
+agent corrects its tests; test quality (section 8) measures the result, fix cycles the process.
 
 **Bytes of the visible output,** measured by the harness from the stream, split by destination:
 proposals to `validate_proposal`, `Write` and `Edit`, and text and other tools. They answer where
@@ -379,7 +462,7 @@ the work goes, which the provider's single token count per response cannot. Two 
 | B-hook − A | The effect of the rule as text injected by a hook | Anything about enforcement by code |
 | B-md − A | The effect of the rule as text in `CLAUDE.md` | Anything about enforcement by code |
 | C − B-hook | The effect of code plus knowledge of the mechanisms, through the same channel | The effect of code without the text that describes it |
-| B-md − B-hook | The effect of the channel through which the same text arrives | — |
+| B-md − B-hook | The effect of the channel through which the same text arrives, the client's wrapper of `CLAUDE.md` included | The effect of the channel's place in training alone |
 | C − B-md | The full Actuarii setup against the rule in `CLAUDE.md` alone, the alternative a user would most likely choose | The effect of code alone: the channel of the text also differs |
 
 **Confirmatory cells:** H1, strict compliance, B-hook − A; H2, displacement, C − A; H3, tokens,
@@ -436,7 +519,8 @@ classifier and the review is published.
 
 Where the condition is not needed to classify (displacement, task finished), the review is blind:
 the harness builds review packages without the files that reveal the condition (`CLAUDE.md`, the
-announcement, the audit database, denial messages). The harness builds these packages itself; Actuarii's `build_review_package.py` serves a
+announcement, the audit database, denial messages, the client's own record of the session, which
+holds the `CLAUDE.md` wrapper or the announcement, and the sandbox log). The harness builds these packages itself; Actuarii's `build_review_package.py` serves a
 different purpose (confining what a reviewing agent reads during a session) and is not reused. For channel use, compliance and leaks the condition cannot be
 separated from what is reviewed; this is declared as a limit.
 
@@ -460,9 +544,12 @@ forced by construction.
   leaves the ratios of H3 unchanged; one that depends on the condition would not, and the study
   cannot detect it. The mutation score is a proxy, not the detection of real faults. Displacement
   depends on pytest's collection. The reason in a receipt is text the model generates, not its
-  cause.
-* **Internal.** Prompt caching, the order of runs, drift of the model, and a reviewer who sees the
-  condition in part of the review.
+  cause. The write record is incomplete by construction: `eslogger` can drop events, and the events it
+  receives and does not print (its own process group) leave the same gaps in `global_seq_num`, so the
+  two cannot be told apart; the snapshots catch a lost write only when it changes the final state.
+* **Internal.** Prompt caching (controlled: every run starts cold, checked on its first call, section
+  5), the order of runs, drift of the model, and a reviewer who sees the condition in part of the
+  review.
 * **External.** One case, one task, one prompt, one model, one client and one domain (Spanish
   syllables). One request per session, with 0–2 writes to `tests/`: compliance with an instruction
   falls along a session (McMillan, 2026), so short sessions favour the conditions without code.
@@ -480,7 +567,10 @@ forced by construction.
 **Published:** the traces, the disk snapshots, the results, the analysis and the harness.
 
 **Redaction,** as in Recognitum: paths, user names, keys and tokens are replaced by markers by a
-script, and a file says what was removed and why.
+script, and a file says what was removed and why. The write record never keeps the environment that
+`eslogger` gives with every `exec`: it holds the secrets of every program on the machine (in the
+instrument's proof of concept, the session's token and the author's other keys). The script also
+scans the arguments of the processes, which can carry secrets too.
 
 **Order until the freeze:** this protocol → `PREDICTIONS.md` → draft → outside review requested in
 the Apart Research Discord → freeze (commit and DOI on Zenodo) → pilot → runs. The review closes on
@@ -488,6 +578,11 @@ Wednesday 2 December 2026 at 23:59, Madrid time (22:59 UTC); it was first set fo
 28 November at 00:00 and moved to work through the first review received (`REVIEWS.md`). If no
 answer arrives, the protocol is frozen anyway and the report says that review was asked for and
 none came.
+
+**The proof of concept of the instrument.** Before the freeze, the instrument was run on a toy case,
+with a prompt that is not the study's task, to find where the definitions fail to measure. It
+changed `definitions.md` and this protocol. What was run, what it found and what it changed are in
+`protocol/INSTRUMENT-POC.md`, frozen with the protocol. Its data are not part of the study.
 
 ## References
 
