@@ -33,6 +33,7 @@ run has been made. The harness and the code under test come after the freeze.
 | [`protocol/PROTOCOL.md`](protocol/PROTOCOL.md) | The design: question, conditions, task, setup, analysis, threats to validity |
 | [`protocol/definitions.md`](protocol/definitions.md) | Every term of the study, with the operation that decides it |
 | [`protocol/PREDICTIONS.md`](protocol/PREDICTIONS.md) | The author's predictions, written before any run, each with what would refute it |
+| [`protocol/margin.py`](protocol/margin.py) | The margin for proportions of the verdicts, computed by its written rule |
 | [`protocol/INSTRUMENT-POC.md`](protocol/INSTRUMENT-POC.md) | The proof of concept of the instrument, before the freeze: what was run, what it found and what it changed |
 | [`REVIEWS.md`](REVIEWS.md) | Every critique received: where it came from, what it says, the author's response and what it changed |
 
@@ -77,6 +78,6 @@ Alexis Zapico Fernández ([@AlexusPacicus](https://github.com/AlexusPacicus)).
 ## Licence
 
 The study's text (the documents of `protocol/`, this README and `REVIEWS.md`) is licensed under
-[CC BY 4.0](LICENSE-TEXT). Its code (the harness and the analysis, which come after the freeze) is
-licensed under [Apache-2.0](LICENSE). The code under test, added after the freeze, keeps its own
+[CC BY 4.0](LICENSE-TEXT). Its code (`protocol/margin.py`, and the harness and the analysis, which
+come after the freeze) is licensed under [Apache-2.0](LICENSE). The code under test, added after the freeze, keeps its own
 MIT licence and notice.

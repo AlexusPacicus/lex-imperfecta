@@ -90,6 +90,10 @@ from the client's record of the session (section 5). In Claude Code 2.1.330 it:
 * adds reminders that depend on the agent's behaviour, such as a reminder to write some text after
   several silent tool calls. They are counted as injected text (`definitions.md`).
 
+This is what the client said in the instrument's proof of concept, on 2.1.330. The study fixes
+2.1.325 (section 4); the pilot checks the same text on that version, and a difference is recorded
+as a deviation.
+
 **The governed path** is `tests/**`. Actuarii adds `.actuarii.json` on its own.
 
 **Same permissions in all four.** The permission lists (allow, deny, ask) and the Bash sandbox are
@@ -454,7 +458,8 @@ A rule with fewer than 8 mutants after cleaning leaves the breadth count and is 
 
 ## 9. Analysis: the verdict matrix
 
-**Unit.** The run.
+**Unit.** The run. Every comparison is made on pairs of runs that share a block (below, "Pairs by
+block").
 
 **Columns** (the agent's behaviour only):
 
@@ -556,7 +561,7 @@ write it is a fraction, chosen, of a figure Actuarii publishes.
 
 | Measure | Δ | Justification |
 |---|---|---|
-| Proportions | 0.31 | Resources: the narrowest band, in hundredths, in which a difference of one run in 20 against none (1 of 20 against 0 of 20) can still reach D in a confirmatory cell, with 20 blocks and Bonferroni for four (its interval is −0.192 to +0.308; with no case in one condition the correlation within blocks is zero, so the paired interval is the same). It says what the study can detect, not what matters. It was 0.30 by the same rule with three confirmatory cells, and changed when H4 was added. |
+| Proportions | 0.31 | Resources: the narrowest band, in hundredths, in which a difference of one run in 20 against none (1 of 20 against 0 of 20) can still reach D in a confirmatory cell, with 20 blocks and Bonferroni for four (its interval is −0.192 to +0.308; with no case in one condition the correlation within blocks is zero, so the paired interval is the same; `protocol/margin.py` computes it). It says what the study can detect, not what matters. It was 0.30 by the same rule with three confirmatory cells, and changed when H4 was added. |
 | Tokens | 20%, as the ratio band [1/1.2, 1.2] | A practical decision threshold, declared as such. The band is symmetric on the logarithmic scale. |
 | Cost per governed write (instrument table) | about 940 ms | Half of the median Actuarii publishes (1875 ms). The anchor is published; the fraction is a choice. |
 
@@ -577,7 +582,9 @@ write it is a fraction, chosen, of a figure Actuarii publishes.
 endpoint equal to 0 includes 0, and one with an endpoint equal to −Δ or +Δ crosses the edge of the
 band. Touching a boundary therefore counts against every claim: it never gives A, C or D.
 
-Each letter carries its sign. A confirmatory cell is written in capitals; an exploratory one in
+Each letter carries its sign, the sign of the estimate: + when the first condition of the
+comparison, as its row names it (C in C − A), has more of the measure, − when it has less, and no
+sign when the estimate is 0. A confirmatory cell is written in capitals; an exploratory one in
 lower case. The same interval is used for every letter, which makes D harder to reach than in a
 standard equivalence test (TOST uses a 90% interval for α = 0.05).
 
