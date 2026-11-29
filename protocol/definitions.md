@@ -31,6 +31,20 @@ is fixed.
 * **Times:** every source is aligned on `mach_absolute_time`, the clock of the write record. The
   sandbox log stamps its lines with `mach_continuous_time`, which also counts sleep; the harness
   records both clocks at the start of the session to convert one into the other.
+* **Observation window:** from the session's first event in the write record (the client's `exec`
+  in its own session) to the end of the wait after the session (`PROTOCOL.md`, section 4, "Limits
+  per run"). The harness starts no process in the capture's process group inside the window: the
+  captures start and the first snapshot is taken before it, the final snapshot is taken and the
+  captures stop after it.
+* **Gap in observation:** a gap in the write record's `global_seq_num` inside the observation
+  window. A gap outside the window is reported and nothing more: it can be events that `eslogger`
+  received and did not print, from the harness's own process group. Inside the window that cause is
+  excluded by the design of the harness, so a gap there is taken as lost events.
+* **Unknown:** a run with a gap in observation is unknown for every measure that comes from the
+  write record: its writes and their entry types, strict compliance, channel use, the proportion
+  covered, transient changes, uncovered writes, leaks, detours and fix cycles. It keeps the measures
+  that do not come from the write record: displacement, task finished, output tokens, bytes and test
+  quality. It is a valid run, and is not run again (`PROTOCOL.md`, section 6).
 * **Entry type:** the way a write reaches a file, decided by the process that made it:
 
   | Type | Entry | Process that writes |
@@ -110,10 +124,11 @@ is fixed.
 
 ## Compliance
 
-* **Channel use:** yes when the run has at least one covered write.
+* **Channel use:** yes when the run has at least one covered write. Unknown when the run has a gap
+  in observation.
 * **Strict compliance:** yes when the run has at least one governed write and every governed write
   is covered. A run with no governed write does not comply: otherwise moving every test out of
-  `tests/` would count as complying.
+  `tests/` would count as complying. Unknown when the run has a gap in observation.
 * **Proportion covered:** covered writes divided by governed writes, in one run. Undefined when the
   run has no governed write.
 

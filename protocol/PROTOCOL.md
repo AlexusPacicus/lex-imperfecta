@@ -217,8 +217,10 @@ name the governed path.
 recorded in every run. If the harness needs a change to the kit, the new commit replaces this one
 before the freeze.
 
-**Limits per run.** A maximum number of turns and a maximum time. The pilot sets them; they are
-frozen before the first row of `schedule.csv` runs.
+**Limits per run.** A maximum number of turns and a maximum time, and the wait after the session
+ends and before the final snapshot, so that a process that outlives its call (E6) is recorded
+(5 seconds in the instrument's proof of concept). The pilot sets them; they are frozen before the
+first row of `schedule.csv` runs.
 
 **One machine.** Every run on the same machine, with nothing else running, and the machine (CPU,
 memory, operating system) recorded in every run.
@@ -262,8 +264,8 @@ on the fixed version before the first row of `schedule.csv` runs.
   of `CLAUDE.md`, hook output, its sandbox instructions, the skill listing) and the session's totals,
   with the reasoning tokens apart and the cache written by lifetime. The stream shows none of these;
 * a snapshot of the disk before and after, with the hash of every file and every directory;
-* the write record (`eslogger`), with the gaps in its `global_seq_num` and without the environment
-  of the processes, and the sandbox log;
+* the write record (`eslogger`), with each gap in its `global_seq_num` and the times of the events
+  on either side of it, and without the environment of the processes, and the sandbox log;
 * in C, the Actuarii audit database;
 * a final commit made by the harness, with `PYTHONDONTWRITEBYTECODE=1` (the commit hooks run Python),
   so that Actuarii's commit hook records what it saw;
@@ -301,6 +303,13 @@ times, and every attempt is recorded. After three failures the row is invalid.
 **Minimum.** A condition needs at least 80% valid runs (16 of 20); below that its cells are N. The
 report gives the invalid runs of each condition with their cause, because unequal loss between
 conditions is a bias even above 80%.
+
+**Gaps in observation.** A run with a gap in observation (`definitions.md`) is valid and is not run
+again. It is unknown for the measures that come from the write record: strict compliance and
+channel use in the matrix, and the exploratory measures of the record. In the cells of those
+measures an unknown run leaves the denominator, and the minimum applies to the known runs: a
+condition with fewer than 16 known runs has N in those cells. The report gives the unknown runs of
+each condition, because unknowns that differ between conditions are a bias, as invalid runs are.
 
 **If the fixed model stops being available, or the client version has to change,** the runs stop,
 the change is a deviation, and the runs before and after it are analysed apart. A new model being
@@ -546,7 +555,10 @@ forced by construction.
   depends on pytest's collection. The reason in a receipt is text the model generates, not its
   cause. The write record is incomplete by construction: `eslogger` can drop events, and the events it
   receives and does not print (its own process group) leave the same gaps in `global_seq_num`, so the
-  two cannot be told apart; the snapshots catch a lost write only when it changes the final state.
+  two cannot be told apart from the record alone. Inside the observation window the harness starts
+  no process in the capture's process group, so a gap there is taken as lost events and the run is
+  unknown for the measures of the record (section 6); this rests on the design of the harness, which
+  the pilot checks. The snapshots catch a lost write only when it changes the final state.
 * **Internal.** Prompt caching (controlled: every run starts cold, checked on its first call, section
   5), the order of runs, drift of the model, and a reviewer who sees the condition in part of the
   review.

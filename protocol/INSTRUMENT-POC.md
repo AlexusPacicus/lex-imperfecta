@@ -125,12 +125,23 @@ changes are in the commit that adds this file.
 **Added as exploratory:** cycles of fixing the tests, after a failed test run (definitions,
 "Fixing the tests"; section 9).
 
+**Counted after the runs (29 November 2026): the gaps in `global_seq_num`.** In the seven runs whose
+capture worked (B3, B4, C1, A1, Cs1, A2 and A3), from the filter's count of missing numbers per
+second: 104 to 178 numbers were missing before the session and 25 to 62 after it, every one in a
+second in which the harness started the captures, took a snapshot or stopped the captures. None was
+missing from the second after the session started to the second of the final snapshot. This led to
+the observation window and the rule for gaps in observation (definitions, "The record of a run";
+section 6), the response to R2 in `REVIEWS.md`. The count is per second, so it cannot separate a
+gap from an action of the harness in the same second; the study's harness records each gap with the
+times of the events on either side of it.
+
 ## What it did not check
 
 * Whether `Edit` also writes through a temporary file. The rule above covers it if it does, because
   it rests on the rename.
 * E7: the PoC does not make the harness's final commit.
-* Whether a gap in `global_seq_num` is a lost event.
+* Whether a gap in `global_seq_num` inside the observation window is a lost event: there was no
+  such gap (above), so the rule for one has not been exercised.
 * The rules changed after the runs were applied to the same runs that motivated them. They have not
   been checked on a run they did not come from.
 * Claude Code 2.1.325, the version the study fixes.
