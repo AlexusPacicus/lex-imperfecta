@@ -88,7 +88,7 @@ author's reading.
 |---|---|---|---|---|
 | R1 | statistics | The instruction-versus-enforcement comparison of compliance is exploratory, not confirmatory | Point 1; the last sentence of point 4 | Changed: H4, C against B-md |
 | R2 | setup | Snapshots cannot establish compliance event by event, or see transient changes | Point 2; the last sentence of point 5 | Changed |
-| R3 | statistics | Hodges–Lehmann ratios are not transitive, so the derived token predictions do not follow | Point 3, its first four sentences | Accepted; the change is pending |
+| R3 | statistics | Hodges–Lehmann ratios are not transitive, so the derived token predictions do not follow | Point 3, its first four sentences | Changed: the derived ranges are withdrawn |
 | R4 | statistics | The blocked randomisation is not reflected in the analysis | Point 3, its last two sentences | Changed: pairs by block |
 | R5 | construct | Strict compliance mixes enforcement, obedience and completion | Point 1: the measure it proposes, and the first attempted action | Pending |
 | R6 | setup | Mutation scoring needs a protected environment, and the reference suite is not a ceiling | Point 5 | Pending |
@@ -160,10 +160,15 @@ author's reading.
 * **Correction proposed** (message 2): point 3, its first four sentences.
 * **Response:** accepted on 28 November 2026, in the thread. The counterexample was checked: with
   the reviewers' synthetic counts, the median of the pairwise ratios C/A is 1, while the product of
-  B/A and C/B gives 2. The change to the derived token cells of `protocol/PREDICTIONS.md` is
-  pending, before the freeze.
-* **Outcome:** accepted; the change is pending.
-* **What changed:** nothing yet.
+  B/A and C/B gives 2. The same holds for the paired estimator the analysis now uses (R4): the
+  median of a sum of differences is not the sum of their medians. Each comparison already has its
+  own estimate in the analysis (`protocol/PROTOCOL.md`, section 9); what did not hold were three
+  predicted ranges. On 29 November 2026 the ranges of C − A, B-md − A and C − B-md, obtained by
+  multiplying or dividing the three direct ratios, were withdrawn. Those cells keep the letter and
+  the sign the author expects, each with its own mechanism and refutation, and no range.
+* **Outcome:** changed.
+* **What changed:** `protocol/PREDICTIONS.md`, section 1 (the three cells and the paragraph on them),
+  section 2 (the row of output tokens) and section 4 ("The other token cells"). Commit `13a3fff`.
 
 ### R4. The analysis ignores the blocked randomisation
 
