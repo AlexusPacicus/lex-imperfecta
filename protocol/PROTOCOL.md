@@ -327,7 +327,9 @@ again. It is unknown for the measures that come from the write record: strict co
 channel use in the matrix, governed completion, and the exploratory measures of the record. In the
 cells of those measures an unknown run takes its block out of the comparison, and a cell with fewer
 than 16 blocks left has N (section 9, "Pairs by block"). The report gives the unknown runs of each
-condition, because unknowns that differ between conditions are a bias, as invalid runs are.
+condition, each with its cause (the gap, where it falls in the window, and the measures it takes
+out), because unknowns that differ between conditions are a bias, as invalid runs are, and the
+runs lost may not be like the runs kept.
 
 **If the fixed model stops being available, or the client version has to change,** the runs stop,
 the change is a deviation, and the runs before and after it are analysed apart. A new model being
@@ -420,7 +422,8 @@ configuration of pytest and of cosmic-ray, and the case's `tests/conftest.py`, a
 frozen with the bank; nothing else of the run's folder reaches the scoring. A test that depends on
 another file the agent changed is scored without that change.
 
-**Scoring rules.** Only tests that pass on the original code count. Mutants that time out are
+**Scoring rules.** Only tests that pass on the original code count. A test file that fails to be
+collected contributes no test, and is reported with its error. Mutants that time out are
 reported apart. With the score, the number of tests, the number of asserts and the branch coverage
 are reported. Every test the agent wrote is scored, wherever it is.
 
@@ -521,15 +524,30 @@ run again in its own row, so it takes its block out only when the row ends inval
 * Proportions: the difference of proportions for paired data, with Newcombe's hybrid score interval
   for paired data (Newcombe's method 10), which takes the correlation within blocks into account.
   When one of the two conditions has the same result in every block, that correlation is zero and
-  the interval is Newcombe's hybrid Wilson interval for independent samples.
+  the interval is Newcombe's hybrid Wilson interval for independent samples. In full: over the m
+  blocks of the comparison, a blocks where both conditions have the outcome, b where only the first
+  has it, c where only the second has it and d where neither has it, the difference is
+  θ = (b − c)/m. With p₁ = (a + b)/m and p₂ = (a + c)/m, their Wilson score limits (l₁, u₁) and
+  (l₂, u₂) at the level of the cell, and φ the correlation of the paired table as Newcombe defines
+  it for method 10 (0 when a margin of the table is empty), the interval runs from
+  θ − √((p₁ − l₁)² − 2φ(p₁ − l₁)(u₂ − p₂) + (u₂ − p₂)²) to
+  θ + √((u₁ − p₁)² − 2φ(u₁ − p₁)(p₂ − l₂) + (p₂ − l₂)²).
 * Tokens: the Hodges–Lehmann estimator for paired data on the logarithm of the tokens, transformed
   back as a ratio: the median of the Walsh averages of the differences of log tokens within each
   block (the mean of every pair of those differences, each one with itself included). It is not the
-  ratio of the two medians. Its interval comes from inverting the Wilcoxon signed-rank test: the
-  exact distribution when there are no ties and no zero differences, the normal approximation with
-  its corrections when there are. It needs no seed. It reads as the ratio between the two conditions
+  ratio of the two medians. Its interval comes from inverting the Wilcoxon signed-rank test: over
+  the m(m + 1)/2 Walsh averages of the m blocks, it runs from the k-th smallest to the k-th largest,
+  with k from the exact distribution of the signed-rank statistic at the level of the cell when
+  there are no ties and no zero differences, and from the normal approximation with its corrections
+  when there are; the report says which was used. It needs no seed. It reads as the ratio between the two conditions
   if the differences within blocks are symmetric on the logarithmic scale; this is an assumption,
   declared as a limit.
+* **Checked before any run.** The code of both intervals is checked against published results
+  before the first row of `schedule.csv` runs: the paired interval for proportions against the
+  worked examples of Newcombe's paper, and the paired Hodges–Lehmann estimator and its interval
+  against a reference implementation of the signed-rank interval (R's `wilcox.test` with
+  `conf.int = TRUE`). Where the code and the published result disagree, the published result is
+  right and the code is fixed.
 
 **Thresholds (Δ).** For proportions Δ is a threshold of resolution set by the resources of the
 study, not a smallest effect of interest: no substantive reason makes a difference of that size
@@ -594,7 +612,14 @@ analysed.
 
 Before the pilot, on the fixed client version, the observer and the coverage the gate declares are
 tested again against tables of expected outcomes written before the runs, as in the instrument's
-proof of concept (`protocol/INSTRUMENT-POC.md`), with a prompt that is not the study's task.
+proof of concept (`protocol/INSTRUMENT-POC.md`), with a prompt that is not the study's task. Its
+cases are new, so that the rules of classification are checked on runs they did not come from: no
+prompt or toy case of the proof of concept is reused. They cover each entry type E1–E8, the
+harness's final commit (E7) included; each covered path P1–P5; a write through a temporary file
+renamed onto its path; the rename of a directory; two processes of one call writing the same file;
+a process that outlives its call; and, in C, a denial of each kind. A gap in observation cannot be
+caused at will, so the classifier is also run on a copy of a record with events removed inside the
+observation window, and must mark that run unknown.
 
 The pilot may correct the harness, the isolation, the permission mode and the limits per run, and it
 measures what one run consumes. It may not change the hypotheses, the definitions, the predictions
@@ -620,8 +645,11 @@ forced by construction.
 * **Internal.** Prompt caching (controlled: every run starts cold, checked on its first call, section
   5), the order of runs, drift of the model, and a reviewer who sees the condition in part of the
   review.
-* **External.** One case, one task, one prompt, one model, one client and one domain (Spanish
-  syllables). One request per session, with 0–2 writes to `tests/`: compliance with an instruction
+* **External.** One case, one task, one prompt, one model, one client, one operating system
+  (macOS, whose Endpoint Security and Seatbelt the instrument rests on) and one domain (Spanish
+  syllables). The model may have seen Actuarii's public repository, or texts about it, in training,
+  which would make the channel and the announcement more familiar to it than to an agent meeting
+  them for the first time; the study cannot detect this. One request per session, with 0–2 writes to `tests/`: compliance with an instruction
   falls along a session (McMillan, 2026), so short sessions favour the conditions without code.
   The comparison between C and B-md in long sessions with several requests is left for a later
   study.
@@ -637,7 +665,11 @@ forced by construction.
 
 ## 13. Data, publication and review
 
-**Published:** the traces, the disk snapshots, the results, the analysis and the harness.
+**Published:** the traces, the disk snapshots, the results, the analysis and the harness. With
+them: the measures of each run, paired by block as the analysis uses them, with a plot of the
+differences within blocks for each comparison of tokens; and the bank of mutants, from the first
+count to the frozen bank, with each mutant removed and its reason, the equivalent ones, and the
+configuration of cosmic-ray.
 
 **Redaction,** as in Recognitum: paths, user names, keys and tokens are replaced by markers by a
 script, and a file says what was removed and why. The write record never keeps the environment that
