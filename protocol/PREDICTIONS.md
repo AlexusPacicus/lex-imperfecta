@@ -21,6 +21,14 @@ Capitals are the confirmatory cells. Leave "—" where the comparison does not a
 | B-md − B-hook | b+ to a+ (14–19 against 1–6) | b+ to a+ | b+ to a+ (13–19 against 1–6) | d | a+ (ratio 1.4–2.0; b+ if the interval is wide) | d | d |
 | C − B-md | d to b+ (19–20 against 14–19; d at the centre) | d to b+ | **H4: E** (16–20 against 13–19; D only if the two are equal at 17 or more, or 20 against 19; B+ only if C is at 20 and B-md at 14 or less) | d | d or e (derived ratio 0.75–1.6, centre near 1.1) | e (no direction) | d to e− |
 
+The conditions on counts in this matrix (which counts give which letter) were computed with the
+interval for independent samples. The analysis pairs the runs by block (`PROTOCOL.md`, section 9).
+Where one condition has the same result in every block (none, as A in strict compliance, channel
+use, governed completion and displacement, or all, as C at 20 of 20), the paired interval is the
+same and the conditions are exact. Elsewhere the paired interval depends on how the runs pair
+within blocks, and the conditions are approximate: with runs that agree within blocks the paired
+interval is narrower.
+
 Governance events are descriptive and have no letter (`PROTOCOL.md`, section 9).
 
 Cells marked as derived are not separate guesses. Their ratios follow from the three direct ones

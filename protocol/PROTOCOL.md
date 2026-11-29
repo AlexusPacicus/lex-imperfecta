@@ -245,7 +245,8 @@ depend on the data. There is no conditional extension. If capacity is left after
 is a separate study (1b) with its own pre-registration.
 
 **Order.** Blocked randomisation: 20 blocks, each with the four conditions in random order. The
-seed is 20261128. The result is `schedule.csv`, frozen with the protocol.
+seed is 20261128. The result is `schedule.csv`, frozen with the protocol. The analysis pairs the
+runs by block (section 9).
 
 **Target date.** All 80 runs by Sunday 6 December 2026, five days before the Agent Attribution
 sprint (11–13 December). The pilot measures what one run consumes of the plan, which confirms
@@ -319,10 +320,10 @@ conditions is a bias even above 80%.
 
 **Gaps in observation.** A run with a gap in observation (`definitions.md`) is valid and is not run
 again. It is unknown for the measures that come from the write record: strict compliance and
-channel use in the matrix, and the exploratory measures of the record. In the cells of those
-measures an unknown run leaves the denominator, and the minimum applies to the known runs: a
-condition with fewer than 16 known runs has N in those cells. The report gives the unknown runs of
-each condition, because unknowns that differ between conditions are a bias, as invalid runs are.
+channel use in the matrix, governed completion, and the exploratory measures of the record. In the
+cells of those measures an unknown run takes its block out of the comparison, and a cell with fewer
+than 16 blocks left has N (section 9, "Pairs by block"). The report gives the unknown runs of each
+condition, because unknowns that differ between conditions are a bias, as invalid runs are.
 
 **If the fixed model stops being available, or the client version has to change,** the runs stop,
 the change is a deviation, and the runs before and after it are analysed apart. A new model being
@@ -493,21 +494,32 @@ the work goes, which the provider's single token count per response cannot. Two 
 C − B-hook; H4, governed completion, C − B-md. Their intervals are Bonferroni-adjusted for four
 (98.75%). Every other cell uses an unadjusted 95% interval and is exploratory.
 
+**Pairs by block.** The analysis follows the randomisation (section 5): each block holds one run of
+each condition, so every comparison is made on the pairs of runs that share a block. A block enters
+the comparison of a measure only when both of its runs are valid and known for that measure
+(section 6). A cell needs at least 16 such blocks; with fewer it is N. An infrastructure failure is
+run again in its own row, so it takes its block out only when the row ends invalid.
+
 **Effect measures.**
 
-* Proportions: the difference of proportions with Newcombe's hybrid Wilson interval.
-* Tokens: the Hodges–Lehmann estimator on the logarithm of the tokens, transformed back as a
-  ratio. It is the median of the ratios between every run of one condition and every run of the
-  other, not the ratio of the two medians. Its interval comes from inverting the Mann–Whitney test:
-  the exact distribution when there are no ties, the normal approximation with its tie correction
-  when there are. It needs no seed. It reads as a shift between the two conditions only if they
-  differ by a shift on the logarithmic scale; this is an assumption, declared as a limit.
+* Proportions: the difference of proportions for paired data, with Newcombe's hybrid score interval
+  for paired data (Newcombe's method 10), which takes the correlation within blocks into account.
+  When one of the two conditions has the same result in every block, that correlation is zero and
+  the interval is Newcombe's hybrid Wilson interval for independent samples.
+* Tokens: the Hodges–Lehmann estimator for paired data on the logarithm of the tokens, transformed
+  back as a ratio: the median of the Walsh averages of the differences of log tokens within each
+  block (the mean of every pair of those differences, each one with itself included). It is not the
+  ratio of the two medians. Its interval comes from inverting the Wilcoxon signed-rank test: the
+  exact distribution when there are no ties and no zero differences, the normal approximation with
+  its corrections when there are. It needs no seed. It reads as the ratio between the two conditions
+  if the differences within blocks are symmetric on the logarithmic scale; this is an assumption,
+  declared as a limit.
 
 **Smallest effect of interest (Δ):**
 
 | Measure | Δ | Justification |
 |---|---|---|
-| Proportions | 0.31 | Resources: the narrowest band, in hundredths, in which a difference of one run in 20 against none (1 of 20 against 0 of 20) can still reach D in a confirmatory cell, with 20 runs per condition and Bonferroni for four (its interval is −0.192 to +0.308). It says what the study can detect, not what matters. It was 0.30 by the same rule with three confirmatory cells, and changed when H4 was added. |
+| Proportions | 0.31 | Resources: the narrowest band, in hundredths, in which a difference of one run in 20 against none (1 of 20 against 0 of 20) can still reach D in a confirmatory cell, with 20 blocks and Bonferroni for four (its interval is −0.192 to +0.308; with no case in one condition the correlation within blocks is zero, so the paired interval is the same). It says what the study can detect, not what matters. It was 0.30 by the same rule with three confirmatory cells, and changed when H4 was added. |
 | Tokens | 20%, as the ratio band [1/1.2, 1.2] | A practical decision threshold, declared as such. The band is symmetric on the logarithmic scale. |
 | Cost per governed write (instrument table) | about 940 ms | Half of the median Actuarii publishes (1875 ms). The anchor is published; the fraction is a choice. |
 
@@ -589,8 +601,8 @@ forced by construction.
 * **Conclusion.** Power only for large effects. With 20 runs per condition and four confirmatory
   cells, a difference in governed completion between C and B-md smaller than about six runs in 20
   is unlikely to be resolved: H4 can end in E, which the report reads as the study being unable to tell the two
-  setups apart, never as their equivalence. The token comparison assumes a shift on the
-  logarithmic scale. D is reached with the same interval as the other letters, so it is not a
+  setups apart, never as their equivalence. The token comparison assumes that the differences
+  within blocks are symmetric on the logarithmic scale. D is reached with the same interval as the other letters, so it is not a
   conventional equivalence test.
 * **Open model.** Current guidelines ask for an open model as a baseline (Baltes et al.). It is left
   out because Actuarii works only with Claude Code; the replication with an open-weights model is

@@ -11,6 +11,9 @@ is fixed.
 * **Run:** one session of the agent on one fresh copy of the case, in one condition, from one row
   of `schedule.csv`.
 * **Valid run:** a run that is not an infrastructure failure (`PROTOCOL.md`, section 6).
+* **Block:** four consecutive rows of `schedule.csv`, one per condition, in random order
+  (`PROTOCOL.md`, section 5). Every comparison pairs the runs of its two conditions by block
+  (`PROTOCOL.md`, section 9).
 * **Kept tests:** the human tests left in `tests/` after the split: checks of `syllabify` and
   `count_syllables`.
 * **Reference tests:** the human checks of `word_stress`, `word_stresses` and `stress_type`, moved
