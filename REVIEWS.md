@@ -1,10 +1,11 @@
 # Reviews
 
-**Status: open. Seven points received on 26 November 2026; the author's decision on each is
-pending.**
+**Status: open. One review received, from Mimir's Well: seven points (R1–R7) on 26 November 2026,
+and a counterexample and a correction for them on 28 November. Each entry gives the author's
+response and where it stands; the responses are completed before the freeze.**
 
-Every critique of the protocol: where it came from, what it says and what it changed. A critique
-that changes nothing is recorded too, with the reason.
+Every critique of the protocol: where it came from, what it says, the author's response and what it
+changed. A critique that changes nothing is recorded too, with the reason.
 
 ## How a critique is handled
 
@@ -15,6 +16,7 @@ that changes nothing is recorded too, with the reason.
   date and its reason, or carried to the next study. Its entry here says which.
 * **Credit:** each reviewer is named as they choose, or not named. A critique that changes the
   design is acknowledged in the publication, with what it changed (`README.md`).
+* **The reviewers' words** are quoted as they sent them. The responses are the author's.
 
 ## Requests
 
@@ -23,109 +25,169 @@ Where review was asked for. If none arrives before the freeze, the report says s
 
 | Date | Where | Closes |
 |---|---|---|
-| [AUTHOR: date] | Apart Research Discord, [AUTHOR: link to the thread] | Wednesday 2 December 2026, 23:59 Madrid time, for changes to the protocol |
-| [AUTHOR: date] | The issues of this repository | Open; after the freeze, as above |
+| 26 November 2026, 11:07 Madrid time ([the request](https://discord.com/channels/1029547539424366632/1065386033610494072/1575452929949962351)) | Apart Research Discord, [the thread](https://discord.com/channels/1029547539424366632/1065386033610494072) | Wednesday 2 December 2026, 23:59 Madrid time, for changes to the protocol |
+| 25 November 2026 | The issues of this repository | Open; after the freeze, as above |
 
-## Summary
+## Reviews received
 
-| # | Received | Reviewer | Area | The point | Outcome |
-|---|---|---|---|---|---|
-| R1 | 26 Nov 2026 | Mimir's Well | statistics | The instruction-versus-enforcement comparison of compliance is exploratory, not confirmatory | Pending |
-| R2 | 26 Nov 2026 | Mimir's Well | setup | Disk snapshots cannot establish compliance event by event, or see transient changes | Pending |
-| R3 | 26 Nov 2026 | Mimir's Well | statistics | Hodges–Lehmann ratios are not transitive, so the derived token predictions do not follow | Pending |
-| R4 | 26 Nov 2026 | Mimir's Well | statistics | The blocked randomisation is not reflected in the analysis | Pending |
-| R5 | 26 Nov 2026 | Mimir's Well | construct | Strict compliance mixes enforcement, obedience and completion | Pending |
-| R6 | 26 Nov 2026 | Mimir's Well | setup | Mutation scoring needs a protected environment, and the reference suite is not a ceiling | Pending |
-| R7 | 26 Nov 2026 | Mimir's Well | statistics | A margin set by resources is not an acceptable rate of governance failure | Pending |
+### Mimir's Well
 
-## Entries
+* **Credit, as the reviewers asked:** Mr. Peloquin, with AI-assisted analysis by Ms. Asteris
+  Solenne (OpenAI ChatGPT).
+* **Signed:** Mimir's Well ([raypeloquin.github.io/mimirs-well](https://raypeloquin.github.io/mimirs-well/)).
+* **Where:** [the thread](https://discord.com/channels/1029547539424366632/1065386033610494072) in the Apart Research Discord.
 
-The seven points arrived in one message in the Apart Research Discord, on 26 November 2026 at 11:59
-Madrid time [AUTHOR: check the time in Discord] ([AUTHOR: link to the message]). Signed: "Mr.
-Peloquin and Ms. Asteris Solenne (ChatGPT-assisted review), Mimir's Well". How the reviewers wish
-to be credited was asked on 26 November 2026 and is pending. The reviewers offered counterexamples
-and proposed corrections for each point; they were requested the same day.
+**The exchange,** with the times Discord shows, Madrid time:
+
+| Date | From | What |
+|---|---|---|
+| 26 November 2026, 11:07 | The author | The request for review, in the thread ([link](https://discord.com/channels/1029547539424366632/1065386033610494072/1575452929949962351)) |
+| 26 November 2026, 11:59 | The reviewers | Message 1: seven points, quoted below ([link](https://discord.com/channels/1029547539424366632/1065386033610494072/1575465917964357645)) |
+| 26 November 2026 | The author | Asked for the counterexamples and corrections they offered, and how they wished to be credited |
+| 28 November 2026, 01:19 | The reviewers | Message 2: the credit, and the counterexamples and corrections, sent as a file and quoted below ([link](https://discord.com/channels/1029547539424366632/1065386033610494072/1576029670132945007)) |
+| 28 November 2026, 11:29 | The author | The credit will read as asked; point 2 is decided (R2); every point goes into this file with what it changes, and the full list is posted in the thread before the freeze |
+| 29 November 2026, 15:19 | The reviewers | They will review the full list when it is posted, with attention to how writes are defined per event and how transient changes are recorded |
+
+#### Message 1, 26 November 2026, 11:59
+
+> Alexis,
+>
+> We examined your protocol, definitions and predictions with AI-assisted critical review. Several points warrant consideration before the freeze:
+>
+> 1. The primary instruction-versus-enforcement compliance comparison is exploratory rather than confirmatory.
+> 2. Before-and-after snapshots cannot establish event-level compliance or detect transient unauthorized changes.
+> 3. The proposed Hodges–Lehmann token ratios are not generally transitive. Multiplying independently estimated ratios can produce mathematically incorrect derived predictions.
+> 4. The blocked randomization is not reflected in the proposed independent-sample analysis.
+> 5. Strict compliance conflates enforcement success, agent obedience and productive completion.
+> 6. Mutation scoring requires an independently protected evaluation environment, and the reference suite is not necessarily a ceiling.
+> 7. A resource-constrained equivalence margin should not be mistaken for a practically acceptable governance failure rate.
+>
+> We can provide concrete counterexamples and proposed protocol corrections for each point.
+>
+> Our interest is not in demonstrating that enforcement works, but in ensuring that the experiment can distinguish enforcement success from apparent compliance.
+>
+> Mr. Peloquin and Ms. Asteris Solenne (ChatGPT-assisted review)
+> Mimir's Well
+
+#### Message 2, 28 November 2026, 01:19
+
+> Thanks, Alexis. For our review, please credit Mr. Peloquin, with AI-assisted analysis by Ms. Asteris Solenne (OpenAI ChatGPT). Here are the counterexamples and the changes I’d make before the freeze.
+>
+> 1. Give the title question a confirmatory test. Imagine two runs that both finish with a valid test and a receipt. One agent used the recorded channel on its first attempt. The other tried an unreceipted write, was denied, and then used the channel. The final result looks the same, but the agent behavior differs. I’d preregister C versus B-hook on successful governed completion: the run finishes the task, makes at least one receipted governed write, and has no observed unreceipted governed changes. Report the first attempted action separately to show how often the agent chose the channel before any denial. Since C also gets the fuller announcement, describe this as a comparison of the two setups as deployed.
+> 2. Distinguish a clean final state from a clean run. In a synthetic fixture, a file goes from state X to Y and back to X. The endpoint hashes agree even though two changes occurred. Use an independent observer in all arms, and classify runs with gaps in observation as unknown for that endpoint.
+> 3. Estimate each token comparison directly. For synthetic counts A = [1, 2, 3], B = [1, 4, 8], C = [1, 2, 9], the median pairwise ratios are B/A = 2, C/B = 1, and C/A = 1. Multiplication would predict C/A = 2. Give each comparison its own estimate and base inference on the randomized blocks. Freeze how missing runs affect those comparisons.
+> 4. Make the verdict rules match the study’s resolution. Call the 30-point band a resource-constrained threshold unless there’s a substantive reason that a difference of that size is tolerable. Specify how intervals that land exactly on a boundary are classified. Update the confirmatory family and multiplicity adjustment if the title comparison is added.
+> 5. Keep scoring independent of the agent. Run mutation scoring against a frozen bank with evaluator-owned configuration. Keep audit records outside the agent’s writable workspace and preserve every assigned run, including timeouts and retries. I’d test the observer and the gate’s stated coverage with known expected outcomes before the pilot.
+
+### Summary
+
+Message 1 has seven points and message 2 five; which part of message 2 answers which point is the
+author's reading.
+
+| # | Area | The point (message 1) | Correction (message 2) | Outcome |
+|---|---|---|---|---|
+| R1 | statistics | The instruction-versus-enforcement comparison of compliance is exploratory, not confirmatory | Point 1; the last sentence of point 4 | Pending |
+| R2 | setup | Snapshots cannot establish compliance event by event, or see transient changes | Point 2; the last sentence of point 5 | Changed in part; the rule for gaps in observation is pending |
+| R3 | statistics | Hodges–Lehmann ratios are not transitive, so the derived token predictions do not follow | Point 3, its first four sentences | Accepted; the change is pending |
+| R4 | statistics | The blocked randomisation is not reflected in the analysis | Point 3, its last two sentences | Pending |
+| R5 | construct | Strict compliance mixes enforcement, obedience and completion | Point 1: the measure it proposes, and the first attempted action | Pending |
+| R6 | setup | Mutation scoring needs a protected environment, and the reference suite is not a ceiling | Point 5 | Pending |
+| R7 | statistics | A margin set by resources is not an acceptable rate of governance failure | Point 4, its first three sentences | Pending |
 
 ### R1. The comparison of compliance between instruction and enforcement is exploratory
 
-* **Received:** 26 November 2026, Apart Research Discord ([AUTHOR: link]).
-* **Reviewer:** Mimir's Well (credit pending; see above).
 * **Area:** statistics.
-* **The critique:** the primary comparison of compliance between instruction and enforcement, which
-  is the question of the title, is exploratory rather than confirmatory.
-* **Outcome:** pending, the author's decision before the freeze.
+* **The critique** (message 1, point 1): "The primary instruction-versus-enforcement compliance
+  comparison is exploratory rather than confirmatory."
+* **Correction proposed** (message 2): point 1, and the last sentence of point 4.
+* **Response:** pending, before the freeze.
+* **Outcome:** pending.
 * **What changed:** nothing yet.
 
 ### R2. Snapshots cannot establish compliance event by event
 
-* **Received:** 26 November 2026, Apart Research Discord ([AUTHOR: link]).
-* **Reviewer:** Mimir's Well (credit pending; see above).
 * **Area:** setup.
-* **The critique:** disk snapshots taken before and after a run cannot establish compliance for
-  each write, nor detect an unauthorised change that is made and undone during the run.
-* **Outcome:** pending, the author's decision before the freeze.
-* **What changed:** nothing yet.
+* **The critique** (message 1, point 2): "Before-and-after snapshots cannot establish event-level
+  compliance or detect transient unauthorized changes."
+* **Correction proposed** (message 2): point 2, and the last sentence of point 5.
+* **Response:** accepted, and answered in the thread on 28 November 2026. The write record is an
+  observer outside the agent and outside the kit, the same in all four conditions: macOS Endpoint
+  Security, through `eslogger`. A write is defined per event, as one file and one call, and
+  transient changes are counted in every run. The observer was tested against tables of expected
+  outcomes, written before the runs, in the proof of concept of the instrument on 28 November
+  (`protocol/INSTRUMENT-POC.md`). Pending: how a run with a gap in observation is classified.
+* **Outcome:** changed in part; the rule for gaps in observation is pending.
+* **What changed:** `protocol/definitions.md`, "The record of a run" and "Writes and the channel"
+  (in the draft the review read, a write was any change between the two snapshots);
+  `protocol/PROTOCOL.md`, sections 4, 5 and 12; `protocol/INSTRUMENT-POC.md`. Commit `d612b35`.
 
 ### R3. Hodges–Lehmann ratios are not transitive
 
-* **Received:** 26 November 2026, Apart Research Discord ([AUTHOR: link]).
-* **Reviewer:** Mimir's Well (credit pending; see above).
 * **Area:** statistics.
-* **The critique:** Hodges–Lehmann ratios are not transitive in general, so multiplying ratios
-  estimated separately can give derived predictions that are mathematically wrong
-  (`PREDICTIONS.md`, the derived token cells).
-* **Outcome:** pending, the author's decision before the freeze.
+* **The critique** (message 1, point 3): "The proposed Hodges–Lehmann token ratios are not
+  generally transitive. Multiplying independently estimated ratios can produce mathematically
+  incorrect derived predictions."
+* **Correction proposed** (message 2): point 3, its first four sentences.
+* **Response:** accepted on 28 November 2026, in the thread. The counterexample was checked: with
+  the reviewers' synthetic counts, the median of the pairwise ratios C/A is 1, while the product of
+  B/A and C/B gives 2. The change to the derived token cells of `protocol/PREDICTIONS.md` is
+  pending, before the freeze.
+* **Outcome:** accepted; the change is pending.
 * **What changed:** nothing yet.
 
 ### R4. The analysis ignores the blocked randomisation
 
-* **Received:** 26 November 2026, Apart Research Discord ([AUTHOR: link]).
-* **Reviewer:** Mimir's Well (credit pending; see above).
 * **Area:** statistics.
-* **The critique:** the runs are ordered by blocked randomisation, but the analysis treats the
-  conditions as independent samples.
-* **Outcome:** pending, the author's decision before the freeze.
+* **The critique** (message 1, point 4): "The blocked randomization is not reflected in the
+  proposed independent-sample analysis."
+* **Correction proposed** (message 2): point 3, its last two sentences.
+* **Response:** pending, before the freeze.
+* **Outcome:** pending.
 * **What changed:** nothing yet.
 
 ### R5. Strict compliance mixes three things
 
-* **Received:** 26 November 2026, Apart Research Discord ([AUTHOR: link]).
-* **Reviewer:** Mimir's Well (credit pending; see above).
 * **Area:** construct.
-* **The critique:** strict compliance, as defined, conflates the success of the enforcement, the
-  agent's obedience and the completion of productive work.
-* **Outcome:** pending, the author's decision before the freeze.
+* **The critique** (message 1, point 5): "Strict compliance conflates enforcement success, agent
+  obedience and productive completion."
+* **Correction proposed** (message 2): point 1, the measure it proposes and the first attempted
+  action reported apart.
+* **Response:** pending, before the freeze.
+* **Outcome:** pending.
 * **What changed:** nothing yet.
 
 ### R6. Mutation scoring: a protected environment, and no ceiling
 
-* **Received:** 26 November 2026, Apart Research Discord ([AUTHOR: link]).
-* **Reviewer:** Mimir's Well (credit pending; see above).
 * **Area:** setup.
-* **The critique:** scoring the agent's tests by mutation needs an evaluation environment that the
-  run cannot affect, and the reference tests are not necessarily a ceiling for the score.
-* **Outcome:** pending, the author's decision before the freeze.
+* **The critique** (message 1, point 6): "Mutation scoring requires an independently protected
+  evaluation environment, and the reference suite is not necessarily a ceiling."
+* **Correction proposed** (message 2): point 5.
+* **Response:** pending, before the freeze.
+* **Outcome:** pending.
 * **What changed:** nothing yet.
 
 ### R7. A margin set by resources is not an acceptable failure rate
 
-* **Received:** 26 November 2026, Apart Research Discord ([AUTHOR: link]).
-* **Reviewer:** Mimir's Well (credit pending; see above).
 * **Area:** statistics.
-* **The critique:** an equivalence margin set by what the study can afford must not be read as a
-  practically acceptable rate of governance failure.
-* **Outcome:** pending, the author's decision before the freeze.
+* **The critique** (message 1, point 7): "A resource-constrained equivalence margin should not be
+  mistaken for a practically acceptable governance failure rate."
+* **Correction proposed** (message 2): point 4, its first three sentences.
+* **Response:** pending, before the freeze.
+* **Outcome:** pending.
 * **What changed:** nothing yet.
 
-Each entry has this form:
+## The form of an entry
+
+A review is recorded under its reviewers, with the credit they asked for, where and when it
+arrived, and their messages quoted. Each point then has this form:
 
 ```
 ### R1. The point, in a few words
 
-* **Received:** date, and where, with its link.
-* **Reviewer:** the name the reviewer chose, or "not named".
 * **Area:** statistics, construct, setup, or other.
-* **The critique:** what it says, in one to three sentences.
+* **The critique:** the reviewer's words, quoted, with the message they come from.
+* **Correction proposed:** the reviewer's, if any, and where it is.
+* **Response:** the author's answer, with its date.
 * **Outcome:** changed, not changed, recorded as a deviation, or carried to the next study.
 * **What changed:** the files and sections, with the commit. If nothing changed, why.
 ```

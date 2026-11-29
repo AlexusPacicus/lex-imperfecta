@@ -33,7 +33,17 @@ run has been made. The harness and the code under test come after the freeze.
 | [`protocol/PROTOCOL.md`](protocol/PROTOCOL.md) | The design: question, conditions, task, setup, analysis, threats to validity |
 | [`protocol/definitions.md`](protocol/definitions.md) | Every term of the study, with the operation that decides it |
 | [`protocol/PREDICTIONS.md`](protocol/PREDICTIONS.md) | The author's predictions, written before any run, each with what would refute it |
-| [`REVIEWS.md`](REVIEWS.md) | Every critique received: where it came from, what it says and what it changed |
+| [`protocol/INSTRUMENT-POC.md`](protocol/INSTRUMENT-POC.md) | The proof of concept of the instrument, before the freeze: what was run, what it found and what it changed |
+| [`REVIEWS.md`](REVIEWS.md) | Every critique received: where it came from, what it says, the author's response and what it changed |
+
+## Reviews received
+
+* **Mimir's Well** ([raypeloquin.github.io/mimirs-well](https://raypeloquin.github.io/mimirs-well/)),
+  in the Apart Research Discord, on 26 and 28 November 2026: seven points (R1–R7), with
+  counterexamples and corrections. Credit, as the reviewers asked: Mr. Peloquin, with AI-assisted
+  analysis by Ms. Asteris Solenne (OpenAI ChatGPT). Their messages, the author's response to each
+  point and what it changed are in [`REVIEWS.md`](REVIEWS.md); the responses are completed before
+  the freeze.
 
 ## Reviews wanted
 
