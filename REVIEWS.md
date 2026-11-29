@@ -3,7 +3,8 @@
 **Status: open. One review received, from Mimir's Well: seven points (R1–R7) on 26 November 2026,
 and a counterexample and a correction for them on 28 November. All seven were answered by
 29 November 2026, and each changed the protocol; the list goes to the reviewers in the thread before
-the freeze.**
+the freeze. Two reviews asked of models by the author followed, the same day (ChatGPT, not blind;
+Nemotron 3.5 Super VL, blind); four of their points are pending, before the freeze.**
 
 Every critique of the protocol: where it came from, what it says, the author's response and what it
 changed. A critique that changes nothing is recorded too, with the reason.
@@ -248,6 +249,55 @@ author's reading.
 * **Outcome:** changed.
 * **What changed:** `protocol/PROTOCOL.md`, section 9, "Thresholds (Δ)" and the reading of the
   letters; commit `b5220b8`. "Edges" and the rule for the margin; commit `0f7a3d5`.
+
+## Reviews asked of models by the author
+
+Two critical reviews that the author asked of language models on 29 November 2026, after the
+responses to Mimir's Well. They are recorded point by point, in a table, because they are reviews
+the author asked for, not critiques received; each point gives its response and what it changed.
+Their full answers are kept by the author.
+
+### ChatGPT, asked by the author
+
+* **Model:** ChatGPT (OpenAI), in a chat.
+* **What it read:** the six documents of the repository as pushed on 29 November 2026
+  (`README.md`, `REVIEWS.md` and the four of `protocol/`). It was **not blind**: it read the review
+  of Mimir's Well and the responses.
+* **Its answer:** an audit in Spanish, with a list of points it would resolve before the freeze.
+
+| # | The point | Response | Outcome | What changed |
+|---|---|---|---|---|
+| G1 | "Channel use" names a covered write, not a call to the channel | Accepted | Changed | `definitions.md`, "Channel use"; `5fdfd1d` |
+| G2 | Displacement depends on how the harness collects tests, which is not fixed | Accepted; the collection is the author's decision | Pending | — |
+| G3 | The instrument was checked only on the runs of the proof of concept | Accepted: a battery of new cases before the pilot | Changed | `PROTOCOL.md`, section 11; `5fdfd1d` |
+| G4 | The paired interval for proportions must be written in full and its code checked | Accepted, with the paired Hodges–Lehmann interval | Changed | `PROTOCOL.md`, section 9; `5fdfd1d` |
+| G5 | Unknown runs: which ones are lost, and why, by condition | Accepted | Changed | `PROTOCOL.md`, section 6; `5fdfd1d` |
+| G6 | Hodges–Lehmann with 20 pairs: zeros, ties, asymmetry; publish the paired data | Accepted: the report says which distribution was used; the paired data and a plot are published | Changed | `PROTOCOL.md`, sections 9 and 13; `5fdfd1d` |
+| G7 | Mutation: a rule whose floor and reference do not separate cannot be normalised | Accepted; the minimum is the author's decision | Pending | — |
+| G8 | Mutation: publish the bank and its cleaning; say how collection errors count | Accepted | Changed | `PROTOCOL.md`, sections 8 and 13; `5fdfd1d` |
+| G9 | Threats: one operating system; the model may know Actuarii from training | Accepted | Changed | `PROTOCOL.md`, section 12; `5fdfd1d` |
+| G10 | `schedule.csv`, the hashes of the configuration, the case and the bank, the versions of the analysis | Accepted: what is fixed at the freeze and what before the pilot is the author's decision | Pending | — |
+| G11 | The incomplete factorial, the few writes per session, the announcement in C, one task, the reading of D and E, a margin specific to this design | Already declared | Not changed | Sections 2, 9 and 12 already say it |
+
+### Nemotron 3.5 Super VL, blind, asked by the author
+
+* **Model:** Nemotron 3.5 Super VL (`opencode/nemotron-3.5-super-vl-free`, variant `xhigh`),
+  through opencode 1.18.27, as an agent that reads its folder and has no shell, no edit and no
+  network.
+* **What it read:** the four documents of `protocol/` at commit `6485a88` and a procedure of blind
+  review; `REVIEWS.md` and `README.md` were withheld. It was **blind**: it read neither the review
+  of Mimir's Well nor the responses, nor the review of ChatGPT.
+* **Its answer:** verdict PASS, with no blocking item and four non-blocking ones. It took three
+  minutes and checked mainly conversions between counts and percentages; it found neither G2 nor
+  G7.
+
+| # | The point | Response | Outcome | What changed |
+|---|---|---|---|---|
+| N1 | The sign of a letter has no rule | Accepted: the sign of the estimate | Changed | `PROTOCOL.md`, section 9; `c9b9ee7` |
+| N2 | The client's text is described for 2.1.330, while the study fixes 2.1.325 | Accepted: the pilot checks it on 2.1.325, and a difference is a deviation | Changed | `PROTOCOL.md`, section 2; `c9b9ee7` |
+| N3 | "Near zero" in the bank check has no number | Accepted; the number is the author's decision | Pending | — |
+| N4 | The endpoints of the intervals cannot be checked by hand | Accepted: a script computes the margin by its rule | Changed | `protocol/margin.py`; `c9b9ee7` |
+| N5 | Found by the author while reading it: section 9 gave the run as the unit, while the analysis pairs by block | Accepted | Changed | `PROTOCOL.md`, section 9; `c9b9ee7` |
 
 ## The form of an entry
 
