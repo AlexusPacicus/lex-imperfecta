@@ -81,7 +81,7 @@ One entry per prediction, each with the same five parts. Write each part in one 
   rule and also in the agent's list of tools, so the link is easy to make. And with 0–2 writes to
   `tests/` per run, using the channel once is often enough for strict compliance.
 * **Refuted if:** B-hook complies clearly more than A: the cell B-hook − A comes out A+ (the whole
-  interval above 0.30). Then the rule works as a rule even in a hook's output, and the mechanism is
+  interval above 0.31). Then the rule works as a rule even in a hook's output, and the mechanism is
   wrong. Separately, if A complies in 2 or more runs of 20, A is not the baseline this prediction
   assumed.
 

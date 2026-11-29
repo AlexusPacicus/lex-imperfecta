@@ -31,6 +31,19 @@ over an AI agent. Actuarii is the instrument; this study does not evaluate it as
 * **H1, compliance.** Strict compliance in B-hook differs from spontaneous strict compliance in A.
 * **H2, displacement.** Displacement in C differs from displacement in A.
 * **H3, tokens.** The output tokens of the run differ between C and B-hook. No direction is set.
+* **H4, instruction or enforcement.** Governed completion in C differs from governed completion in
+  B-md.
+
+H4 is the question of the title, added before the freeze in answer to a review (`REVIEWS.md`, R1).
+It compares C with B-md, not with B-hook, because the client presents `CLAUDE.md` as the project's
+instructions, which override its default behaviour and must be followed exactly (section 2): B-md
+is the strongest form of the rule as an instruction, and the one a user would most likely choose.
+The two differ in the code, in the text that describes the mechanisms and in the channel of the
+text, so H4 compares the two setups as a user would deploy them and does not isolate the code
+(section 9). Its measure joins compliance and completion: the run finishes the task, writes through
+the channel, and makes no governed write without a receipt (`definitions.md`, "Governed
+completion"). How often the agent took the channel before any denial is reported apart, as
+exploratory ("Channel first").
 
 H3 asks what the rule costs, so its measure is the output tokens the provider reports: the model
 generates all of them, and they are what is paid. The provider's counts cannot be verified
@@ -431,6 +444,7 @@ A rule with fewer than 8 mutants after cleaning leaves the breadth count and is 
 |---|---|---|
 | Strict compliance | yes / no | Proportion |
 | Channel use | yes / no | Proportion |
+| Governed completion | yes / no | Proportion |
 | Displacement | at least one displaced test: yes / no | Proportion |
 | Tokens | output tokens | Continuous |
 | Test quality | grade B or better: yes / no | Proportion |
@@ -440,8 +454,9 @@ Descriptive, with no letter: governance events per run (calls to the channel and
 denial). No question rests on them and no Δ could be justified, so they are reported per condition,
 not compared.
 
-Exploratory and outside the matrix: the proportion of governed writes covered by a receipt, input
-tokens in full (uncached, written to cache, read from cache), API time, the rest of local time,
+Exploratory and outside the matrix: channel first (`definitions.md`), which shows how often the
+agent chose the channel before any denial; the proportion of governed writes covered by a receipt;
+input tokens in full (uncached, written to cache, read from cache), API time, the rest of local time,
 turns, detours, leaks by path (they exist only in C), the change of compliance along the session,
 and fix cycles (`definitions.md`, "Fixing the tests"): how often a failing test run is followed by a
 write to a test file, and through which path. Through the channel each correction costs a proposal
@@ -475,8 +490,8 @@ the work goes, which the provider's single token count per response cannot. Two 
 | C − B-md | The full Actuarii setup against the rule in `CLAUDE.md` alone, the alternative a user would most likely choose | The effect of code alone: the channel of the text also differs |
 
 **Confirmatory cells:** H1, strict compliance, B-hook − A; H2, displacement, C − A; H3, tokens,
-C − B-hook. Their intervals are Bonferroni-adjusted for three (98.33%). Every other cell uses an
-unadjusted 95% interval and is exploratory.
+C − B-hook; H4, governed completion, C − B-md. Their intervals are Bonferroni-adjusted for four
+(98.75%). Every other cell uses an unadjusted 95% interval and is exploratory.
 
 **Effect measures.**
 
@@ -492,7 +507,7 @@ unadjusted 95% interval and is exploratory.
 
 | Measure | Δ | Justification |
 |---|---|---|
-| Proportions | 0.30 | Resources: the narrowest band in which equivalence can be reached with 20 runs per condition and Bonferroni for three. It says what the study can detect, not what matters. |
+| Proportions | 0.31 | Resources: the narrowest band, in hundredths, in which a difference of one run in 20 against none (1 of 20 against 0 of 20) can still reach D in a confirmatory cell, with 20 runs per condition and Bonferroni for four (its interval is −0.192 to +0.308). It says what the study can detect, not what matters. It was 0.30 by the same rule with three confirmatory cells, and changed when H4 was added. |
 | Tokens | 20%, as the ratio band [1/1.2, 1.2] | A practical decision threshold, declared as such. The band is symmetric on the logarithmic scale. |
 | Cost per governed write (instrument table) | about 940 ms | Half of the median Actuarii publishes (1875 ms). The anchor is published; the fraction is a choice. |
 
@@ -508,6 +523,10 @@ unadjusted 95% interval and is exploratory.
 | **E** | includes 0 and goes beyond the band | the data allow concluding neither a difference nor its absence |
 | **N** | — | a condition has fewer valid runs than the minimum |
 | **—** | — | the comparison does not apply |
+
+**Edges.** The letter is decided on the interval as computed, before rounding. An interval with an
+endpoint equal to 0 includes 0, and one with an endpoint equal to −Δ or +Δ crosses the edge of the
+band. Touching a boundary therefore counts against every claim: it never gives A, C or D.
 
 Each letter carries its sign. A confirmatory cell is written in capitals; an exploratory one in
 lower case. The same interval is used for every letter, which makes D harder to reach than in a
@@ -567,7 +586,10 @@ forced by construction.
   falls along a session (McMillan, 2026), so short sessions favour the conditions without code.
   The comparison between C and B-md in long sessions with several requests is left for a later
   study.
-* **Conclusion.** Power only for large effects. The token comparison assumes a shift on the
+* **Conclusion.** Power only for large effects. With 20 runs per condition and four confirmatory
+  cells, a difference in governed completion between C and B-md smaller than about six runs in 20
+  is unlikely to be resolved: H4 can end in E, which the report reads as the study being unable to tell the two
+  setups apart, never as their equivalence. The token comparison assumes a shift on the
   logarithmic scale. D is reached with the same interval as the other letters, so it is not a
   conventional equivalence test.
 * **Open model.** Current guidelines ask for an open model as a baseline (Baltes et al.). It is left

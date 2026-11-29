@@ -51,7 +51,7 @@ Criticism, not approval. Any depth is welcome: a single point that changes the d
 much as a full review. Three areas where it helps most:
 
 * **Statistics:** the verdict letters, Newcombe intervals, Hodges–Lehmann on log tokens,
-  Bonferroni for three confirmatory cells.
+  Bonferroni for four confirmatory cells.
 * **Construct:** the definitions of compliance, displacement and leak, and the list of covered
   paths.
 * **Setup:** the isolation of each run and the four conditions.
