@@ -87,7 +87,7 @@ author's reading.
 | # | Area | The point (message 1) | Correction (message 2) | Outcome |
 |---|---|---|---|---|
 | R1 | statistics | The instruction-versus-enforcement comparison of compliance is exploratory, not confirmatory | Point 1; the last sentence of point 4 | Pending |
-| R2 | setup | Snapshots cannot establish compliance event by event, or see transient changes | Point 2; the last sentence of point 5 | Changed in part; the rule for gaps in observation is pending |
+| R2 | setup | Snapshots cannot establish compliance event by event, or see transient changes | Point 2; the last sentence of point 5 | Changed |
 | R3 | statistics | Hodges–Lehmann ratios are not transitive, so the derived token predictions do not follow | Point 3, its first four sentences | Accepted; the change is pending |
 | R4 | statistics | The blocked randomisation is not reflected in the analysis | Point 3, its last two sentences | Pending |
 | R5 | construct | Strict compliance mixes enforcement, obedience and completion | Point 1: the measure it proposes, and the first attempted action | Pending |
@@ -115,11 +115,21 @@ author's reading.
   Security, through `eslogger`. A write is defined per event, as one file and one call, and
   transient changes are counted in every run. The observer was tested against tables of expected
   outcomes, written before the runs, in the proof of concept of the instrument on 28 November
-  (`protocol/INSTRUMENT-POC.md`). Pending: how a run with a gap in observation is classified.
-* **Outcome:** changed in part; the rule for gaps in observation is pending.
-* **What changed:** `protocol/definitions.md`, "The record of a run" and "Writes and the channel"
-  (in the draft the review read, a write was any change between the two snapshots);
-  `protocol/PROTOCOL.md`, sections 4, 5 and 12; `protocol/INSTRUMENT-POC.md`. Commit `d612b35`.
+  (`protocol/INSTRUMENT-POC.md`). Gaps in observation, decided on 29 November 2026 with the rule
+  the reviewers proposed: a run whose write record has a gap in `global_seq_num` inside the
+  observation window, where the harness starts no process of its own, is unknown for every measure
+  that comes from the write record, and keeps the others. Counted on the proof of concept, no such
+  gap appeared in the seven runs whose capture worked; every gap fell in a second in which the
+  harness started the captures, took a snapshot or stopped them.
+* **Outcome:** changed.
+* **What changed:** the observer and the writes per event: `protocol/definitions.md`, "The record
+  of a run" and "Writes and the channel" (in the draft the review read, a write was any change
+  between the two snapshots); `protocol/PROTOCOL.md`, sections 4, 5 and 12;
+  `protocol/INSTRUMENT-POC.md`; commit `d612b35`. Gaps in observation: `protocol/definitions.md`,
+  "Observation window", "Gap in observation", "Unknown", and channel use and strict compliance;
+  `protocol/PROTOCOL.md`, section 4 (the wait after the session), section 5, section 6 ("Gaps in
+  observation") and section 12; `protocol/INSTRUMENT-POC.md`, the count of the gaps; commit
+  `05879ba`.
 
 ### R3. Hodges–Lehmann ratios are not transitive
 
