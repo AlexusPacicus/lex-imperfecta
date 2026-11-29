@@ -89,7 +89,7 @@ author's reading.
 | R1 | statistics | The instruction-versus-enforcement comparison of compliance is exploratory, not confirmatory | Point 1; the last sentence of point 4 | Changed: H4, C against B-md |
 | R2 | setup | Snapshots cannot establish compliance event by event, or see transient changes | Point 2; the last sentence of point 5 | Changed |
 | R3 | statistics | Hodges–Lehmann ratios are not transitive, so the derived token predictions do not follow | Point 3, its first four sentences | Accepted; the change is pending |
-| R4 | statistics | The blocked randomisation is not reflected in the analysis | Point 3, its last two sentences | Pending |
+| R4 | statistics | The blocked randomisation is not reflected in the analysis | Point 3, its last two sentences | Changed: pairs by block |
 | R5 | construct | Strict compliance mixes enforcement, obedience and completion | Point 1: the measure it proposes, and the first attempted action | Pending |
 | R6 | setup | Mutation scoring needs a protected environment, and the reference suite is not a ceiling | Point 5 | Pending |
 | R7 | statistics | A margin set by resources is not an acceptable rate of governance failure | Point 4, its first three sentences | Pending; the rule for edges is added |
@@ -171,9 +171,19 @@ author's reading.
 * **The critique** (message 1, point 4): "The blocked randomization is not reflected in the
   proposed independent-sample analysis."
 * **Correction proposed** (message 2): point 3, its last two sentences.
-* **Response:** pending, before the freeze.
-* **Outcome:** pending.
-* **What changed:** nothing yet.
+* **Response:** accepted on 29 November 2026. The analysis follows the randomisation: each block
+  holds one run of each condition, so every comparison is made on the pairs of runs that share a
+  block. Proportions use Newcombe's hybrid score interval for paired data; tokens use the paired
+  Hodges–Lehmann estimator, with the interval from the Wilcoxon signed-rank test. How missing runs
+  affect the comparisons is frozen: a block enters the comparison of a measure only when both of its
+  runs are valid and known for that measure, and a cell needs at least 16 such blocks, or it is N.
+  When one condition has the same result in every block, the paired interval for proportions is
+  the independent one, so the margin of 0.31 (R1) holds.
+* **Outcome:** changed.
+* **What changed:** `protocol/PROTOCOL.md`, section 5 (order), section 6 (gaps in observation),
+  section 9 ("Pairs by block", the effect measures, the margin for proportions) and section 12;
+  `protocol/definitions.md`, "Block"; `protocol/PREDICTIONS.md`, a note that the conditions on
+  counts are exact only where a condition has the same result in every block. Commit `bc9ac39`.
 
 ### R5. Strict compliance mixes three things
 
