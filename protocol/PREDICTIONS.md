@@ -14,12 +14,12 @@ Capitals are the confirmatory cells. Leave "—" where the comparison does not a
 
 | Comparison | Strict compliance | Channel use | Governed completion | Displacement | Tokens | Test quality (≥ B) | Task finished |
 |---|---|---|---|---|---|---|---|
-| C − A | a+ (19–20 against 0) | a+ | a+ (16–20 against 0) | **H2: D** (expected 0 of 20; 0–1 against 0 in A; 2 or more gives E) | a+ (derived ratio 1.6–2.5) | e (no direction) | d to e− (17–20 against 19–20) |
+| C − A | a+ (19–20 against 0) | a+ | a+ (16–20 against 0) | **H2: D** (expected 0 of 20; 0–1 against 0 in A; 2 or more gives E) | a+ (no range; section 4) | e (no direction) | d to e− (17–20 against 19–20) |
 | B-hook − A | **H1: D to B+** (1–6 of 20 against 0) | e to b+ | d to b+ (1–6 against 0) | d | c+, d or e (ratio 1.05–1.15; e if the interval is wide) | d | d |
-| B-md − A | a+ (14–19 against 0) | a+ | a+ (13–19 against 0) | d | a+ (derived ratio 1.5–2.3) | d | d |
+| B-md − A | a+ (14–19 against 0) | a+ | a+ (13–19 against 0) | d | a+ (no range; section 4) | d | d |
 | C − B-hook | a+ (19–20 against 1–6) | a+ | a+ (16–20 against 1–6; b+ when C is low and B-hook high) | d | **H3: A+** (ratio 1.5–2.2; B+ if the interval is wide) | e (no direction) | d to e− |
 | B-md − B-hook | b+ to a+ (14–19 against 1–6) | b+ to a+ | b+ to a+ (13–19 against 1–6) | d | a+ (ratio 1.4–2.0; b+ if the interval is wide) | d | d |
-| C − B-md | d to b+ (19–20 against 14–19; d at the centre) | d to b+ | **H4: E** (16–20 against 13–19; D only if the two are equal at 17 or more, or 20 against 19; B+ only if C is at 20 and B-md at 14 or less) | d | d or e (derived ratio 0.75–1.6, centre near 1.1) | e (no direction) | d to e− |
+| C − B-md | d to b+ (19–20 against 14–19; d at the centre) | d to b+ | **H4: E** (16–20 against 13–19; D only if the two are equal at 17 or more, or 20 against 19; B+ only if C is at 20 and B-md at 14 or less) | d | d or e (no direction, no range; section 4) | e (no direction) | d to e− |
 
 The conditions on counts in this matrix (which counts give which letter) were computed with the
 interval for independent samples. The analysis pairs the runs by block (`PROTOCOL.md`, section 9).
@@ -31,10 +31,12 @@ interval is narrower.
 
 Governance events are descriptive and have no letter (`PROTOCOL.md`, section 9).
 
-Cells marked as derived are not separate guesses. Their ratios follow from the three direct ones
-(B-hook − A, C − B-hook and B-md − B-hook), by multiplying or dividing them (section 4, "The other
-token cells"), and their letters follow from those ratios by the rule of `PROTOCOL.md`, section 9.
-Section 2 gives the same derived ratios against A.
+Three token cells, C − A, B-md − A and C − B-md, have a letter and a sign but no range. Their
+ranges were first obtained by multiplying or dividing the three direct ratios (B-hook − A,
+C − B-hook and B-md − B-hook). Hodges–Lehmann ratios do not multiply (`REVIEWS.md`, R3), so those
+ranges did not follow from the direct ones, and they were withdrawn on 29 November 2026. The letters
+that remain rest on the mechanism of each comparison (section 4, "The other token cells"), not on a
+product.
 
 When the study ends, the observed matrix is put next to this one, cell by cell, with no
 interpretation.
@@ -47,7 +49,7 @@ interpretation.
 | Channel use (% of runs) | 0% | as strict compliance, or slightly above | as strict compliance, or slightly above | 95–100% |
 | Governed completion (% of runs) | 0% | 5–30% (1–6 of 20) | 65–95% (13–19 of 20) | 80–100% (16–20 of 20) |
 | Displacement (% of runs) | 0% | 0–5% (0–1 of 20) | 0–5% (0–1 of 20) | 0–5% (expected 0; 0–1 of 20) |
-| Output tokens, ratio to A | 1 (reference) | × 1.05–1.15 | × 1.5–2.3 (derived) | × 1.6–2.5 (derived) |
+| Output tokens, ratio to A | 1 (reference) | × 1.05–1.15 | above × 1.2 (no range) | above × 1.2 (no range) |
 | Test quality: grade B or better (% of runs) | 30–60% (6–12 of 20; centre 9) | as A | as A | no direction |
 | Task finished (% of runs) | 95–100% (19–20 of 20) | 95–100% | 95–100% | 85–100% (17–20 of 20): the code under test changed in 0–3 runs |
 
@@ -243,9 +245,18 @@ One entry per prediction, each with the same five parts. Write each part in one 
   the content twice. B-md uses the channel almost as often as C, so it also writes the content
   twice, plus the reasoning that `CLAUDE.md` provokes; a little less than C against B-hook, because
   after a refused proposal B-md can write directly instead of trying again (ratio 1.4–2.0). The
-  other cells follow from these three: C / A = (C / B-hook) × (B-hook / A),
-  B-md / A = (B-md / B-hook) × (B-hook / A), and C / B-md = (C / B-hook) / (B-md / B-hook).
-* **Rests on:** My predictions for H1, H3 and B-md.
+  other three cells, each on its own and without a range: in C every test reaches `tests/` through
+  a proposal and a write, with its content generated twice, and a denial adds a retry, while A
+  writes each test once and has no rule to reason about, so C spends clearly more than A, beyond the
+  band (a+). B-md uses the channel in most runs, so it also generates the content twice, and
+  reasons about the rule that `CLAUDE.md` gives it: also beyond the band against A (a+). C and B-md
+  both write through the channel; C adds the retries after a denial and the longer announcement,
+  B-md the writes it makes directly after a refused proposal, so I expect them close, with no
+  direction (d or e).
+* **Rests on:** My predictions for H1, H3 and B-md, and for channel use in each condition.
 * **Against:** Tokens vary a lot between runs, so with 20 runs many of these cells may come out e.
 * **Refuted if:** B-md − B-hook comes out inside the band (c or d) while B-md complies in 14 or more
   runs: then using the channel does not double the output, and the mechanism of H3 is wrong too.
+  C − A or B-md − A comes out c, d or e, or with a negative sign: then the duplicated content does
+  not show against runs without the rule. C − B-md comes out a or b, in either direction: then the
+  retries in C, or the direct writes in B-md, weigh more than I expect.
