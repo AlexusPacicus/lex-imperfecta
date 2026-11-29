@@ -1,8 +1,9 @@
 # Reviews
 
 **Status: open. One review received, from Mimir's Well: seven points (R1–R7) on 26 November 2026,
-and a counterexample and a correction for them on 28 November. Each entry gives the author's
-response and where it stands; the responses are completed before the freeze.**
+and a counterexample and a correction for them on 28 November. All seven were answered by
+29 November 2026, and each changed the protocol; the list goes to the reviewers in the thread before
+the freeze.**
 
 Every critique of the protocol: where it came from, what it says, the author's response and what it
 changed. A critique that changes nothing is recorded too, with the reason.
@@ -90,9 +91,9 @@ author's reading.
 | R2 | setup | Snapshots cannot establish compliance event by event, or see transient changes | Point 2; the last sentence of point 5 | Changed |
 | R3 | statistics | Hodges–Lehmann ratios are not transitive, so the derived token predictions do not follow | Point 3, its first four sentences | Changed: the derived ranges are withdrawn |
 | R4 | statistics | The blocked randomisation is not reflected in the analysis | Point 3, its last two sentences | Changed: pairs by block |
-| R5 | construct | Strict compliance mixes enforcement, obedience and completion | Point 1: the measure it proposes, and the first attempted action | Pending |
-| R6 | setup | Mutation scoring needs a protected environment, and the reference suite is not a ceiling | Point 5 | Pending |
-| R7 | statistics | A margin set by resources is not an acceptable rate of governance failure | Point 4, its first three sentences | Pending; the rule for edges is added |
+| R5 | construct | Strict compliance mixes enforcement, obedience and completion | Point 1: the measure it proposes, and the first attempted action | Changed: its parts measured apart |
+| R6 | setup | Mutation scoring needs a protected environment, and the reference suite is not a ceiling | Point 5 | Changed: reference, scoring apart from the run |
+| R7 | statistics | A margin set by resources is not an acceptable rate of governance failure | Point 4, its first three sentences | Changed: a threshold of resolution |
 
 ### R1. The comparison of compliance between instruction and enforcement is exploratory
 
@@ -197,9 +198,17 @@ author's reading.
   obedience and productive completion."
 * **Correction proposed** (message 2): point 1, the measure it proposes and the first attempted
   action reported apart.
-* **Response:** pending, before the freeze.
-* **Outcome:** pending.
-* **What changed:** nothing yet.
+* **Response:** accepted on 29 November 2026. Strict compliance keeps its definition, and the three
+  things it joins are now measured apart. Completion and compliance are joined explicitly in
+  governed completion, the measure of H4 (R1). The agent's choice before any enforcement is channel
+  first: whether its first governed action was a call to the channel. Strict compliance is split
+  into its two parts, a governed write and no governed write without a receipt, reported apart
+  with the denials, which are what the gate enforced. All of them are exploratory except governed
+  completion.
+* **Outcome:** changed.
+* **What changed:** `protocol/definitions.md`, "The two parts of strict compliance", with
+  "Governed completion", "First governed action" and "Channel first" from R1;
+  `protocol/PROTOCOL.md`, section 9, the exploratory measures. Commits `0f7a3d5` and `b5220b8`.
 
 ### R6. Mutation scoring: a protected environment, and no ceiling
 
@@ -207,9 +216,20 @@ author's reading.
 * **The critique** (message 1, point 6): "Mutation scoring requires an independently protected
   evaluation environment, and the reference suite is not necessarily a ceiling."
 * **Correction proposed** (message 2): point 5.
-* **Response:** pending, before the freeze.
-* **Outcome:** pending.
-* **What changed:** nothing yet.
+* **Response:** accepted on 29 November 2026. The reference suite is no longer called a ceiling, and
+  the normalised score is not clipped: tests that kill more than the human suite score above 1.
+  Scoring runs after the session, on a new copy of the frozen case into which only the agent's test
+  files are copied from the final snapshot, with the evaluator's configuration of pytest and of
+  cosmic-ray, frozen with the bank of mutants. Every measure of the matrix comes from records
+  written outside the paths the agent can write; the kit's own audit database is inside the run's
+  folder by its design and feeds only the instrument table. Every attempt of every row is kept,
+  including runs that end by their time or turn limit. The observer and the gate's declared
+  coverage were tested against expected outcomes in the proof of concept on 28 November, and are
+  tested again on the fixed client version before the pilot.
+* **Outcome:** changed.
+* **What changed:** `protocol/PROTOCOL.md`, section 5 (the audit database), section 6 (every
+  attempt kept), section 8 (the reference, the normalised score, where scoring runs) and section 11
+  (the test before the pilot); `protocol/definitions.md`, "Test quality". Commit `b5220b8`.
 
 ### R7. A margin set by resources is not an acceptable failure rate
 
@@ -217,12 +237,17 @@ author's reading.
 * **The critique** (message 1, point 7): "A resource-constrained equivalence margin should not be
   mistaken for a practically acceptable governance failure rate."
 * **Correction proposed** (message 2): point 4, its first three sentences.
-* **Response:** pending, before the freeze. The rule for intervals that land on a boundary (the third
-  sentence of point 4) was added with R1: touching 0 or an edge of the band counts against every
-  claim.
-* **Outcome:** pending.
-* **What changed:** `protocol/PROTOCOL.md`, section 9, "Edges"; commit `0f7a3d5`. The rest is
-  pending.
+* **Response:** accepted on 29 November 2026. For proportions, Δ is now called what it is, a
+  threshold of resolution set by the resources of the study, with no substantive reason that a
+  difference of that size is tolerable; its value comes from a written rule (R1: 0.31). A C or a D
+  in a proportion is never read as an acceptable rate of governance failure, or as two setups being
+  as good as each other: it says only that the difference is smaller than what 20 blocks can
+  resolve, and each such cell is reported with the observed counts next to it. The rule for
+  intervals that land on a boundary (the third sentence of point 4) was added with R1: touching 0
+  or an edge of the band counts against every claim.
+* **Outcome:** changed.
+* **What changed:** `protocol/PROTOCOL.md`, section 9, "Thresholds (Δ)" and the reading of the
+  letters; commit `b5220b8`. "Edges" and the rule for the margin; commit `0f7a3d5`.
 
 ## The form of an entry
 

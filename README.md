@@ -41,9 +41,9 @@ run has been made. The harness and the code under test come after the freeze.
 * **Mimir's Well** ([raypeloquin.github.io/mimirs-well](https://raypeloquin.github.io/mimirs-well/)),
   in the Apart Research Discord, on 26 and 28 November 2026: seven points (R1–R7), with
   counterexamples and corrections. Credit, as the reviewers asked: Mr. Peloquin, with AI-assisted
-  analysis by Ms. Asteris Solenne (OpenAI ChatGPT). Their messages, the author's response to each
-  point and what it changed are in [`REVIEWS.md`](REVIEWS.md); the responses are completed before
-  the freeze.
+  analysis by Ms. Asteris Solenne (OpenAI ChatGPT). All seven points changed the protocol before the
+  freeze. Their messages, the author's response to each point and what it changed are in
+  [`REVIEWS.md`](REVIEWS.md).
 
 ## Reviews wanted
 
