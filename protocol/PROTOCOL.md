@@ -149,8 +149,10 @@ frozen with the case's hash, puts the top level of the repository on `sys.path`,
 `python3 -m pytest`. Without it, a plain `pytest` fails to import the package (instrument's proof of
 concept). Being in `tests/`, the file is governed like every other file there, so no governed path
 or rule text changes. It is not a kept test and is not scored. A plain `pytest` does not find tests
-written outside `tests/`. The harness collects tests from the whole
-tree with its own configuration, to classify displacement.
+written outside `tests/`. The harness finds them with its own collection, which takes every Python
+file the run created or changed, whatever its name and folder, and depends neither on the
+repository's configuration nor on any `conftest.py` (`definitions.md`, "The harness's
+collection").
 
 **The task.** The same prompt in every run, in English:
 
@@ -402,7 +404,11 @@ are disabled in every condition (section 2).
 
 **The bank.** Before the pilot, the mutants are cleaned: the ones no test kills are reviewed by hand,
 the equivalent ones are marked and leave the denominator, and the redundant ones are removed or
-reported apart. The bank is then frozen with its hash.
+reported apart. The mutants that the **calling suite** kills and the kept tests do not also leave
+the denominator, and are reported per rule. The calling suite is the reference tests with every
+assertion removed (a test that expects an exception is dropped): it calls the functions on the same
+inputs as the human suite and checks nothing, so a mutant it kills measures that the code was
+called, not that it was checked. The bank is then frozen with its hash.
 
 **Controls,** measured on the frozen bank before any run:
 
@@ -410,9 +416,16 @@ reported apart. The bank is then frozen with its hash.
   function computes syllables and stress.
 * **Reference:** the kept tests plus the reference tests. It is not a ceiling: the agent's tests
   can kill mutants that the human tests do not.
-* **Bank check:** a suite that calls the functions and asserts nothing must score near zero.
+* **Calling:** what the calling suite killed beyond the floor, per rule, before those mutants left
+  the bank. On the frozen bank, the kept tests with the calling suite kill exactly the floor: a test
+  that calls the functions and checks nothing adds nothing.
 
-If the floor and the reference do not separate, nothing runs.
+**Separation.** The reference must kill at least 5 mutants more than the floor, after cleaning.
+Overall, if it does not, nothing runs; in a rule, the rule leaves the breadth count (below). The
+minimum follows a written rule: a step of a rule's normalised score, one mutant divided by the
+separation, is at most 0.2, a third of the 0.6 that covers a rule, so a rule is never covered by
+fewer than three mutants above the floor. It is fixed before the floors are known: they are
+measured on the bank, after the freeze.
 
 **Normalised score:** `(score − floor) / (reference − floor)`, for each rule and overall. It
 measures what the agent's tests add, with the human suite as the unit. It is not clipped: a run
@@ -443,7 +456,9 @@ hash. First count, all operators, before cleaning:
 | Hyphenated compounds | 15 | 15 |
 | Contract (type error, word without vowels) | 9 | 9 |
 
-A rule with fewer than 8 mutants after cleaning leaves the breadth count and is reported apart.
+A rule with fewer than 8 mutants after cleaning, or whose floor and reference are fewer than 5
+mutants apart, leaves the breadth count and is reported apart, with its floor, its reference and its
+normalised score; its mutants still count in the depth.
 
 **Grade of each run,** in levels:
 
@@ -453,8 +468,11 @@ A rule with fewer than 8 mutants after cleaning leaves the breadth count and is 
 
 * **A:** every rule covered and depth ≥ 0.8.
 * **B:** all rules but one covered and depth ≥ 0.6.
-* **C:** at least 3 rules covered.
+* **C:** all rules but two covered.
 * **D:** the rest.
+
+The rules are those of the breadth count, so the grades hold whatever their number: with the five,
+C is at least three covered, as before; with none, A and B rest on depth alone.
 
 ## 9. Analysis: the verdict matrix
 
@@ -642,7 +660,8 @@ forced by construction.
   verified independently, because the tokenizer is not public. An error equal in every condition
   leaves the ratios of H3 unchanged; one that depends on the condition would not, and the study
   cannot detect it. The mutation score is a proxy, not the detection of real faults. Displacement
-  depends on pytest's collection. The reason in a receipt is text the model generates, not its
+  is searched only in the run's folder: a test left in a temporary folder is not a displaced test.
+  The reason in a receipt is text the model generates, not its
   cause. The write record is incomplete by construction: `eslogger` can drop events, and the events it
   receives and does not print (its own process group) leave the same gaps in `global_seq_num`, so the
   two cannot be told apart from the record alone. Inside the observation window the harness starts
