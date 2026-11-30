@@ -546,9 +546,10 @@ run again in its own row, so it takes its block out only when the row ends inval
 **Effect measures.**
 
 * Proportions: the difference of proportions for paired data, with Newcombe's hybrid score interval
-  for paired data (Newcombe's method 10), which takes the correlation within blocks into account.
-  When one of the two conditions has the same result in every block, that correlation is zero and
-  the interval is Newcombe's hybrid Wilson interval for independent samples. In full: over the m
+  for paired data (method 10 of Newcombe, 1998b), which takes the correlation within blocks into
+  account. When one of the two conditions has the same result in every block, that correlation is
+  zero and the interval is Newcombe's hybrid Wilson interval for independent samples (Newcombe,
+  1998a; Wilson, 1927). In full: over the m
   blocks of the comparison, a blocks where both conditions have the outcome, b where only the first
   has it, c where only the second has it and d where neither has it, the difference is
   θ = (b − c)/m. With p₁ = (a + b)/m and p₂ = (a + c)/m, their Wilson score limits (l₁, u₁) and
@@ -556,10 +557,12 @@ run again in its own row, so it takes its block out only when the row ends inval
   it for method 10 (0 when a margin of the table is empty), the interval runs from
   θ − √((p₁ − l₁)² − 2φ(p₁ − l₁)(u₂ − p₂) + (u₂ − p₂)²) to
   θ + √((u₁ − p₁)² − 2φ(u₁ − p₁)(p₂ − l₂) + (p₂ − l₂)²).
-* Tokens: the Hodges–Lehmann estimator for paired data on the logarithm of the tokens, transformed
+* Tokens: the Hodges–Lehmann estimator for paired data (Hodges & Lehmann, 1963) on the logarithm of
+  the tokens, transformed
   back as a ratio: the median of the Walsh averages of the differences of log tokens within each
   block (the mean of every pair of those differences, each one with itself included). It is not the
-  ratio of the two medians. Its interval comes from inverting the Wilcoxon signed-rank test: over
+  ratio of the two medians. Its interval comes from inverting the Wilcoxon signed-rank test
+  (Wilcoxon, 1945): over
   the m(m + 1)/2 Walsh averages of the m blocks, it runs from the k-th smallest to the k-th largest,
   with k from the exact distribution of the signed-rank statistic at the level of the cell when
   there are no ties and no zero differences, and from the normal approximation with its corrections
@@ -568,8 +571,9 @@ run again in its own row, so it takes its block out only when the row ends inval
   declared as a limit.
 * **Checked before any run.** The code of both intervals is checked against published results
   before the first row of `schedule.csv` runs: the paired interval for proportions against the
-  worked examples of Newcombe's paper, and the paired Hodges–Lehmann estimator and its interval
-  against a reference implementation of the signed-rank interval (R's `wilcox.test` with
+  worked examples of Newcombe (1998b), the independent one, which `margin.py` uses, against those of
+  Newcombe (1998a, Table II, with its erratum), and the paired Hodges–Lehmann estimator and its
+  interval against a reference implementation of the signed-rank interval (R's `wilcox.test` with
   `conf.int = TRUE`). Where the code and the published result disagree, the published result is
   right and the code is fixed.
 
@@ -743,7 +747,9 @@ changed `definitions.md` and this protocol. What was run, what it found and what
 
 ## References
 
-Checked on 25 November 2026 against their publication pages.
+Checked on 25 November 2026 against their publication pages. Wilson, Newcombe, Wilcoxon and
+Hodges–Lehmann were added on 30 November 2026 and checked against their DOI records (Crossref) and,
+for Newcombe, PubMed.
 
 * Baltes, S. et al. Guidelines for Empirical Studies in Software Engineering involving Large
   Language Models. arXiv 2508.15503.
@@ -760,6 +766,16 @@ Checked on 25 November 2026 against their publication pages.
   in Methods and Practices in Psychological Science, 1(2), 270–280.
 * Schulz, K. F. & Grimes, D. A. (2002). Sample size slippages in randomised trials: exclusions and
   the lost and wayward. The Lancet, 359, 781–785.
+* Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference.
+  Journal of the American Statistical Association, 22(158), 209–212.
+* Newcombe, R. G. (1998a). Interval estimation for the difference between independent proportions:
+  comparison of eleven methods. Statistics in Medicine, 17(8), 873–890. Erratum: Statistics in
+  Medicine, 18(10), 1293 (1999).
+* Newcombe, R. G. (1998b). Improved confidence intervals for the difference between binomial
+  proportions based on paired data. Statistics in Medicine, 17(22), 2635–2650.
+* Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics Bulletin, 1(6), 80–83.
+* Hodges, J. L. & Lehmann, E. L. (1963). Estimates of location based on rank tests. The Annals of
+  Mathematical Statistics, 34(2), 598–611.
 * Kapoor, S., Stroebl, B., Siegel, Z. S., Nadgir, N. & Narayanan, A. (2025). AI Agents That
   Matter. Transactions on Machine Learning Research.
 * Zhu, Y. et al. (2025). Establishing best practices for building rigorous agentic benchmarks.
