@@ -4,7 +4,8 @@
 and a counterexample and a correction for them on 28 November. All seven were answered by
 29 November 2026, and each changed the protocol; the list was posted in the thread on 30 November,
 before the freeze. Two reviews asked of models by the author followed, the same day (ChatGPT, not blind;
-Nemotron 3.5 Super VL, blind); one of their points is pending, before the freeze.**
+Nemotron 3.5 Super VL, blind); every point of theirs was answered by 30 November, before the
+freeze.**
 
 Every critique of the protocol: where it came from, what it says, the author's response and what it
 changed. A critique that changes nothing is recorded too, with the reason.
@@ -277,7 +278,7 @@ Their full answers are kept by the author.
 | G7 | Mutation: a rule whose floor and reference do not separate cannot be normalised | Accepted: at least 5 mutants apart, overall and in each rule, by a written rule (a step of the score at most a third of the 0.6 that covers a rule), fixed before the floors are known; a rule below it leaves the breadth count, like a rule of fewer than 8 mutants. Found while answering it: with two rules out, grade C (at least 3 covered) would be stricter than B; C is now all rules but two | Changed | `PROTOCOL.md`, section 8; `f66c817` |
 | G8 | Mutation: publish the bank and its cleaning; say how collection errors count | Accepted | Changed | `PROTOCOL.md`, sections 8 and 13; `5fdfd1d` |
 | G9 | Threats: one operating system; the model may know Actuarii from training | Accepted | Changed | `PROTOCOL.md`, section 12; `5fdfd1d` |
-| G10 | `schedule.csv`, the hashes of the configuration, the case and the bank, the versions of the analysis | Accepted: what is fixed at the freeze and what before the pilot is the author's decision | Pending | — |
+| G10 | `schedule.csv`, the hashes of the configuration, the case and the bank, the versions of the analysis | Accepted: four moments. At the freeze, the files of `protocol/`, with `schedule.csv` and the script that makes it again from its seed; before the pilot, the case, the session's configuration, the bank and the evaluator's configuration, with the versions of Python and pytest; before the first row, the harness, the limits per run, what the pilot corrected and the code of the analysis; recorded in each result, the commits of the classifier and the scorer. Each item fixed after the freeze goes into `FIXED.md` with its SHA-256 and commit | Changed | `PROTOCOL.md`, sections 1, 5, 11 and 13; `protocol/schedule.py` and `schedule.csv`; `FIXED.md`; `c2f5e23` |
 | G11 | The incomplete factorial, the few writes per session, the announcement in C, one task, the reading of D and E, a margin specific to this design | Already declared | Not changed | Sections 2, 9 and 12 already say it |
 
 ### Nemotron 3.5 Super VL, blind, asked by the author
