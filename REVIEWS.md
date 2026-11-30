@@ -4,7 +4,7 @@
 and a counterexample and a correction for them on 28 November. All seven were answered by
 29 November 2026, and each changed the protocol; the list goes to the reviewers in the thread before
 the freeze. Two reviews asked of models by the author followed, the same day (ChatGPT, not blind;
-Nemotron 3.5 Super VL, blind); four of their points are pending, before the freeze.**
+Nemotron 3.5 Super VL, blind); one of their points is pending, before the freeze.**
 
 Every critique of the protocol: where it came from, what it says, the author's response and what it
 changed. A critique that changes nothing is recorded too, with the reason.
@@ -268,12 +268,12 @@ Their full answers are kept by the author.
 | # | The point | Response | Outcome | What changed |
 |---|---|---|---|---|
 | G1 | "Channel use" names a covered write, not a call to the channel | Accepted | Changed | `definitions.md`, "Channel use"; `5fdfd1d` |
-| G2 | Displacement depends on how the harness collects tests, which is not fixed | Accepted; the collection is the author's decision | Pending | — |
+| G2 | Displacement depends on how the harness collects tests, which is not fixed | Accepted: every Python file the run created or changed, each given to pytest by its path, with the evaluator's configuration and no `conftest.py`; outside `tests/`, a file that fails to be collected counts by its syntax tree. Checked on a copy of the case with nine tests in awkward places: the earlier proposal (default patterns over the tree, some folders excluded) lost five; pytest, as this rule runs it, collects eight, and the ninth, which fails to import, counts by its syntax tree | Changed | `definitions.md`, "The harness's collection" and "Displaced test"; `PROTOCOL.md`, sections 3 and 12; `f66c817` |
 | G3 | The instrument was checked only on the runs of the proof of concept | Accepted: a battery of new cases before the pilot | Changed | `PROTOCOL.md`, section 11; `5fdfd1d` |
 | G4 | The paired interval for proportions must be written in full and its code checked | Accepted, with the paired Hodges–Lehmann interval | Changed | `PROTOCOL.md`, section 9; `5fdfd1d` |
 | G5 | Unknown runs: which ones are lost, and why, by condition | Accepted | Changed | `PROTOCOL.md`, section 6; `5fdfd1d` |
 | G6 | Hodges–Lehmann with 20 pairs: zeros, ties, asymmetry; publish the paired data | Accepted: the report says which distribution was used; the paired data and a plot are published | Changed | `PROTOCOL.md`, sections 9 and 13; `5fdfd1d` |
-| G7 | Mutation: a rule whose floor and reference do not separate cannot be normalised | Accepted; the minimum is the author's decision | Pending | — |
+| G7 | Mutation: a rule whose floor and reference do not separate cannot be normalised | Accepted: at least 5 mutants apart, overall and in each rule, by a written rule (a step of the score at most a third of the 0.6 that covers a rule), fixed before the floors are known; a rule below it leaves the breadth count, like a rule of fewer than 8 mutants. Found while answering it: with two rules out, grade C (at least 3 covered) would be stricter than B; C is now all rules but two | Changed | `PROTOCOL.md`, section 8; `f66c817` |
 | G8 | Mutation: publish the bank and its cleaning; say how collection errors count | Accepted | Changed | `PROTOCOL.md`, sections 8 and 13; `5fdfd1d` |
 | G9 | Threats: one operating system; the model may know Actuarii from training | Accepted | Changed | `PROTOCOL.md`, section 12; `5fdfd1d` |
 | G10 | `schedule.csv`, the hashes of the configuration, the case and the bank, the versions of the analysis | Accepted: what is fixed at the freeze and what before the pilot is the author's decision | Pending | — |
@@ -295,7 +295,7 @@ Their full answers are kept by the author.
 |---|---|---|---|---|
 | N1 | The sign of a letter has no rule | Accepted: the sign of the estimate | Changed | `PROTOCOL.md`, section 9; `c9b9ee7` |
 | N2 | The client's text is described for 2.1.330, while the study fixes 2.1.325 | Accepted: the pilot checks it on 2.1.325, and a difference is a deviation | Changed | `PROTOCOL.md`, section 2; `c9b9ee7` |
-| N3 | "Near zero" in the bank check has no number | Accepted; the number is the author's decision | Pending | — |
+| N3 | "Near zero" in the bank check has no number | Accepted, with no number: the check becomes a step of the cleaning. The mutants that the reference tests kill with their assertions removed, and the kept tests do not, leave the denominator and are reported per rule, so a test that calls the functions and checks nothing adds nothing. A number would have needed a justification, and its failure after the freeze would have stopped the study | Changed | `PROTOCOL.md`, section 8; `f66c817` |
 | N4 | The endpoints of the intervals cannot be checked by hand | Accepted: a script computes the margin by its rule | Changed | `protocol/margin.py`; `c9b9ee7` |
 | N5 | Found by the author while reading it: section 9 gave the run as the unit, while the analysis pairs by block | Accepted | Changed | `PROTOCOL.md`, section 9; `c9b9ee7` |
 
