@@ -2,8 +2,8 @@
 
 **Status: open. One review received, from Mimir's Well: seven points (R1–R7) on 26 November 2026,
 and a counterexample and a correction for them on 28 November. All seven were answered by
-29 November 2026, and each changed the protocol; the list goes to the reviewers in the thread before
-the freeze. Two reviews asked of models by the author followed, the same day (ChatGPT, not blind;
+29 November 2026, and each changed the protocol; the list was posted in the thread on 30 November,
+before the freeze. Two reviews asked of models by the author followed, the same day (ChatGPT, not blind;
 Nemotron 3.5 Super VL, blind); one of their points is pending, before the freeze.**
 
 Every critique of the protocol: where it came from, what it says, the author's response and what it
@@ -49,6 +49,7 @@ Where review was asked for. If none arrives before the freeze, the report says s
 | 28 November 2026, 01:19 | The reviewers | Message 2: the credit, and the counterexamples and corrections, sent as a file and quoted below ([link](https://discord.com/channels/1029547539424366632/1065386033610494072/1576029670132945007)) |
 | 28 November 2026, 11:29 | The author | The credit will read as asked; point 2 is decided (R2); every point goes into this file with what it changes, and the full list is posted in the thread before the freeze |
 | 29 November 2026, 15:19 | The reviewers | They will review the full list when it is posted, with attention to how writes are defined per event and how transient changes are recorded |
+| 30 November 2026, 11:27 | The author | The full list: R1–R7 in short, with a link to this file; asks whether quoting their messages in full and the credit read as they want ([link](https://discord.com/channels/1029547539424366632/1576029670132945007/1576907638720036914)) |
 
 #### Message 1, 26 November 2026, 11:59
 
