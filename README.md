@@ -34,7 +34,9 @@ run has been made. The harness and the code under test come after the freeze.
 | [`protocol/definitions.md`](protocol/definitions.md) | Every term of the study, with the operation that decides it |
 | [`protocol/PREDICTIONS.md`](protocol/PREDICTIONS.md) | The author's predictions, written before any run, each with what would refute it |
 | [`protocol/margin.py`](protocol/margin.py) | The margin for proportions of the verdicts, computed by its written rule |
+| [`protocol/schedule.csv`](protocol/schedule.csv) | The order of the 80 runs, in 20 blocks, made by [`protocol/schedule.py`](protocol/schedule.py) from its seed |
 | [`protocol/INSTRUMENT-POC.md`](protocol/INSTRUMENT-POC.md) | The proof of concept of the instrument, before the freeze: what was run, what it found and what it changed |
+| [`FIXED.md`](FIXED.md) | What is fixed after the freeze, before the pilot and before the first run, each item with its hash and commit |
 | [`REVIEWS.md`](REVIEWS.md) | Every critique received: where it came from, what it says, the author's response and what it changed |
 
 ## Reviews received
@@ -77,7 +79,7 @@ Alexis Zapico Fernández ([@AlexusPacicus](https://github.com/AlexusPacicus)).
 
 ## Licence
 
-The study's text (the documents of `protocol/`, this README and `REVIEWS.md`) is licensed under
-[CC BY 4.0](LICENSE-TEXT). Its code (`protocol/margin.py`, and the harness and the analysis, which
-come after the freeze) is licensed under [Apache-2.0](LICENSE). The code under test, added after the freeze, keeps its own
+The study's text (the documents of `protocol/`, this README, `FIXED.md` and `REVIEWS.md`) is
+licensed under [CC BY 4.0](LICENSE-TEXT). Its code (`protocol/margin.py`, `protocol/schedule.py`,
+and the harness and the analysis, which come after the freeze) is licensed under [Apache-2.0](LICENSE). The code under test, added after the freeze, keeps its own
 MIT licence and notice.

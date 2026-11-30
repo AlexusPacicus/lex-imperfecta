@@ -7,9 +7,9 @@ Spanish over several working sessions; the author reviewed every section. The pr
 `PREDICTIONS.md` (every number, range, mechanism and refutation criterion) are the author's; their
 wording was drafted with Claude from the author's statements and reviewed by the author.
 
-This is the pre-registration of study 1. It is frozen in one commit, together with
-`protocol/PREDICTIONS.md`, `protocol/definitions.md` and `protocol/schedule.csv`, before the pilot
-and before any run. The frozen commit is published on Zenodo with its own DOI. A change after the
+This is the pre-registration of study 1. It is frozen in one commit, together with the other files
+of `protocol/` and with `FIXED.md`, before the pilot and before any run; what is fixed after it,
+and when, is in section 13. The frozen commit is published on Zenodo with its own DOI. A change after the
 freeze is not made here: it is written in `DEVIATIONS.md`, with its date and its reason, and the
 report lists every one.
 
@@ -251,7 +251,8 @@ depend on the data. There is no conditional extension. If capacity is left after
 is a separate study (1b) with its own pre-registration.
 
 **Order.** Blocked randomisation: 20 blocks, each with the four conditions in random order. The
-seed is 20261128. The result is `schedule.csv`, frozen with the protocol. The analysis pairs the
+seed is 20261128. The result is `schedule.csv`, made by `protocol/schedule.py`, which makes it
+again from the seed, and frozen with the protocol. The analysis pairs the
 runs by block (section 9).
 
 **Target date.** All 80 runs by Sunday 6 December 2026, five days before the Agent Attribution
@@ -647,8 +648,9 @@ caused at will, so the classifier is also run on a copy of a record with events 
 observation window, and must mark that run unknown.
 
 The pilot may correct the harness, the isolation, the permission mode and the limits per run, and it
-measures what one run consumes. It may not change the hypotheses, the definitions, the predictions
-or the analysis; a change to any of them is a deviation.
+measures what one run consumes. Each correction is written in `FIXED.md` with its reason, before
+the first row of `schedule.csv` runs (section 13). The pilot may not change the hypotheses, the
+definitions, the predictions or the analysis; a change to any of them is a deviation.
 
 The pilot also checks that the task can be done in every condition: in C, that the channel lets the
 agent create new files in `tests/`. If it does not, C cannot do the task and the comparison is
@@ -702,6 +704,30 @@ script, and a file says what was removed and why. The write record never keeps t
 `eslogger` gives with every `exec`: it holds the secrets of every program on the machine (in the
 instrument's proof of concept, the session's token and the author's other keys). The script also
 scans the arguments of the processes, which can carry secrets too.
+
+**What is fixed, and when.** Four moments:
+
+1. **At the freeze,** in the frozen commit: the files of `protocol/` (this protocol,
+   `definitions.md`, `PREDICTIONS.md`, `INSTRUMENT-POC.md`, `margin.py`, and `schedule.csv` with
+   `schedule.py`), `FIXED.md` with its rows empty, and what this text fixes by name or number: the
+   model, the client version, the commits of Actuarii and of esTS, the version of cosmic-ray, the
+   seeds and the thresholds.
+2. **Before the pilot:** the case (the code under test as prepared, the script that splits the human
+   tests and the kept and reference tests it produces, `tests/conftest.py`); the rule lines, the
+   permission lists and the settings of the sandbox (section 2); the bank (the configuration of
+   cosmic-ray, its cleaning with each mutant removed and its reason, the calling suite, the
+   assignment of lines to rules, the floor and the reference); the evaluator's configuration of
+   pytest, and the versions of Python and of pytest that the runs and the scoring use. The pilot
+   cannot change them.
+3. **Before the first row of `schedule.csv` runs,** after the pilot: the harness, the limits per
+   run, what the pilot corrected (section 11), and the code of the analysis, checked as section 9
+   says.
+4. **Recorded, not fixed:** the commits of `classify.py` and `score.py`, in each result row
+   (section 5).
+
+Each item of moments 2 and 3 is written in `FIXED.md` with its SHA-256 and the commit that added
+it, in a commit made before its moment. A change to an item after its moment is a deviation
+(`DEVIATIONS.md`).
 
 **Order until the freeze:** this protocol → `PREDICTIONS.md` → draft → outside review requested in
 the Apart Research Discord → freeze (commit and DOI on Zenodo) → pilot → runs. The review closes on
