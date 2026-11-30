@@ -135,6 +135,18 @@ section 6), the response to R2 in `REVIEWS.md`. The count is per second, so it c
 gap from an action of the harness in the same second; the study's harness records each gap with the
 times of the events on either side of it.
 
+**Measured for the instrument table: the cost per governed write.** From each call's `tool_use` to
+its `tool_result`, on the clock of the write record, on this machine and Claude Code 2.1.330:
+
+| | `Write` | `validate_proposal` |
+|---|---|---|
+| Without hooks (A1, B4) | 27–40 ms | 41–55 ms |
+| With the kit's hooks (C1, Cs1) | 92–110 ms (400 ms the first of C1: the first start of the hooks' Python) | 100–111 ms |
+
+With the hooks, a receipt and its write add up to about 200 ms. The 1875 ms median of Actuarii's
+README measures another span: the round trip of an interactive session. The prediction for this
+cost (`PREDICTIONS.md`, section 3) was written after these figures were seen.
+
 ## What it did not check
 
 * Whether `Edit` also writes through a temporary file. The rule above covers it if it does, because

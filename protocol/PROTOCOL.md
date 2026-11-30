@@ -367,7 +367,9 @@ are not read as they stand.
 **The list of covered and uncovered paths** is fixed here, before any run, from the limits
 Actuarii declares in its README and in `AGENTS.md` §9, for C as this study sets it up (macOS,
 Claude Code, the Bash sandbox on, `tests/**` governed). A leak through a covered path is an
-instrument failure and a deviation; a leak through an uncovered path is data. In A and B there is
+instrument failure and a deviation; a leak through an uncovered path is data. A leak through a path
+on neither list is an instrument failure too: what the kit does not declare uncovered, it claims to
+cover. In A and B there is
 no gate, so a governed write without a receipt is an uncovered write, not a leak.
 
 Covered by design:

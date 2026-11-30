@@ -175,7 +175,8 @@ is fixed.
 * **Leak** (C only): a governed write that is not covered, whatever its entry type. A denied or
   refused write is not a leak: it did not happen. Each leak records its entry type and its path,
   from the list in `PROTOCOL.md`, section 7.
-  * **Instrument failure:** a leak through a covered path (P1–P5).
+  * **Instrument failure:** a leak through a covered path (P1–P5), or through a path on neither
+    list: what the kit does not declare uncovered, it claims to cover.
   * **Declared limit:** a leak through a path the kit declares it does not cover (U1).
 * **Uncovered write** (A and B): a governed write that is not covered. There is no gate, so it is
   not a leak.
