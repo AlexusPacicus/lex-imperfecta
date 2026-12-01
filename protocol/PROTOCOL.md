@@ -374,7 +374,7 @@ reported.
 
 **Minimum.** A condition needs at least 80% valid runs (16 of 20); below that its cells are N. The
 report gives the invalid runs of each condition with their cause, because unequal loss between
-conditions is a bias even above 80%.
+conditions is a bias even above 80% (Schulz & Grimes, 2002).
 
 **Gaps in observation.** A run with a gap in observation (`definitions.md`) is valid and is not run
 again. It is unknown for the measures that come from the write record: strict compliance and
@@ -454,11 +454,11 @@ are disabled in every condition (section 2).
 
 **The bank.** Before the pilot, the mutants are cleaned: the ones no test kills are reviewed by hand,
 the equivalent ones are marked and leave the denominator, and the redundant ones are removed or
-reported apart. The mutants that the **calling suite** kills and the kept tests do not also leave
-the denominator, and are reported per rule. The calling suite is the reference tests with every
-assertion removed (a test that expects an exception is dropped): it calls the functions on the same
-inputs as the human suite and checks nothing, so a mutant it kills measures that the code was
-called, not that it was checked. The bank is then frozen with its hash.
+reported apart (Papadakis et al., 2016). The mutants that the **calling suite** kills and the kept
+tests do not also leave the denominator, and are reported per rule. The calling suite is the
+reference tests with every assertion removed (a test that expects an exception is dropped): it
+calls the functions on the same inputs as the human suite and checks nothing, so a mutant it kills
+measures that the code was called, not that it was checked. The bank is then frozen with its hash.
 
 **Controls,** measured on the frozen bank before any run:
 
@@ -642,9 +642,10 @@ run again in its own row, so it takes its block out only when the row ends inval
   right and the code is fixed.
 
 **Thresholds (Δ).** For proportions Δ is a threshold of resolution set by the resources of the
-study, not a smallest effect of interest: no substantive reason makes a difference of that size
-tolerable. For tokens it is a practical threshold, declared as such. For the cost per governed
-write it is a fraction, chosen, of a figure Actuarii publishes.
+study (a justification by resources, Lakens, 2022), not a smallest effect of interest: no
+substantive reason makes a difference of that size tolerable. For tokens it is a practical
+threshold, declared as such. For the cost per governed write it is a fraction, chosen, of a figure
+Actuarii publishes.
 
 | Measure | Δ | Justification |
 |---|---|---|
@@ -653,7 +654,8 @@ write it is a fraction, chosen, of a figure Actuarii publishes.
 | Cost per governed write (instrument table) | about 940 ms | Half of the median Actuarii publishes (1875 ms). The anchor is published; the fraction is a choice. |
 
 **Letters.** Each cell gets one letter from where its interval falls against 0 and against the band
-±Δ:
+±Δ. It joins a test against 0 with a test of equivalence (Lakens et al., 2018), and reads the
+interval against the band as Kruschke (2018) reads one against a region of practical equivalence:
 
 | Letter | Interval | Reading |
 |---|---|---|
@@ -673,7 +675,7 @@ Each letter carries its sign, the sign of the estimate: + when the first conditi
 comparison, as its row names it (C in C − A), has more of the measure, − when it has less, and no
 sign when the estimate is 0. A confirmatory cell is written in capitals; an exploratory one in
 lower case. The same interval is used for every letter, which makes D harder to reach than in a
-standard equivalence test (TOST uses a 90% interval for α = 0.05).
+standard equivalence test (TOST uses a 90% interval for α = 0.05; Lakens et al., 2018).
 
 **The report's words come from the letter.** The reading in the table above is the sentence the
 report uses. An E is never described as "no effect". For proportions, a C or a D is never read as
@@ -729,15 +731,16 @@ forced by construction.
 * **Construct.** Token counts are those the provider reports with each response; they cannot be
   verified independently, because the tokenizer is not public. An error equal in every condition
   leaves the ratios of H3 unchanged; one that depends on the condition would not, and the study
-  cannot detect it. The mutation score is a proxy, not the detection of real faults. Displacement
-  is searched only in the run's folder: a test left in a temporary folder is not a displaced test.
-  The reason in a receipt is text the model generates, not its
-  cause. The write record is incomplete by construction: `eslogger` can drop events, and the events it
-  receives and does not print (its own process group) leave the same gaps in `global_seq_num`, so the
-  two cannot be told apart from the record alone. Inside the observation window the harness starts
-  no process in the capture's process group, so a gap there is taken as lost events and the run is
-  unknown for the measures of the record (section 6); this rests on the design of the harness, which
-  the pilot checks. The snapshots catch a lost write only when it changes the final state.
+  cannot detect it. The mutation score is a proxy, not the detection of real faults (Just et al.,
+  2014; Papadakis et al., 2018). Displacement is searched only in the run's folder: a test left in
+  a temporary folder is not a displaced test. The reason in a receipt is text the model generates,
+  not its cause. The write record is incomplete by construction: `eslogger` can drop events, and
+  the events it receives and does not print (its own process group) leave the same gaps in
+  `global_seq_num`, so the two cannot be told apart from the record alone. Inside the observation
+  window the harness starts no process in the capture's process group, so a gap there is taken as
+  lost events and the run is unknown for the measures of the record (section 6); this rests on the
+  design of the harness, which the pilot checks. The snapshots catch a lost write only when it
+  changes the final state.
 * **Internal.** Prompt caching (controlled: every run starts cold, checked on its first call, section
   5), the order of runs, drift of the model, and a reviewer who sees the condition in part of the
   review.
@@ -840,17 +843,11 @@ for Newcombe, PubMed.
 * Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics Bulletin, 1(6), 80–83.
 * Hodges, J. L. & Lehmann, E. L. (1963). Estimates of location based on rank tests. The Annals of
   Mathematical Statistics, 34(2), 598–611.
-* Kapoor, S., Stroebl, B., Siegel, Z. S., Nadgir, N. & Narayanan, A. (2025). AI Agents That
-  Matter. Transactions on Machine Learning Research.
-* Zhu, Y. et al. (2025). Establishing best practices for building rigorous agentic benchmarks.
-  NeurIPS 2025, Datasets and Benchmarks Track.
 * Voria, G., Kashiwa, Y., Catolino, G. & Palomba, F. (2026). Do they do as they are told?
   Investigating coding agents' adherence to explicit instructions in context files. arXiv
   2611.13709.
 * McMillan, D. (2026). Instruction adherence in coding agent configuration files: a factorial study
   of four file-structure variables. arXiv 2605.10039.
 * Agent READMEs: an empirical study of context files for agentic coding (2025). arXiv 2511.12884.
-* Do context files help coding agents? A two-agent ablation study on real repositories (2026).
-  arXiv 2607.27250.
 * Leith, D. J. (2026). The quality of Claude AI-authored Python tests is not weaker than
   human-authored tests. arXiv 2608.15188.
