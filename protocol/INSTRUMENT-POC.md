@@ -23,8 +23,9 @@ instrument; the behaviour it saw is listed below so that it is on record, not as
 ## What was run
 
 * **Machine and client:** macOS 15.6, Claude Code 2.1.330, the model `claude-sonnet-5-5`. The study
-  fixes Claude Code 2.1.325 (section 4); the pilot repeats on that version what the PoC saw on
-  2.1.330.
+  fixes the same version (`PROTOCOL.md`, section 4); it first fixed 2.1.325, which the PoC did not
+  run, and moved to 2.1.330 on 1 December 2026 so that what the PoC saw of the client holds for the
+  runs. The pilot checks it again.
 * **Actuarii** at `73eaf2b4a79cb9ceef63d6c5b717f48d233c9bf6`, installed by its own installer with
   `tests/**` governed.
 * **Capture:** the four sources of the definitions: the stream, `eslogger` (file, `fork`, `exec` and
@@ -156,7 +157,6 @@ cost (`PREDICTIONS.md`, section 3) was written after these figures were seen.
   such gap (above), so the rule for one has not been exercised.
 * The rules changed after the runs were applied to the same runs that motivated them. They have not
   been checked on a run they did not come from.
-* Claude Code 2.1.325, the version the study fixes.
 
 ## What was seen of the agent
 
