@@ -296,7 +296,7 @@ Their full answers are kept by the author.
 | # | The point | Response | Outcome | What changed |
 |---|---|---|---|---|
 | N1 | The sign of a letter has no rule | Accepted: the sign of the estimate | Changed | `PROTOCOL.md`, section 9; `c9b9ee7` |
-| N2 | The client's text is described for 2.1.330, while the study fixes 2.1.325 | Accepted: the pilot checks it on 2.1.325, and a difference is a deviation | Changed | `PROTOCOL.md`, section 2; `c9b9ee7` |
+| N2 | The client's text is described for 2.1.330, while the study fixes 2.1.325 | Accepted: the pilot checks it again, and a difference is a deviation. On 1 December the study moved to 2.1.330, the version the proof of concept ran, so that what it saw of the client holds for the runs; 2.1.325 was only the version installed when the protocol was drafted, and was never run | Changed | `PROTOCOL.md`, sections 2 and 4, `INSTRUMENT-POC.md`; `c9b9ee7`, `307e9b1` |
 | N3 | "Near zero" in the bank check has no number | Accepted, with no number: the check becomes a step of the cleaning. The mutants that the reference tests kill with their assertions removed, and the kept tests do not, leave the denominator and are reported per rule, so a test that calls the functions and checks nothing adds nothing. A number would have needed a justification, and its failure after the freeze would have stopped the study | Changed | `PROTOCOL.md`, section 8; `f66c817` |
 | N4 | The endpoints of the intervals cannot be checked by hand | Accepted: a script computes the margin by its rule | Changed | `protocol/margin.py`; `c9b9ee7` |
 | N5 | Found by the author while reading it: section 9 gave the run as the unit, while the analysis pairs by block | Accepted | Changed | `PROTOCOL.md`, section 9; `c9b9ee7` |
