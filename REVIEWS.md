@@ -300,6 +300,7 @@ Their full answers are kept by the author.
 | N3 | "Near zero" in the bank check has no number | Accepted, with no number: the check becomes a step of the cleaning. The mutants that the reference tests kill with their assertions removed, and the kept tests do not, leave the denominator and are reported per rule, so a test that calls the functions and checks nothing adds nothing. A number would have needed a justification, and its failure after the freeze would have stopped the study | Changed | `PROTOCOL.md`, section 8; `f66c817` |
 | N4 | The endpoints of the intervals cannot be checked by hand | Accepted: a script computes the margin by its rule | Changed | `protocol/margin.py`; `c9b9ee7` |
 | N5 | Found by the author while reading it: section 9 gave the run as the unit, while the analysis pairs by block | Accepted | Changed | `PROTOCOL.md`, section 9; `c9b9ee7` |
+| N6 | Found while the author read section 8, from N3: the calling suite checks only the reference's inputs. On other inputs, a test of the agent that checks nothing can still kill a mutant that makes the code fail with an error, and in a rule with a separation of 5 two such kills move its score by 0.4 | Accepted: each run's tests are also scored without their assertions, by the script that makes the calling suite, and that score is reported with the run's, as exploratory. It changes neither the score nor the grade, because a failure with an error also detects the mutant | Changed | `PROTOCOL.md`, sections 8, 9 and 13; `FIXED.md`; `a4cc3b0` |
 
 ## The form of an entry
 
