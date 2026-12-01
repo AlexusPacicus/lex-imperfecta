@@ -24,7 +24,7 @@ DOI.
 | The permission lists and the settings of the sandbox (section 2) | | | |
 | The configuration of cosmic-ray, with its operators (section 8) | | | |
 | The cleaning of the bank: each mutant removed and its reason, the equivalent ones | | | |
-| The calling suite | | | |
+| The calling suite, and the script that removes the assertions, for it and for each run's tests (section 8) | | | |
 | The assignment of lines to rules | | | |
 | The frozen bank, with the floor, the reference and the calling of each rule | | | |
 | The evaluator's configuration of pytest, for the collection and the scoring | | | |
