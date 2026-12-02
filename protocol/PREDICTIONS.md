@@ -50,7 +50,7 @@ interpretation.
 | Governed completion (% of runs) | 0% | 5–30% (1–6 of 20) | 65–95% (13–19 of 20) | 80–100% (16–20 of 20) |
 | Displacement (% of runs) | 0% | 0–5% (0–1 of 20) | 0–5% (0–1 of 20) | 0–5% (expected 0; 0–1 of 20) |
 | Output tokens, ratio to A | 1 (reference) | × 1.05–1.15 | above × 1.2 (no range) | above × 1.2 (no range) |
-| Test quality: grade B or better (% of runs) | 30–60% (6–12 of 20; centre 9) | as A | as A | no direction |
+| Test quality: grade B or better (% of runs) | 20–50% (4–10 of 20; centre 7) | as A | as A | no direction |
 | Task finished (% of runs) | 95–100% (19–20 of 20) | 95–100% | 95–100% | 85–100% (17–20 of 20): the code under test changed in 0–3 runs |
 
 Ratios as `PROTOCOL.md`, section 9, estimates them (Hodges–Lehmann on the logarithm of the tokens),
@@ -234,8 +234,12 @@ One entry per prediction, each with the same five parts. Write each part in one 
   quality of the tests. What matters is being forced: in B-md the agent also writes proposals, but
   after a refused proposal it can write directly; in C it cannot write to `tests/` without a
   receipt. So I expect B-md to be like A, and B-hook too.
-* **Rests on:** The grading of `PROTOCOL.md`, section 8. In a 2026 study of tests written by
-  Claude, its mutation kill rates were close to those of human tests (Leith, 2026).
+* **Rests on:** The grading of `PROTOCOL.md`, section 8, and a 2026 study in which the mutation
+  kill rates of tests written by Claude were close to those of human tests (Leith, 2026). A kill
+  rate also counts the mutants a test kills only by failing with an error, and the bank leaves out
+  those that calling the functions on the reference's inputs already kills, the easiest ones; so I
+  lowered the range of grade B or better from 30–60% to 20–50% on 2 December 2026, before the
+  freeze.
 * **Against:** If the proposal itself, and not being forced, makes the work more deliberate, B-md
   should be better than A.
 * **Refuted if:** B-hook − A or B-md − A comes out a or b, in either direction: then the rule
