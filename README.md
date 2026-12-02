@@ -22,11 +22,12 @@ achieves what enforcement by code does.
 ## Status
 
 **Frozen** on **Wednesday 2 December 2026**, in the commit tagged `v1.0`, published on Zenodo with
-its own DOI. The DOI is added here once Zenodo assigns it. The freeze was moved from Saturday
-28 November to work through the first review received ([`REVIEWS.md`](REVIEWS.md)). No run had been
-made at the freeze. What is fixed after it, before the pilot and before the first run, is in
-[`FIXED.md`](FIXED.md); every change after it to what the protocol fixes is in
-[`DEVIATIONS.md`](DEVIATIONS.md). The harness and the code under test come after the freeze.
+its own DOI: [10.5281/zenodo.24763212](https://doi.org/10.5281/zenodo.24763212). The freeze was
+moved from Saturday 28 November to work through the first review received
+([`REVIEWS.md`](REVIEWS.md)). No run had been made at the freeze. What is fixed after it, before the
+pilot and before the first run, is in [`FIXED.md`](FIXED.md); every change after it to what the
+protocol fixes is in [`DEVIATIONS.md`](DEVIATIONS.md). The harness and the code under test come
+after the freeze.
 
 ## Documents
 
