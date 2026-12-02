@@ -1,0 +1,31 @@
+{
+  "title": "lex-imperfecta. Instruction or enforcement? A pre-registered study of a write rule for coding agents (study 1, frozen protocol)",
+  "upload_type": "publication",
+  "publication_type": "other",
+  "description": "<p>The pre-registration of study 1 of lex-imperfecta, frozen before the pilot and before any run.</p><p>A coding agent works in a repository with one write rule: the files of <code>tests/</code> are changed only through a channel that records each change and its reason. Does it matter whether the agent gets that rule as an instruction (in a session hook or in <code>CLAUDE.md</code>) or whether code outside the model enforces it? Four conditions, 20 runs each, with Claude Code and Claude Sonnet 5.5. The study measures compliance, displacement (work that moves outside the governed path), the quality of the tests the agent writes (by mutation), and cost. The enforcement is done by Actuarii, used here as the instrument, not evaluated as a product.</p><p>This record archives the frozen commit: the protocol, the definitions, the author's predictions with what would refute each, the proof of concept of the instrument, the order of the 80 runs with the script that makes it from its seed, the script of the margin, and every review received before the freeze with the author's response. What is fixed after the freeze, before the pilot and before the first run, is in <code>FIXED.md</code>; every change after it is in <code>DEVIATIONS.md</code>.</p>",
+  "creators": [
+    {
+      "name": "Zapico Fernández, Alexis",
+      "orcid": "0009-0008-2133-636X"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "pre-registration",
+    "coding agents",
+    "rule enforcement",
+    "instruction following",
+    "mutation testing",
+    "Claude Code",
+    "LLM evaluation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/AlexusPacicus/actuarii",
+      "relation": "references"
+    }
+  ],
+  "notes": "The study's text is licensed under CC BY 4.0 (LICENSE-TEXT). Its code (protocol/margin.py, protocol/schedule.py) is licensed under Apache-2.0 (LICENSE)."
+}

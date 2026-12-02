@@ -1,6 +1,7 @@
 # Definitions
 
-**Status: draft, 24 November 2026. Not frozen.**
+**Status: frozen on 2 December 2026.** The frozen commit is tagged `v1.0` and published on
+Zenodo with its own DOI. First drafted on 24 November 2026.
 
 The words of the study, each with the operation that decides it. `classify.py` and `score.py`
 implement these definitions; where the code and this file disagree, this file is right and the code

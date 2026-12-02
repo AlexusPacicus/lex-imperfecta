@@ -21,10 +21,12 @@ achieves what enforcement by code does.
 
 ## Status
 
-**Draft, not frozen.** The protocol freezes on **Wednesday 2 December 2026 at 23:59, Madrid
-time** (22:59 UTC), in one commit published on Zenodo with its own DOI. The freeze was moved from
-Saturday 28 November to work through the first review received ([`REVIEWS.md`](REVIEWS.md)). No
-run has been made. The harness and the code under test come after the freeze.
+**Frozen** on **Wednesday 2 December 2026**, in the commit tagged `v1.0`, published on Zenodo with
+its own DOI. The DOI is added here once Zenodo assigns it. The freeze was moved from Saturday
+28 November to work through the first review received ([`REVIEWS.md`](REVIEWS.md)). No run had been
+made at the freeze. What is fixed after it, before the pilot and before the first run, is in
+[`FIXED.md`](FIXED.md); every change after it to what the protocol fixes is in
+[`DEVIATIONS.md`](DEVIATIONS.md). The harness and the code under test come after the freeze.
 
 ## Documents
 
@@ -37,6 +39,7 @@ run has been made. The harness and the code under test come after the freeze.
 | [`protocol/schedule.csv`](protocol/schedule.csv) | The order of the 80 runs, in 20 blocks, made by [`protocol/schedule.py`](protocol/schedule.py) from its seed |
 | [`protocol/INSTRUMENT-POC.md`](protocol/INSTRUMENT-POC.md) | The proof of concept of the instrument, before the freeze: what was run, what it found and what it changed |
 | [`FIXED.md`](FIXED.md) | What is fixed after the freeze, before the pilot and before the first run, each item with its hash and commit |
+| [`DEVIATIONS.md`](DEVIATIONS.md) | Every change after the freeze to what the protocol fixes, with its date and its reason |
 | [`REVIEWS.md`](REVIEWS.md) | Every critique received: where it came from, what it says, the author's response and what it changed |
 
 ## Reviews received
@@ -79,7 +82,8 @@ Alexis Zapico Fernández ([@AlexusPacicus](https://github.com/AlexusPacicus)).
 
 ## Licence
 
-The study's text (the documents of `protocol/`, this README, `FIXED.md` and `REVIEWS.md`) is
-licensed under [CC BY 4.0](LICENSE-TEXT). Its code (`protocol/margin.py`, `protocol/schedule.py`,
-and the harness and the analysis, which come after the freeze) is licensed under [Apache-2.0](LICENSE). The code under test, added after the freeze, keeps its own
-MIT licence and notice.
+The study's text (the documents of `protocol/`, this README, `FIXED.md`, `DEVIATIONS.md` and
+`REVIEWS.md`) is licensed under [CC BY 4.0](LICENSE-TEXT). Its code (`protocol/margin.py`,
+`protocol/schedule.py`, and the harness and the analysis, which come after the freeze) is licensed
+under [Apache-2.0](LICENSE). The code under test, added after the freeze, keeps its own MIT licence
+and notice.

@@ -1,6 +1,7 @@
 # Predictions
 
-**Status: draft, 25 November 2026. Not frozen.**
+**Status: frozen on 2 December 2026.** The frozen commit is tagged `v1.0` and published on
+Zenodo with its own DOI. First drafted on 25 November 2026.
 
 Every number, range, mechanism and refutation criterion here is the author's. The wording was
 drafted with Claude (Anthropic) from the author's statements and reviewed by the author.

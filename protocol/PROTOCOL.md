@@ -1,6 +1,7 @@
 # Protocol
 
-**Status: draft, 24 November 2026. Not frozen.**
+**Status: frozen on 2 December 2026.** The frozen commit is tagged `v1.0` and published on
+Zenodo with its own DOI. First drafted on 24 November 2026.
 
 This protocol was drafted in English with Claude (Anthropic) from the author's decisions, taken in
 Spanish over several working sessions; the author reviewed every section. The predictions in
