@@ -149,8 +149,9 @@ One entry per prediction, each with the same five parts. Write each part in one 
   ratio falls towards 1.2. If B-hook uses the channel more than I predict, it also pays the double,
   and the ratio falls towards 1.
 * **Refuted if:** The ratio comes out inside the band [0.83, 1.2]: the cell C − B-hook is C or D.
-  Then the duplicated content does not show in the output. If B-hook also complies in many runs, a
-  ratio close to 1 does not refute the mechanism: it confirms it from the other side.
+  Then the duplicated content does not show in the output. If H1 is refuted (B-hook − A comes out
+  A+, so B-hook also pays the double), a ratio inside the band does not refute the mechanism: it
+  confirms it from the other side.
 
 ### H4. Governed completion, C against B-md
 

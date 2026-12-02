@@ -571,20 +571,27 @@ through which path. Through the channel each correction costs a proposal and a w
 write without a receipt is denied, so the channel may change how often the agent corrects its
 tests; test quality (section 8) measures the result, fix cycles the process.
 
-**Bytes of the visible output,** measured by the harness from the stream, split by destination:
-proposals to `validate_proposal`, `Write` and `Edit`, and text and other tools. They answer where
-the work goes, which the provider's single token count per response cannot. Two uses, fixed now:
+**Bytes of the visible output,** measured by the harness from the stream over the whole session:
+everything the agent writes that the stream shows, its text and the input of every tool call
+(`definitions.md`), split by destination: proposals to `validate_proposal`, `Write` and `Edit`, and
+text and other tools. The reasoning is not among them: the stream shows its blocks with no text,
+so its size is known only in tokens. The bytes answer where the visible work goes, which the
+provider's single token count per response cannot. Two uses, fixed now, both descriptive: reported
+per condition, with no interval, no letter and no criterion that decides them, so no conclusion
+rests on them.
 
-* **The mechanism of H3:** the duplication factor (bytes of proposals against bytes of writes) per
-  run and condition, and the ratio C/B-hook in bytes next to the ratio in tokens. If they agree,
-  the difference in cost comes from the duplicated content; if the bytes ratio is much higher, the
-  reasoning dilutes it. Bytes and tokens are compared only as ratios between conditions; no
-  conversion between them is assumed. There is no fixed number of bytes per token: it depends on
-  the content (code, Spanish, English), and the output tokens also count reasoning that the stream
-  may not show.
-* **Two planned analyses of quality:** the mutation score per kilobyte of test code, by condition
-  (fewer but better tests, or more tests and no better); and the bytes of explanatory text against
-  the grade of the tests. No other analysis of bytes is run.
+* **Beside H3:** the duplication factor (bytes of proposals against bytes of writes) per run and
+  condition, and the ratio C/B-hook in bytes next to the ratios in output tokens and in reasoning
+  tokens. The bytes show how much of the visible output is content generated twice. A difference
+  between the ratios is reported, not explained: it may come from reasoning the stream does not
+  show, which may grow with loops, repeated attempts or errors as much as with the work, or from
+  the bytes per token changing with the content (code, Spanish, English); no conversion between
+  bytes and tokens is assumed. Loops and repeated attempts are measured apart: turns, retries
+  after a denial and fix cycles.
+* **Two views of quality:** the mutation score per kilobyte of test code, by condition, as its
+  median and range (fewer but better tests, or more tests and no better); and the bytes of
+  explanatory text against the grade of the tests, as a plot by condition. No other analysis of
+  bytes is run.
 
 **Rows:**
 

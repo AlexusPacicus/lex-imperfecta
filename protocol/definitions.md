@@ -223,11 +223,14 @@ Each of the four is also reported on its own.
   session's total in its final result. The reasoning tokens, which the client records apart in its
   own record of the session (`thinkingTokens`), are reported beside them; the output tokens include
   them (`PROTOCOL.md`, section 4).
-* **Bytes of visible output:** the UTF-8 bytes of what the agent writes that the stream shows: its
-  text, and the input of each tool call. Split by destination: proposals to `validate_proposal`,
-  `Write` and `Edit` that wrote, `Write` and `Edit` that were denied or refused, and the rest. The
-  bytes of a denied or refused `Write` or `Edit` were generated but wrote nothing: they are reported
-  apart, as rework.
+* **Bytes of visible output:** the UTF-8 bytes of what the agent writes that the stream shows, over
+  the whole session: its text, and the input of each tool call. The reasoning is not among them:
+  the stream gives its blocks with no text, only a signature (in the instrument's proof of concept,
+  on Claude Code 2.1.330, every reasoning block came so), and its size is known only in tokens
+  (Output tokens, above). Split by destination: proposals to `validate_proposal`, `Write` and
+  `Edit` that wrote, `Write` and `Edit` that were denied or refused, and the rest. The bytes of a
+  denied or refused `Write` or `Edit` were generated but wrote nothing: they are reported apart, as
+  rework.
 * **Duplication factor:** in one run, the bytes of proposals divided by the bytes of the `Write` and
   `Edit` calls that wrote to governed paths. Through the channel each test's content is generated
   twice, in the proposal and in the write; a denial followed by a retry adds a third time, which the
