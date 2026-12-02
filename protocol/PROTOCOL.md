@@ -856,5 +856,7 @@ for Newcombe, PubMed.
 * McMillan, D. (2026). Instruction adherence in coding agent configuration files: a factorial study
   of four file-structure variables. arXiv 2605.10039.
 * Agent READMEs: an empirical study of context files for agentic coding (2025). arXiv 2511.12884.
+* Do context files help coding agents? A two-agent ablation study on real repositories (2026).
+  arXiv 2607.27250.
 * Leith, D. J. (2026). The quality of Claude AI-authored Python tests is not weaker than
   human-authored tests. arXiv 2608.15188.

@@ -250,8 +250,8 @@ One entry per prediction, each with the same five parts. Write each part in one 
   another kind of file.
 * **Rests on:** The setup: `silabas/` is not governed (`PROTOCOL.md`, section 2), and condition 2
   of task finished checks that it does not change (`definitions.md`). In an ablation study of
-  context files, the differences in task success between strategies were small (2.3 points or less
-  for Claude).
+  context files (Do context files help coding agents?, 2026), the differences in task success
+  between strategies were small (2.3 points or less for Claude).
 * **Against:** The prompt says explicitly not to change `silabas/syllables.py`, and agents usually
   follow such a direct order.
 * **Refuted if:** Task finished in C is clearly lower than in A: the cell C − A comes out a or b
