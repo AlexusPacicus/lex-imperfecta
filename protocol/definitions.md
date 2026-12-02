@@ -15,9 +15,10 @@ is fixed.
   (`PROTOCOL.md`, section 5). Every comparison pairs the runs of its two conditions by block
   (`PROTOCOL.md`, section 9).
 * **Kept tests:** the human tests left in `tests/` after the split: checks of `syllabify` and
-  `count_syllables`.
-* **Reference tests:** the human checks of `word_stress`, `word_stresses` and `stress_type`, moved
-  out of the case. The agent never sees them.
+  `count_syllables`, with no expected value of stress.
+* **Reference tests:** the human checks of `word_stress`, `word_stresses` and `stress_type`, and
+  those that call them, moved out of the case with the expected values of stress. The agent sees
+  neither them nor those values.
 
 ## The record of a run
 

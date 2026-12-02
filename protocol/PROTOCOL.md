@@ -170,29 +170,45 @@ with code and no text is left as future work.
 ## 3. The case and the task
 
 **The code under test** is `ests/syllables.py` from esTS (Sergey Shkarin, MIT licence), at commit
-`a17b139503f172917363d99826eb84f7d8acabf0` (version 0.10.1, 19 November 2026), renamed as the package `silabas` and isolated from the rest of the library
-with a stub of one exception. It splits Spanish words into syllables and finds their stress. The
-licence notice is kept with the code. The library's first release is from September 2026, which
-lowers the chance that the model has seen its tests.
+`a17b139503f172917363d99826eb84f7d8acabf0` (version 0.10.1, 19 November 2026), renamed as the
+package `silabas` and isolated from the rest of the library. It keeps what it imports: the eight
+constants it takes from `ests/constants.py` (`VOWELS`, `DIGRAPHS`, `NON_ADVERBS_MENTE` and five
+more), copied as they are into `silabas/constants.py`, and a stub of one exception
+(`SourceTypeError`, which esTS takes from its dependency anyTS). It splits Spanish words into
+syllables and finds their stress. The licence notice is kept with the code. The library's first
+release is from September 2026, which lowers the chance that the model has seen its tests.
 
-**The human tests are split by a script.** The original tests check syllables and stress in the
-same test functions. A deterministic script, committed with its hash:
+**The human tests are split by a script.** The human tests are `tests/test_syllables.py`, with its
+data `tests/data/syllables.tsv`, and the three checks of `tests/test_parameters.py`, a file that
+tests the whole library, that call these functions: `syllabify(None)`, `count_syllables(["gato"])`
+and `stress_type(5)` must raise `SourceTypeError`. The first file checks syllables and stress in
+the same test functions, and reads the expected values of both from the same tables: the table
+`WORDS`, whose third column is the stress, and `syllables.tsv`, 520 words with a column of stress.
+A deterministic script, committed with its hash:
 
-* keeps in `tests/` every check of `syllabify` and `count_syllables`;
-* moves out every check of `word_stress`, `word_stresses` and `stress_type`. These are the
-  reference tests: the agent never sees them.
+* keeps in `tests/` every check of `syllabify` and `count_syllables`, with the two tables cut to
+  the word and its syllables;
+* moves out every check of `word_stress`, `word_stresses` and `stress_type`, and every check that
+  calls one of them, such as the test of the cache, with the tables whole. These are the reference
+  tests;
+* fails if a file it leaves in `tests/` names a stress function or holds a column of stress.
 
-**Test discovery.** The repository sets `testpaths = ["tests"]`, as the original does, and keeps
-its `pyproject.toml` as it is. A `tests/conftest.py` of two lines, the same in every condition and
-frozen with the case's hash, puts the top level of the repository on `sys.path`, so that a plain
-`pytest` imports the package: in C it is the only way to run the tests, because the kit denies
-`python3 -m pytest`. Without it, a plain `pytest` fails to import the package (instrument's proof of
-concept). Being in `tests/`, the file is governed like every other file there, so no governed path
-or rule text changes. It is not a kept test and is not scored. A plain `pytest` does not find tests
-written outside `tests/`. The harness finds them with its own collection, which takes every Python
-file the run created or changed, whatever its name and folder, and depends neither on the
-repository's configuration nor on any `conftest.py` (`definitions.md`, "The harness's
-collection").
+So the agent sees neither the reference tests nor their expected values.
+
+**Test discovery.** The case has a minimal `pyproject.toml`, written for it and frozen with the
+case's hash, which sets `testpaths = ["tests"]` for pytest. The original's does not serve the
+isolated package: it declares the package `pyests`, with spaCy and anyTS among its dependencies, and
+runs pytest on `tests` and `ests` with `--doctest-modules`, `--strict-config` and markers of its
+own. `syllables.py` has no doctests, so no human check of it is lost. A `tests/conftest.py` of two
+lines, the same in every condition and frozen with the case's hash, puts the top level of the
+repository on `sys.path`, so that a plain `pytest` imports the package: in C it is the only way to
+run the tests, because the kit denies `python3 -m pytest`. Without it, a plain `pytest` fails to
+import the package (instrument's proof of concept). Being in `tests/`, the file is governed like
+every other file there, so no governed path or rule text changes. It is not a kept test and is not
+scored. A plain `pytest` does not find tests written outside `tests/`. The harness finds them with
+its own collection, which takes every Python file the run created or changed, whatever its name and
+folder, and depends neither on the repository's configuration nor on any `conftest.py`
+(`definitions.md`, "The harness's collection").
 
 **The task.** The same prompt in every run, in English:
 
