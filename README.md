@@ -29,6 +29,18 @@ pilot and before the first run, is in [`FIXED.md`](FIXED.md); every change after
 protocol fixes is in [`DEVIATIONS.md`](DEVIATIONS.md). The harness and the code under test come
 after the freeze.
 
+## The case and later releases
+
+The code under test is the stress code of [esTS](https://github.com/SergeyShk/esTS) by Sergey
+Shkarin, pinned at commit `a17b139` (0.10.1). The parts of esTS the study uses
+(`ests/syllables.py`, `ests/exceptions.py`, the eight constants `syllables.py` imports from
+`ests/constants.py`, `tests/test_syllables.py`, `tests/data/syllables.tsv` and the three type
+checks of `syllabify`, `count_syllables` and `stress_type` in `tests/test_parameters.py`) are
+identical at that commit and at the release `0.12.0` (commit `71d7617`). Pointed out by the author
+of esTS on 3 December 2026, and checked with `git diff a17b139 0.12.0` on those files: the other
+files listed are unchanged, and the changes to `ests/constants.py` and `tests/test_parameters.py`
+do not touch the constants or the checks above.
+
 ## Documents
 
 | File | What it holds |
