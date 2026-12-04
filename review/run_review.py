@@ -537,8 +537,10 @@ def main(argv: list[str] | None = None) -> int:
         if not text:
             failures.append("no text in the response")
         finishes = [e.get("part") or {} for e in events if (e.get("part") or {}).get("type") == "step-finish"]
-        summary = {"steps": len(finishes), "tokens": [p.get("tokens") for p in finishes],
-                   "cost": [p.get("cost") for p in finishes]}
+        if finishes and finishes[-1].get("reason") == "length":
+            failures.append("the last step hit the model's output limit (reason: length)")
+        summary = {"steps": len(finishes), "reasons": [p.get("reason") for p in finishes],
+                   "tokens": [p.get("tokens") for p in finishes], "cost": [p.get("cost") for p in finishes]}
     if state["exit"] != 0:
         failures.append(f"the client exited with {state['exit']}")
     (session / "response.md").write_text(text, encoding="utf-8")

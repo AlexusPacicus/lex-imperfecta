@@ -11,5 +11,9 @@ its id.
 | 4 December 2026 | `specs/case.md` | 1 | `b09884c` | claude-opus-5-5, effort max | `case-phase1-round2-opus-max` | Stopped: the record stated the earlier verdict. No review. |
 | 4 December 2026 | `specs/case.md` | 1 | `071f090` | opencode/beam-free, variant max | `case-phase1-opencode-beam-free-max-2026-12-04` | Failed: server error; nothing read. |
 | 4 December 2026 | `specs/case.md` | 1 | `071f090` | opencode/deepseek-v4.1-flash-free, variant max | `case-phase1-opencode-deepseek-v4.1-flash-free-max-2026-12-04` | Stopped: the record stated the earlier verdict. No review. |
+| 4 December 2026 | `specs/case.md` | 1 | `0e424c0` | opencode/beam-free, variant max | `case-phase1-round2-beam-max` | Failed: server error; nothing read. The model failed the same way on a one-line test. |
+| 4 December 2026 | `specs/case.md` | 1 | `0e424c0` | claude-opus-5-5, effort max | `case-phase1-round2-opus-max-b` | Failed: the plan's usage limit was reached after 32 reads. No review. |
+| 4 December 2026 | `specs/case.md` | 1 | `0e424c0` | opencode/deepseek-v4.1-flash-free, variant max | `case-phase1-round2-deepseek-max` | Failed: the last step spent the model's 32,000 output tokens on reasoning and wrote nothing. |
+| 4 December 2026 | `specs/case.md` | 1 | `0e424c0` | opencode/flint-40b-free, variant max | `case-phase1-round2-flint-max` | Failed: the API could not be reached after 42 minutes. Five calls to `bash` were denied. No review. |
 
-From the next commit the record holds no verdict, and this log is withheld from every package.
+From `0e424c0` the record holds no verdict, and this log is withheld from every package.
