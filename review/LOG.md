@@ -26,5 +26,7 @@ its id.
 
 | 4 December 2026 | `specs/case.md` | 1 | `029f622` | claude-opus-5-5, effort max | `case-p1-029f622-opus-max-b` | CHANGES: 2 blocking (section 6 stops on the real `WORD_LISTS`; check 15 cannot fail for `__init__.py`), 8 non-blocking. 4.97 USD, 21 minutes. Third round on this design. |
 
+| 4 December 2026 | `specs/case.md` | 1 | `0ec08e3` | claude-opus-5-5, effort max | `case-p1-0ec08e3-opus-max` | **PASS**: no blocking item, 8 non-blocking. 5.44 USD, 23 minutes. Phase 1 closed. |
+
 From `0e424c0` the record holds no verdict, and this log is withheld from every package. Run ids
 are visible to the reviewer (the folder's name); from these runs on they carry no round number.
