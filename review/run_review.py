@@ -529,6 +529,10 @@ def main(argv: list[str] | None = None) -> int:
             failures.append(f"the session ended in error ({result.get('terminal_reason')}): {text[:200]}")
         summary = {k: result.get(k) for k in ("subtype", "is_error", "num_turns", "duration_ms", "total_cost_usd",
                                               "terminal_reason", "usage", "modelUsage", "permission_denials")}
+        # Every answer must come from the model asked for; "<synthetic>" marks the client's own messages.
+        models = sorted({(e.get("message") or {}).get("model") for e in events if e.get("type") == "assistant"}
+                        - {a.model, "<synthetic>"})
+        failures += [f"answered by a model not asked for: {m}" for m in models]
     else:
         texts = [(e.get("part") or {}).get("text", "") for e in events if (e.get("part") or {}).get("type") == "text"]
         text = "\n\n".join(t for t in texts if t.strip())

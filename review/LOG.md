@@ -21,5 +21,10 @@ its id.
 
 | 4 December 2026 | `specs/case.md` | 1 | `b081b62` | opencode/deepseek-v4.1-flash-free, variant high | `case-phase1-round2-deepseek-high` | Failed: again the last step spent the 32,000 output tokens on reasoning. The model is dropped for this record. |
 
+| 4 December 2026 | `specs/case.md` | 1 | `029f622` | opencode/hy4-flash-free, variant high | `case-p1-029f622-hy4-high` | PASS: no blocking item, 4 non-blocking. |
+| 4 December 2026 | `specs/case.md` | 1 | `029f622` | claude-opus-5-5, effort max | `case-p1-029f622-opus-max` | Failed: the plan's usage limit was reached after 35 calls and 18 minutes. No review. |
+
+| 4 December 2026 | `specs/case.md` | 1 | `029f622` | claude-opus-5-5, effort max | `case-p1-029f622-opus-max-b` | CHANGES: 2 blocking (section 6 stops on the real `WORD_LISTS`; check 15 cannot fail for `__init__.py`), 8 non-blocking. 4.97 USD, 21 minutes. Third round on this design. |
+
 From `0e424c0` the record holds no verdict, and this log is withheld from every package. Run ids
 are visible to the reviewer (the folder's name); from these runs on they carry no round number.
