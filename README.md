@@ -51,6 +51,8 @@ do not touch the constants or the checks above.
 | [`protocol/margin.py`](protocol/margin.py) | The margin for proportions of the verdicts, computed by its written rule |
 | [`protocol/schedule.csv`](protocol/schedule.csv) | The order of the 80 runs, in 20 blocks, made by [`protocol/schedule.py`](protocol/schedule.py) from its seed |
 | [`protocol/INSTRUMENT-POC.md`](protocol/INSTRUMENT-POC.md) | The proof of concept of the instrument, before the freeze: what was run, what it found and what it changed |
+| [`specs/case.md`](specs/case.md) | The specification of the scripts that prepare the case and split its human tests: what they produce, and how it is checked |
+| [`review/PROCEDURE.md`](review/PROCEDURE.md) | The blind review of a specification and of its code, run in an isolated session by [`review/run_review.py`](review/run_review.py) |
 | [`FIXED.md`](FIXED.md) | What is fixed after the freeze, before the pilot and before the first run, each item with its hash and commit |
 | [`DEVIATIONS.md`](DEVIATIONS.md) | Every change after the freeze to what the protocol fixes, with its date and its reason |
 | [`REVIEWS.md`](REVIEWS.md) | Every critique received: where it came from, what it says, the author's response and what it changed |
@@ -95,8 +97,8 @@ Alexis Zapico Fernández ([@AlexusPacicus](https://github.com/AlexusPacicus)).
 
 ## Licence
 
-The study's text (the documents of `protocol/`, this README, `FIXED.md`, `DEVIATIONS.md` and
-`REVIEWS.md`) is licensed under [CC BY 4.0](LICENSE-TEXT). Its code (`protocol/margin.py`,
-`protocol/schedule.py`, and the harness and the analysis, which come after the freeze) is licensed
-under [Apache-2.0](LICENSE). The code under test, added after the freeze, keeps its own MIT licence
-and notice.
+The study's text (the documents of `protocol/`, `specs/` and `review/`, this README, `FIXED.md`,
+`DEVIATIONS.md` and `REVIEWS.md`) is licensed under [CC BY 4.0](LICENSE-TEXT). Its code
+(`protocol/margin.py`, `protocol/schedule.py`, `review/run_review.py`, and the harness and the
+analysis, which come after the freeze) is licensed under [Apache-2.0](LICENSE). The code under
+test, added after the freeze, keeps its own MIT licence and notice.
