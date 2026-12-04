@@ -32,6 +32,22 @@ The harness must keep every run's folder outside the study's repository, so that
 neither inside nor above it, and must check that nothing a run can read leads to it. It is written
 here so that the harness's specification takes it up; section 7 does not check it.
 
+**Handed to the evaluator.** In a run, a plain `pytest` imports `silabas` through
+`case/tests/conftest.py` (R8). The harness's collection loads no `conftest.py` and puts the top
+level of the copy on the import path itself (`definitions.md`, "The harness's collection"), while
+scoring takes the case's `conftest.py` as part of the evaluator's configuration (§8, "Where scoring
+runs"). The evaluator's configuration must say which of its steps load `conftest.py` and which do
+not, and that `silabas` imports in all of them. Section 7 does not check it.
+
+**Left open by the protocol.** "Task finished", condition 3, asks that every kept test is still
+collected, by its identifier, and passes (`definitions.md`). The harness's collection takes only
+the files a run created or changed, and a run that finishes the task need not change the kept
+tests, so no rule of the protocol collects them. The rule is fixed with the evaluator's
+configuration of pytest "for the collection and the scoring" (`FIXED.md`, "Before the pilot"),
+and must not contradict `definitions.md`: that is the planned fixing, and only a rule that
+contradicted it would be a deviation. This specification provides what the rule needs: the
+identifiers of the kept tests, as section 7, item 4 collects them.
+
 ## 2. Normative requirements
 
 Each requirement names its source: a literal quote from the protocol at `v1.0` with its section, a
@@ -141,19 +157,28 @@ rules are not optional.
 
 ### The hashes, row by row
 
-Every hash is a SHA-256, and a manifest is as `FIXED.md` defines it: one line per file,
-`<sha256>  <path>`, sorted by path.
+Every hash follows `FIXED.md`: for a file, the SHA-256 of its bytes; for a folder, the SHA-256 of
+its manifest, one line per file, `<sha256>  <path>`, the path relative to that folder, as
+`shasum -a 256` prints it. `FIXED.md` sorts by path without fixing the collation, and a locale's
+order can differ from another's (`__init__.py` and `constants.py` swap places): here the paths are
+sorted by their bytes in UTF-8, as `LC_ALL=C sort` sorts them (Engineering). A row that covers more
+than one file or folder gets one hash for each, so that every hash is of a file or of a folder as
+`FIXED.md` defines it. Together the rows cover every file of `case/` and `reference/` once.
 
-| Row of `FIXED.md`, "Before the pilot" | What is hashed |
+| Row of `FIXED.md`, "Before the pilot" | File or folder, each with its own hash |
 |---|---|
-| The code under test, as prepared (section 3) | the manifest of the files of `case/` outside `case/tests/` (`silabas/`, `LICENSE`, `NOTICE`, `pyproject.toml`), paths relative to `case/` |
-| The script that splits the human tests | the bytes of `scripts/split_tests.py` |
-| The kept tests and the reference tests it produces | one manifest over `case/tests/` without `conftest.py`, and `reference/`, paths relative to the top level of the study's repository |
-| `tests/conftest.py` of the case | the bytes of `case/tests/conftest.py` |
+| The code under test, as prepared (section 3) | the folder `case/silabas/`; the files `case/LICENSE`, `case/NOTICE` and `case/pyproject.toml` |
+| The script that splits the human tests | the file `scripts/split_tests.py` |
+| The kept tests and the reference tests it produces | the files `case/tests/test_syllables.py` and `case/tests/test_parameters.py`; the folders `case/tests/data/` and `reference/` |
+| `tests/conftest.py` of the case | the file `case/tests/conftest.py` |
 
-The case's hash, which the harness records for each run (§5), is the manifest of the whole of
-`case/`, paths relative to `case/`. `scripts/prepare_case.py` has no row of its own: its output is
-the first row, and its commit is in `case.provenance.json`.
+The case's hash, which the harness records for each run (§5), is the hash of the folder `case/`.
+`scripts/prepare_case.py` has no row of its own: its output is the first row, and its commit is in
+`case.provenance.json`.
+
+An output is what the scripts write, as committed. The scripts hash the folders they have just
+written, before anything else touches them, and the tests of section 7 run pytest on copies, so
+that no `__pycache__/` or `.pytest_cache/` enters a hash.
 
 ### Fixed texts
 
@@ -253,7 +278,7 @@ Tests of the scripts, written first, each failing before the code exists:
    changes to the upstream files produces the same outputs as a clean one (R1).
 2. I1 and I2 hold.
 3. I3 holds, in a fresh interpreter whose path has neither package.
-4. A plain `pytest` run from `case/` passes: the kept suite.
+4. A plain `pytest` run from a copy of `case/` passes: the kept suite.
 5. The reference suite passes against `case/silabas`.
 6. Upstream `tests/test_syllables.py`, with only its import changed to `silabas` and its data path,
    and the three checks of upstream `tests/test_parameters.py`, pass against `case/silabas`: the
@@ -266,8 +291,11 @@ Tests of the scripts, written first, each failing before the code exists:
 11. I10 holds.
 12. The failures of section 6 stop the script and leave no output behind.
 13. The obligation table of section 8 has no row left uncovered.
+14. Each hash that R15 prints equals the one `shasum -a 256` gives: for a file, over its bytes; for
+    a folder, over its files with paths relative to it, listed with `LC_ALL=C sort`. A folder that
+    holds `__init__.py` and `constants.py` lists `__init__.py` first.
 
-GREEN when the thirteen pass, the scripts and their outputs are reviewed blind (phase 2 of
+GREEN when the fourteen pass, the scripts and their outputs are reviewed blind (phase 2 of
 `review/PROCEDURE.md`), and the hashes of section 3 are committed in `FIXED.md`, before the bank is
 built.
 

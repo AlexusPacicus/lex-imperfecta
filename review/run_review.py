@@ -5,8 +5,8 @@
         --claude-bin <full path> --clone esTS=<path> --clone anyTS=<path>
     ... --dry-run    build the package in a temporary folder and print the command; call nothing
 
-Blind, as the blind review of Traianus (its `blind-review` skill and `blind-reviewer` agent): the
-reviewer reads a package and nothing else, built with `git show` from commits, never from a working
+Blind, as the blind review of Actuarii (its `blind-review` skill and `blind-reviewer` agent, as
+Traianus uses them): the reviewer reads a package and nothing else, built with `git show` from commits, never from a working
 copy: `review/PROCEDURE.md`, the record, the frozen protocol at tag `v1.0`, `FIXED.md` and
 `DEVIATIONS.md` at the commit under review (`--commit`, by default HEAD), and the upstream files the
 record relies on, each from its pinned commit in a local clone. Every other file of the study is

@@ -2,8 +2,9 @@
 
 The question is never "is the author right" but "does this do what its record says, and can it
 fail". The record is a document that says what will be built and how it is checked: here, a
-specification under `specs/`. This procedure is adapted from the blind review of Traianus (its
-`blind-review` skill); `review/run_review.py` gives it to the reviewer, in a session of its own.
+specification under `specs/`. This procedure is adapted from the `blind-review` skill of Actuarii
+(https://github.com/AlexusPacicus/actuarii), as Traianus uses it; `review/run_review.py` gives it
+to the reviewer, in a session of its own.
 
 ## Blindness
 
@@ -33,11 +34,12 @@ The phase is in `MANIFEST.json`. A record whose code does not exist yet is revie
 
 1. **Specification**, before the code exists.
    - Every step names the exact operation, its inputs, and what it includes and excludes.
-   - Every `Source:` holds. A quote of the protocol is found, word for word, in the section it
-     names, in the file at tag `v1.0`, after collapsing whitespace and removing Markdown emphasis;
-     a quote found only in another section, or not at all, is an item. The requirement does what
-     its quote says, no more and no less, or the difference is declared as **Engineering** or as a
-     decision of the author (D*).
+   - Every `Source:` holds. A quote is found, word for word, where it says it is: in the section
+     it names of `protocol/PROTOCOL.md` at tag `v1.0`, or in `protocol/definitions.md` or
+     `FIXED.md` as this folder holds them, after collapsing whitespace and removing Markdown
+     emphasis. A quote found only in another section, or not at all, is an item. The requirement
+     does what its quote says, no more and no less, or the difference is declared as
+     **Engineering** or as a decision of the author (D*).
    - Every obligation of the protocol's section that the record implements is covered by a
      requirement or marked out of scope, and the record's traceability table agrees with its
      requirements.

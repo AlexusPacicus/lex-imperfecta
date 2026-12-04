@@ -3,9 +3,9 @@
 **Status: open. One review received, from Mimir's Well: seven points (R1–R7) on 26 November 2026,
 and a counterexample and a correction for them on 28 November. All seven were answered by
 29 November 2026, and each changed the protocol; the list was posted in the thread on 30 November,
-before the freeze. Two reviews asked of models by the author followed, the same day (ChatGPT, not blind;
-Nemotron 3.5 Super VL, blind); every point of theirs was answered by 30 November, before the
-freeze.**
+before the freeze. Two reviews asked of models by the author followed on 29 November (ChatGPT, not
+blind; Nemotron 3.5 Super VL, blind); every point of theirs was answered by 30 November, before
+the freeze.**
 
 Every critique of the protocol: where it came from, what it says, the author's response and what it
 changed. A critique that changes nothing is recorded too, with the reason.

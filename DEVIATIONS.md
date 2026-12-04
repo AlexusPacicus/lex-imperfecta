@@ -8,7 +8,8 @@ and its reason, in the commit that makes it or before. The report lists every on
 A critique that changes the design after the freeze is written here too, or carried to the next
 study; its entry in `REVIEWS.md` says which.
 
-None so far.
+None so far. Errors in the frozen text that change nothing the study does are not deviations: they
+are in `ERRATA.md`.
 
 | # | Date | What changes (file, section or item) | Reason | Raised by | Commit |
 |---|---|---|---|---|---|
