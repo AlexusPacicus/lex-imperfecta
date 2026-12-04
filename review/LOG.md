@@ -16,4 +16,10 @@ its id.
 | 4 December 2026 | `specs/case.md` | 1 | `0e424c0` | opencode/deepseek-v4.1-flash-free, variant max | `case-phase1-round2-deepseek-max` | Failed: the last step spent the model's 32,000 output tokens on reasoning and wrote nothing. |
 | 4 December 2026 | `specs/case.md` | 1 | `0e424c0` | opencode/flint-40b-free, variant max | `case-phase1-round2-flint-max` | Failed: the API could not be reached after 42 minutes. Five calls to `bash` were denied. No review. |
 
-From `0e424c0` the record holds no verdict, and this log is withheld from every package.
+| 4 December 2026 | `specs/case.md` | 1 | `b081b62` | opencode/hy4-flash-free, variant high | `case-phase1-round2-hy4-high` | PASS: no blocking item, 3 non-blocking. |
+| 4 December 2026 | `specs/case.md` | 1 | `b081b62` | claude-opus-5-5, effort max | `case-phase1-round2-opus-max-c` | CHANGES: 1 blocking (no check catches a lost row of `WORDS`), 7 non-blocking. 4.80 USD, 20 minutes. |
+
+| 4 December 2026 | `specs/case.md` | 1 | `b081b62` | opencode/deepseek-v4.1-flash-free, variant high | `case-phase1-round2-deepseek-high` | Failed: again the last step spent the 32,000 output tokens on reasoning. The model is dropped for this record. |
+
+From `0e424c0` the record holds no verdict, and this log is withheld from every package. Run ids
+are visible to the reviewer (the folder's name); from these runs on they carry no round number.
