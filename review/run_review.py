@@ -1,38 +1,42 @@
 #!/usr/bin/env python3
-"""One blind, isolated review of a record of lex-imperfecta, by Claude Code.
+"""One blind, isolated review of a record of lex-imperfecta, by Claude Code or by opencode.
 
-    python3 review/run_review.py --record specs/case.md --phase 1 --model <model> \\
-        --claude-bin <full path> --clone esTS=<path> --clone anyTS=<path>
+    python3 review/run_review.py --record specs/case.md --phase 1 --model <model> --effort <effort> \\
+        --clone esTS=<path> --clone anyTS=<path> --claude-bin <full path>
+    python3 review/run_review.py ... --client opencode --model opencode/<model> --effort <variant>
     ... --dry-run    build the package in a temporary folder and print the command; call nothing
 
 Blind, as the blind review of Actuarii (its `blind-review` skill and `blind-reviewer` agent, as
-Traianus uses them): the reviewer reads a package and nothing else, built with `git show` from commits, never from a working
-copy: `review/PROCEDURE.md`, the record, the frozen protocol at tag `v1.0`, `FIXED.md` and
-`DEVIATIONS.md` at the commit under review (`--commit`, by default HEAD), and the upstream files the
-record relies on, each from its pinned commit in a local clone. Every other file of the study is
-withheld and listed, the author's predictions and the earlier reviews among them. `MANIFEST.json`
-gives the commit, the phase, the git facts, and the sha256 and origin of every file. The message is
-`review/PROMPT.txt` with the record and the phase filled in; it states no expected result.
+Traianus uses them): the reviewer reads a package and nothing else, built with `git show` from
+commits, never from a working copy: `review/PROCEDURE.md`, the record, the frozen protocol at tag
+`v1.0`, `FIXED.md` and `DEVIATIONS.md` at the commit under review (`--commit`, by default HEAD), and
+the upstream files the record relies on, each from its pinned commit in a local clone. Every other
+file of the study is withheld and listed, the author's predictions and the earlier reviews among
+them. `MANIFEST.json` gives the commit, the phase, the git facts, and the sha256 and origin of every
+file. The message is `review/PROMPT.txt` with the record and the phase filled in.
 
-Isolated, as the runs of the instrument's proof of concept (`run_poc.py`): one `claude -p` session in
-a folder of its own, outside any git repository, with no `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`
-or `.claude/` memory in it or above it:
-- `pkg/`, the package, is the session's working directory and the only folder it can read;
-- `claude-config/` (`CLAUDE_CONFIG_DIR`), `home/` (`HOME`) and `tmp/` (`TMPDIR`) start empty: none of
-  the author's settings, memory, plugins, connectors, sessions or login;
-- the environment is built from a list of allowed names, not copied; the session authenticates with
-  `CLAUDE_CODE_OAUTH_TOKEN`, which is passed on and never written;
-- `--restricted --safe-mode --tools Read,Grep,Glob --strict-mcp-config --disable-slash-commands
-  --permission-prompts none --no-session-persistence`: no shell, no edit, no web, no subagent, no
-  MCP server, no skill, no CLAUDE.md; the file tools confined to `pkg/`; anything that would ask for
-  permission is denied.
+Isolated, as the runs of the instrument's proof of concept (`run_poc.py`): one session in a folder
+of its own, outside any git repository, with no `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md` or
+`.claude/` memory in it or above it. `pkg/`, the package, is its working directory; `home/` (`HOME`)
+and `tmp/` (`TMPDIR`) start empty; the environment is built from a list of allowed names.
+- Claude Code: `claude-config/` (`CLAUDE_CONFIG_DIR`) starts empty, with none of the author's
+  settings, memory, plugins, connectors or login; the session authenticates with
+  `CLAUDE_CODE_OAUTH_TOKEN`, passed on and never written. `--restricted --safe-mode --tools
+  Read,Grep,Glob --strict-mcp-config --disable-slash-commands --permission-prompts none`: no shell,
+  edit, web, subagent, MCP server, skill or CLAUDE.md, and the file tools confined to `pkg/`.
+- opencode: `xdg-config/` (`XDG_CONFIG_HOME`) starts empty, and `opencode.json` in the run's folder
+  defines the agent: every tool denied but read, grep, glob and list, reading outside `pkg/` denied.
+  `OPENCODE_DISABLE_PROJECT_CONFIG` and the other `OPENCODE_DISABLE_*` of `OPENCODE_ENV` keep out any
+  configuration above the folder, Claude Code's files and external skills. Its data, cache and state
+  folders are the author's, because they hold its login; the session is stored there too.
 
 Controls, each of which can fail:
-- the session's `init` event must show exactly the tools Read, Grep and Glob, no MCP server, no
-  skill, no command, only built-in plugins and agents, `pkg/` as the only folder, and the model asked
-  for. Otherwise the session is stopped there, and the run is marked not blind;
-- afterwards, every tool call must be Read, Grep or Glob on a path inside `pkg/`, and every file of
-  the package must be unchanged, with none added or removed;
+- Claude Code only: the `init` event must show exactly the tools Read, Grep and Glob, no MCP server,
+  skill or command, only built-in plugins and agents, `pkg/` as the only folder, and the model asked
+  for. Otherwise the session is stopped there and the run is marked not blind. opencode has no such
+  event;
+- every tool call that completed must be a read on a path inside `pkg/` (a denied call is recorded,
+  not counted), and every file of the package must be unchanged, with none added or removed;
 - a session that ends in an error, times out or exits non-zero is marked not completed: no review.
 
 Kept in `<runs>/<id>/`: `prompt.txt`, `stream.jsonl` (the session as it ran), `stderr.txt`,
@@ -71,11 +75,34 @@ OTHER_RECORD = "another record"
 TOKEN_VAR = "CLAUDE_CODE_OAUTH_TOKEN"
 ALLOWED_ENV = ("USER", "LOGNAME", "SHELL", "LANG", "TERM", "__CF_USER_TEXT_ENCODING")
 SESSION_PATH = "/usr/bin:/bin:/usr/sbin:/sbin"
+CONTEXT_FILES = ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", ".claude/CLAUDE.md", ".claude/rules")
+
+# Claude Code
 TOOLS = ("Read", "Grep", "Glob")
 BUILTIN_AGENTS = {"claude", "Explore", "general-purpose", "Plan"}
-CONTEXT_FILES = ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", ".claude/CLAUDE.md", ".claude/rules")
 FLAGS = ["--restricted", "--safe-mode", "--tools", ",".join(TOOLS), "--strict-mcp-config",
          "--disable-slash-commands", "--permission-prompts", "none", "--no-session-persistence"]
+CLAUDE_EFFORTS = ("low", "medium", "high", "xhigh", "max")
+
+# opencode
+OPENCODE_AGENT = "blind-review"
+OPENCODE_CONFIG = {
+    "$schema": "https://opencode.ai/config.json",
+    "autoupdate": False,
+    "share": "disabled",
+    "agent": {OPENCODE_AGENT: {
+        "description": "Reads its folder and nothing else.",
+        "mode": "primary",
+        "permission": {"*": "deny", "read": "allow", "grep": "allow", "glob": "allow", "list": "allow",
+                       "external_directory": "deny"},
+    }},
+}
+OPENCODE_ENV = {"OPENCODE_DISABLE_AUTOUPDATE": "1", "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+                "OPENCODE_DISABLE_CLAUDE_CODE": "1", "OPENCODE_DISABLE_EXTERNAL_SKILLS": "1",
+                "OPENCODE_DISABLE_DEFAULT_PLUGINS": "1", "OPENCODE_DISABLE_SHARE": "1",
+                "OPENCODE_DISABLE_LSP_DOWNLOAD": "1"}
+OPENCODE_TOOLS = {"read": "Read", "grep": "Grep", "glob": "Glob", "list": "List"}
+OPENCODE_EFFORTS = ("default", "none", "minimal", "low", "medium", "high", "xhigh", "max")
 
 # What each record relies on outside the study's repository (each file from a pinned commit of a local
 # clone), what the folder cannot hold, and the code it specifies (for the git facts).
@@ -207,7 +234,7 @@ def snapshot(folder: Path) -> dict[str, str]:
 
 
 def refuse_context(folder: Path) -> None:
-    """The client loads memory files from its folder and every folder above it; none may exist."""
+    """The clients load memory files from their folder and every folder above it; none may exist."""
     for place in (folder, *folder.parents):
         if (place / ".git").exists():
             sys.exit(f"{folder} is inside a git repository ({place}): the client would take it for its project")
@@ -251,39 +278,70 @@ def check_init(event: dict, pkg: Path, model: str) -> list[str]:
     return problems
 
 
-def tool_calls(events: list[dict]) -> list[dict]:
+def claude_calls(events: list[dict]) -> list[dict]:
+    """Each tool call, its input, and whether it completed (a result that is not an error)."""
+    errors = {}
+    for event in events:
+        if event.get("type") == "user":
+            for block in (event.get("message") or {}).get("content") or []:
+                if isinstance(block, dict) and block.get("type") == "tool_result":
+                    errors[block.get("tool_use_id")] = bool(block.get("is_error"))
     calls = []
     for event in events:
         if event.get("type") != "assistant":
             continue
         for block in (event.get("message") or {}).get("content") or []:
             if isinstance(block, dict) and block.get("type") == "tool_use":
-                calls.append({"name": block.get("name"), "input": block.get("input") or {}})
+                calls.append({"name": block.get("name"), "input": block.get("input") or {},
+                              "done": errors.get(block.get("id")) is False})
     return calls
 
 
-def check_calls(calls: list[dict], pkg: Path) -> list[str]:
-    problems = []
+def opencode_calls(events: list[dict]) -> list[dict]:
+    """The same, from opencode's JSON events: the last state of each call, in Claude Code's terms."""
+    last = {}
+    for event in events:
+        part = event.get("part") or {}
+        if part.get("type") == "tool":
+            last[part.get("callID") or len(last)] = part
+    calls = []
+    for part in last.values():
+        state = part.get("state") or {}
+        given = state.get("input") or {}
+        mapped = {"file_path": given.get("filePath"), "path": given.get("path"), "pattern": given.get("pattern"),
+                  "glob": given.get("include")}
+        calls.append({"name": OPENCODE_TOOLS.get(part.get("tool"), part.get("tool")),
+                      "input": {k: v for k, v in mapped.items() if v is not None},
+                      "done": state.get("status") == "completed"})
+    return calls
+
+
+def check_calls(calls: list[dict], pkg: Path, allowed: set[str]) -> tuple[list[str], list[str]]:
+    """Problems (completed calls that broke the rule) and attempts (calls that broke it and were denied)."""
+    problems, attempts = [], []
     for call in calls:
         name, given = call["name"], call["input"]
-        if name not in TOOLS:
-            problems.append(f"tool {name} was called")
-            continue
-        paths = [given[key] for key in ("file_path", "path") if isinstance(given.get(key), str)]
-        if name == "Glob" and isinstance(given.get("pattern"), str):
-            base = given.get("path") if isinstance(given.get("path"), str) else str(pkg)
-            paths.append(str(Path(base) / static_prefix(given["pattern"])))
-        for key in ("pattern", "glob") if name == "Glob" else ("glob",):
-            if isinstance(given.get(key), str) and ".." in Path(given[key]).parts:
-                problems.append(f"{name} {key} climbs out with '..': {given[key]}")
-        for value in paths:
-            if not inside(pkg, value):
-                problems.append(f"{name} reached outside the package: {value}")
-    return problems
+        found = []
+        if name not in allowed:
+            found.append(f"tool {name} was called")
+        else:
+            paths = [given[key] for key in ("file_path", "path") if isinstance(given.get(key), str)]
+            if name == "Glob" and isinstance(given.get("pattern"), str):
+                base = given.get("path") if isinstance(given.get("path"), str) else str(pkg)
+                paths.append(str(Path(base) / static_prefix(given["pattern"])))
+            for key in ("pattern", "glob") if name == "Glob" else ("glob",):
+                if isinstance(given.get(key), str) and ".." in Path(given[key]).parts:
+                    found.append(f"{name} {key} climbs out with '..': {given[key]}")
+            found += [f"{name} reached outside the package: {value}" for value in paths if not inside(pkg, value)]
+        if call["done"]:
+            problems += found
+        else:
+            attempts += [f"{item} (denied)" for item in found]
+    return problems, attempts
 
 
 def run_session(cmd: list[str], pkg: Path, env: dict, session: Path, model: str, token: str,
-                timeout: int) -> dict:
+                timeout: int, gate: bool) -> dict:
     out_path, err_path = session / "stream.jsonl", session / "stderr.txt"
     secret = token.encode()
     events: list[dict] = []
@@ -321,7 +379,7 @@ def run_session(cmd: list[str], pkg: Path, env: dict, session: Path, model: str,
                     except ValueError:
                         continue
                     events.append(event)
-                    if event.get("type") == "system" and event.get("subtype") == "init" and state["init"] is None:
+                    if gate and event.get("type") == "system" and event.get("subtype") == "init" and state["init"] is None:
                         state["init"] = event
                         state["init_problems"] = check_init(event, pkg, model)
                         if state["init_problems"]:
@@ -343,21 +401,29 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--record", required=True, choices=sorted(RECORDS))
     ap.add_argument("--phase", required=True, type=int, choices=(1, 2))
-    ap.add_argument("--model", required=True, help="the model's full name, as the client reports it")
-    ap.add_argument("--effort", required=True, choices=("low", "medium", "high", "xhigh", "max"),
-                    help="always given, so that the record says which effort the review ran at")
-    ap.add_argument("--claude-bin", required=True, help="full path of the Claude Code binary")
+    ap.add_argument("--client", default="claude", choices=("claude", "opencode"))
+    ap.add_argument("--model", required=True, help="the model's full name, as the client takes it")
+    ap.add_argument("--effort", required=True, choices=sorted(set(CLAUDE_EFFORTS) | set(OPENCODE_EFFORTS)),
+                    help="always given, so that the record says it; opencode's --variant, or 'default'")
+    ap.add_argument("--claude-bin", help="full path of the Claude Code binary (client claude)")
+    ap.add_argument("--opencode-bin", default=shutil.which("opencode") or str(Path.home() / ".opencode/bin/opencode"))
     ap.add_argument("--clone", action="append", default=[], metavar="NAME=PATH",
                     help="a local clone of an upstream repository the record relies on")
     ap.add_argument("--commit", default="HEAD")
-    ap.add_argument("--id", help="review id; by default the record, the phase, the model and the date")
+    ap.add_argument("--id", help="review id; by default the record, the phase, the model, the effort and the date")
     ap.add_argument("--runs-dir", default=str(REPO.parent / "lex-imperfecta-review" / "runs"))
     ap.add_argument("--timeout", type=int, default=3600, help="seconds")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
 
+    claude = a.client == "claude"
     if a.phase == 2:
         sys.exit("phase 2 reviews the code: its package is written when the code exists")
+    if a.effort not in (CLAUDE_EFFORTS if claude else OPENCODE_EFFORTS):
+        sys.exit(f"--effort {a.effort} is not one of {CLAUDE_EFFORTS if claude else OPENCODE_EFFORTS} for {a.client}")
+    if claude and not a.claude_bin:
+        sys.exit("--claude-bin is required with --client claude")
+    client_bin = a.claude_bin if claude else a.opencode_bin
     clones = {}
     for item in a.clone:
         name, sep, path = item.partition("=")
@@ -367,13 +433,13 @@ def main(argv: list[str] | None = None) -> int:
     commit = rev(REPO, f"{a.commit}^{{commit}}")
     if not commit:
         sys.exit(f"{a.commit} is not a commit of {REPO}")
-    token = os.environ.get(TOKEN_VAR, "")
-    if not token and not a.dry_run:
+    token = os.environ.get(TOKEN_VAR, "") if claude else ""
+    if claude and not token and not a.dry_run:
         sys.exit(f"{TOKEN_VAR} is not set: create a token with `<claude-bin> setup-token` and export it "
                  "in this terminal; it is passed to the session and never written")
 
     stem = Path(a.record).stem
-    review_id = a.id or f"{stem}-phase{a.phase}-{a.model}-{dt.date.today():%Y-%m-%d}"
+    review_id = a.id or f"{stem}-phase{a.phase}-{a.model.replace('/', '-')}-{a.effort}-{dt.date.today():%Y-%m-%d}"
     if a.dry_run:
         session = Path(tempfile.mkdtemp(prefix=f"{review_id}-dry-")).resolve()
     else:
@@ -384,7 +450,8 @@ def main(argv: list[str] | None = None) -> int:
         if session.exists():
             sys.exit(f"{session} exists: a review is never run twice; give another --id")
         session.mkdir()
-    pkg, cfg, home, tmp = (session / name for name in ("pkg", "claude-config", "home", "tmp"))
+    pkg, home, tmp = (session / name for name in ("pkg", "home", "tmp"))
+    cfg = session / ("claude-config" if claude else "xdg-config")
     for folder in (pkg, cfg, home, tmp):
         folder.mkdir()
     pkg = pkg.resolve()
@@ -399,18 +466,33 @@ def main(argv: list[str] | None = None) -> int:
     prompt = show(REPO, commit, PROMPT).decode("utf-8").strip()
     prompt = prompt.replace("{record}", a.record).replace("{phase}", str(a.phase))
     (session / "prompt.txt").write_text(prompt + "\n", encoding="utf-8")
-    (cfg / ".claude.json").write_text(json.dumps({
-        "hasCompletedOnboarding": True,
-        "projects": {str(pkg): {"hasTrustDialogAccepted": True}},
-    }, indent=2) + "\n", encoding="utf-8")
 
-    cmd = [a.claude_bin, "-p", prompt, "--output-format", "stream-json", "--verbose", "--model", a.model,
-           "--effort", a.effort, *FLAGS]
     env = {k: v for k, v in os.environ.items() if k in ALLOWED_ENV or k.startswith("LC_")}
-    env.update(HOME=str(home), TMPDIR=str(tmp), PWD=str(pkg), PATH=SESSION_PATH, CLAUDE_CONFIG_DIR=str(cfg),
-               DISABLE_AUTOUPDATER="1")
-    if token:
-        env[TOKEN_VAR] = token
+    env.update(HOME=str(home), TMPDIR=str(tmp), PWD=str(pkg), PATH=SESSION_PATH)
+    if claude:
+        (cfg / ".claude.json").write_text(json.dumps({
+            "hasCompletedOnboarding": True,
+            "projects": {str(pkg): {"hasTrustDialogAccepted": True}},
+        }, indent=2) + "\n", encoding="utf-8")
+        cmd = [client_bin, "-p", prompt, "--output-format", "stream-json", "--verbose", "--model", a.model,
+               "--effort", a.effort, *FLAGS]
+        env.update(CLAUDE_CONFIG_DIR=str(cfg), DISABLE_AUTOUPDATER="1")
+        if token:
+            env[TOKEN_VAR] = token
+        config_text = None
+    else:
+        config_text = json.dumps(OPENCODE_CONFIG, indent=2) + "\n"
+        (session / "opencode.json").write_text(config_text, encoding="utf-8")
+        cmd = [client_bin, "run", prompt, "--pure", "--agent", OPENCODE_AGENT, "-m", a.model, "--dir", str(pkg),
+               "--format", "json", "--title", review_id]
+        if a.effort != "default":
+            cmd += ["--variant", a.effort]
+        real_home = Path.home()
+        env.update(XDG_CONFIG_HOME=str(cfg), OPENCODE_CONFIG=str(session / "opencode.json"),
+                   XDG_DATA_HOME=os.environ.get("XDG_DATA_HOME", str(real_home / ".local/share")),
+                   XDG_CACHE_HOME=os.environ.get("XDG_CACHE_HOME", str(real_home / ".cache")),
+                   XDG_STATE_HOME=os.environ.get("XDG_STATE_HOME", str(real_home / ".local/state")),
+                   **OPENCODE_ENV)
 
     if a.dry_run:
         print(f"package (dry run): {pkg}")
@@ -421,57 +503,70 @@ def main(argv: list[str] | None = None) -> int:
         print("command:", " ".join(repr(c) if (" " in c or not c) else c for c in cmd))
         return 0
 
-    version = subprocess.run([a.claude_bin, "--version"], capture_output=True, text=True,
+    version = subprocess.run([client_bin, "--version"], capture_output=True, text=True,
                              env={"PATH": SESSION_PATH, "HOME": str(home)}).stdout.strip()
     started = now()
-    state = run_session(cmd, pkg, env, session, a.model, token, a.timeout)
+    state = run_session(cmd, pkg, env, session, a.model, token, a.timeout, gate=claude)
     ended = now()
 
     events = state.pop("events")
-    calls = tool_calls(events)
-    call_problems = check_calls(calls, pkg)
+    calls = claude_calls(events) if claude else opencode_calls(events)
+    call_problems, attempts = check_calls(calls, pkg, set(TOOLS) if claude else set(OPENCODE_TOOLS.values()))
     after = snapshot(pkg)
     changed = sorted(p for p in before if p in after and after[p] != before[p])
     added, removed = sorted(set(after) - set(before)), sorted(set(before) - set(after))
-    result = next((e for e in reversed(events) if e.get("type") == "result"), {})
-    text = result.get("result") if isinstance(result.get("result"), str) else ""
-    (session / "response.md").write_text(text, encoding="utf-8")
-    init = state["init"] or {}
-    problems = ([] if state["init"] else ["no init event"]) + (state["init_problems"] or []) + call_problems
-    problems += [f"package file changed: {p}" for p in changed] + [f"file added to the package: {p}" for p in added]
-    problems += [f"package file removed: {p}" for p in removed]
+    problems = ([] if state["init"] or not claude else ["no init event"]) + (state["init_problems"] or [])
+    problems += call_problems + [f"package file changed: {p}" for p in changed]
+    problems += [f"file added to the package: {p}" for p in added] + [f"package file removed: {p}" for p in removed]
     # A run that did not finish is no review, whatever its blindness.
     failures = [f"timed out after {a.timeout} s"] if state["timed_out"] else []
-    if not result:
-        failures.append("no result event")
-    elif result.get("is_error"):
-        failures.append(f"the session ended in error ({result.get('terminal_reason')}): {text[:200]}")
+    if claude:
+        result = next((e for e in reversed(events) if e.get("type") == "result"), {})
+        text = result.get("result") if isinstance(result.get("result"), str) else ""
+        if not result:
+            failures.append("no result event")
+        elif result.get("is_error"):
+            failures.append(f"the session ended in error ({result.get('terminal_reason')}): {text[:200]}")
+        summary = {k: result.get(k) for k in ("subtype", "is_error", "num_turns", "duration_ms", "total_cost_usd",
+                                              "terminal_reason", "usage", "modelUsage", "permission_denials")}
+    else:
+        texts = [(e.get("part") or {}).get("text", "") for e in events if (e.get("part") or {}).get("type") == "text"]
+        text = "\n\n".join(t for t in texts if t.strip())
+        errors = [e for e in events if e.get("type") == "error"]
+        failures += [f"error event: {json.dumps(e)[:200]}" for e in errors]
+        if not text:
+            failures.append("no text in the response")
+        finishes = [e.get("part") or {} for e in events if (e.get("part") or {}).get("type") == "step-finish"]
+        summary = {"steps": len(finishes), "tokens": [p.get("tokens") for p in finishes],
+                   "cost": [p.get("cost") for p in finishes]}
     if state["exit"] != 0:
         failures.append(f"the client exited with {state['exit']}")
+    (session / "response.md").write_text(text, encoding="utf-8")
+    init = state["init"] or {}
     record = {
-        "id": review_id, "record": a.record, "phase": a.phase, "model": a.model, "effort": a.effort,
-        "claude_bin": a.claude_bin, "claude_version": version, "flags": FLAGS, "commit": commit,
+        "id": review_id, "record": a.record, "phase": a.phase, "client": a.client, "model": a.model,
+        "effort": a.effort, "client_bin": client_bin, "client_version": version,
+        "command": [c if c != prompt else "<prompt.txt>" for c in cmd],
+        "config_sha256": sha(config_text.encode("utf-8")) if config_text else None, "commit": commit,
         "git_facts": manifest["git_facts"], "upstream": manifest["upstream"], "started": started, "ended": ended,
         "exit": state["exit"], "timed_out": state["timed_out"], "stopped_at_init": state["stopped_at_init"],
         "init": {k: init.get(k) for k in ("cwd", "tools", "mcp_servers", "skills", "slash_commands", "agents",
                                           "plugins", "model", "permissionMode", "apiKeySource",
-                                          "claude_code_version", "additional_directories")},
+                                          "claude_code_version", "additional_directories")} if claude else None,
         "tool_calls": {name: sum(1 for c in calls if c["name"] == name) for name in sorted({c["name"] for c in calls})},
-        "permission_denials": result.get("permission_denials"),
-        "result": {k: result.get(k) for k in ("subtype", "is_error", "num_turns", "duration_ms", "total_cost_usd",
-                                              "terminal_reason", "usage", "modelUsage")},
+        "attempts_denied": attempts, "result": summary,
         "package_unchanged": not (changed or added or removed),
         "problems": problems, "blind": not problems, "failures": failures, "completed": not failures,
         "inputs_sha256": before, "prompt_sha256": sha(prompt.encode("utf-8")),
         "response_sha256": sha(text.encode("utf-8")),
         "stream_sha256": sha((session / "stream.jsonl").read_bytes()),
         "env_names": sorted(env), "env_dropped": sorted(k for k in os.environ if k not in env),
-        TOKEN_VAR: "set, not recorded",
+        TOKEN_VAR: ("set, not recorded" if token else "not set") if claude else "not passed",
         "tmp_files_after": sorted(p.relative_to(tmp).as_posix() for p in tmp.rglob("*") if p.is_file()),
     }
     (session / "record.json").write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"completed: {record['completed']}; blind: {record['blind']}; review in {session / 'response.md'}")
-    for line in failures + problems:
+    for line in failures + problems + attempts:
         print(f"  {line}")
     return 0 if record["blind"] and record["completed"] and text else 1
 
