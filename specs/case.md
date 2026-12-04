@@ -1,15 +1,17 @@
 # Preparing the case (Normative Specification)
 
 Status: **Draft** until section 7 is GREEN. D1–D4 confirmed by the author on 3 December 2026.
-Reviewed by: none yet. Blind review (`review/PROCEDURE.md`): phase 1 before the tests of section
-7, phase 2 before the outputs are first used.
+Reviewed by: claude-opus-5-5 (blind, `review/PROCEDURE.md`), 4 December 2026, phase 1, commit
+`dd6ff0d`: CHANGES (1 blocking, 12 non-blocking), answered in the next commit. Phase 1 comes
+before the tests of section 7; phase 2, before the outputs are first used.
 Source of truth: the protocol at tag `v1.0` (`protocol/PROTOCOL.md`, `protocol/definitions.md`)
 and `FIXED.md`. Where they disagree with this specification, they are right.
 
 ## 1. Scope
 
-`scripts/prepare_case.py` writes the code under test as prepared. `scripts/split_tests.py` splits
-the human tests into the kept tests, which the agent sees, and the reference tests, which it never
+`scripts/prepare_case.py` runs first and writes `case/` except the kept tests and their data.
+`scripts/split_tests.py` then splits the human tests into the kept tests (`case/tests/test_*.py`,
+`case/tests/data/`), which the agent sees, and the reference tests (`reference/`), which it never
 sees. Together they produce the first four rows of `FIXED.md`, "Before the pilot" (section 3).
 
 | Output | Consumer | Source |
@@ -30,10 +32,13 @@ harness, the task prompt and task finished.
   harness's collection loads no `conftest.py` (`definitions.md`, "The harness's collection"), and
   scoring uses the case's (§8, "Where scoring runs"). The evaluator's configuration says which of
   its steps load `conftest.py`, and that `silabas` imports in all of them.
+- To the evaluator: `case/tests/` and `reference/` hold files of the same names. The reference
+  control (§8) runs both, so it needs `--import-mode=importlib`, as the harness's collection uses.
 - To the evaluator: "Task finished", condition 3, needs the kept tests collected, but the
   harness's collection takes only the files a run created or changed. The rule is fixed with the
   evaluator's configuration "for the collection and the scoring" (`FIXED.md`), within
-  `definitions.md`. This specification gives the identifiers of the kept tests (section 7, item 4).
+  `definitions.md`. This specification gives the identifiers of the kept tests, in
+  `case.provenance.json` (section 4).
 
 ## 2. Normative requirements
 
@@ -47,7 +52,7 @@ specification).
   pinned commit with `git show <commit>:<path>`, never from the working tree, and MUST refuse a
   clone that does not hold that commit.
   Source: §3, "at commit `a17b139503f172917363d99826eb84f7d8acabf0` (version 0.10.1, 19 November
-  2026)".
+  2026)"; Engineering (reading from the commit object, and the refusal).
 - R2. The scripts MUST NOT access the network.
   Source: Engineering.
 
@@ -56,10 +61,11 @@ specification).
 - R3. `case/silabas/syllables.py` MUST be a byte copy of upstream `ests/syllables.py`. Its imports
   are relative, so the rename needs no edit.
   Source: §3, "renamed as the package `silabas` and isolated from the rest of the library".
-- R4. `case/silabas/constants.py` MUST hold a provenance header and the eight assignments that
-  `syllables.py` imports, as upstream source text, in upstream order: `VOWELS`, `WEAK_VOWELS`,
-  `ACCENTED_VOWELS`, `HIATUS_VOWELS`, `NASAL_VOWELS`, `DIGRAPHS`, `ONSET_CLUSTERS`,
-  `NON_ADVERBS_MENTE`. None of them refers to another name.
+- R4. `case/silabas/constants.py` MUST be the fixed header of section 3, a blank line, and
+  upstream `ests/constants.py` lines 4–45 unchanged: the eight assignments `syllables.py` imports
+  (`VOWELS`, `WEAK_VOWELS`, `ACCENTED_VOWELS`, `HIATUS_VOWELS`, `NASAL_VOWELS`, `DIGRAPHS`,
+  `ONSET_CLUSTERS`, `NON_ADVERBS_MENTE`), with their comments, in upstream order. None refers to
+  another name.
   Source: §3, "copied as they are into `silabas/constants.py`".
 - R5. `case/silabas/exceptions.py` MUST be the fixed text of section 3.
   Source: §3, "a stub of one exception"; D4.
@@ -99,36 +105,39 @@ specification).
   Source: D3.
 - R14. The script MUST exit non-zero if a file in `case/tests/` breaks I6, I7 or I8.
   Source: §3, "fails if a file it leaves in `tests/` names a stress function or holds a column of
-  stress."
+  stress."; D3 and Engineering (`_analyze`, which only the moved-out cache test names, and the
+  lexical check of I7).
 
 **Output**
 
-- R15. Both scripts MUST end by printing the hashes of section 3, each with its row of `FIXED.md`.
-  Source: `FIXED.md`, "For a folder, the SHA-256 of its manifest".
-- R16. Both scripts MUST write `case.provenance.json` (section 4) at the top level of the study's
-  repository.
+- R15. Each script MUST end by printing the hashes of its outputs, each with its row of `FIXED.md`:
+  `prepare_case.py` rows 1 and 4, `split_tests.py` rows 2 and 3 and the case's hash.
+  Source: `FIXED.md`, "For a folder, the SHA-256 of its manifest"; Engineering (the printing).
+- R16. Each script MUST write its own part of `case.provenance.json` (section 4), at the top level
+  of the study's repository, and leave the other's part unchanged.
   Source: Engineering.
 
 ## 3. Data contract
 
 Each output is **BYTE** (copied from the commit object, never opened as text; its hash equals the
 upstream file's) or **DERIVED** (made by the transformation named below; UTF-8, LF line endings,
-a final newline). The upstream `syllables.tsv` has a non-ASCII header ("paìs"), so this matters.
+a final newline, except the empty `__init__.py`). The upstream `syllables.tsv` has a non-ASCII
+header ("paìs"), so this matters.
 
 | Output | Mode | From | Transformation | Check |
 |---|---|---|---|---|
 | `case/silabas/syllables.py` | BYTE | `ests/syllables.py` | none | I1 |
 | `case/LICENSE` | BYTE | `LICENSE.txt` | none | I1 |
-| `case/silabas/constants.py` | DERIVED | `ests/constants.py` | header + eight assignments as source text | I2 |
-| `case/silabas/exceptions.py` | DERIVED | none | the fixed text below (D4) | I3 |
-| `case/silabas/__init__.py` | DERIVED | none | empty file | I1 (hash of empty) |
-| `case/NOTICE` | DERIVED | none; checked against `CITATION.cff` | the fixed text below | R6, I7 |
-| `case/pyproject.toml` | DERIVED | none | the fixed text below | R7 |
-| `case/tests/conftest.py` | DERIVED | none | the fixed text below | R8 |
+| `case/silabas/constants.py` | DERIVED | `ests/constants.py` | the fixed header, a blank line, upstream lines 4–45 | I2, item 15 |
+| `case/silabas/exceptions.py` | DERIVED | none | the fixed text below (D4) | I3, item 15 |
+| `case/silabas/__init__.py` | DERIVED | none | empty file | item 15 |
+| `case/NOTICE` | DERIVED | none; checked against `CITATION.cff` | the fixed text below | I7, item 15 |
+| `case/pyproject.toml` | DERIVED | none | the fixed text below | item 15 |
+| `case/tests/conftest.py` | DERIVED | none | the fixed text below | item 15 |
 | `case/tests/test_syllables.py` | DERIVED | `tests/test_syllables.py` | the checks D2 keeps, D3 rewrites, import `ests` → `silabas` | I4, I6, I7, I8, I10 |
 | `case/tests/test_parameters.py` | DERIVED | `tests/test_parameters.py` | the two checks D2 keeps, import `ests` → `silabas` | I4, I6, I7, I10 |
 | `case/tests/data/syllables.tsv` | DERIVED | `tests/data/syllables.tsv` | third column removed, D3 header | I5, I7, I8 |
-| `reference/test_syllables.py` | DERIVED | `tests/test_syllables.py` | the checks D2 moves out, import `ests` → `silabas`, data path | I4, I10 |
+| `reference/test_syllables.py` | DERIVED | `tests/test_syllables.py` | the checks D2 moves out, import `ests` → `silabas` (the data path resolves unchanged to `reference/data/`) | I4, I10 |
 | `reference/test_parameters.py` | DERIVED | `tests/test_parameters.py` | the `stress_type(5)` check, import `ests` → `silabas` | I4, I10 |
 | `reference/data/syllables.tsv` | BYTE | `tests/data/syllables.tsv` | none | I1 |
 
@@ -136,9 +145,10 @@ a final newline). The upstream `syllables.tsv` has a non-ASCII header ("paìs"),
 
 Hashes follow `FIXED.md`: for a file, the SHA-256 of its bytes; for a folder, of its manifest
 (`<sha256>  <path>` per file, the path relative to the folder, as `shasum -a 256` prints it).
-Paths are sorted by their UTF-8 bytes (`LC_ALL=C sort`): `FIXED.md` fixes no collation, and
-locales differ (Engineering). A row that covers several files or folders gets one hash for each.
-Together the rows cover every file of `case/` and `reference/` once.
+Paths have no `./` prefix and are sorted by their UTF-8 bytes (`LC_ALL=C sort`), since `FIXED.md`
+fixes no collation and locales differ; every line, the last included, ends in LF (Engineering).
+A row that covers several files or folders gets one hash for each. Together the rows cover every
+file of `case/` and `reference/` once.
 
 | Row of `FIXED.md`, "Before the pilot" | File or folder, each with its own hash |
 |---|---|
@@ -147,12 +157,18 @@ Together the rows cover every file of `case/` and `reference/` once.
 | The kept tests and the reference tests it produces | the files `case/tests/test_syllables.py` and `case/tests/test_parameters.py`; the folders `case/tests/data/` and `reference/` |
 | `tests/conftest.py` of the case | the file `case/tests/conftest.py` |
 
-The case's hash (§5) is the hash of the folder `case/`. `prepare_case.py` has no row: its output is
-row 1, and its commit is in `case.provenance.json`. The scripts hash what they have just written,
-and the tests of section 7 run pytest on copies, so no `__pycache__/` or `.pytest_cache/` enters a
-hash.
+The case's hash (§5) is the hash of the folder `case/`. `prepare_case.py` has no row of its own:
+its outputs are rows 1 and 4, and its commit is in `case.provenance.json`. The scripts hash what
+they have just written, and the tests of section 7 run pytest on copies, so no `__pycache__/` or
+`.pytest_cache/` enters a hash.
 
 ### Fixed texts
+
+The header of `case/silabas/constants.py`, one line (R4):
+
+```python
+# From esTS, ests/constants.py lines 4-45 at commit a17b139, unchanged (see NOTICE)
+```
 
 `case/silabas/exceptions.py` (D4):
 
@@ -200,21 +216,23 @@ To cite esTS: Shkarin, S. (2026). esTS, a library for statistics extraction from
   used are unchanged up to 0.12.0 (commit `71d7617`);
 - anyTS: version 0.5.7, the source of the stand-in;
 - the versions of Python (≥ 3.11, as esTS requires) and pytest the scripts and their tests ran with;
-- the commit of each script, and the hashes of section 3.
+- the commit of each script, and the hashes of section 3;
+- the identifiers of the kept tests, as item 4 of section 7 collects them.
 
 The versions for the runs and the scoring are fixed in `FIXED.md`.
 
 ## 5. Invariants
 
 - I1. Every BYTE output has the hash of its upstream file at the pinned commit.
-- I2. `case/silabas/constants.py` defines exactly the eight names of R4, each with source text equal
-  to upstream, in upstream order.
+- I2. After its header and blank line, `case/silabas/constants.py` equals upstream
+  `ests/constants.py` lines 4–45 byte for byte, and defines exactly the eight names of R4.
 - I3. `import silabas.syllables` succeeds with neither `ests` nor `anyts` importable, and
   `SourceTypeError` is a subclass of `TypeError`.
 - I4. Every assertion of upstream `tests/test_syllables.py`, and each of the three checks of
   upstream `tests/test_parameters.py` that call `syllabify`, `count_syllables` or `stress_type`, is
-  in exactly one place, kept or moved out, as D2 says; the one assertion of `test_stop_words` is in
-  two halves, one on each side. No other check of `tests/test_parameters.py` is taken.
+  in exactly one place, kept or moved out, as D2 says; the assertion `not differences` of
+  `test_stop_words` is in two halves, one on each side. No other check of `tests/test_parameters.py`
+  is taken.
 - I5. The kept `syllables.tsv` has 520 data rows, whose two fields equal the first two upstream
   fields, row by row.
 - I6. No file in `case/tests/` contains the identifiers `word_stress`, `word_stresses`,
@@ -232,9 +250,10 @@ The versions for the runs and the scoring are fixed in `FIXED.md`.
 
 - A missing upstream file, a missing constant, a field of `NOTICE` that differs from
   `CITATION.cff`, a test function D2 does not list, or an assertion D2 does not place: the script
-  MUST stop, name it, and leave no output (it writes to a temporary folder and moves it into place
-  at the end).
-- An existing `case/` or `reference/` is not overwritten without an explicit flag.
+  MUST stop, name it, and leave no output: each script writes its outputs to a temporary folder and
+  moves them into place at the end.
+- A script does not overwrite an existing output of its own without an explicit flag.
+  `split_tests.py` refuses to run unless `prepare_case.py` has written `case/`.
 - Once the hashes are in `FIXED.md`, a change to an output or to `split_tests.py` is a deviation
   (`DEVIATIONS.md`). A change to this specification or to `prepare_case.py` that changes no output
   is not; it is committed with the scripts.
@@ -248,9 +267,10 @@ Tests of the scripts, written first, each failing before the code exists:
 2. I1 and I2 hold.
 3. I3 holds, in a fresh interpreter whose path has neither package.
 4. A plain `pytest` run from a copy of `case/` passes: the kept suite.
-5. The reference suite passes against `case/silabas`.
-6. Upstream `tests/test_syllables.py`, with only its import changed to `silabas` and its data path,
-   and the three checks of upstream `tests/test_parameters.py`, pass against `case/silabas`.
+5. The reference suite passes against `case/silabas`, with a copy of `case/` on the import path.
+6. Upstream `tests/test_syllables.py`, with only its import changed to `silabas` and run next to a
+   copy of its data, and the three checks of upstream `tests/test_parameters.py`, pass against
+   `case/silabas`.
 7. I4 holds, against the D2 table written as data in the test.
 8. I5 holds.
 9. R14 fires on a copy of `case/tests/` with `word_stress` added, with a third TSV column, or with a
@@ -258,12 +278,14 @@ Tests of the scripts, written first, each failing before the code exists:
 10. I9 holds.
 11. I10 holds.
 12. The failures of section 6 stop the script and leave no output.
-13. The table of section 8 has no row left uncovered.
+13. Every row of the table of section 8 names at least one requirement or invariant that exists, or
+    says out of scope; a row with neither makes the test red.
 14. Each hash R15 prints equals the one `shasum -a 256` gives: for a folder, over its files with
     paths relative to it, listed with `LC_ALL=C sort`. A folder with `__init__.py` and
     `constants.py` lists `__init__.py` first.
+15. Each fixed text of section 3 is its output byte for byte, and I7 holds for `case/NOTICE`.
 
-GREEN when the fourteen pass, the scripts and their outputs pass phase 2 of the blind review, and
+GREEN when the fifteen pass, the scripts and their outputs pass phase 2 of the blind review, and
 the hashes of section 3 are committed in `FIXED.md`, before the bank is built.
 
 ## 8. Traceability
@@ -279,6 +301,7 @@ Every obligation of §3 is covered by a requirement or marked out of scope:
 | The licence notice kept with the code | R6 |
 | The minimal `pyproject.toml` | R7 |
 | `tests/conftest.py` of two lines | R8 |
+| `conftest.py` is not a kept test and is not scored | R8, and row 4 of section 3, apart from the kept tests; scoring is out of scope |
 | The human tests named: `test_syllables.py`, `syllables.tsv`, three checks of `test_parameters.py` | R11, R12, I4 |
 | A deterministic script, committed with its hash | R10, R15 |
 | Kept checks, tables cut | R11, R13 |
@@ -309,10 +332,10 @@ contradict both; item 6 of section 7 checks that the whole file still passes.
 | `test_decomposed_input` | `decomposed != word` and the `syllabify` assert | the `word_stresses` and `stress_type` asserts |
 | `test_single_analysis_cache` | nothing: it calls the stress functions, and the protocol names it | whole |
 | `test_stop_words` | `len(rows) == 520`, and the assertion split to its `syllabify` half | the `word_stress` half |
-| `test_parameters.py`, three checks | `syllabify(None)` and `count_syllables(["gato"])` | `stress_type(5)` |
+| `test_parameters.py`, three checks (`test_word_lists`, on the entries of `WORD_LISTS`) | `syllabify(None)` and `count_syllables(["gato"])` | `stress_type(5)` |
 
-Both sides keep the name `test_words` and its ids, so a failure on one side pairs with the other
-by word.
+Both sides keep the names `test_words` and `test_word_lists` and their ids (the word; the key of
+`WORD_LISTS`), so a failure on one side pairs with the other.
 
 `test_stop_words` checks syllables and stress in one assertion (`assert not differences`), so it is
 split in two: the kept side reads two columns and keeps the rows where `syllabify` differs; the

@@ -32,7 +32,8 @@ Controls, each of which can fail:
   skill, no command, only built-in plugins and agents, `pkg/` as the only folder, and the model asked
   for. Otherwise the session is stopped there, and the run is marked not blind;
 - afterwards, every tool call must be Read, Grep or Glob on a path inside `pkg/`, and every file of
-  the package must be unchanged, with none added or removed.
+  the package must be unchanged, with none added or removed;
+- a session that ends in an error, times out or exits non-zero is marked not completed: no review.
 
 Kept in `<runs>/<id>/`: `prompt.txt`, `stream.jsonl` (the session as it ran), `stderr.txt`,
 `response.md` (the review) and `record.json`. Nothing is run twice: an id whose folder exists is an
@@ -86,7 +87,7 @@ RECORDS = {
                 "ests/constants.py", "ests/exceptions.py", "tests/__init__.py", "tests/conftest.py",
                 "tests/test_syllables.py", "tests/test_parameters.py", "tests/data/syllables.tsv")),
             "anyTS": ("https://github.com/SergeyShk/anyTS", "13bd94c06cede8fb38023c0bf2fd2b580a8d9fe7", (
-                "anyts/exceptions.py",)),
+                "anyts/exceptions.py", "pyproject.toml")),
         },
         "not_in_package": {
             "esTS at 71d7617 (version 0.12.0)": "section 4 notes that the parts used are unchanged up to "
@@ -343,7 +344,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--record", required=True, choices=sorted(RECORDS))
     ap.add_argument("--phase", required=True, type=int, choices=(1, 2))
     ap.add_argument("--model", required=True, help="the model's full name, as the client reports it")
-    ap.add_argument("--effort", choices=("low", "medium", "high", "xhigh", "max"))
+    ap.add_argument("--effort", required=True, choices=("low", "medium", "high", "xhigh", "max"),
+                    help="always given, so that the record says which effort the review ran at")
     ap.add_argument("--claude-bin", required=True, help="full path of the Claude Code binary")
     ap.add_argument("--clone", action="append", default=[], metavar="NAME=PATH",
                     help="a local clone of an upstream repository the record relies on")
@@ -402,9 +404,8 @@ def main(argv: list[str] | None = None) -> int:
         "projects": {str(pkg): {"hasTrustDialogAccepted": True}},
     }, indent=2) + "\n", encoding="utf-8")
 
-    cmd = [a.claude_bin, "-p", prompt, "--output-format", "stream-json", "--verbose", "--model", a.model, *FLAGS]
-    if a.effort:
-        cmd += ["--effort", a.effort]
+    cmd = [a.claude_bin, "-p", prompt, "--output-format", "stream-json", "--verbose", "--model", a.model,
+           "--effort", a.effort, *FLAGS]
     env = {k: v for k, v in os.environ.items() if k in ALLOWED_ENV or k.startswith("LC_")}
     env.update(HOME=str(home), TMPDIR=str(tmp), PWD=str(pkg), PATH=SESSION_PATH, CLAUDE_CONFIG_DIR=str(cfg),
                DISABLE_AUTOUPDATER="1")
@@ -439,8 +440,14 @@ def main(argv: list[str] | None = None) -> int:
     problems = ([] if state["init"] else ["no init event"]) + (state["init_problems"] or []) + call_problems
     problems += [f"package file changed: {p}" for p in changed] + [f"file added to the package: {p}" for p in added]
     problems += [f"package file removed: {p}" for p in removed]
-    if state["timed_out"]:
-        problems.append(f"timed out after {a.timeout} s")
+    # A run that did not finish is no review, whatever its blindness.
+    failures = [f"timed out after {a.timeout} s"] if state["timed_out"] else []
+    if not result:
+        failures.append("no result event")
+    elif result.get("is_error"):
+        failures.append(f"the session ended in error ({result.get('terminal_reason')}): {text[:200]}")
+    if state["exit"] != 0:
+        failures.append(f"the client exited with {state['exit']}")
     record = {
         "id": review_id, "record": a.record, "phase": a.phase, "model": a.model, "effort": a.effort,
         "claude_bin": a.claude_bin, "claude_version": version, "flags": FLAGS, "commit": commit,
@@ -454,7 +461,7 @@ def main(argv: list[str] | None = None) -> int:
         "result": {k: result.get(k) for k in ("subtype", "is_error", "num_turns", "duration_ms", "total_cost_usd",
                                               "terminal_reason", "usage", "modelUsage")},
         "package_unchanged": not (changed or added or removed),
-        "problems": problems, "blind": not problems,
+        "problems": problems, "blind": not problems, "failures": failures, "completed": not failures,
         "inputs_sha256": before, "prompt_sha256": sha(prompt.encode("utf-8")),
         "response_sha256": sha(text.encode("utf-8")),
         "stream_sha256": sha((session / "stream.jsonl").read_bytes()),
@@ -463,10 +470,10 @@ def main(argv: list[str] | None = None) -> int:
         "tmp_files_after": sorted(p.relative_to(tmp).as_posix() for p in tmp.rglob("*") if p.is_file()),
     }
     (session / "record.json").write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"exit {state['exit']}; blind: {record['blind']}; review in {session / 'response.md'}")
-    for problem in problems:
-        print(f"  problem: {problem}")
-    return 0 if record["blind"] and text else 1
+    print(f"completed: {record['completed']}; blind: {record['blind']}; review in {session / 'response.md'}")
+    for line in failures + problems:
+        print(f"  {line}")
+    return 0 if record["blind"] and record["completed"] and text else 1
 
 
 if __name__ == "__main__":
