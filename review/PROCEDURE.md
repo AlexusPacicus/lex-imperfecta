@@ -77,4 +77,5 @@ fail, or contradicts the protocol) or **non-blocking**. Only blocking items make
 6. Blocking items, numbered.
 7. Non-blocking items, numbered.
 8. Verdict.
-9. The record's `Reviewed by:` line: reviewer, date, phase, commit, verdict.
+9. One line for the review log: reviewer, date, phase, commit, verdict. The author keeps that log
+   outside every package, so that no later review sees a verdict.

@@ -1,9 +1,8 @@
 # Preparing the case (Normative Specification)
 
 Status: **Draft** until section 7 is GREEN. D1–D4 confirmed by the author on 3 December 2026.
-Reviewed by: claude-opus-5-5 (blind, `review/PROCEDURE.md`), 4 December 2026, phase 1, commit
-`dd6ff0d`: CHANGES (1 blocking, 12 non-blocking), answered in the next commit. Phase 1 comes
-before the tests of section 7; phase 2, before the outputs are first used.
+Blind review (`review/PROCEDURE.md`): phase 1 before the tests of section 7, phase 2 before the
+outputs are first used.
 Source of truth: the protocol at tag `v1.0` (`protocol/PROTOCOL.md`, `protocol/definitions.md`)
 and `FIXED.md`. Where they disagree with this specification, they are right.
 

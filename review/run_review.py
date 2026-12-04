@@ -69,6 +69,7 @@ WITHHELD_REASONS = {
     "REVIEWS.md": "the earlier reviews of the protocol and the answers to them",
     "README.md": "the history of the study and of its reviews",
     PROMPT: "the message of this review, given as the message",
+    "review/LOG.md": "the verdicts of earlier reviews, which no review sees",
 }
 DEFAULT_REASON = "not a source of this record"
 OTHER_RECORD = "another record"
@@ -117,8 +118,7 @@ RECORDS = {
                 "anyts/exceptions.py", "pyproject.toml")),
         },
         "not_in_package": {
-            "esTS at 71d7617 (version 0.12.0)": "section 4 notes that the parts used are unchanged up to "
-                                                "0.12.0; that note is provenance and changes no output",
+            "esTS at 71d7617 (version 0.12.0)": "named in section 4; its files are not in the package",
         },
         "code": ("scripts/prepare_case.py", "scripts/split_tests.py"),
     },

@@ -52,7 +52,7 @@ do not touch the constants or the checks above.
 | [`protocol/schedule.csv`](protocol/schedule.csv) | The order of the 80 runs, in 20 blocks, made by [`protocol/schedule.py`](protocol/schedule.py) from its seed |
 | [`protocol/INSTRUMENT-POC.md`](protocol/INSTRUMENT-POC.md) | The proof of concept of the instrument, before the freeze: what was run, what it found and what it changed |
 | [`specs/case.md`](specs/case.md) | The specification of the scripts that prepare the case and split its human tests: what they produce, and how it is checked |
-| [`review/PROCEDURE.md`](review/PROCEDURE.md) | The blind review of a specification before its code is written (phase 1), and of the code before its first use (phase 2), each in an isolated session run by [`review/run_review.py`](review/run_review.py) |
+| [`review/PROCEDURE.md`](review/PROCEDURE.md) | The blind review of a specification before its code is written (phase 1), and of the code before its first use (phase 2), each in an isolated session run by [`review/run_review.py`](review/run_review.py); every run is in [`review/LOG.md`](review/LOG.md) |
 | [`FIXED.md`](FIXED.md) | What is fixed after the freeze, before the pilot and before the first run, each item with its hash and commit |
 | [`DEVIATIONS.md`](DEVIATIONS.md) | Every change after the freeze to what the protocol fixes, with its date and its reason |
 | [`ERRATA.md`](ERRATA.md) | Errors in the frozen text whose correction changes nothing the study does, each with why |
