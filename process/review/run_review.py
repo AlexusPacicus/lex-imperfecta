@@ -130,6 +130,15 @@ RECORDS = {
                    "versions.txt", "case.provenance.json", "case/", "reference/"),
         "outputs": "case.provenance.json",
     },
+    "specs/bank.md": {
+        "upstream": {},
+        "not_in_package": {},
+        # Files of the study the record makes claims about, in both phases.
+        "sources": ("case/", "reference/", "versions.txt"),
+        "code": ("scripts/build_bank.py", "scripts/strip_asserts.py"),
+        "phase2": ("bank/",),
+        "outputs": "bank/bank.json",
+    },
 }
 
 
@@ -214,17 +223,20 @@ def build_package(pkg: Path, record: str, phase: int, commit: str, clones: dict[
 
     included = {PROCEDURE, record, *FROM_TAG, *FROM_COMMIT}
     tree = git(REPO, "ls-tree", "-r", "--name-only", commit).stdout.decode().splitlines()
-    if phase == 2:
-        for path in spec["code"]:
+
+    def add(entry: str, why: str) -> None:
+        paths = [p for p in tree if p.startswith(entry)] if entry.endswith("/") else [entry]
+        if not paths:
+            sys.exit(f"{entry} is not at {commit}: {why}")
+        for path in paths:
             put(path, show(REPO, commit, path), f"lex-imperfecta@{commit}:{path}")
             included.add(path)
-        for entry in spec["phase2"]:
-            paths = [p for p in tree if p.startswith(entry)] if entry.endswith("/") else [entry]
-            if not paths:
-                sys.exit(f"{entry} is not at {commit}: phase 2 reviews the code and its outputs")
-            for path in paths:
-                put(path, show(REPO, commit, path), f"lex-imperfecta@{commit}:{path}")
-                included.add(path)
+
+    for entry in spec.get("sources", ()):
+        add(entry, "the record makes claims about it")
+    if phase == 2:
+        for entry in (*spec["code"], *spec["phase2"]):
+            add(entry, "phase 2 reviews the code and its outputs")
     withheld = {}
     for path in tree:
         if path in included:
