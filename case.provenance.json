@@ -4,7 +4,7 @@
       "commit": "13bd94c06cede8fb38023c0bf2fd2b580a8d9fe7",
       "version": "0.5.7"
     },
-    "commit": "08acd2a27791749684bb7bbd436746a73ede4ad8",
+    "commit": "c92d7d993c742014c366a872f1aae91da78416de",
     "esTS": {
       "commit": "a17b139503f172917363d99826eb84f7d8acabf0",
       "note": "esTS's author noted on 3 December 2026 that the parts used are unchanged up to 0.12.0 (commit 71d7617); checked with git diff outside the specification",
@@ -18,17 +18,18 @@
       "case/silabas/": "0ff54163087257aa213c5216db3565d1670f67ed075af53682239c9192e6c752",
       "case/tests/conftest.py": "b325305e7ed79dcd58501cbb85fd83384a7e1da6ca0ae511c88599f2c33af34e"
     },
+    "pytest": "9.1.1",
     "python": "3.11.6"
   },
   "split_tests": {
-    "commit": "08acd2a27791749684bb7bbd436746a73ede4ad8",
+    "commit": "c92d7d993c742014c366a872f1aae91da78416de",
     "hashes": {
       "case/": "b4c9589dc73f90d8cc002fb50ece0d9b86d58f5d466665a83e98a4e8e6613e97",
       "case/tests/data/": "8625bed904ef02ef49c9df9d74156639d0ca294851ea28cc19eb600a58b5f490",
       "case/tests/test_parameters.py": "0cd336b5472b1d019cd6a0ae0e057f20d0eb3f8aaf8af130a464daeb57eeaf3e",
       "case/tests/test_syllables.py": "5b26246125fc23f53abde39ac0e9921a634e3054aad39ad9d6672cc6e7a3a623",
       "reference/": "e80d875ff8ca0ba01021cd14166803920cccb0addb59ae5d3ab3952d1235a941",
-      "scripts/split_tests.py": "6f90a53b4b162ee3a5fe53139c74f555a3dbe57268a96d4e13a7a571300f39bb"
+      "scripts/split_tests.py": "7b8eebf3ee05eb72ff4f2487d55a27f1e02dd3fac41b4d8e6367a6578ef6b042"
     },
     "kept_test_ids": [
       "tests/test_parameters.py::test_word_lists[syllabify]",
@@ -217,6 +218,7 @@
       "tests/test_syllables.py::test_decomposed_input[f\\xe1cilmente]",
       "tests/test_syllables.py::test_stop_words"
     ],
-    "pytest": "9.1.1"
+    "pytest": "9.1.1",
+    "python": "3.11.6"
   }
 }
