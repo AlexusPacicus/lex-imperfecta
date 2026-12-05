@@ -32,6 +32,8 @@ its id.
 
 | 5 December 2026 | `specs/case.md` | 2 | `48c7215` | claude-opus-5-5, effort max | `case-p2-48c7215-opus-max` | **PASS**: no blocking item, 11 non-blocking; late (outputs exist, not yet used). 7.29 USD, 28 minutes. Phase 2 closed. |
 
+| 5 December 2026 | `specs/bank.md` | 1 | `8ca7313` | claude-opus-5-5, effort max | `bank-p1-8ca7313-opus-max` | CHANGES: 2 blocking (timings make `bank.json` unreproducible; no output holds the final fates), 8 non-blocking. 5.26 USD, 25 minutes. All answered in `ecf0316`; no second round (one review for the bank, by the author's proportional process). |
+
 **After the PASS at `48c7215`**, the author closed the case on 5 December 2026 without another
 round, since no item changes an output, a hash or a control:
 
