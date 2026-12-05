@@ -128,6 +128,26 @@ specification).
   of the study's repository, and leave the other's part unchanged.
   Source: Engineering.
 
+**Interface**
+
+- R17. The scripts MUST offer this interface, which the tests of section 7 use:
+  - `prepare_case.prepare(ests, root, *, force=False, commit=PIN, check_committed=True)` and
+    `split_tests.split(ests, root, *, force=False, commit=PIN, check_committed=True, fixed_md=None)`
+    write under `root` (`case/`, `reference/`, `case.provenance.json`), print each hash as
+    `<sha256>  <path>` (a folder's path ends in `/`), and stop with `SystemExit` and a non-zero
+    code;
+  - `split_tests.check_kept(tests_dir)` returns the breaches of I6–I8, empty when there are none;
+  - the command line is `python3 scripts/<script>.py --ests <clone> [--root <folder>] [--force]`,
+    with `--root` the study's repository by default. `check_committed=False` (R10) and `commit=`
+    (item 12) are reached only from Python, never from the command line;
+  - `FIXED.md` fixes pytest as `pytest==<version>` in its versions row; `fixed_md` names another
+    `FIXED.md`, for the tests;
+  - `case.provenance.json` holds `prepare_case` (`commit`, `esTS`, `anyTS`, `python`, `hashes`)
+    and `split_tests` (`commit`, `pytest`, `kept_test_ids`, `hashes`), each hash under the path it
+    is printed with;
+  - each script imports nothing of the study's repository, so row 2 holds all the code that splits.
+  Source: Engineering.
+
 ## 3. Data contract
 
 Each output is **BYTE** (copied from the commit object, never opened as text; its hash equals the
