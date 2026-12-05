@@ -27,14 +27,20 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+# [R1]
 PIN = "a17b139503f172917363d99826eb84f7d8acabf0"
+# [S4]
 PYTEST = Path(sys.executable).with_name("pytest")
 VERSIONS_ROW = "| The versions of Python and of pytest that the runs and the scoring use |"
+# [I6]
 STRESS_NAMES = ("word_stress", "word_stresses", "stress_type", "_analyze")
+# [I7]
 STRESS_WORDS = ("stress", "aguda", "llana", "esdrújula", "sobresdrújula")
+# [I4, S6]
 FUNCTIONS = ("syllabify", "count_syllables", "stress_type")
 
 # D2: the assert statements of each upstream test function (ast.unparse), and the side of each.
+# [I4, S6]
 UPSTREAM = {
     "test_words": {"syllabify(word) == (syllables.split('-') if syllables else [])": "kept",
                    "word_stresses(word) == stresses": "reference",
@@ -50,10 +56,12 @@ UPSTREAM = {
                                    "_analyze.cache_info().hits == 3": "reference"},
     "test_stop_words": {"len(rows) == 520": "kept", "not differences": "both halves"},
 }
+# [I4, S6]
 WORD_LISTS = {"syllabify": ("syllabify(None)", "kept"), "count_syllables": ('count_syllables(["gato"])', "kept"),
               "stress_type": ("stress_type(5)", "reference")}
 
 # D3, as (upstream line, kept line or None for removed).
+# [R13]
 D3_TESTS = [
     ("# Word, syllables, stressed syllables; checked by hand against the RAE rules",
      "# Word and syllables; checked by hand against the RAE rules"),
@@ -69,6 +77,7 @@ D3_TSV = {1: ("# Spanish stop words of spaCy with syllables and the stressed syl
               "# spaCy list with a grave accent) is left out. Columns: word, syllables")}
 
 # The two halves of test_stop_words: fixed texts of section 3.
+# [R11]
 STOP_WORDS_KEPT = '''def test_stop_words():
     """Syllables of the spaCy stop words, frozen in tests/data/syllables.tsv"""
     rows = [
@@ -84,6 +93,7 @@ STOP_WORDS_KEPT = '''def test_stop_words():
     ]
     assert not differences, differences
 '''
+# [R12]
 STOP_WORDS_REFERENCE = '''def test_stop_words():
     """Syllables and stress of the spaCy stop words, frozen in tests/data/syllables.tsv"""
     rows = [
@@ -99,12 +109,14 @@ STOP_WORDS_REFERENCE = '''def test_stop_words():
     assert not differences, differences
 '''
 
+# [S3, S6]
 PREPARED = ("LICENSE", "NOTICE", "pyproject.toml", "silabas/__init__.py", "silabas/constants.py",
             "silabas/exceptions.py", "silabas/syllables.py", "tests/conftest.py")
 KEPT = ("tests/data/syllables.tsv", "tests/test_parameters.py", "tests/test_syllables.py")
 REFERENCE = ("data/syllables.tsv", "test_parameters.py", "test_syllables.py")
 
 
+# [S6]
 def stop(message: str) -> None:
     sys.stderr.write(f"split_tests: {message}\n")
     raise SystemExit(1)
@@ -117,6 +129,7 @@ def git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProce
     return done
 
 
+# [R1, S6]
 def upstream(ests: Path, commit: str, path: str) -> str:
     done = git(ests, "cat-file", "blob", f"{commit}:{path}", check=False)
     if done.returncode != 0:
@@ -124,6 +137,7 @@ def upstream(ests: Path, commit: str, path: str) -> str:
     return done.stdout.decode("utf-8")
 
 
+# [R15]
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -134,12 +148,14 @@ def folder_hash(folder: Path) -> str:
     return sha("".join(f"{sha((folder / p).read_bytes())}  {p}\n" for p in paths).encode("utf-8"))
 
 
+# [S3]
 def files_under(folder: Path) -> list[str]:
     return sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
 
 
 # -- Checks -----------------------------------------------------------------------------------------
 
+# [R14]
 def check_kept(tests_dir: Path) -> list[str]:
     """The breaches of I6, I7 and I8 in a folder of kept tests (R14)."""
     tests_dir = Path(tests_dir)
@@ -147,8 +163,11 @@ def check_kept(tests_dir: Path) -> list[str]:
     for path in sorted(p for p in tests_dir.rglob("*") if p.is_file()):
         text = path.read_text(encoding="utf-8")
         rel = path.relative_to(tests_dir).as_posix()
+        # [I6]
         found += [f"{rel}: names {name} (I6)" for name in STRESS_NAMES if name in text]
+        # [I7]
         found += [f"{rel}: contains {word!r} (I7)" for word in STRESS_WORDS if word in text.lower()]
+        # [I8]
         if path.suffix == ".tsv":
             found += [f"{rel}: a data row of {len(r.split(chr(9)))} fields (I8)"
                       for r in text.splitlines() if not r.startswith("#") and len(r.split("\t")) != 2]
@@ -162,6 +181,7 @@ def check_kept(tests_dir: Path) -> list[str]:
     return found
 
 
+# [I8, I11]
 def assigned(source: str, name: str):
     for node in ast.parse(source).body:
         if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name for t in node.targets):
@@ -169,10 +189,12 @@ def assigned(source: str, name: str):
     raise KeyError(name)
 
 
+# [I4]
 def functions(tree: ast.Module) -> dict[str, ast.FunctionDef]:
     return {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")}
 
 
+# [I4, S6]
 def check_d2(source: str) -> None:
     found = functions(ast.parse(source))
     if set(found) != set(UPSTREAM):
@@ -184,6 +206,7 @@ def check_d2(source: str) -> None:
             stop(f"{name}: assertions D2 does not place: {sorted(set(asserts) ^ set(UPSTREAM[name]))}")
 
 
+# [I4, S6]
 def word_lists(source: str) -> dict[str, str]:
     """The entries of WORD_LISTS that call one of the three functions, as their upstream lines."""
     lines = source.splitlines()
@@ -200,6 +223,7 @@ def word_lists(source: str) -> dict[str, str]:
     stop("upstream tests/test_parameters.py has no WORD_LISTS")
 
 
+# [R12]
 def segment(source: str, node: ast.AST) -> str:
     start = min([d.lineno for d in getattr(node, "decorator_list", [])] + [node.lineno])
     return "\n".join(source.splitlines()[start - 1:node.end_lineno]) + "\n"
@@ -208,9 +232,11 @@ def segment(source: str, node: ast.AST) -> str:
 # -- The split --------------------------------------------------------------------------------------
 
 def split_syllables(source: str, printed: list[str]) -> tuple[str, str]:
+    # [I4]
     check_d2(source)
     tree = ast.parse(source)
     lines = source.splitlines()
+    # [R13]
     for old, _ in D3_TESTS:
         if lines.count(old) != 1:
             stop(f"D3 line not found once in tests/test_syllables.py: {old.strip()!r}")
@@ -220,11 +246,13 @@ def split_syllables(source: str, printed: list[str]) -> tuple[str, str]:
     comment = lines[words.lineno - 2]
     if comment != D3_TESTS[0][0]:
         stop(f"the line above WORDS is not D3's: {comment!r}")
+    # [R11, R12, I11]
     kept_words, ref_words = ["WORDS = ["], ["WORDS = ["]
     pattern = re.compile(r'^(\s*)\(("(?:[^"\\]|\\.)*"), ("(?:[^"\\]|\\.)*"), \[[^\]]*\]\),$')
     for number in range(words.lineno, words.end_lineno - 1):
         line = lines[number]
         ref_words.append(line)
+        # [R13]
         if line.lstrip().startswith("#"):
             removed = next((new is None for old, new in D3_TESTS if old == line), False)
             if removed:
@@ -232,20 +260,25 @@ def split_syllables(source: str, printed: list[str]) -> tuple[str, str]:
             else:
                 kept_words.append(line)
             continue
+        # [R11, I8, I11]
         m = pattern.match(line)
         if not m:
             stop(f"tests/test_syllables.py:{number + 1}: a WORDS line that is neither a comment nor a tuple")
         kept_words.append(f"{m.group(1)}({m.group(2)}, {m.group(3)}),")
+    # [S6]
     kept_words.append("]")
     ref_words.append("]")
     if lines[words.end_lineno - 1] != "]":
         stop("WORDS does not end on a line of its own")
+    # [R13]
     printed.append(f"D3: tests/test_syllables.py:{words.lineno - 1}: {D3_TESTS[0][1]!r}")
     printed.append(f"D3: tests/test_syllables.py: test_stop_words docstring: {D3_DOCSTRING[1].strip()!r}")
+    # [R11, R12]
     found = functions(tree)
     decomposed_decorator = segment(source, found["test_decomposed_input"]).splitlines()[0]
     data_line = next(l for l in lines if l.startswith("DATA = "))
 
+    # [R11]
     kept = "\n".join([
         "import unicodedata", "from pathlib import Path", "", "import pytest", "",
         "from silabas.syllables import (", "    count_syllables,", "    syllabify,", ")", "",
@@ -262,6 +295,7 @@ def split_syllables(source: str, printed: list[str]) -> tuple[str, str]:
         "    assert decomposed != word",
         "    assert syllabify(decomposed) == syllabify(word)", "", "",
     ]) + "\n" + STOP_WORDS_KEPT
+    # [R12]
     reference = "\n".join([
         "import unicodedata", "from pathlib import Path", "", "import pytest", "",
         "from silabas.syllables import (", "    _analyze,", "    count_syllables,", "    stress_type,",
@@ -286,6 +320,7 @@ def split_syllables(source: str, printed: list[str]) -> tuple[str, str]:
 
 
 def split_parameters(source: str) -> tuple[str, str]:
+    # [I4, S6]
     entries = word_lists(source)
     extra = sorted(set(entries) - set(WORD_LISTS))
     missing = sorted(k for k, (call, _) in WORD_LISTS.items() if entries.get(k, "").strip()
@@ -296,6 +331,7 @@ def split_parameters(source: str) -> tuple[str, str]:
         stop(f"WORD_LISTS entries D2 lists that are missing or changed: {missing}")
     if "def test_word_lists(call):\n    with pytest.raises(SourceTypeError):\n        call()" not in source:
         stop("upstream test_word_lists is not the one D2 splits")
+    # [R11, R12]
     docstring = source.splitlines()[0]
 
     def text(side: str) -> str:
@@ -311,6 +347,7 @@ def split_parameters(source: str) -> tuple[str, str]:
     return text("kept"), text("reference")
 
 
+# [R13]
 def split_tsv(source: str, printed: list[str]) -> str:
     lines = source.splitlines()
     for number, (old, new) in D3_TSV.items():
@@ -318,6 +355,7 @@ def split_tsv(source: str, printed: list[str]) -> str:
             stop(f"tests/data/syllables.tsv:{number} is not D3's: {lines[number - 1]!r}")
         lines[number - 1] = new
         printed.append(f"D3: tests/data/syllables.tsv:{number}: {new!r}")
+    # [I5, I8, S6]
     out = []
     for number, line in enumerate(lines, 1):
         if line.startswith("#"):
@@ -330,6 +368,7 @@ def split_tsv(source: str, printed: list[str]) -> str:
     return "\n".join(out) + "\n"
 
 
+# [S4]
 def pytest_version() -> str:
     done = subprocess.run([str(PYTEST), "--version"], capture_output=True, text=True)
     m = re.search(r"pytest (\S+)", done.stdout + done.stderr)
@@ -348,6 +387,7 @@ def fixed_pytest(fixed_md: Path) -> str:
     stop(f"{fixed_md} has no row for the versions")
 
 
+# [R16]
 def collect(case: Path) -> list[str]:
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTEST_ADDOPTS")}
     env["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -358,18 +398,24 @@ def collect(case: Path) -> list[str]:
     return [line for line in done.stdout.splitlines() if "::" in line]
 
 
+# [R17]
 def split(ests: Path, root: Path, *, force: bool = False, commit: str = PIN, check_committed: bool = True,
           fixed_md: Path | None = None) -> dict[str, str]:
     ests, root = Path(ests).resolve(), Path(root).resolve()
+    # [R10]
     if check_committed and git(REPO, "status", "--porcelain", "--", "scripts/").stdout.strip():
         stop("scripts/ has uncommitted changes: commit them first, so the recorded commit made the outputs")
+    # [R16]
     script_commit = git(REPO, "rev-parse", "HEAD").stdout.decode().strip()
+    # [S4]
     version = pytest_version()
     wanted = fixed_pytest(fixed_md or REPO / "FIXED.md")
     if wanted != version:
         stop(f"FIXED.md fixes pytest {wanted}; this is {version}")
+    # [R1]
     if git(ests, "cat-file", "-e", f"{commit}^{{commit}}", check=False).returncode != 0:
         stop(f"{ests} does not hold commit {commit}")
+    # [S6]
     case, reference = root / "case", root / "reference"
     if files_under(case) != sorted(PREPARED) and not (force and set(PREPARED) <= set(files_under(case))):
         stop(f"{case} is not what prepare_case.py writes (run it first); it holds {files_under(case)}")
@@ -378,12 +424,14 @@ def split(ests: Path, root: Path, *, force: bool = False, commit: str = PIN, che
     if force and set(files_under(case)) - set(PREPARED) - set(KEPT):
         stop(f"{case} holds files section 3 does not list")
 
+    # [R11, R12]
     printed: list[str] = []
     kept_syl, ref_syl = split_syllables(upstream(ests, commit, "tests/test_syllables.py"), printed)
     kept_par, ref_par = split_parameters(upstream(ests, commit, "tests/test_parameters.py"))
     tsv = upstream(ests, commit, "tests/data/syllables.tsv")
     kept_tsv = split_tsv(tsv, printed)
 
+    # [S6]
     scratch = Path(tempfile.mkdtemp(prefix=".split-", dir=root))
     try:
         built_case = scratch / "case"
@@ -394,30 +442,38 @@ def split(ests: Path, root: Path, *, force: bool = False, commit: str = PIN, che
                           ("tests/data/syllables.tsv", kept_tsv)):
             (built_case / rel).parent.mkdir(parents=True, exist_ok=True)
             (built_case / rel).write_text(text, encoding="utf-8")
+        # [R12]
         built_ref = scratch / "reference"
         (built_ref / "data").mkdir(parents=True)
         (built_ref / "test_syllables.py").write_text(ref_syl, encoding="utf-8")
         (built_ref / "test_parameters.py").write_text(ref_par, encoding="utf-8")
+        # [I1]
         (built_ref / "data/syllables.tsv").write_bytes(git(ests, "cat-file", "blob",
                                                            f"{commit}:tests/data/syllables.tsv").stdout)
+        # [R14]
         breaches = check_kept(built_case / "tests")
         if breaches:
             stop("the kept tests break I6-I8:\n" + "\n".join(breaches))
+        # [S3]
         if files_under(built_case) != sorted(PREPARED + KEPT) or files_under(built_ref) != sorted(REFERENCE):
             stop("the outputs are not the files section 3 lists")
+        # [R16]
         probe = scratch / "probe"
         shutil.copytree(built_case, probe)
         ids = collect(probe)
+        # [R15]
         hashes = {"scripts/split_tests.py": sha(Path(__file__).read_bytes())}
         for rel in ("tests/test_syllables.py", "tests/test_parameters.py"):
             hashes[f"case/{rel}"] = sha((built_case / rel).read_bytes())
         hashes["case/tests/data/"] = folder_hash(built_case / "tests/data")
         hashes["reference/"] = folder_hash(built_ref)
         hashes["case/"] = folder_hash(built_case)
+        # [R16]
         path = root / "case.provenance.json"
         record = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         record["split_tests"] = {"commit": script_commit, "pytest": version, "kept_test_ids": ids,
                                  "hashes": hashes}
+        # [S6]
         for rel in KEPT:
             (case / rel).parent.mkdir(parents=True, exist_ok=True)
             os.replace(built_case / rel, case / rel)
@@ -429,8 +485,10 @@ def split(ests: Path, root: Path, *, force: bool = False, commit: str = PIN, che
         os.replace(tmp, path)
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
+    # [R13]
     for line in printed:
         print(line)
+    # [R15]
     print("# The script that splits the human tests")
     print(f"{hashes['scripts/split_tests.py']}  scripts/split_tests.py")
     print("# The kept tests and the reference tests it produces")
@@ -441,6 +499,7 @@ def split(ests: Path, root: Path, *, force: bool = False, commit: str = PIN, che
     return hashes
 
 
+# [R17]
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--ests", required=True, type=Path, help="a local esTS clone that holds the pinned commit")

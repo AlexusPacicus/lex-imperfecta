@@ -28,5 +28,7 @@ its id.
 
 | 4 December 2026 | `specs/case.md` | 1 | `0ec08e3` | claude-opus-5-5, effort max | `case-p1-0ec08e3-opus-max` | **PASS**: no blocking item, 8 non-blocking. 5.44 USD, 23 minutes. Phase 1 closed. |
 
+| 5 December 2026 | `specs/case.md` | 2 | `7cae6f7` | claude-opus-5-5, effort max | `case-p2-opus-max` | CHANGES: 1 blocking (item 1 cannot show `split_tests.py` reading the working tree), 8 non-blocking. 6.29 USD, 25 minutes. |
+
 From `0e424c0` the record holds no verdict, and this log is withheld from every package. Run ids
 are visible to the reviewer (the folder's name); from these runs on they carry no round number.

@@ -102,6 +102,12 @@ def test_item_01_another_checkout_and_local_changes_reach_no_output(ests, built,
     git(clone, "checkout", "-q", "71d761768496a0e2346b291c2766dc6113e561dd")
     with open(clone / "ests" / "syllables.py", "a", encoding="utf-8") as f:
         f.write("# a local change\n")
+    for rel, old, new in (("tests/test_syllables.py", '("casa", "ca-sa", [0]),', '("casa", "c-asa", [1]),'),
+                          ("tests/data/syllables.tsv", "a\ta\t0\n", "a\tx\t1\n"),
+                          ("tests/test_parameters.py", 'lambda: syllabify(None)', 'lambda: syllabify(0)')):
+        text = (clone / rel).read_text(encoding="utf-8")
+        assert text.count(old) >= 1, (rel, old)
+        (clone / rel).write_text(text.replace(old, new, 1), encoding="utf-8")
     other = build(clone, tmp_path / "root")
     expected = sorted([f"case/{f}" for f in S.CASE_FILES] + [f"reference/{f}" for f in S.REFERENCE_FILES])
     assert sorted(all_outputs(built.root)) == expected
@@ -194,6 +200,29 @@ def test_item_07_every_assertion_in_one_place(ests, built):
     assert params == {"kept": S.WORD_LISTS_KEPT, "ref": S.WORD_LISTS_REFERENCE}
 
 
+def statements_by_function(source: str) -> dict[str, list[str]]:
+    """The statements of each test function that are not asserts and not its docstring."""
+    out = {}
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
+            body = [n for n in node.body if not isinstance(n, ast.Assert)
+                    and not (isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant))]
+            out[node.name] = [ast.unparse(n) for n in body]
+    return out
+
+
+def test_item_07_setup_lines_follow_upstream(ests, built):
+    upstream = statements_by_function(blob(ests, "tests/test_syllables.py").decode("utf-8"))
+    kept = statements_by_function((built.root / "case/tests/test_syllables.py").read_text(encoding="utf-8"))
+    reference = statements_by_function((built.root / "reference/test_syllables.py").read_text(encoding="utf-8"))
+    for name, lines in kept.items():
+        if name != "test_stop_words":  # its halves are fixed texts (item 15)
+            assert set(lines) <= set(upstream[name]), name
+    for name, lines in reference.items():
+        if name != "test_stop_words":
+            assert lines == upstream[name], name
+
+
 def test_item_07_collected_ids_are_those_d2_implies(built, tmp_path):
     case = copy(built.root / "case", tmp_path / "case")
     reference = copy(built.root / "reference", tmp_path / "reference")
@@ -263,7 +292,7 @@ def clean_kept(folder: Path) -> Path:
     return folder
 
 
-@pytest.mark.parametrize("line", ["# word_stress", "# _analyze", "# stress", "# aguda"])
+@pytest.mark.parametrize("line", ["# word_stress", "# _analyze", "# stress", "# aguda", "# esdru\u0301jula"])
 @pytest.mark.parametrize("target", ["conftest.py", "test_syllables.py", "test_parameters.py", "data/syllables.tsv"])
 def test_item_09_r14_fires_on_each_file(tmp_path, target, line):
     split = load("split_tests")
@@ -349,6 +378,9 @@ SPLIT_FAILURES = {
     "listed entry missing": _drop("tests/test_parameters.py", '    "count_syllables": lambda: count_syllables(["gato"]),\n'),
     "assertion D2 does not place": _drop("tests/test_syllables.py", '    assert syllabify("casa") is not syllabify("casa")\n',
                                          '    assert syllabify("casa") is not syllabify("casa")\n    assert syllabify("b") == ["b"]\n'),
+    "missing upstream file": _drop("tests/test_parameters.py", None),
+    "a kept line names stress (R14)": _drop("tests/test_syllables.py", "    # Diphthongs, hiatuses, triphthongs\n",
+                                            "    # Diphthongs and stress\n"),
 }
 
 
@@ -377,6 +409,59 @@ def test_item_12_split_stops_and_leaves_no_output(ests, built, tmp_path, failure
                                   fixed_md=fixed_md(tmp_path, _pytest.__version__))
     assert stop.value.code not in (0, None)
     assert {p: (root / p).read_bytes() for p in files_under(root)} == before
+
+
+def _prepared(ests: Path, tmp_path: Path) -> Path:
+    root = tmp_path / "root"
+    root.mkdir()
+    load("prepare_case").prepare(ests, root, check_committed=False)
+    return root
+
+
+def _split_refuses(root: Path, before: dict, **kw) -> None:
+    with pytest.raises(SystemExit) as stop:
+        load("split_tests").split(root=root, check_committed=False, **kw)
+    assert stop.value.code not in (0, None)
+    assert {p: (root / p).read_bytes() for p in files_under(root)} == before
+
+
+def test_item_12_split_refuses_another_pytest(ests, tmp_path):
+    from conftest import fixed_md
+    root = _prepared(ests, tmp_path)
+    _split_refuses(root, {p: (root / p).read_bytes() for p in files_under(root)}, ests=ests,
+                   fixed_md=fixed_md(tmp_path, "0.0.0"))
+
+
+def test_item_12_split_refuses_a_clone_without_the_pin(ests, tmp_path):
+    from conftest import fixed_md
+    import pytest as _pytest
+    root = _prepared(ests, tmp_path)
+    other = tmp_path / "other"
+    other.mkdir()
+    git(other, "init", "-q")
+    _split_refuses(root, {p: (root / p).read_bytes() for p in files_under(root)}, ests=other,
+                   fixed_md=fixed_md(tmp_path, _pytest.__version__))
+
+
+def test_item_12_split_refuses_a_changed_prepared_file(ests, tmp_path):
+    from conftest import fixed_md
+    import pytest as _pytest
+    root = _prepared(ests, tmp_path)
+    with open(root / "case/NOTICE", "a", encoding="utf-8") as f:
+        f.write("changed after prepare_case.py\n")
+    _split_refuses(root, {p: (root / p).read_bytes() for p in files_under(root)}, ests=ests,
+                   fixed_md=fixed_md(tmp_path, _pytest.__version__))
+
+
+def test_item_12_prepare_force_drops_the_split_outputs(ests, tmp_path):
+    root = tmp_path / "root"
+    build(ests, root)
+    load("prepare_case").prepare(ests, root, force=True, check_committed=False)
+    assert not (root / "reference").exists()
+    assert files_under(root / "case") == sorted(f for f in S.CASE_FILES if f not in
+                                                ("tests/data/syllables.tsv", "tests/test_parameters.py",
+                                                 "tests/test_syllables.py"))
+    assert "split_tests" not in json.loads((root / "case.provenance.json").read_text(encoding="utf-8"))
 
 
 # -- Item 13 ---------------------------------------------------------------------------------------
@@ -428,6 +513,7 @@ def test_item_15_fixed_texts_and_d3(built):
     kept = (built.root / "case/tests/test_syllables.py").read_text(encoding="utf-8")
     for line in S.D3_REMOVED:
         assert line not in kept, line
+        assert line in built.printed_split, line
     assert S.STOP_WORDS_KEPT in kept
     assert S.STOP_WORDS_REFERENCE in (built.root / "reference/test_syllables.py").read_text(encoding="utf-8")
     notice = (built.root / "case/NOTICE").read_text(encoding="utf-8").lower()
@@ -460,3 +546,7 @@ def test_item_17_provenance(built, tmp_path):
         assert re.fullmatch(r"[0-9a-f]{40}", provenance[part]["commit"]), part
     assert provenance["prepare_case"]["esTS"]["commit"] == S.PIN
     assert provenance["prepare_case"]["anyTS"]["commit"].startswith(S.ANYTS_COMMIT[:7])
+    import platform
+    for part in ("prepare_case", "split_tests"):
+        assert provenance[part]["python"] == platform.python_version(), part
+        assert provenance[part]["pytest"] == _pytest.__version__, part

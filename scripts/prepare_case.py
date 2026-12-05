@@ -26,21 +26,28 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+# [R1]
 PIN = "a17b139503f172917363d99826eb84f7d8acabf0"
 ESTS_URL = "https://github.com/SergeyShk/esTS"
+# [R16]
 ANYTS = {"version": "0.5.7", "commit": "13bd94c06cede8fb38023c0bf2fd2b580a8d9fe7"}
 NOTE_0_12 = ("esTS's author noted on 3 December 2026 that the parts used are unchanged up to 0.12.0 "
              "(commit 71d7617); checked with git diff outside the specification")
+# [R4, I2]
 CONSTANTS = ("VOWELS", "WEAK_VOWELS", "ACCENTED_VOWELS", "HIATUS_VOWELS", "NASAL_VOWELS", "DIGRAPHS",
              "ONSET_CLUSTERS", "NON_ADVERBS_MENTE")
 CONSTANTS_LINES = (4, 45)
 
 # Fixed texts of section 3.
 HEADER = "# From esTS, ests/constants.py lines 4-45 at commit a17b139, unchanged (see NOTICE)\n"
+# [R5, I3]
 EXCEPTIONS = ('class SourceTypeError(TypeError):\n'
               '    """Wrong type of the data source; stands in for SourceTypeError of anyTS 0.5.7"""\n')
+# [R7]
 PYPROJECT = '[tool.pytest.ini_options]\ntestpaths = ["tests"]\n'
+# [R8]
 CONFTEST = "import pathlib, sys\nsys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))\n"
+# [R6, I7]
 NOTICE = """silabas is taken from esTS, by Sergey Shkarin, under the MIT licence (see LICENSE):
 https://github.com/SergeyShk/esTS, commit a17b139503f172917363d99826eb84f7d8acabf0, version 0.10.1.
 
@@ -53,15 +60,19 @@ To cite esTS: Shkarin, S. (2026). esTS, a library for statistics extraction from
 (version 0.10.1). https://doi.org/10.5281/zenodo.22924655
 """
 # What NOTICE states, field by field of CITATION.cff (R6).
+# [R6]
 CITATION = {"given-names": "Sergey", "family-names": "Shkarin", "repository-code": ESTS_URL, "version": "0.10.1",
             "title": "esTS, a library for statistics extraction from texts in Spanish",
             "doi": "10.5281/zenodo.22924655"}
+# [I7]
 STRESS_WORDS = ("stress", "aguda", "llana", "esdrújula", "sobresdrújula")
 
+# [S3]
 OUTPUTS = ("LICENSE", "NOTICE", "pyproject.toml", "silabas/__init__.py", "silabas/constants.py",
            "silabas/exceptions.py", "silabas/syllables.py", "tests/conftest.py")
 
 
+# [S6]
 def stop(message: str) -> None:
     sys.stderr.write(f"prepare_case: {message}\n")
     raise SystemExit(1)
@@ -74,6 +85,7 @@ def git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProce
     return done
 
 
+# [R1, S6]
 def upstream(ests: Path, commit: str, path: str) -> bytes:
     """An upstream file from the commit object, never from the working tree (R1)."""
     done = git(ests, "cat-file", "blob", f"{commit}:{path}", check=False)
@@ -82,6 +94,7 @@ def upstream(ests: Path, commit: str, path: str) -> bytes:
     return done.stdout
 
 
+# [R15]
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -93,6 +106,7 @@ def folder_hash(folder: Path) -> str:
     return sha("".join(f"{sha((folder / p).read_bytes())}  {p}\n" for p in paths).encode("utf-8"))
 
 
+# [R10]
 def committed_check() -> str:
     """R10: no uncommitted change in scripts/; returns the commit that holds them."""
     if git(REPO, "status", "--porcelain", "--", "scripts/").stdout.strip():
@@ -100,6 +114,7 @@ def committed_check() -> str:
     return git(REPO, "rev-parse", "HEAD").stdout.decode().strip()
 
 
+# [R4, I2, S6]
 def constants(source: bytes) -> bytes:
     lines = source.decode("utf-8").splitlines(keepends=True)
     first, last = CONSTANTS_LINES
@@ -115,6 +130,7 @@ def constants(source: bytes) -> bytes:
     return (HEADER + "\n" + block).encode("utf-8")
 
 
+# [R6, S6]
 def citation_check(source: bytes) -> None:
     fields = {}
     for line in source.decode("utf-8").splitlines():
@@ -126,29 +142,45 @@ def citation_check(source: bytes) -> None:
         stop(f"NOTICE differs from CITATION.cff: {differ}")
 
 
+# [R17]
 def prepare(ests: Path, root: Path, *, force: bool = False, commit: str = PIN,
             check_committed: bool = True) -> dict[str, str]:
     ests, root = Path(ests).resolve(), Path(root).resolve()
+    # [R10]
     script_commit = committed_check() if check_committed else git(REPO, "rev-parse", "HEAD").stdout.decode().strip()
+    # [R1]
     if git(ests, "cat-file", "-e", f"{commit}^{{commit}}", check=False).returncode != 0:
         stop(f"{ests} does not hold commit {commit}")
+    # [S6]
     case = root / "case"
     if case.exists() and not force:
         stop(f"{case} exists; pass --force to write it again")
+    # [R6]
     citation_check(upstream(ests, commit, "CITATION.cff"))
     contents = {
+        # [R6, I1]
         "LICENSE": upstream(ests, commit, "LICENSE.txt"),
+        # [R6]
         "NOTICE": NOTICE.encode("utf-8"),
+        # [R7]
         "pyproject.toml": PYPROJECT.encode("utf-8"),
+        # [R9]
         "silabas/__init__.py": b"",
+        # [R4, I2]
         "silabas/constants.py": constants(upstream(ests, commit, "ests/constants.py")),
+        # [R5]
         "silabas/exceptions.py": EXCEPTIONS.encode("utf-8"),
+        # [R3, I1]
         "silabas/syllables.py": upstream(ests, commit, "ests/syllables.py"),
+        # [R8]
         "tests/conftest.py": CONFTEST.encode("utf-8"),
+    # [S3]
     }
     assert tuple(sorted(contents)) == OUTPUTS
+    # [I7]
     if any(w in NOTICE.lower() for w in STRESS_WORDS):
         stop("NOTICE names stress (I7)")
+    # [S6]
     root.mkdir(parents=True, exist_ok=True)
     scratch = Path(tempfile.mkdtemp(prefix=".prepare-", dir=root))
     try:
@@ -157,9 +189,11 @@ def prepare(ests: Path, root: Path, *, force: bool = False, commit: str = PIN,
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
         built = scratch / "case"
+        # [R15]
         hashes = {"case/silabas/": folder_hash(built / "silabas")}
         for path in ("LICENSE", "NOTICE", "pyproject.toml", "tests/conftest.py"):
             hashes[f"case/{path}"] = sha((built / path).read_bytes())
+        # [R16]
         record = provenance_part(root, "prepare_case", {
             "commit": script_commit,
             "esTS": {"repository": ESTS_URL, "commit": commit, "version": "0.10.1", "note": NOTE_0_12},
@@ -167,12 +201,14 @@ def prepare(ests: Path, root: Path, *, force: bool = False, commit: str = PIN,
             "python": platform.python_version(),
             "hashes": hashes,
         })
+        # [S6]
         if case.exists():
             shutil.rmtree(case)
         os.replace(built, case)
         write_provenance(root, record)
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
+    # [R15]
     print("# The code under test, as prepared (section 3)")
     for path in ("case/silabas/", "case/LICENSE", "case/NOTICE", "case/pyproject.toml"):
         print(f"{hashes[path]}  {path}")
@@ -181,6 +217,7 @@ def prepare(ests: Path, root: Path, *, force: bool = False, commit: str = PIN,
     return hashes
 
 
+# [R16]
 def provenance_part(root: Path, part: str, value: dict) -> dict:
     path = root / "case.provenance.json"
     record = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -195,6 +232,7 @@ def write_provenance(root: Path, record: dict) -> None:
     os.replace(tmp, path)
 
 
+# [R17]
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--ests", required=True, type=Path, help="a local esTS clone that holds the pinned commit")
