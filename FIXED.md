@@ -16,10 +16,16 @@ DOI.
 
 | Item | File or folder | SHA-256 | Commit |
 |---|---|---|---|
-| The code under test, as prepared (section 3) | | | |
-| The script that splits the human tests | | | |
-| The kept tests and the reference tests it produces | | | |
-| `tests/conftest.py` of the case | | | |
+| The code under test, as prepared (section 3) | `case/silabas/` | `0ff54163087257aa213c5216db3565d1670f67ed075af53682239c9192e6c752` | `1d40c9b` |
+| | `case/LICENSE` | `82070c5582e8707e2bf0c0ff66274ece30b78653a9fba4bffa25ab0253be4430` | `1d40c9b` |
+| | `case/NOTICE` | `aa01d55b213103450af5095e02f6ada3c84c2f63328d5e756eb8a00b3271fb6e` | `1d40c9b` |
+| | `case/pyproject.toml` | `0f792d73d83e29f0fb703a46db10647879b1415b0de84941d5c746117996609f` | `1d40c9b` |
+| The script that splits the human tests | `scripts/split_tests.py` | `7b8eebf3ee05eb72ff4f2487d55a27f1e02dd3fac41b4d8e6367a6578ef6b042` | `bab1e9a` |
+| The kept tests and the reference tests it produces | `case/tests/test_syllables.py` | `5b26246125fc23f53abde39ac0e9921a634e3054aad39ad9d6672cc6e7a3a623` | `1d40c9b` |
+| | `case/tests/test_parameters.py` | `0cd336b5472b1d019cd6a0ae0e057f20d0eb3f8aaf8af130a464daeb57eeaf3e` | `1d40c9b` |
+| | `case/tests/data/` | `8625bed904ef02ef49c9df9d74156639d0ca294851ea28cc19eb600a58b5f490` | `1d40c9b` |
+| | `reference/` | `e80d875ff8ca0ba01021cd14166803920cccb0addb59ae5d3ab3952d1235a941` | `1d40c9b` |
+| `tests/conftest.py` of the case | `case/tests/conftest.py` | `b325305e7ed79dcd58501cbb85fd83384a7e1da6ca0ae511c88599f2c33af34e` | `1d40c9b` |
 | The rule lines (section 2) | | | |
 | The permission lists and the settings of the sandbox (section 2) | | | |
 | The configuration of cosmic-ray, with its operators (section 8) | | | |

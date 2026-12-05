@@ -30,5 +30,20 @@ its id.
 
 | 5 December 2026 | `specs/case.md` | 2 | `7cae6f7` | claude-opus-5-5, effort max | `case-p2-opus-max` | CHANGES: 1 blocking (item 1 cannot show `split_tests.py` reading the working tree), 8 non-blocking. 6.29 USD, 25 minutes. |
 
+| 5 December 2026 | `specs/case.md` | 2 | `48c7215` | claude-opus-5-5, effort max | `case-p2-48c7215-opus-max` | **PASS**: no blocking item, 11 non-blocking; late (outputs exist, not yet used). 7.29 USD, 28 minutes. Phase 2 closed. |
+
+**After the PASS at `48c7215`**, the author closed the case on 5 December 2026 without another
+round, since no item changes an output, a hash or a control:
+
+- Items 1, 2, 3, 10 and 11 (the record's text out of step with the code or the procedure) are
+  fixed in the record's wording only: R16 and section 6 on what `prepare_case.py` drops, R17's
+  provenance keys, the environment of the collection in section 4, two rows of section 8, and the
+  timing of phase 2.
+- Items 4 to 9 stay as known limits: the stops item 12 does not inject (no-`--force` refusal,
+  upstream `test_word_lists` text), item 1 editing four of seven upstream files, item 17 checking
+  the recorded commits by format only, the kept TSV's comment line 2, nine tests not in
+  `red_green.json`, and the edge cases of item 9 (none occurs at the pin).
+- The hashes of rows 1–4 went to `FIXED.md`, recomputed with `shasum` from the committed tree.
+
 From `0e424c0` the record holds no verdict, and this log is withheld from every package. Run ids
 are visible to the reviewer (the folder's name); from these runs on they carry no round number.

@@ -1,9 +1,9 @@
 # Preparing the case (Normative Specification)
 
-Status: **Draft** until section 7 is GREEN. D1–D4 confirmed by the author on 3 December 2026, D5
-on 4 December.
-Blind review (`review/PROCEDURE.md`): phase 1 before the tests of section 7, phase 2 before the
-outputs are first used.
+Status: **Final**: section 7 GREEN at `c92d7d9`, the hashes in `FIXED.md`. D1–D4 confirmed by the
+author on 3 December 2026, D5 on 4 December.
+Blind review (`review/PROCEDURE.md`): phase 1 before the tests of section 7, phase 2 on the code
+and the commit that holds its outputs, before the outputs are first used.
 Source of truth: the protocol at tag `v1.0` (`protocol/PROTOCOL.md`, `protocol/definitions.md`)
 and `FIXED.md`. Where they disagree with this specification, they are right.
 
@@ -126,7 +126,8 @@ specification).
   rows 1 and 4, `split_tests.py` rows 2 (itself) and 3 and the case's hash.
   Source: `FIXED.md`, "For a folder, the SHA-256 of its manifest"; Engineering (the printing).
 - R16. Each script MUST write its own part of `case.provenance.json` (section 4), at the top level
-  of the study's repository, and leave the other's part unchanged.
+  of the study's repository, and leave the other's part unchanged, except that whenever
+  `prepare_case.py` writes `case/` it drops `split_tests.py`'s part (section 6).
   Source: Engineering.
 
 **Interface**
@@ -143,9 +144,9 @@ specification).
     (item 12) are reached only from Python, never from the command line;
   - `FIXED.md` fixes pytest as `pytest==<version>` in its versions row; `fixed_md` names another
     `FIXED.md`, for the tests;
-  - `case.provenance.json` holds `prepare_case` (`commit`, `esTS`, `anyTS`, `python`, `hashes`)
-    and `split_tests` (`commit`, `pytest`, `kept_test_ids`, `hashes`), each hash under the path it
-    is printed with;
+  - `case.provenance.json` holds `prepare_case` (`commit`, `esTS`, `anyTS`, `python`, `pytest`,
+    `hashes`) and `split_tests` (`commit`, `python`, `pytest`, `kept_test_ids`, `hashes`), each
+    hash under the path it is printed with;
   - each script imports nothing of the study's repository, so row 2 holds all the code that splits.
   Source: Engineering.
 
@@ -291,8 +292,9 @@ the commit that adds them, as `FIXED.md` asks.
 - the versions of Python (≥ 3.11, as esTS requires) and pytest each script ran with;
 - the commit of each script, and the hashes of section 3;
 - the identifiers of the kept tests: `split_tests.py` collects them on a copy of `case/` with
-  `pytest --collect-only -q -p no:cacheprovider` and `PYTHONDONTWRITEBYTECODE=1`, and records the
-  node ids as pytest prints them. It refuses to run unless `FIXED.md` fixes the version of pytest
+  `pytest --collect-only -q -p no:cacheprovider`, `PYTHONDONTWRITEBYTECODE=1`, and `PYTHONPATH`
+  and `PYTEST_ADDOPTS` removed from the environment, and records the node ids as pytest prints
+  them. It refuses to run unless `FIXED.md` fixes the version of pytest
   for the runs and that version is the one running.
 
 The versions for the runs and the scoring are fixed in `FIXED.md`.
@@ -337,8 +339,9 @@ The versions for the runs and the scoring are fixed in `FIXED.md`.
 - A script does not overwrite an existing output of its own without an explicit flag, and refuses
   to finish if `case/` or `reference/` holds a file section 3 does not list (`reference/` is
   replaced whole, then checked). `split_tests.py` refuses to run unless `case/` is what
-  `prepare_case.py` recorded in `case.provenance.json`. `prepare_case.py --force` writes `case/`
-  anew, so it also drops `reference/` and the part of `split_tests.py` in the provenance.
+  `prepare_case.py` recorded in `case.provenance.json`. Whenever `prepare_case.py` writes `case/`
+  (anew, or again with `--force`), it also drops `reference/` and the part of `split_tests.py` in
+  the provenance.
 - Once the hashes are in `FIXED.md`, a change to an output or to `split_tests.py` is a deviation
   (`DEVIATIONS.md`). A change to this specification or to `prepare_case.py` that changes no output
   is not; it is committed with the scripts.
@@ -421,7 +424,8 @@ Every obligation of §3 is covered by a requirement or marked out of scope:
 | Kept checks, tables cut | R11, R13, I5, I8, I11 |
 | Reference tests, tables whole | R12, I1, I11 |
 | The script fails on stress in `tests/` | R14 |
-| The agent sees neither the reference tests nor their values | R6, R12, I6–I8 for the content of `case/`; where `reference/` lies is handed to the harness (section 1) |
+| The agent sees neither the reference tests nor their values | R6, R12, I6–I8 for the content of `case/`; where `reference/` lies, and the route through the links of `NOTICE` (D5), are handed to the harness (section 1) |
+| The harness finds tests written outside `tests/` with its own collection | out of scope: the harness and `definitions.md` |
 | The task prompt; task finished | out of scope: the harness and `definitions.md` |
 
 The table shows coverage, not that a requirement does what its quote says: the blind review checks
