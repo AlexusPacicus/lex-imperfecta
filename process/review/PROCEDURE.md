@@ -2,7 +2,7 @@
 
 The question is not "is the author right" but "does this do what its record says, and can it
 fail". The record is a specification under `specs/`. Adapted from the `blind-review` skill of
-Actuarii (https://github.com/AlexusPacicus/actuarii); `review/run_review.py` runs it.
+Actuarii (https://github.com/AlexusPacicus/actuarii); `process/review/run_review.py` runs it.
 
 ## Blindness
 

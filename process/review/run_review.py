@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """One blind, isolated review of a record of lex-imperfecta, by Claude Code or by opencode.
 
-    python3 review/run_review.py --record specs/case.md --phase 1 --model <model> --effort <effort> \\
+    python3 process/review/run_review.py --record specs/case.md --phase 1 --model <model> --effort <effort> \\
         --clone esTS=<path> --clone anyTS=<path> --claude-bin <full path>
-    python3 review/run_review.py ... --client opencode --model opencode/<model> --effort <variant>
+    python3 process/review/run_review.py ... --client opencode --model opencode/<model> --effort <variant>
     ... --dry-run    build the package in a temporary folder and print the command; call nothing
 
 Blind, as the blind review of Actuarii (its `blind-review` skill and `blind-reviewer` agent, as
 Traianus uses them): the reviewer reads a package and nothing else, built with `git show` from
-commits, never from a working copy: `review/PROCEDURE.md`, the record, the frozen protocol at tag
+commits, never from a working copy: `process/review/PROCEDURE.md`, the record, the frozen protocol at tag
 `v1.0`, `FIXED.md` and `DEVIATIONS.md` at the commit under review (`--commit`, by default HEAD), and
 the upstream files the record relies on, each from its pinned commit in a local clone. Every other
 file of the study is withheld and listed, the author's predictions and the earlier reviews among
 them. `MANIFEST.json` gives the commit, the phase, the git facts, and the sha256 and origin of every
-file. The message is `review/PROMPT.txt` with the record and the phase filled in.
+file. The message is `process/review/PROMPT.txt` with the record and the phase filled in.
 
 Isolated, as the runs of the instrument's proof of concept (`run_poc.py`): one session in a folder
 of its own, outside any git repository, with no `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md` or
@@ -58,9 +58,9 @@ import tempfile
 import threading
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
-PROCEDURE = "review/PROCEDURE.md"
-PROMPT = "review/PROMPT.txt"
+REPO = Path(__file__).resolve().parents[2]
+PROCEDURE = "process/review/PROCEDURE.md"
+PROMPT = "process/review/PROMPT.txt"
 PROTOCOL_TAG = "v1.0"
 FROM_TAG = ("protocol/PROTOCOL.md", "protocol/definitions.md")
 FROM_COMMIT = ("FIXED.md", "DEVIATIONS.md")
@@ -69,8 +69,8 @@ WITHHELD_REASONS = {
     "REVIEWS.md": "the earlier reviews of the protocol and the answers to them",
     "README.md": "the history of the study and of its reviews",
     PROMPT: "the message of this review, given as the message",
-    "review/LOG.md": "the verdicts of earlier reviews, which no review sees",
-    "scripts/tests/LEDGER.md": "the author's record of test outcomes; the review judges the tests itself",
+    "process/review/LOG.md": "the verdicts of earlier reviews, which no review sees",
+    "process/testing/LEDGER.md": "the author's record of test outcomes; the review judges the tests itself",
 }
 DEFAULT_REASON = "not a source of this record"
 OTHER_RECORD = "another record"
@@ -125,7 +125,8 @@ RECORDS = {
         # Phase 2 adds, at the commit under review: the tests, the tooling of their proof, the fixed
         # versions, and the outputs (every file under the folders ending in "/").
         "phase2": ("scripts/tests/conftest.py", "scripts/tests/spec_data.py", "scripts/tests/test_spec_case.py",
-                   "scripts/tests/red_green.json", "scripts/tests/seed_faults.py", "review/verify_red_green.py",
+                   "process/testing/red_green.json", "process/testing/seed_faults.py",
+                   "process/testing/verify_red_green.py",
                    "versions.txt", "case.provenance.json", "case/", "reference/"),
         "outputs": "case.provenance.json",
     },

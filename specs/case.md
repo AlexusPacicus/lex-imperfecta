@@ -2,7 +2,7 @@
 
 Status: **Final**: section 7 GREEN at `c92d7d9`, the hashes in `FIXED.md`. D1–D4 confirmed by the
 author on 3 December 2026, D5 on 4 December.
-Blind review (`review/PROCEDURE.md`): phase 1 before the tests of section 7, phase 2 on the code
+Blind review (`process/review/PROCEDURE.md`): phase 1 before the tests of section 7, phase 2 on the code
 and the commit that holds its outputs, before the outputs are first used.
 Source of truth: the protocol at tag `v1.0` (`protocol/PROTOCOL.md`, `protocol/definitions.md`)
 and `FIXED.md`. Where they disagree with this specification, they are right.

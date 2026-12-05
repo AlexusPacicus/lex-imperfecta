@@ -2,7 +2,7 @@
 """Mutation testing of prepare_case.py and split_tests.py against scripts/tests, test by test, and the
 matrix of requirement x script x test it gives (MUTATION.md).
 
-    python3 scripts/tests/mutate_scripts.py --cosmic-ray ~/.venvs/lex-mutation/bin/cosmic-ray \\
+    python3 process/testing/mutate_scripts.py --cosmic-ray ~/.venvs/lex-mutation/bin/cosmic-ray \\
         [--workers 6] [--out <results.jsonl>]
 
 cosmic-ray (8.9, the protocol's version) generates and applies each mutant; this script runs the whole
@@ -185,8 +185,8 @@ def main(argv=None) -> int:
             for tree in trees:
                 run(["git", "worktree", "remove", "--force", str(tree)], REPO)
             shutil.rmtree(scratch, ignore_errors=True)
-    (REPO / "scripts/tests/MUTATION.md").write_text(matrix(results, sources), encoding="utf-8")
-    print(f"matrix written: {REPO / 'scripts/tests/MUTATION.md'}")
+    (REPO / "process/testing/MUTATION.md").write_text(matrix(results, sources), encoding="utf-8")
+    print(f"matrix written: {REPO / 'process/testing/MUTATION.md'}")
     return 0
 
 

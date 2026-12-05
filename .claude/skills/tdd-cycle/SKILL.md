@@ -8,7 +8,7 @@ description: Use when implementing or fixing code test-first, one Red-Green-Refa
 Adapted from the `tdd-cycle` skill of Actuarii (https://github.com/AlexusPacicus/actuarii, commit
 `9788044`, Apache-2.0). This study does not run Actuarii's gates on its own code, so the rule on
 the boundary-validator is left out; the proof by commits comes from Actuarii's
-`verify_red_green.py`, adapted in `review/verify_red_green.py`.
+`verify_red_green.py`, adapted in `process/testing/verify_red_green.py`.
 
 The cycle runs in discrete phases. **Phase-at-a-time gating:** do NOT advance to the next phase
 until the current phase passes its gate.
@@ -24,7 +24,7 @@ until the current phase passes its gate.
 3. **Refactor**: clean up without breaking green.
    - Gate: the full suite is still green (`pytest scripts/tests -q`).
 4. **Verify**: the committed trees, not the working copy.
-   - Gate: `review/verify_red_green.py --base <red commit> --final <green commit>` exits 0: every
+   - Gate: `process/testing/verify_red_green.py --base <red commit> --final <green commit>` exits 0: every
      red test fails at the base commit and passes at the final one, every guard passes at both,
      and the full suite passes at the final commit.
    - If the repository has CI, it covers the new or changed tests; this repository has none, and
@@ -37,4 +37,4 @@ until the current phase passes its gate.
 - **Tests run through their own entry point** (`pytest`), never through inline Python.
 - **Do not edit tests to mask a failing feature, nor source to chase a broken test.**
 - **A test that cannot fail catches nothing:** for each test, know what it would catch and why it
-  was red (`scripts/tests/LEDGER.md`).
+  was red (`process/testing/LEDGER.md`).

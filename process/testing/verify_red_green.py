@@ -6,8 +6,8 @@ commit 9788044, Apache-2.0), without its delegation contract: the tests and thei
 from a JSON file read at the final commit, a list of {"id", "expectation": "red" | "guard",
 "nodeids": [...]}.
 
-    python3 review/verify_red_green.py --base <commit> --final <commit> \\
-        --tests scripts/tests/red_green.json --suite scripts/tests
+    python3 process/testing/verify_red_green.py --base <commit> --final <commit> \\
+        --tests process/testing/red_green.json --suite scripts/tests
 
 In detached git worktrees under a new temporary directory, removed afterwards:
 * at the final commit each test id runs on its own, and then the whole suite; every test id and the
@@ -20,7 +20,7 @@ In detached git worktrees under a new temporary directory, removed afterwards:
 
 Output: one line per test id, then the suite. Exit 0 only when every line is OK. A verification that
 cannot be made is a refusal (exit 1), never a pass. Not verified: that a red test fails for the
-reason it should (`scripts/tests/LEDGER.md` records that), nor the support files of the base commit.
+reason it should (`process/testing/LEDGER.md` records that), nor the support files of the base commit.
 Standard library only.
 """
 from __future__ import annotations

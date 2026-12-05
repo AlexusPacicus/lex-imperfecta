@@ -1,7 +1,9 @@
 # TDD ledger of `scripts/tests`
 
 Each test of `test_spec_case.py`: the item of `specs/case.md`, section 7, it checks; what it
-catches; its red; and the fault seeded after green that must turn it red, and it alone.
+catches; its red; and the fault seeded after green that must turn it red, and it alone. Commands
+are written as they were run; since the tidy-up of 5 December 2026 the tooling is in
+`process/testing/`.
 
 **Red.** Run against the interface skeleton (`prepare_case.py` and `split_tests.py` that write
 nothing and find no breach): `pytest scripts/tests` gives 41 failed, 2 passed, on 5 December 2026.

@@ -2,7 +2,7 @@
 """Seeds, one at a time, the fault each test of test_spec_case.py must catch, and records which tests
 turn red. Not part of the tdd-cycle skill: it shows that each test can fail (specs/case.md, section 7).
 
-    python3 scripts/tests/seed_faults.py [--commit HEAD]
+    python3 process/testing/seed_faults.py [--commit HEAD]
 
 Each fault runs in a detached git worktree of the commit, removed afterwards: one replacement in a
 script, then the whole suite. A fault is OK when its target test turns red. Output: one line per

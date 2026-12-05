@@ -26,8 +26,9 @@ its own DOI: [10.5281/zenodo.24763212](https://doi.org/10.5281/zenodo.24763212).
 moved from Saturday 28 November to work through the first review received
 ([`REVIEWS.md`](REVIEWS.md)). No run had been made at the freeze. What is fixed after it, before the
 pilot and before the first run, is in [`FIXED.md`](FIXED.md); every change after it to what the
-protocol fixes is in [`DEVIATIONS.md`](DEVIATIONS.md). The harness and the code under test come
-after the freeze.
+protocol fixes is in [`DEVIATIONS.md`](DEVIATIONS.md). The case (the code under test and its human
+tests) was prepared on 5 December 2026 and its hashes are in `FIXED.md`. The bank of mutants and the
+harness come next.
 
 ## The case and later releases
 
@@ -41,7 +42,9 @@ of esTS on 3 December 2026, and checked with `git diff a17b139 0.12.0` on those 
 files listed are unchanged, and the changes to `ests/constants.py` and `tests/test_parameters.py`
 do not touch the constants or the checks above.
 
-## Documents
+## Map
+
+**The study.** What the runs use, and the record of every change to it.
 
 | File | What it holds |
 |---|---|
@@ -51,12 +54,22 @@ do not touch the constants or the checks above.
 | [`protocol/margin.py`](protocol/margin.py) | The margin for proportions of the verdicts, computed by its written rule |
 | [`protocol/schedule.csv`](protocol/schedule.csv) | The order of the 80 runs, in 20 blocks, made by [`protocol/schedule.py`](protocol/schedule.py) from its seed |
 | [`protocol/INSTRUMENT-POC.md`](protocol/INSTRUMENT-POC.md) | The proof of concept of the instrument, before the freeze: what was run, what it found and what it changed |
-| [`specs/case.md`](specs/case.md) | The specification of the scripts that prepare the case and split its human tests: what they produce, and how it is checked |
-| [`review/PROCEDURE.md`](review/PROCEDURE.md) | The blind review of a specification before its code is written (phase 1), and of the code before its first use (phase 2), each in an isolated session run by [`review/run_review.py`](review/run_review.py); every run is in [`review/LOG.md`](review/LOG.md) |
-| [`FIXED.md`](FIXED.md) | What is fixed after the freeze, before the pilot and before the first run, each item with its hash and commit |
+| [`FIXED.md`](FIXED.md) | What is fixed after the freeze, before the pilot and before the first run, each item with its hash and commit; the versions it names are in [`versions.txt`](versions.txt) |
 | [`DEVIATIONS.md`](DEVIATIONS.md) | Every change after the freeze to what the protocol fixes, with its date and its reason |
 | [`ERRATA.md`](ERRATA.md) | Errors in the frozen text whose correction changes nothing the study does, each with why |
 | [`REVIEWS.md`](REVIEWS.md) | Every critique received: where it came from, what it says, the author's response and what it changed |
+| [`specs/case.md`](specs/case.md) | The specification of the scripts that prepare the case and split its human tests: what they produce, and how it is checked |
+| [`case/`](case/) | The case as the agent receives it: the code under test (`silabas/`) and the kept tests |
+| [`reference/`](reference/) | The reference tests, which the agent never sees |
+| [`scripts/`](scripts/) | The scripts that write `case/`, `reference/` and [`case.provenance.json`](case.provenance.json), and their tests (`scripts/tests/`) |
+
+**The process.** How the study's files were checked. Nothing in it is an input of the runs.
+
+| File | What it holds |
+|---|---|
+| [`process/review/`](process/review/) | The blind review of a specification before its code is written (phase 1), and of the code before its first use (phase 2): [`PROCEDURE.md`](process/review/PROCEDURE.md), the runner that holds each review in an isolated session, and [`LOG.md`](process/review/LOG.md) with every run |
+| [`process/testing/`](process/testing/) | That the tests of the scripts can fail: the TDD ledger, the proof by commits that they were red before the code, the seeded faults and the mutation of the scripts |
+| [`.claude/skills/tdd-cycle/`](.claude/skills/tdd-cycle/SKILL.md) | The red–green–refactor cycle the scripts were written with, adapted from Actuarii |
 
 ## Reviews received
 
@@ -98,8 +111,8 @@ Alexis Zapico Fernández ([@AlexusPacicus](https://github.com/AlexusPacicus)).
 
 ## Licence
 
-The study's text (the documents of `protocol/`, `specs/` and `review/`, this README, `FIXED.md`,
+The study's text (the documents of `protocol/`, `specs/` and `process/`, this README, `FIXED.md`,
 `DEVIATIONS.md`, `ERRATA.md` and `REVIEWS.md`) is licensed under [CC BY 4.0](LICENSE-TEXT). Its code
-(`protocol/margin.py`, `protocol/schedule.py`, `review/run_review.py`, and the harness and the
+(the Python files of `protocol/`, `scripts/` and `process/`, and the harness and the
 analysis, which come after the freeze) is licensed under [Apache-2.0](LICENSE). The code under
 test, added after the freeze, keeps its own MIT licence and notice.

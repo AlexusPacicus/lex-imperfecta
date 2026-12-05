@@ -1,6 +1,6 @@
 # Review log
 
-Every run of `review/run_review.py`: what it reviewed and what came of it. No package holds this
+Every run of `process/review/run_review.py`: what it reviewed and what came of it. No package holds this
 file, so that no reviewer sees an earlier verdict. Each run is kept outside the repository, under
 its id.
 
