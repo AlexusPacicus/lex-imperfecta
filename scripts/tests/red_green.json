@@ -1,0 +1,163 @@
+[
+ {
+  "id": "T01",
+  "expectation": "guard",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_spec_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "T02",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_01_a_clone_without_the_pinned_commit_is_refused"
+  ]
+ },
+ {
+  "id": "T03",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_01_another_checkout_and_local_changes_reach_no_output"
+  ]
+ },
+ {
+  "id": "T04",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_02_byte_outputs_and_constants"
+  ]
+ },
+ {
+  "id": "T05",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_03_imports_without_ests_or_anyts"
+  ]
+ },
+ {
+  "id": "T06",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_04_the_kept_suite_passes_with_a_plain_pytest"
+  ]
+ },
+ {
+  "id": "T07",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_05_the_reference_suite_passes"
+  ]
+ },
+ {
+  "id": "T08",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_06_the_unsplit_human_tests_pass_on_the_prepared_code"
+  ]
+ },
+ {
+  "id": "T09",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_07_every_assertion_in_one_place"
+  ]
+ },
+ {
+  "id": "T10",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_07_collected_ids_are_those_d2_implies"
+  ]
+ },
+ {
+  "id": "T11",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_08_the_kept_tsv_and_both_words_tables"
+  ]
+ },
+ {
+  "id": "T12",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_09_the_real_kept_tests_hold_i6_to_i8"
+  ]
+ },
+ {
+  "id": "T13",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_09_r14_fires_on_each_file"
+  ]
+ },
+ {
+  "id": "T14",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_09_r14_fires_on_a_third_column_and_a_three_element_tuple"
+  ]
+ },
+ {
+  "id": "T15",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_10_two_processes_give_the_same_hashes"
+  ]
+ },
+ {
+  "id": "T16",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_11_no_ests_import_is_left"
+  ]
+ },
+ {
+  "id": "T17",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_12_prepare_stops_and_leaves_no_output"
+  ]
+ },
+ {
+  "id": "T18",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_12_split_stops_and_leaves_no_output"
+  ]
+ },
+ {
+  "id": "T19",
+  "expectation": "guard",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_13_every_traceability_row_names_something_that_exists"
+  ]
+ },
+ {
+  "id": "T20",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_14_printed_hashes_equal_shasum"
+  ]
+ },
+ {
+  "id": "T21",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_15_fixed_texts_and_d3"
+  ]
+ },
+ {
+  "id": "T22",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_16_exactly_the_listed_files"
+  ]
+ },
+ {
+  "id": "T23",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_case.py::test_item_17_provenance"
+  ]
+ }
+]
