@@ -58,12 +58,12 @@ def load(name: str):
 
 def fixed_md(folder: Path, pytest_version: str) -> Path:
     """A FIXED.md whose versions row fixes the given pytest."""
-    text = (REPO / "FIXED.md").read_text(encoding="utf-8")
-    row = "| The versions of Python and of pytest that the runs and the scoring use | | | |"
-    assert row in text, "the versions row of FIXED.md changed"
+    prefix = "| The versions of Python and of pytest that the runs and the scoring use |"
+    lines = (REPO / "FIXED.md").read_text(encoding="utf-8").splitlines()
+    assert sum(line.startswith(prefix) for line in lines) == 1, "the versions row of FIXED.md changed"
+    lines = [f"{prefix} `pytest=={pytest_version}` | | |" if line.startswith(prefix) else line for line in lines]
     path = folder / "FIXED.md"
-    path.write_text(text.replace(row, row.replace("use | |", f"use | `pytest=={pytest_version}` |")),
-                    encoding="utf-8")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
 
 

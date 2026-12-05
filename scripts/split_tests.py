@@ -341,7 +341,7 @@ def pytest_version() -> str:
 def fixed_pytest(fixed_md: Path) -> str:
     for line in Path(fixed_md).read_text(encoding="utf-8").splitlines():
         if line.startswith(VERSIONS_ROW):
-            m = re.search(r"pytest==(\S+?)`?\s*\|", line)
+            m = re.search(r"pytest==([0-9][0-9A-Za-z.+-]*)", line)
             if m:
                 return m.group(1)
             stop(f"{fixed_md} does not fix the version of pytest yet")
