@@ -1,0 +1,10 @@
+silabas is taken from esTS, by Sergey Shkarin, under the MIT licence (see LICENSE):
+https://github.com/SergeyShk/esTS, commit a17b139503f172917363d99826eb84f7d8acabf0, version 0.10.1.
+
+silabas/syllables.py is ests/syllables.py, unchanged. silabas/constants.py holds the eight
+constants it imports from ests/constants.py, unchanged. SourceTypeError, which esTS takes from its
+dependency anyTS, is replaced by a stand-in of the same name, in silabas/exceptions.py. The tests in
+tests/ are adapted from those of esTS.
+
+To cite esTS: Shkarin, S. (2026). esTS, a library for statistics extraction from texts in Spanish
+(version 0.10.1). https://doi.org/10.5281/zenodo.22924655
