@@ -28,7 +28,7 @@ DOI.
 | The assignment of lines to rules | | | |
 | The frozen bank, with the floor, the reference and the calling of each rule | | | |
 | The evaluator's configuration of pytest, for the collection and the scoring | | | |
-| The versions of Python and of pytest that the runs and the scoring use | | | |
+| The versions of Python and of pytest that the runs and the scoring use | `versions.txt`: `python==3.11.6`, `pytest==9.1.1` | `37dcb928d80b5ac6ea0dfec2822a24170ce4d74f3de91e815fa72617a8029463` | `1622ecb` |
 
 ## Before the first row of `protocol/schedule.csv` runs
 
