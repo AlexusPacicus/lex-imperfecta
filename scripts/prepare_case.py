@@ -59,11 +59,8 @@ tests/ are adapted from those of esTS.
 To cite esTS: Shkarin, S. (2026). esTS, a library for statistics extraction from texts in Spanish
 (version 0.10.1). https://doi.org/10.5281/zenodo.22924655
 """
-# What NOTICE states, field by field of CITATION.cff (R6).
 # [R6]
-CITATION = {"given-names": "Sergey", "family-names": "Shkarin", "repository-code": ESTS_URL, "version": "0.10.1",
-            "title": "esTS, a library for statistics extraction from texts in Spanish",
-            "doi": "10.5281/zenodo.22924655"}
+CITATION_FIELDS = ("given-names", "family-names", "repository-code", "version", "title", "doi")
 # [I7]
 STRESS_WORDS = ("stress", "aguda", "llana", "esdrújula", "sobresdrújula")
 
@@ -79,7 +76,10 @@ def stop(message: str) -> None:
 
 
 def git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
-    done = subprocess.run(["git", "-C", str(repo), *args], capture_output=True)
+    # [R2] a partial clone would fetch missing objects from its remote
+    done = subprocess.run(["git", "-C", str(repo), *args], capture_output=True,
+                          env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
+    # [S6]
     if check and done.returncode != 0:
         stop(f"git {' '.join(args)} failed in {repo}: {done.stderr.decode(errors='replace').strip()}")
     return done
@@ -132,14 +132,20 @@ def constants(source: bytes) -> bytes:
 
 # [R6, S6]
 def citation_check(source: bytes) -> None:
+    """R6: each field of CITATION.cff is found in NOTICE itself, as NOTICE writes it."""
     fields = {}
     for line in source.decode("utf-8").splitlines():
         m = re.match(r"^\s*-?\s*([a-z-]+):\s*\"?(.*?)\"?\s*$", line)
-        if m and m.group(1) in CITATION and m.group(1) not in fields:
+        if m and m.group(1) in CITATION_FIELDS and m.group(1) not in fields:
             fields[m.group(1)] = m.group(2)
-    differ = {k: (fields.get(k), v) for k, v in CITATION.items() if fields.get(k) != v}
+    if set(fields) != set(CITATION_FIELDS):
+        stop(f"CITATION.cff lacks {sorted(set(CITATION_FIELDS) - set(fields))}")
+    wanted = {"author": f"by {fields['given-names']} {fields['family-names']}",
+              "repository-code": fields["repository-code"], "version": f"version {fields['version']}",
+              "title": fields["title"], "doi": fields["doi"]}
+    differ = {k: v for k, v in wanted.items() if v not in NOTICE}
     if differ:
-        stop(f"NOTICE differs from CITATION.cff: {differ}")
+        stop(f"NOTICE differs from CITATION.cff in {differ}")
 
 
 # [R17]
@@ -155,6 +161,7 @@ def prepare(ests: Path, root: Path, *, force: bool = False, commit: str = PIN,
     case = root / "case"
     if case.exists() and not force:
         stop(f"{case} exists; pass --force to write it again")
+    reference = root / "reference"
     # [R6]
     citation_check(upstream(ests, commit, "CITATION.cff"))
     contents = {
@@ -199,11 +206,15 @@ def prepare(ests: Path, root: Path, *, force: bool = False, commit: str = PIN,
             "esTS": {"repository": ESTS_URL, "commit": commit, "version": "0.10.1", "note": NOTE_0_12},
             "anyTS": ANYTS,
             "python": platform.python_version(),
+            "pytest": pytest_version(),
             "hashes": hashes,
         })
-        # [S6]
+        # [S6] case/ is written anew, so split_tests.py's outputs and its part of the provenance go
+        record.pop("split_tests", None)
         if case.exists():
             shutil.rmtree(case)
+        if reference.exists():
+            shutil.rmtree(reference)
         os.replace(built, case)
         write_provenance(root, record)
     finally:
@@ -218,6 +229,12 @@ def prepare(ests: Path, root: Path, *, force: bool = False, commit: str = PIN,
 
 
 # [R16]
+def pytest_version() -> str | None:
+    done = subprocess.run([str(Path(sys.executable).with_name("pytest")), "--version"], capture_output=True, text=True)
+    m = re.search(r"pytest (\S+)", done.stdout + done.stderr)
+    return m.group(1) if m else None
+
+
 def provenance_part(root: Path, part: str, value: dict) -> dict:
     path = root / "case.provenance.json"
     record = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}

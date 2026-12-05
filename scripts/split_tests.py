@@ -19,11 +19,13 @@ import ast
 import hashlib
 import json
 import os
+import platform
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -123,7 +125,10 @@ def stop(message: str) -> None:
 
 
 def git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
-    done = subprocess.run(["git", "-C", str(repo), *args], capture_output=True)
+    # [R2] a partial clone would fetch missing objects from its remote
+    done = subprocess.run(["git", "-C", str(repo), *args], capture_output=True,
+                          env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
+    # [S6]
     if check and done.returncode != 0:
         stop(f"git {' '.join(args)} failed in {repo}: {done.stderr.decode(errors='replace').strip()}")
     return done
@@ -161,7 +166,7 @@ def check_kept(tests_dir: Path) -> list[str]:
     tests_dir = Path(tests_dir)
     found = []
     for path in sorted(p for p in tests_dir.rglob("*") if p.is_file()):
-        text = path.read_text(encoding="utf-8")
+        text = unicodedata.normalize("NFC", path.read_text(encoding="utf-8"))
         rel = path.relative_to(tests_dir).as_posix()
         # [I6]
         found += [f"{rel}: names {name} (I6)" for name in STRESS_NAMES if name in text]
@@ -423,6 +428,15 @@ def split(ests: Path, root: Path, *, force: bool = False, commit: str = PIN, che
         stop("the kept or reference tests exist; pass --force to write them again")
     if force and set(files_under(case)) - set(PREPARED) - set(KEPT):
         stop(f"{case} holds files section 3 does not list")
+    # [S6] what prepare_case.py wrote is still what it recorded
+    record_path = root / "case.provenance.json"
+    prepared = json.loads(record_path.read_text(encoding="utf-8")).get("prepare_case", {}).get("hashes", {}) \
+        if record_path.exists() else {}
+    now = {"case/silabas/": folder_hash(case / "silabas"),
+           **{f"case/{p}": sha((case / p).read_bytes()) for p in ("LICENSE", "NOTICE", "pyproject.toml",
+                                                                 "tests/conftest.py") if (case / p).exists()}}
+    if not prepared or prepared != now:
+        stop("case/ is not what prepare_case.py recorded in case.provenance.json; run it again")
 
     # [R11, R12]
     printed: list[str] = []
@@ -471,7 +485,8 @@ def split(ests: Path, root: Path, *, force: bool = False, commit: str = PIN, che
         # [R16]
         path = root / "case.provenance.json"
         record = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-        record["split_tests"] = {"commit": script_commit, "pytest": version, "kept_test_ids": ids,
+        record["split_tests"] = {"commit": script_commit, "python": platform.python_version(),
+                                 "pytest": version, "kept_test_ids": ids,
                                  "hashes": hashes}
         # [S6]
         for rel in KEPT:
