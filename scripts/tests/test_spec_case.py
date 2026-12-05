@@ -5,6 +5,7 @@ import ast
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -320,6 +321,20 @@ def test_item_09_r14_fires_on_a_third_column_and_a_three_element_tuple(tmp_path)
     assert breaches(split, tests)
 
 
+@pytest.mark.parametrize("change", ["one field", "one element", "non-literal", "syntax error"])
+def test_item_09_r14_fires_on_too_few_fields_and_an_unreadable_words(tmp_path, change):
+    split = load("split_tests")
+    tests = clean_kept(tmp_path / "t")
+    if change == "one field":
+        tsv = tests / "data/syllables.tsv"
+        tsv.write_text(tsv.read_text(encoding="utf-8").replace("a\ta\n", "a\n"), encoding="utf-8")
+    else:
+        words = tests / "test_syllables.py"
+        new = {"one element": '("casa",),', "non-literal": "(casa, x),", "syntax error": '("casa", "ca-sa"'}[change]
+        words.write_text(words.read_text(encoding="utf-8").replace('("casa", "ca-sa"),', new), encoding="utf-8")
+    assert breaches(split, tests)
+
+
 # -- Item 10 ---------------------------------------------------------------------------------------
 
 def test_item_10_two_processes_give_the_same_hashes(ests, tmp_path):
@@ -369,6 +384,11 @@ PREPARE_FAILURES = {
     "missing upstream file": _drop("ests/constants.py", None),
     "missing constant": _drop("ests/constants.py", 'DIGRAPHS = ("ch", "ll", "rr", "qu", "gu")\n'),
     "NOTICE differs from CITATION.cff": _drop("CITATION.cff", "version: 0.10.1", "version: 0.10.2"),
+    "CITATION.cff lacks a field": _drop("CITATION.cff", "doi: 10.5281/zenodo.22924655\n"),
+    "a name among the constants that is not one of the eight": _drop("ests/constants.py", 'WEAK_VOWELS = "iuü"',
+                                                                     'AAA = "iuü"'),
+    "lines 4-45 of the constants that are not Python": _drop("ests/constants.py", 'WEAK_VOWELS = "iuü"',
+                                                            'WEAK_VOWELS = ("iuü"'),
 }
 SPLIT_FAILURES = {
     "test function D2 does not list": _drop("tests/test_syllables.py", "def test_stop_words():",
@@ -381,6 +401,32 @@ SPLIT_FAILURES = {
     "missing upstream file": _drop("tests/test_parameters.py", None),
     "a kept line names stress (R14)": _drop("tests/test_syllables.py", "    # Diphthongs, hiatuses, triphthongs\n",
                                             "    # Diphthongs and stress\n"),
+    "a test function D2 lists is missing": _drop("tests/test_syllables.py", "def test_stress_type(", "def check_stress_type("),
+    "an assertion D2 places is missing": _drop("tests/test_syllables.py", "    assert stress_type(word) == expected\n",
+                                               "    pass\n"),
+    "a D3 line twice": _drop("tests/test_syllables.py", "    # Stress by accent and ending\n",
+                             "    # Stress by accent and ending\n    # Stress by accent and ending\n"),
+    "a D3 line missing": _drop("tests/test_syllables.py", "    # Adverbs in -mente and look-alikes\n"),
+    "a WORDS line that is not a tuple of three": _drop("tests/test_syllables.py", '("casa", "ca-sa", [0]),',
+                                                       '("casa", "ca-sa"),'),
+    "a TSV row of two fields": _drop("tests/data/syllables.tsv", "a\ta\t0\n", "a\ta\n"),
+    "a TSV row of four fields": _drop("tests/data/syllables.tsv", "a\ta\t0\n", "a\ta\t0\tx\n"),
+    "a WORD_LISTS entry on two lines": _drop("tests/test_parameters.py", '    "syllabify": lambda: syllabify(None),\n',
+                                             '    "syllabify": lambda: syllabify(\n        None),\n'),
+    "an assertion D2 does not place, sorting last": _drop("tests/test_syllables.py",
+                                                          '    assert word_stresses("fácilmente") == [0, 2]\n',
+                                                          '    assert word_stresses("fácilmente") == [0, 2]\n'
+                                                          '    assert word_stresses("z") == []\n'),
+    "the D3 docstring missing": _drop("tests/test_syllables.py", '"""Syllables and stress of the spaCy stop words',
+                                      '"""Syllables of the spaCy stop words'),
+    "the D3 docstring twice": _drop("tests/test_syllables.py", "    assert len(rows) == 520\n",
+                                    '    """Syllables and stress of the spaCy stop words, frozen in '
+                                    'tests/data/syllables.tsv"""\n    assert len(rows) == 520\n'),
+    "a listed entry changed": _drop("tests/test_parameters.py", "lambda: syllabify(None)", "lambda: syllabify(nil)"),
+    "a D3 line of the TSV changed, sorting first": _drop("tests/data/syllables.tsv", "# Spanish stop words of spaCy",
+                                                         "# A Spanish stop words of spaCy"),
+    "a D3 line of the TSV changed, sorting last": _drop("tests/data/syllables.tsv", "# Spanish stop words of spaCy",
+                                                        "# Z Spanish stop words of spaCy"),
 }
 
 
@@ -425,11 +471,12 @@ def _split_refuses(root: Path, before: dict, **kw) -> None:
     assert {p: (root / p).read_bytes() for p in files_under(root)} == before
 
 
-def test_item_12_split_refuses_another_pytest(ests, tmp_path):
+@pytest.mark.parametrize("version", ["0.0.0", "99.0.0"])
+def test_item_12_split_refuses_another_pytest(ests, tmp_path, version):
     from conftest import fixed_md
     root = _prepared(ests, tmp_path)
     _split_refuses(root, {p: (root / p).read_bytes() for p in files_under(root)}, ests=ests,
-                   fixed_md=fixed_md(tmp_path, "0.0.0"))
+                   fixed_md=fixed_md(tmp_path, version))
 
 
 def test_item_12_split_refuses_a_clone_without_the_pin(ests, tmp_path):
@@ -451,6 +498,47 @@ def test_item_12_split_refuses_a_changed_prepared_file(ests, tmp_path):
         f.write("changed after prepare_case.py\n")
     _split_refuses(root, {p: (root / p).read_bytes() for p in files_under(root)}, ests=ests,
                    fixed_md=fixed_md(tmp_path, _pytest.__version__))
+
+
+def test_item_12_split_force(ests, tmp_path):
+    from conftest import fixed_md
+    import pytest as _pytest
+    root = tmp_path / "root"
+    build(ests, root)
+    before = {p: (root / p).read_bytes() for p in files_under(root)}
+    md = fixed_md(tmp_path, _pytest.__version__)
+    _split_refuses(root, before, ests=ests, fixed_md=md)
+    load("split_tests").split(ests, root, force=True, check_committed=False, fixed_md=md)
+    assert {p: (root / p).read_bytes() for p in files_under(root)} == before
+    (root / "case/tests/stray.py").write_text("", encoding="utf-8")
+    _split_refuses(root, {p: (root / p).read_bytes() for p in files_under(root)}, ests=ests, force=True,
+                   fixed_md=md)
+
+
+def test_item_12_the_command_line_runs_and_refuses_uncommitted_scripts(ests, built, tmp_path):
+    """R10 and R17 as a real run uses them, no bypass: the scripts under test, committed in a new repository."""
+    study = tmp_path / "study"
+    (study / "scripts").mkdir(parents=True)
+    for rel in ("scripts/prepare_case.py", "scripts/split_tests.py", "FIXED.md"):
+        shutil.copyfile(REPO / rel, study / rel)
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")} | {"PYTHONDONTWRITEBYTECODE": "1"}
+    git(study, "init", "-q")
+    git(study, "add", "-A")
+    git(study, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "the scripts under test")
+    out = tmp_path / "out"
+    out.mkdir()
+    for script in ("prepare_case.py", "split_tests.py"):
+        done = subprocess.run([sys.executable, str(study / "scripts" / script), "--ests", str(ests), "--root", str(out)],
+                              capture_output=True, text=True, env=env)
+        assert done.returncode == 0, done.stderr
+    assert all_outputs(out) == all_outputs(built.root)
+    with open(study / "scripts/prepare_case.py", "a", encoding="utf-8") as f:
+        f.write("# an uncommitted change\n")
+    for script in ("prepare_case.py", "split_tests.py"):
+        done = subprocess.run([sys.executable, str(study / "scripts" / script), "--ests", str(ests), "--root",
+                               str(out), "--force"], capture_output=True, text=True, env=env)
+        assert done.returncode != 0 and "uncommitted" in done.stderr, (script, done.stderr)
+    assert all_outputs(out) == all_outputs(built.root)
 
 
 def test_item_12_prepare_force_drops_the_split_outputs(ests, tmp_path):
@@ -518,6 +606,22 @@ def test_item_15_fixed_texts_and_d3(built):
     assert S.STOP_WORDS_REFERENCE in (built.root / "reference/test_syllables.py").read_text(encoding="utf-8")
     notice = (built.root / "case/NOTICE").read_text(encoding="utf-8").lower()
     assert not any(w in notice for w in S.STRESS_WORDS)
+
+
+def test_item_15_comments_and_docstrings_follow_upstream(ests, built):
+    up = blob(ests, "tests/test_syllables.py").decode("utf-8").splitlines()
+    comments = [l for l in up if l.strip().startswith("#")]
+    rewrite = {"# Word, syllables, stressed syllables; checked by hand against the RAE rules": S.D3_REWRITTEN[
+        "case/tests/test_syllables.py"][0]}
+    kept = [l for l in (built.root / "case/tests/test_syllables.py").read_text(encoding="utf-8").splitlines()
+            if l.strip().startswith("#")]
+    ref = [l for l in (built.root / "reference/test_syllables.py").read_text(encoding="utf-8").splitlines()
+           if l.strip().startswith("#")]
+    assert kept == [rewrite.get(l, l) for l in comments if l.strip() not in S.D3_REMOVED]
+    assert ref == comments
+    first = blob(ests, "tests/test_parameters.py").decode("utf-8").splitlines()[0]
+    for out in ("case/tests/test_parameters.py", "reference/test_parameters.py"):
+        assert (built.root / out).read_text(encoding="utf-8").splitlines()[0] == first, out
 
 
 # -- Item 16 ---------------------------------------------------------------------------------------

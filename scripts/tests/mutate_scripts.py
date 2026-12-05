@@ -9,6 +9,10 @@ cosmic-ray (8.9, the protocol's version) generates and applies each mutant; this
 suite against it, in one git worktree per worker (the working copy of `scripts/` is copied in), and
 records which tests turned red. A mutant survives when the suite passes. Each line of a script belongs
 to the requirements of the nearest `# [..]` tag above it. Standard library only.
+
+Two shortcuts, both declared in MUTATION.md: the suite stops at its first failure (`-x`), so a killed
+mutant names the first test that killed it, not all of them; and the variants of `/` are left out,
+since in these scripts `/` only joins `Path` objects and every variant raises `TypeError`.
 """
 from __future__ import annotations
 
@@ -27,6 +31,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 SCRIPTS = ("scripts/prepare_case.py", "scripts/split_tests.py")
+SKIPPED_OPERATORS = re.compile(r"ReplaceBinaryOperator_Div_")
 TAG = re.compile(r"^\s*# \[([^\]]+)\]\s*$")
 PYTEST = Path(sys.executable).with_name("pytest")
 
@@ -49,6 +54,8 @@ def jobs(cr: str, scratch: Path) -> list[dict]:
         for line in run([cr, "dump", str(session)], REPO).stdout.splitlines():
             item = json.loads(line)[0]
             for m in item["mutations"]:
+                if SKIPPED_OPERATORS.search(m["operator_name"]):
+                    continue
                 found.append({"script": script, "operator": m["operator_name"], "occurrence": m["occurrence"],
                               "line": m["start_pos"][0]})
     return found
@@ -84,8 +91,8 @@ def worker(cr: str, tree: Path, pristine: dict[str, bytes], work: queue.Queue, r
             after = mutated.decode("utf-8").splitlines()
             job["mutated_line"] = next((a for b, a in zip(before, after) if a != b), "").strip()[:160]
             try:
-                done = run([str(PYTEST), "-q", "-p", "no:cacheprovider", "-rfE", "scripts/tests"], tree, env=env,
-                           timeout=900)
+                done = run([str(PYTEST), "-q", "-x", "-p", "no:cacheprovider", "-rfE", "scripts/tests"], tree,
+                           env=env, timeout=900)
                 red = sorted({re.sub(r"\[.*", "", t) for t in
                               re.findall(r"^(?:FAILED|ERROR) \S+::(\S+)", done.stdout, re.M)})
                 job |= {"outcome": "survived" if done.returncode == 0 else "killed", "red": red,
@@ -132,7 +139,9 @@ def matrix(results: list[dict], sources: dict[str, str]) -> str:
             f"{len(total)} mutants applied ({sum(r['outcome'] == 'killed' for r in total)} killed, "
             f"{sum(r['outcome'] == 'survived' for r in total)} survived); "
             f"{sum(r['outcome'] == 'not applied' for r in results)} not applied. Columns are the tests "
-            f"(their item numbers; g is the guard); a cell counts the mutants of that row the test killed.\n",
+            f"(their item numbers; g is the guard); a cell counts the mutants of that row the test killed "
+            f"first (the suite stops at its first failure). The variants of `/` are left out: here `/` only "
+            f"joins `Path` objects, and every variant raises `TypeError`.\n",
             *lines, "", "## Survivors", "", "| Script:line | Operator | Mutated line |", "|---|---|---|"]
     text += [f"| `{s.split('/')[-1]}:{l}` | {o.split('/')[-1]}#{n} | `{m}` |" for s, l, o, n, m in survivors]
     return "\n".join(text) + "\n"

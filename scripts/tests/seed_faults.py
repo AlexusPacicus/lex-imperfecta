@@ -76,6 +76,32 @@ FAULTS = [
       (S, "or files_under(built_ref) != sorted(REFERENCE)", "or False")]),
     ("test_item_17_provenance", "a kept test id missing from the provenance",
      [(S, '"kept_test_ids": ids,', '"kept_test_ids": ids[:-1],')]),
+    # Second cycle (phase 2, round 1)
+    ("test_item_01_another_checkout_and_local_changes_reach_no_output", "split reads the working tree",
+     [(S, '    done = git(ests, "cat-file", "blob", f"{commit}:{path}", check=False)\n    if done.returncode != 0:\n'
+          '        stop(f"missing upstream file {path} at {commit}")\n    return done.stdout.decode("utf-8")',
+       '    return (ests / path).read_text(encoding="utf-8")')]),
+    ("test_item_12_split_stops_and_leaves_no_output", "split does not exit on a breach of I6-I8 (R14)",
+     [(S, "        if breaches:\n", "        if False:\n")]),
+    ("test_item_12_split_refuses_another_pytest", "split runs with another pytest",
+     [(S, "    if wanted != version:\n", "    if False:\n")]),
+    ("test_item_12_split_refuses_a_clone_without_the_pin", "split accepts a clone without the pin",
+     [(S, '        stop(f"{ests} does not hold commit {commit}")', "        return {}")]),
+    ("test_item_12_split_refuses_a_changed_prepared_file", "split takes case/ as it finds it",
+     [(S, "    if not prepared or prepared != now:\n", "    if False:\n")]),
+    ("test_item_12_prepare_force_drops_the_split_outputs", "prepare --force keeps split's provenance",
+     [(P, '        record.pop("split_tests", None)', "        pass")]),
+    ("test_item_15_fixed_texts_and_d3", "a removal not printed",
+     [(S, '                printed.append(f"D3: tests/test_syllables.py:{number + 1}: removed {line.strip()!r}")',
+       "                pass")]),
+    ("test_item_07_setup_lines_follow_upstream", "a reference test loses a setup line",
+     [(S, '        "    first.append(9)",\n', "")]),
+    ("test_item_09_r14_fires_on_each_file", "I7 without NFC normalisation",
+     [(S, '        text = unicodedata.normalize("NFC", path.read_text(encoding="utf-8"))',
+       '        text = path.read_text(encoding="utf-8")')]),
+    ("test_item_17_provenance", "split records no Python version",
+     [(S, '        record["split_tests"] = {"commit": script_commit, "python": platform.python_version(),',
+       '        record["split_tests"] = {"commit": script_commit,')]),
 ]
 
 

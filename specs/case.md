@@ -56,11 +56,12 @@ specification).
 **Input**
 
 - R1. The scripts MUST take the path of a local esTS clone, MUST read every upstream file from the
-  pinned commit with `git show <commit>:<path>`, never from the working tree, and MUST refuse a
-  clone that does not hold that commit.
+  pinned commit with `git cat-file blob <commit>:<path>`, never from the working tree, and MUST
+  refuse a clone that does not hold that commit.
   Source: §3, "at commit `a17b139503f172917363d99826eb84f7d8acabf0` (version 0.10.1, 19 November
   2026)"; Engineering (reading from the commit object, and the refusal).
-- R2. The scripts MUST NOT access the network. Checked in phase 2, by reading the code.
+- R2. The scripts MUST NOT access the network; `git` runs with `GIT_NO_LAZY_FETCH=1`, so a partial
+  clone fetches nothing. Checked in phase 2, by reading the code.
   Source: Engineering.
 
 **The code under test (`prepare_case.py`)**
@@ -78,8 +79,8 @@ specification).
   Source: §3, "a stub of one exception"; D4.
 - R6. `case/LICENSE` MUST be a byte copy of upstream `LICENSE.txt`, and `case/NOTICE` the fixed
   text of section 3, which names neither the study, the reference tests nor the stress functions.
-  The script MUST stop if `NOTICE` differs from upstream `CITATION.cff` in the author
-  (`given-names`, `family-names`), `repository-code`, `version`, `title` or `doi`.
+  The script MUST stop unless `NOTICE` itself states the author (`given-names`, `family-names`),
+  `repository-code`, `version`, `title` and `doi` of upstream `CITATION.cff`.
   Source: §3, "The licence notice is kept with the code."; §3, "So the agent sees neither the
   reference tests nor their expected values."; Engineering (`NOTICE` and its check).
 - R7. `case/pyproject.toml` MUST be the fixed text of section 3.
@@ -96,7 +97,7 @@ specification).
 
 - R10. The split MUST be done by this script, deterministic, committed with its hash. Each script
   MUST refuse to run unless `git status --porcelain -- scripts/` is empty, and imports nothing of
-  the study's repository outside `scripts/`, so the commit it records made its outputs. The tests
+  the study's repository (R17), so the commit it records made its outputs. The tests
   of section 7 bypass the refusal only through an argument of the scripts' functions that no
   command line reaches.
   Source: §3, "A deterministic script, committed with its hash:"; Engineering (the refusal).
@@ -287,7 +288,7 @@ the commit that adds them, as `FIXED.md` asks.
   that the parts used are unchanged up to 0.12.0 (commit `71d7617`), checked with `git diff`
   outside this specification;
 - anyTS: version 0.5.7 at commit `13bd94c`, the source of the stand-in;
-- the versions of Python (≥ 3.11, as esTS requires) and pytest the scripts and their tests ran with;
+- the versions of Python (≥ 3.11, as esTS requires) and pytest each script ran with;
 - the commit of each script, and the hashes of section 3;
 - the identifiers of the kept tests: `split_tests.py` collects them on a copy of `case/` with
   `pytest --collect-only -q -p no:cacheprovider` and `PYTHONDONTWRITEBYTECODE=1`, and records the
@@ -313,10 +314,10 @@ The versions for the runs and the scoring are fixed in `FIXED.md`.
 - I6. No file in `case/tests/` contains the identifiers `word_stress`, `word_stresses`,
   `stress_type` or `_analyze`.
 - I7. No line of a file in `case/tests/`, nor of `case/NOTICE`, contains `stress` or a label of
-  `STRESS_TYPES` (`aguda`, `llana`, `esdrújula`, `sobresdrújula`), case-insensitive.
-  The check is lexical, so D3 lists by hand the labels that name stress in other words. Inputs are
-  shared by design: the protocol hides the reference tests and their expected values, not their
-  inputs.
+  `STRESS_TYPES` (`aguda`, `llana`, `esdrújula`, `sobresdrújula`), case-insensitive, after NFC
+  normalisation. The check is lexical, so D3 lists by hand the labels that name stress in other
+  words. Inputs are shared by design: the protocol hides the reference tests and their expected
+  values, not their inputs.
 - I8. Every data row of the kept `syllables.tsv` has exactly two fields, and every tuple of the
   kept `WORDS` has exactly two elements.
 - I9. Two runs on the same clone produce the same hashes.
@@ -329,19 +330,23 @@ The versions for the runs and the scoring are fixed in `FIXED.md`.
 - A missing upstream file, a missing constant, a field of `NOTICE` that differs from
   `CITATION.cff`, a test function of `tests/test_syllables.py` that D2 does not list, an entry of
   `WORD_LISTS` that calls `syllabify`, `count_syllables` or `stress_type` and that D2 does not list,
-  an entry D2 lists that is missing, or an assertion D2 does not place: the script MUST stop, name
-  it, and leave no output. Each script writes its outputs to a temporary folder and moves them into
-  place at the end.
+  an entry D2 lists that is missing, an assertion D2 does not place, or any upstream text that
+  differs from what this specification describes (a D3 line, a `WORDS` line that is neither a
+  comment nor a tuple, a TSV row without three fields): the script MUST stop, name it, and leave no
+  output. Each script writes its outputs to a temporary folder and moves them into place at the end.
 - A script does not overwrite an existing output of its own without an explicit flag, and refuses
-  to finish if `case/` or `reference/` holds a file section 3 does not list.
-  `split_tests.py` refuses to run unless `prepare_case.py` has written `case/`.
+  to finish if `case/` or `reference/` holds a file section 3 does not list (`reference/` is
+  replaced whole, then checked). `split_tests.py` refuses to run unless `case/` is what
+  `prepare_case.py` recorded in `case.provenance.json`. `prepare_case.py --force` writes `case/`
+  anew, so it also drops `reference/` and the part of `split_tests.py` in the provenance.
 - Once the hashes are in `FIXED.md`, a change to an output or to `split_tests.py` is a deviation
   (`DEVIATIONS.md`). A change to this specification or to `prepare_case.py` that changes no output
   is not; it is committed with the scripts.
 
 ## 7. Verification
 
-Tests of the scripts, written first, each failing before the code exists:
+Tests of the scripts, written first, each failing before the code exists, except item 13, which
+checks this specification:
 
 1. A clone without the pinned commit is refused; a clone with another commit checked out and local
    changes to the upstream files gives the same outputs as a clean one (R1).
@@ -357,16 +362,25 @@ Tests of the scripts, written first, each failing before the code exists:
    copies, are those D2 implies: kept `test_syllables.py` 183 (175 + 1 + 6 + 1), kept
    `test_parameters.py` 2, reference `test_syllables.py` 192 (175 + 8 + 1 + 6 + 1 + 1), reference
    `test_parameters.py` 1; `test_words` and `test_decomposed_input` have the same ids on both sides.
+   The statements of each moved test that are not asserts are upstream's.
 8. I5 and I11 hold, with upstream read by the test itself (`git cat-file blob`) and parsed
    independently of the scripts.
-9. R14 fires when, in a copy of `case/tests/`, each file in turn gets `word_stress`, `_analyze`
-   or a line containing "stress" or "aguda", the TSV a third column, or `WORDS` a three-element
-   tuple. The test also checks I6–I8 on the real outputs itself.
+9. R14 fires when, in a folder of kept tests, each file in turn gets `word_stress`, `_analyze`
+   or a line containing "stress", "aguda" or a Unicode-decomposed "esdrújula", the TSV a third
+   column, `WORDS` a three-element tuple; and also when a TSV row has one field, a tuple one
+   element, or `WORDS` cannot be read; and `split_tests.py` exits non-zero on such a line (item
+   12). The test also checks I6–I8 on the real outputs itself.
 10. I9 holds, for two runs in separate interpreter processes.
 11. I10 holds.
 12. The failures of section 6 stop the script and leave no output. Each is injected by running
-    the whole script on an input the test builds (a clone or a tree), bypassing only R1's commit
-    check as R10 allows; `case/`, `reference/` and `case.provenance.json` must be unchanged.
+    the whole script on an input the test builds (a clone or a tree), bypassing R1's pin and R10's
+    refusal as R17 allows; `case/`, `reference/` and `case.provenance.json` must be unchanged. Also:
+    another pytest than `FIXED.md`'s, a clone without the pin, and a prepared file changed after
+    `prepare_case.py`. Each stop is injected in every direction it can fail (missing and extra,
+    too few and too many). `prepare_case.py --force` drops `split_tests.py`'s outputs;
+    `split_tests.py --force` writes the same outputs again, and refuses without the flag or with a
+    stray file. The command line, run on a committed copy of the scripts, writes the same outputs
+    and refuses scripts with uncommitted changes (R10).
 13. Every row of the table of section 8 names at least one requirement or invariant that exists, or
     says out of scope; a row with neither makes the test red.
 14. Each hash R15 prints equals the one `shasum -a 256` gives: for a folder, over its files with
@@ -375,8 +389,10 @@ Tests of the scripts, written first, each failing before the code exists:
 15. Each whole-file fixed text of section 3 equals its output byte for byte, with its final LF;
     `case/silabas/__init__.py` is 0 bytes; the header is the first line of `constants.py`; each line
     D3 rewrites, and each half of `test_stop_words`, is in its output byte for byte, each line D3
-    removes is absent, and each rewrite is printed; I7 holds for `case/NOTICE`. The expected texts
-    are written in the test from this specification, not taken from the scripts.
+    removes is absent, each rewrite and removal is printed; I7 holds for `case/NOTICE`. The
+    comment lines of both `test_syllables.py` and the docstring of both `test_parameters.py` are
+    upstream's, D3 aside. The expected texts are written in the test from this specification,
+    not taken from the scripts.
 16. `case/` holds exactly the 11 files and `reference/` the 3 files of section 3: no
     `tests/__init__.py`, no cache.
 17. `case.provenance.json` holds the node ids of the kept tests that item 7 collects, the version

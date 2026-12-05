@@ -44,3 +44,12 @@ turned red. The last column names the fault and the other tests it also turned r
 | `test_item_15_fixed_texts_and_d3` | 15 | a fixed text, a D3 line or a `test_stop_words` half changed; a rewrite not printed | output missing | a NOTICE one byte off; red alone |
 | `test_item_16_exactly_the_listed_files` | 16 | a file missing or added (`tests/__init__.py`, a cache) | no outputs (`[] == [11 files]`) | an extra file in `reference/`, with split's check off; red, with 1 |
 | `test_item_17_provenance` | 17 | ids, pytest version, commits or hashes missing from `case.provenance.json` | output missing | a kept test id missing from the provenance; red alone |
+
+## Second cycle (phase 2, round 1)
+
+Red at `8bf92cf` (7 cases), green at `bab1e9a`: `verify_red_green.py --base 8bf92cf --final bab1e9a
+--tests scripts/tests/red_green_2.json` exits 0. Mutation of both scripts then showed four classes
+of untested behaviour: the command line and R10, `split_tests.py --force`, the stops of section 6
+in one direction only, and the text beyond the asserts. One test per class killed 77 more mutants;
+the 206 left change no output, hash or control (`MUTATION.md`). The seeded faults of this cycle are
+the last ten of `seed_faults.py`.
