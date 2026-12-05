@@ -41,7 +41,7 @@ Controls, each of which can fail:
 
 Kept in `<runs>/<id>/`: `prompt.txt`, `stream.jsonl` (the session as it ran), `stderr.txt`,
 `response.md` (the review) and `record.json`. Nothing is run twice: an id whose folder exists is an
-error. Phase 2 (the code) gets its package when the code exists. Standard library only.
+error. Phase 2 adds the code, its tests and its outputs (`RECORDS`). Standard library only.
 """
 from __future__ import annotations
 
@@ -70,6 +70,7 @@ WITHHELD_REASONS = {
     "README.md": "the history of the study and of its reviews",
     PROMPT: "the message of this review, given as the message",
     "review/LOG.md": "the verdicts of earlier reviews, which no review sees",
+    "scripts/tests/LEDGER.md": "the author's record of test outcomes; the review judges the tests itself",
 }
 DEFAULT_REASON = "not a source of this record"
 OTHER_RECORD = "another record"
@@ -121,6 +122,12 @@ RECORDS = {
             "esTS at 71d7617 (version 0.12.0)": "named in section 4; its files are not in the package",
         },
         "code": ("scripts/prepare_case.py", "scripts/split_tests.py"),
+        # Phase 2 adds, at the commit under review: the tests, the tooling of their proof, the fixed
+        # versions, and the outputs (every file under the folders ending in "/").
+        "phase2": ("scripts/tests/conftest.py", "scripts/tests/spec_data.py", "scripts/tests/test_spec_case.py",
+                   "scripts/tests/red_green.json", "scripts/tests/seed_faults.py", "review/verify_red_green.py",
+                   "versions.txt", "case.provenance.json", "case/", "reference/"),
+        "outputs": "case.provenance.json",
     },
 }
 
@@ -155,7 +162,7 @@ def first_commit(repo: Path, commit: str, path: str) -> str | None:
     return lines[-1] if lines else None
 
 
-def git_facts(record: str, commit: str, code: tuple[str, ...]) -> dict:
+def git_facts(record: str, commit: str, code: tuple[str, ...], outputs: str | None = None) -> dict:
     tag_commit = rev(REPO, f"{PROTOCOL_TAG}^{{commit}}")
     work = REPO / record
     return {
@@ -171,6 +178,7 @@ def git_facts(record: str, commit: str, code: tuple[str, ...]) -> dict:
                                             check=False).returncode == 0,
         "code": {path: {"exists_at_commit": git(REPO, "cat-file", "-e", f"{commit}:{path}", check=False).returncode == 0,
                         "first_committed": first_commit(REPO, commit, path)} for path in code},
+        "outputs_first_committed": first_commit(REPO, commit, outputs) if outputs else None,
     }
 
 
@@ -205,6 +213,17 @@ def build_package(pkg: Path, record: str, phase: int, commit: str, clones: dict[
 
     included = {PROCEDURE, record, *FROM_TAG, *FROM_COMMIT}
     tree = git(REPO, "ls-tree", "-r", "--name-only", commit).stdout.decode().splitlines()
+    if phase == 2:
+        for path in spec["code"]:
+            put(path, show(REPO, commit, path), f"lex-imperfecta@{commit}:{path}")
+            included.add(path)
+        for entry in spec["phase2"]:
+            paths = [p for p in tree if p.startswith(entry)] if entry.endswith("/") else [entry]
+            if not paths:
+                sys.exit(f"{entry} is not at {commit}: phase 2 reviews the code and its outputs")
+            for path in paths:
+                put(path, show(REPO, commit, path), f"lex-imperfecta@{commit}:{path}")
+                included.add(path)
     withheld = {}
     for path in tree:
         if path in included:
@@ -215,7 +234,7 @@ def build_package(pkg: Path, record: str, phase: int, commit: str, clones: dict[
         "study": "lex-imperfecta (https://github.com/AlexusPacicus/lex-imperfecta)",
         "record": record,
         "phase": phase,
-        "git_facts": git_facts(record, commit, spec["code"]),
+        "git_facts": git_facts(record, commit, spec["code"], spec["outputs"] if phase == 2 else None),
         "upstream": upstream,
         "files": {path: {"sha256": sha(files[path]), "origin": origin[path]} for path in sorted(files)},
         "withheld": withheld,
@@ -417,8 +436,6 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
 
     claude = a.client == "claude"
-    if a.phase == 2:
-        sys.exit("phase 2 reviews the code: its package is written when the code exists")
     if a.effort not in (CLAUDE_EFFORTS if claude else OPENCODE_EFFORTS):
         sys.exit(f"--effort {a.effort} is not one of {CLAUDE_EFFORTS if claude else OPENCODE_EFFORTS} for {a.client}")
     if claude and not a.claude_bin:
