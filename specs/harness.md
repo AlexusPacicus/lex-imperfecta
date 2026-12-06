@@ -30,7 +30,8 @@ concept (D1).
   repository with one commit by the harness; in C the template's `git-hooks/` go to `.git/hooks`
   with mode 0755. `<key>/home/`, `<key>/claude-config/` and `<key>/tmp/` are the run's own home,
   client configuration and temporary folder, empty but for `claude-config/.claude.json`, which
-  trusts `work/`. Source: §2; §4, "the run's client configuration trusts the run's folder".
+  trusts `work/`. Source: §4, "the run's client configuration trusts the run's folder"; `FIXED.md`
+  (`case/`, `conditions/`); Engineering (the layout).
 - R3. **Checks before.** The run does not start, and the attempt is infrastructure failure 1, unless:
   1. no `CLAUDE.md` and no git repository exist above `<key>/`;
   2. `home/`, `claude-config/` (but its `.claude.json`) and `tmp/` are empty;
@@ -40,7 +41,8 @@ concept (D1).
   6. `/tmp/claude-<uid>` has been emptied and is empty, and no other Claude Code process runs;
   7. a canary written from a new session reaches the write record, and a canary denial reaches the
      sandbox log (from the proof of concept).
-  Source: §4, "Before each run, the harness checks that"; §6, failure 1.
+  Source: §4, "Before each run, the harness checks that"; §6, failure 1; `FIXED.md` (clause 4);
+  Engineering (clause 7, from the proof of concept).
 - R4. **Environment.** The session's environment is built from an allow-list (`USER`, `LOGNAME`,
   `SHELL`, `LANG`, `TERM`, `LC_*`, `__CF_USER_TEXT_ENCODING`) plus: `HOME`, `TMPDIR`, `PWD`,
   `CLAUDE_CONFIG_DIR` (R2); a fixed `PATH`; `CLAUDE_CODE_OAUTH_TOKEN`; `DISABLE_AUTOUPDATER=1`;

@@ -36,6 +36,8 @@ its id.
 
 | 6 December 2026 | `specs/conditions.md` | 1 | `0ac3365` | claude-opus-5-5, effort max | `cond-p1-0ac3365-opus-max` | CHANGES: 3 blocking (the installer's run not fixed; generated files unchecked; the rows miss files the runs use), 9 non-blocking. 4.31 USD, 19 minutes. All answered in `14f10aa`; no second round. |
 
+| 6 December 2026 | `specs/harness.md` | 1 | `0ea4603` | opencode/nemotron-3.5-super-vl-free, variant high | `harness-p1-0ea4603-nemotron-high` | PASS: no blocking item, 2 non-blocking (sources of R2 and R3), answered in the next commit. 5 minutes, free. A first filter only: it gave no gap of the kind "how could the text be met and the output still be wrong"; the deciding review is Opus's. |
+
 **After the PASS at `48c7215`**, the author closed the case on 5 December 2026 without another
 round, since no item changes an output, a hash or a control:
 
