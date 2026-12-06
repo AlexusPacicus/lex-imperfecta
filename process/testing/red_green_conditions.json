@@ -1,0 +1,128 @@
+[
+ {
+  "id": "K01",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_01_clean_files_pass"
+  ]
+ },
+ {
+  "id": "K02",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_01_stops_on_home_token_or_link"
+  ]
+ },
+ {
+  "id": "K03",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_01_stops_on_the_installed_folder"
+  ]
+ },
+ {
+  "id": "K04",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_01_stops_on_the_study_repository"
+  ]
+ },
+ {
+  "id": "K05",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_01_study_repository_clean_passes"
+  ]
+ },
+ {
+  "id": "K06",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_02_cut"
+  ]
+ },
+ {
+  "id": "K07",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_02_cut_without_end_stops"
+  ]
+ },
+ {
+  "id": "K08",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_02_written"
+  ]
+ },
+ {
+  "id": "K09",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_03_settings"
+  ]
+ },
+ {
+  "id": "K10",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_03_written"
+  ]
+ },
+ {
+  "id": "K11",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_04_kit"
+  ]
+ },
+ {
+  "id": "K12",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_04_layout"
+  ]
+ },
+ {
+  "id": "K13",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_04_parity_catches"
+  ]
+ },
+ {
+  "id": "K14",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_04_parity_on_the_real_templates"
+  ]
+ },
+ {
+  "id": "K15",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_05_b_hook_prints_the_rule_lines"
+  ]
+ },
+ {
+  "id": "K16",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_05_b_md_claude_md_is_the_rule_lines"
+  ]
+ },
+ {
+  "id": "K17",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_06_two_runs_give_the_same_bytes"
+  ]
+ },
+ {
+  "id": "K18",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_committed_equals_prepare"
+  ]
+ }
+]
