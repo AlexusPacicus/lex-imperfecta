@@ -18,6 +18,7 @@ Interface (Engineering):
   none); `fate`, `reason` and `class` are empty after `--measure` and filled by `--freeze`. Fates:
   `bank`, `timeout`, `equivalent`, `calling`. `class` is the id of the class's first mutant, for
   every mutant whose fate is `bank` and that the reference kills;
+- `bank/kills.csv` columns: `id,test`, one line per mutant and failing node id of the reference suite;
 - `bank/review.csv` columns: `id,fate,reason`, fate `equivalent` or `timeout`.
 """
 from __future__ import annotations
@@ -367,6 +368,7 @@ def measure(root: Path = REPO, *, cosmic_ray: str | None = None, workers: int = 
                     row[suite] = outcome
                     if suite == "reference":
                         row["killers"] = killers_digest(failing)
+                        row["failing"] = failing
                 (tree / MODULE).write_bytes(pristine)
                 return row
             finally:
@@ -375,7 +377,10 @@ def measure(root: Path = REPO, *, cosmic_ray: str | None = None, workers: int = 
 
         with ThreadPoolExecutor(max_workers=len(trees)) as pool:
             rows = list(pool.map(one, mutants))
+    kills = sorted((r["id"], test) for r in rows for test in r.pop("failing"))
     put({root / "bank" / "mutants.csv": csv_bytes(rows),
+         root / "bank" / "kills.csv": "".join(["id,test\n", *(f"{csv_field(m)},{csv_field(t)}\n" for m, t in kills)])
+         .encode("utf-8"),
          root / "bank" / "timings.json": (json.dumps({s: round(slowest[s], 2) for s in SUITES}, indent=2,
                                                      sort_keys=True) + "\n").encode("utf-8")})
     to_review = [r["id"] for r in sorted(rows, key=lambda r: r["id"])
@@ -386,7 +391,13 @@ def measure(root: Path = REPO, *, cosmic_ray: str | None = None, workers: int = 
     return rows
 
 
-def eight_hashes(root: Path) -> dict[str, str]:
+def csv_field(value: str) -> str:
+    buffer = io.StringIO()
+    csv.writer(buffer, lineterminator="").writerow([value])
+    return buffer.getvalue()
+
+
+def nine_hashes(root: Path) -> dict[str, str]:
     bank = Path(root) / "bank"
     return {"bank/cosmic-ray.toml": sha((bank / "cosmic-ray.toml").read_bytes()),
             "bank/mutants.csv": sha((bank / "mutants.csv").read_bytes()),
@@ -395,12 +406,13 @@ def eight_hashes(root: Path) -> dict[str, str]:
             "scripts/strip_asserts.py": sha((SCRIPTS / "strip_asserts.py").read_bytes()),
             "bank/rules.csv": sha((bank / "rules.csv").read_bytes()),
             "bank/bank.json": sha((bank / "bank.json").read_bytes()),
+            "bank/kills.csv": sha((bank / "kills.csv").read_bytes()),
             "bank/pytest.ini": sha((bank / "pytest.ini").read_bytes())}
 
 
 def freeze(root: Path = REPO, *, check_committed: bool = True, cosmic_ray: str | None = None) -> dict[str, str]:
     """Second pass (R9, R10): cleans with `bank/review.csv`, rewrites `bank/mutants.csv`, writes
-    `bank/bank.json`, and prints and returns the eight hashes of section 3."""
+    `bank/bank.json`, and prints and returns the nine hashes of section 3."""
     root = Path(root)
     cosmic_ray = str(Path(cosmic_ray or COSMIC_RAY).expanduser())
     inputs = check_inputs(root, check_committed=check_committed)
@@ -408,11 +420,20 @@ def freeze(root: Path = REPO, *, check_committed: bool = True, cosmic_ray: str |
     measured = root / "bank" / "mutants.csv"
     if not measured.is_file():
         stop("bank/mutants.csv is missing: run --measure first")
+    kills_path = root / "bank" / "kills.csv"
+    if not kills_path.is_file():
+        stop("bank/kills.csv is missing: run --measure first")
+    failing: dict[str, list[str]] = {}
+    for k in read_csv(kills_path):
+        failing.setdefault(k["id"], []).append(k["test"])
     reviewed = root / "bank" / "review.csv"
     if not reviewed.is_file():
         stop("bank/review.csv is missing: the author writes it after --measure")
     review = {r["id"]: (r["fate"], r["reason"]) for r in read_csv(reviewed)}
     rows = clean(read_csv(measured), review)
+    wrong = sorted(r["id"] for r in rows if killers_digest(failing.get(r["id"], [])) != r["killers"])
+    if wrong or set(failing) - {r["id"] for r in rows}:
+        stop(f"bank/kills.csv does not match the killers of bank/mutants.csv: {wrong[:5]}")
     counted = counts(rows)
     record = {"commit": scripts_commit(),
               "versions": {"python": platform.python_version(), "pytest": pytest_version(), **tools},
@@ -422,7 +443,7 @@ def freeze(root: Path = REPO, *, check_committed: bool = True, cosmic_ray: str |
     put({measured: csv_bytes(rows),
          root / "bank" / "bank.json": (json.dumps(record, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
          .encode("utf-8")})
-    hashes = eight_hashes(root)
+    hashes = nine_hashes(root)
     for path, digest in hashes.items():
         print(f"{digest}  {path}")
     return hashes
