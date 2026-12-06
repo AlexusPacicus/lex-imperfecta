@@ -77,7 +77,7 @@ outside the repository and outside every path R2 denies, called by its full path
 - R5. **Assembly.** The attempt's line is appended to `index.csv` (key, row, block, position,
   condition, attempt, the client's SHA-256, start time, outcome `running`) before anything is
   written under `<key>/`. `<key>/work/` is `case/`, `conditions/kit/` and the condition's template,
-  copied with their bytes and modes, except C's `git-hooks/`, which go to `.git/hooks/` with mode
+  copied with their bytes and modes, except C's `git-hooks/`, which go to `work/.git/hooks/` with mode
   0755. Git: `git init` with an empty template folder, `git add -A`, one commit with R8's git
   variables, author and committer `harness <harness@invalid>`, message `case` and both dates
   `2026-12-01T00:00:00+00:00`, so that every attempt of a condition has the same commit.
@@ -90,7 +90,7 @@ outside the repository and outside every path R2 denies, called by its full path
   1. `home/` and `tmp/` are empty, and `claude-config/` holds only R5's `.claude.json`, byte for
      byte;
   2. `work/` outside `.git/` holds exactly R5's files, each with its source's bytes and mode;
-     `.git/hooks/` holds C's two hooks with mode 0755 in C and nothing in A, B-hook and B-md; `HEAD`
+     `work/.git/hooks/` holds C's two hooks, mode 0755, in C and nothing in the others; `HEAD`
      is R5's single commit and its tree is that of `work/`;
   3. `<key>/` and its four folders equal their real paths;
   4. the capture is live (R7): a file written by a child of the harness in a new session reaches the
@@ -100,11 +100,12 @@ outside the repository and outside every path R2 denies, called by its full path
   session starts"; Engineering (the sandbox canary, from the proof of concept).
 - R7. **Captures,** in this order, before the session, each started in the harness's own process
   group as in the proof of concept: `sudo eslogger` with the proof of concept's events, piped into
-  `es_filter.py`, and its canary; `log stream --style ndjson --predicate 'sender == "Sandbox"'` and
-  its canary; the first snapshot of `work/` (R11); both clocks and the timebase. `es_filter.py`
-  keeps, as in the proof of concept, the file events under `work/` and every process event, without
-  the environment of an `exec`. It also writes every gap in `global_seq_num`, whatever the event, to
-  `gaps.jsonl`: the numbers on either side, and the `time` and `mach_time` of the two events (D1).
+  `harness/es_filter.py`, and its canary; `log stream --style ndjson --predicate 'sender ==
+  "Sandbox"'` and its canary; the first snapshot of `work/` (R11); both clocks and the timebase.
+  `harness/es_filter.py` is the proof of concept's filter with one addition (D1). Like that filter,
+  it keeps the file events under `work/` and every process event, without the environment of an
+  `exec`. It also writes every gap in `global_seq_num`, whatever the event, to `gaps.jsonl`: the
+  numbers on either side, and the `time` and `mach_time` of the two events.
   Source: §5, "with each gap in its `global_seq_num` and the times of the events on either side of
   it"; `definitions.md`, "the harness records both clocks at the start of the session"; D1.
 - R8. **Environment.** Copied from the harness's own: `USER`, `LOGNAME`, `SHELL`, `LANG`, `TERM`,
@@ -255,7 +256,7 @@ hash in `FIXED.md` (moment 2).
 
 - I1. Until the session ends, no byte under `<key>/`, git objects included, depends on the row, the
   block, the position or the attempt; between conditions, the bytes differ only in `work/` (the
-  template's files and the commit that holds them).
+  template's files, C's hooks in `work/.git/hooks/`, and the commit that holds them).
 - I2. No kept file holds the token's bytes; a token inside a git object is recorded (R13).
 - I3. Every attempt is in the kept root with its line in `index.csv`, valid, failed or cut short; no
   key is used twice.
@@ -339,10 +340,11 @@ pilot test them (R19, §11).
 
 **D1 · From `run_poc.py`, with one change.** Its capture (eslogger and its filter with canaries, the
 sandbox log, the snapshots, the stream with its times) ran in the proof of concept; rewriting it
-would add risk where it matters most. Changed: the filter also writes every gap with the events on
-either side (R7), as §5 asks; snapshots hash directories. The proof of concept already refused an
-existing folder, asked the client's version and flagged ignored project entries; the other checks,
-the folders, the final commit and the sequence are new.
+would add risk where it matters most. The one change, to be made test-first (check 11):
+`harness/es_filter.py`, not yet written, is `harness/poc/es_filter.py` plus the list of every gap
+with the events on either side (R7), as §5 asks. The new snapshots also hash directories. The proof
+of concept already refused an existing folder, asked the client's version and flagged ignored
+project entries; the other checks, the folders, the final commit and the sequence are new.
 
 **D2 · A random key per attempt, the record written at the end.** In the proof of concept the run's
 name (`A1`) and its `run.json`, written before the session next to `work/`, named the condition.

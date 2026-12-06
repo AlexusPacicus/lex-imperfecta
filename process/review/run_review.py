@@ -159,6 +159,7 @@ RECORDS = {
             "The proof of concept's traces": "outside the repository, not published; the tests read them in place (D4)",
             "Claude Code 2.1.330": "the client itself; its stream and record of a session are described in the record",
             "The search for copies of the unsplit tests": "run on the author's machine on 6 December 2026 (R2, D6)",
+            "specs/battery.md": "not written yet: the battery's own record, before the battery runs (D7)",
         },
         "sources": ("harness/poc/", "protocol/schedule.csv", "protocol/INSTRUMENT-POC.md", "conditions/A/",
                     "conditions/B-hook/", "conditions/B-md/", "conditions/C/", "conditions/rule-lines.txt",
