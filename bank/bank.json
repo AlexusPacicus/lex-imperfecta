@@ -122,7 +122,6 @@
     "349:core/ReplaceComparisonOperator_Gt_GtE:1",
     "349:core/ReplaceComparisonOperator_Gt_Lt:1",
     "349:core/ReplaceComparisonOperator_Gt_LtE:1",
-    "349:core/ReplaceComparisonOperator_Gt_NotEq:1",
     "349:core/ReplaceComparisonOperator_NotEq_Eq:0",
     "349:core/ReplaceComparisonOperator_NotEq_Gt:0",
     "349:core/ReplaceComparisonOperator_NotEq_GtE:0",
@@ -190,15 +189,15 @@
     "360:core/ReplaceUnaryOperator_USub_Not:10",
     "360:core/ReplaceUnaryOperator_USub_UAdd:10"
   ],
-  "commit": "c922af146695d39913b105507b293c42e5684fec",
+  "commit": "a2ad470cff3660b98b0db8073e71df1569e9b857",
   "counts": {
     "overall": {
       "calling": 21,
       "floor": 34,
-      "mutants": 189,
+      "mutants": 188,
       "one_per_class": {
         "floor": 23,
-        "mutants": 96,
+        "mutants": 95,
         "reference": 87
       },
       "reference": 180
@@ -244,10 +243,10 @@
         "breadth": true,
         "calling": 3,
         "floor": 8,
-        "mutants": 88,
+        "mutants": 87,
         "one_per_class": {
           "floor": 4,
-          "mutants": 42,
+          "mutants": 41,
           "reference": 38
         },
         "reference": 84

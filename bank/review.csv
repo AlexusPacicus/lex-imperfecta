@@ -1,3 +1,4 @@
 id,fate,reason
 349:core/ReplaceComparisonOperator_Eq_Is:8,equivalent,"both sides are booleans, and True and False are single objects, so is gives what == gives"
 349:core/ReplaceComparisonOperator_NotEq_Lt:0,equivalent,"evaluated only when the last letter is in ""nsy""; for n, s and y, < ""y"" gives what != ""y"" gives"
+349:core/ReplaceComparisonOperator_Gt_NotEq:1,equivalent,"> 1 and != 1 differ only for a syllable of 0 letters; a text of 0 letters fails at last[-1] on line 348 in both, before line 349"

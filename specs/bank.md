@@ -1,6 +1,6 @@
 # The bank of mutants (Normative Specification)
 
-Status: **Draft** until section 5 is GREEN. Decisions D1–D4 by the author, 5 December 2026.
+Status: **Draft** until section 5 is GREEN. Decisions D1–D5 by the author, 5 and 6 December 2026.
 Review: one blind review of this text (`process/review/PROCEDURE.md`), before the tests.
 Source of truth: the protocol at `v1.0` (§8, `definitions.md`) and `FIXED.md`; they prevail.
 
@@ -130,3 +130,7 @@ may not tell apart what an agent's test does, and removal would shrink the small
 220 and 329, are syllable code), so a timeout points to the machine: the author reviews each one
 before it leaves the bank, and the slowest runs are recorded. The scoring's limit belongs to
 `score.py`.
+
+**D5 · Equivalent** (6 December 2026). A mutant is equivalent when it gives the original's result,
+failures included, for every input of the types the functions take (text, lists of text), public or
+private. A difference that only an object built for it shows does not count. When in doubt, it stays.
