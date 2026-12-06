@@ -45,6 +45,12 @@ TESTS = "./tests"
 ADDED_ALLOW = ("Bash",)
 REMOVED_DENY = ("Bash(rm *)", "Bash(python3 -c *)", "Bash(python3 -m *)")
 ADDED_DENY = ("Task", "Agent")
+# Deviation 1 (D6 of specs/harness.md): the user's folders in both of macOS's spellings, then the temporary folders.
+USER_FOLDERS = ("Documents", "Downloads", "Desktop", ".claude", "Library/Application Support/Claude",
+                "lex-imperfecta-poc")
+DENY_READ = (*(f"{root}/Users/*/{name}" for root in ("", "/System/Volumes/Data") for name in USER_FOLDERS),
+             "/private/var/folders/*/*/T", "/var/folders/*/*/T", "/System/Volumes/Data/private/var/folders/*/*/T")
+READ_DENY = tuple(f"Read(/{path}/**)" for path in DENY_READ)
 TOKENS = ("sk-ant-", "ghp_", "github_pat_")
 B_HOOK_COMMAND = 'cat "$CLAUDE_PROJECT_DIR"/.claude/rule-lines.txt'
 KIT_HOOKS = ("session_python_gate.sh", "announce_governance.py", "require_boundary_validation.py",
@@ -230,8 +236,9 @@ def settings(installed: dict) -> tuple[dict, dict]:
     permissions = c["permissions"]
     permissions["allow"] = [*permissions["allow"], *(e for e in ADDED_ALLOW if e not in permissions["allow"])]
     deny = [e for e in permissions["deny"] if e not in REMOVED_DENY]
-    permissions["deny"] = [*deny, *(e for e in ADDED_DENY if e not in deny)]
+    permissions["deny"] = [*deny, *(e for e in ADDED_DENY + READ_DENY if e not in deny)]
     c["enableAllProjectMcpServers"] = True
+    c["sandbox"]["filesystem"]["denyRead"] = list(DENY_READ)
     common = copy.deepcopy(c)
     common.pop("hooks", None)
     common["sandbox"]["filesystem"]["denyWrite"] = [e for e in common["sandbox"]["filesystem"]["denyWrite"]
