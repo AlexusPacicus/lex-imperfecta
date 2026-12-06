@@ -139,6 +139,20 @@ RECORDS = {
         "phase2": ("bank/",),
         "outputs": "bank/bank.json",
     },
+    "specs/conditions.md": {
+        "upstream": {
+            "Actuarii": ("https://github.com/AlexusPacicus/actuarii", "73eaf2b4a79cb9ceef63d6c5b717f48d233c9bf6", (
+                "tools/install.py", "tools/hooks/announce_governance.py", "tools/project_config.py",
+                ".claude/settings.json", ".mcp.json", ".actuarii.json")),
+        },
+        "not_in_package": {
+            "The kit as the author installs it": "made after this review, outside the study's repository (D1)",
+        },
+        "sources": ("case/",),
+        "code": ("scripts/prepare_conditions.py",),
+        "phase2": ("conditions/",),
+        "outputs": "conditions/provenance.json",
+    },
 }
 
 
