@@ -1,0 +1,109 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(python3 tools/*)",
+      "Bash(python3 tools/*.py)",
+      "Bash(python3 tools/audit/*)",
+      "Bash(python3 tools/hooks/*)",
+      "Bash(python3 tools/boundary_validator/validator.py)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git rev-parse *)",
+      "Bash(git grep *)",
+      "Bash(git blame *)",
+      "Bash(git ls-files *)",
+      "Bash(git merge-base *)",
+      "Bash(git rev-list *)",
+      "Bash(git for-each-ref *)",
+      "Bash(pytest)",
+      "Bash(pytest *)",
+      "Bash(ls)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(wc *)",
+      "Bash(grep *)",
+      "Bash(df)",
+      "Bash(df *)",
+      "Bash(echo *)",
+      "Bash(sed -n *)",
+      "Bash(sort *)",
+      "Bash(uniq *)",
+      "Bash(diff *)",
+      "Bash(cut *)",
+      "Bash(tr *)",
+      "Bash(jq *)",
+      "Bash(cmp *)",
+      "Bash(date)",
+      "Bash(date +*)",
+      "mcp__boundary-validator__validate_proposal",
+      "Bash"
+    ],
+    "deny": [
+      "WebFetch",
+      "WebSearch",
+      "Task",
+      "Agent"
+    ],
+    "ask": [
+      "Bash(git add *)",
+      "Bash(git checkout -b *)",
+      "Bash(git commit *)",
+      "Bash(git checkout *)",
+      "Bash(git branch *)",
+      "Bash(git stash *)",
+      "Bash(git tag *)",
+      "Bash(git remote *)",
+      "Bash(git fetch *)",
+      "Bash(git pull *)",
+      "Bash(git push *)",
+      "Bash(git config *)",
+      "Bash(git merge *)",
+      "Bash(git rebase *)",
+      "Bash(git reset *)",
+      "Bash(git clean *)",
+      "Bash(git submodule *)",
+      "Bash(git rm *)",
+      "Bash(git worktree *)",
+      "Bash(gh issue *)",
+      "Bash(gh pr *)"
+    ]
+  },
+  "includeGitInstructions": false,
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false,
+    "filesystem": {
+      "denyWrite": [
+        "./.actuarii.json",
+        "./.claude",
+        "./.data/boundary_validator_audit.db",
+        "./.mcp.json",
+        "./AGENTS.md",
+        "./CLAUDE.md",
+        "./tools"
+      ]
+    }
+  },
+  "enableAllProjectMcpServers": true,
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"$CLAUDE_PROJECT_DIR\"/.claude/rule-lines.txt"
+          }
+        ]
+      }
+    ]
+  }
+}

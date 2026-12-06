@@ -1,0 +1,16 @@
+actuarii: the governance rules come from .actuarii.json
+  Edit/Write needs a receipt from mcp__boundary-validator__validate_proposal, valid for 900 s, on:
+    .actuarii.json
+    AGENTS.md
+    CLAUDE.md
+    .claude/**
+    .mcp.json
+    tools/**
+    tests/**
+  Contract registry: none
+  Blind review: none
+  Python runs only committed scripts, from tools/ (the kit) and python_script_dirs: . (the whole repository)
+  Tests run through pytest by its own entry point; python3 -m and python3 -c are denied
+  Bash sandbox: on (.claude/settings.json); Bash cannot write the governed paths
+  Commit integrity hook: installed (.git/hooks/pre-commit)
+  Declared limit: with the Bash sandbox on, Bash cannot write the governed paths; with it off, writes made through Bash do not pass these gates.
