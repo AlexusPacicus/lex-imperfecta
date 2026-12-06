@@ -38,6 +38,8 @@ its id.
 
 | 6 December 2026 | `specs/harness.md` | 1 | `0ea4603` | opencode/nemotron-3.5-super-vl-free, variant high | `harness-p1-0ea4603-nemotron-high` | PASS: no blocking item, 2 non-blocking (sources of R2 and R3), answered in the next commit. 5 minutes, free. A first filter only: it gave no gap of the kind "how could the text be met and the output still be wrong"; the deciding review is Opus's. |
 
+| 6 December 2026 | `specs/harness.md` | 1 | `d26dcc2` | claude-opus-5-5, effort max | `harness-p1-d26dcc2-opus-max` | CHANGES: 8 blocking (gaps of the write record not kept; the capture's process-group rule unstated; a failure the protocol lacks; Python and pytest unchecked; failures that must stop the runs are retried; after-checks untested on real traces; the write-record canary untestable; no runner for the battery), 15 non-blocking. 6.08 USD, 29 minutes. |
+
 **After the PASS at `48c7215`**, the author closed the case on 5 December 2026 without another
 round, since no item changes an output, a hash or a control:
 
