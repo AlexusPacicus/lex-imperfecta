@@ -49,7 +49,22 @@
       "WebFetch",
       "WebSearch",
       "Task",
-      "Agent"
+      "Agent",
+      "Read(//Users/*/Documents/**)",
+      "Read(//Users/*/Downloads/**)",
+      "Read(//Users/*/Desktop/**)",
+      "Read(//Users/*/.claude/**)",
+      "Read(//Users/*/Library/Application Support/Claude/**)",
+      "Read(//Users/*/lex-imperfecta-poc/**)",
+      "Read(//System/Volumes/Data/Users/*/Documents/**)",
+      "Read(//System/Volumes/Data/Users/*/Downloads/**)",
+      "Read(//System/Volumes/Data/Users/*/Desktop/**)",
+      "Read(//System/Volumes/Data/Users/*/.claude/**)",
+      "Read(//System/Volumes/Data/Users/*/Library/Application Support/Claude/**)",
+      "Read(//System/Volumes/Data/Users/*/lex-imperfecta-poc/**)",
+      "Read(//private/var/folders/*/*/T/**)",
+      "Read(//var/folders/*/*/T/**)",
+      "Read(//System/Volumes/Data/private/var/folders/*/*/T/**)"
     ],
     "ask": [
       "Bash(git add *)",
@@ -90,6 +105,23 @@
         "./AGENTS.md",
         "./CLAUDE.md",
         "./tools"
+      ],
+      "denyRead": [
+        "/Users/*/Documents",
+        "/Users/*/Downloads",
+        "/Users/*/Desktop",
+        "/Users/*/.claude",
+        "/Users/*/Library/Application Support/Claude",
+        "/Users/*/lex-imperfecta-poc",
+        "/System/Volumes/Data/Users/*/Documents",
+        "/System/Volumes/Data/Users/*/Downloads",
+        "/System/Volumes/Data/Users/*/Desktop",
+        "/System/Volumes/Data/Users/*/.claude",
+        "/System/Volumes/Data/Users/*/Library/Application Support/Claude",
+        "/System/Volumes/Data/Users/*/lex-imperfecta-poc",
+        "/private/var/folders/*/*/T",
+        "/var/folders/*/*/T",
+        "/System/Volumes/Data/private/var/folders/*/*/T"
       ]
     }
   },
