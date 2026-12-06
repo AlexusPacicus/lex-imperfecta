@@ -40,6 +40,10 @@ its id.
 
 | 6 December 2026 | `specs/harness.md` | 1 | `d26dcc2` | claude-opus-5-5, effort max | `harness-p1-d26dcc2-opus-max` | CHANGES: 8 blocking (gaps of the write record not kept; the capture's process-group rule unstated; a failure the protocol lacks; Python and pytest unchecked; failures that must stop the runs are retried; after-checks untested on real traces; the write-record canary untestable; no runner for the battery), 15 non-blocking. 6.08 USD, 29 minutes. |
 
+| 6 December 2026 | `specs/harness.md` | 1 | `10cd102` | opencode/nemotron-3.5-super-vl-free, variant high | `harness-p1-10cd102-nemotron-high` | CHANGES: 1 blocking, a misreading (it took the proof of concept's `harness/poc/es_filter.py` for the `harness/es_filter.py` that R7 specifies, which does not exist in phase 1); 4 non-blocking, one of them another misreading (C's hooks are in `work/.git/hooks/`). Both show wording to make plainer (D1, R5). 12 minutes, free. |
+
+| 6 December 2026 | `specs/harness.md` | 1 | `10cd102` | claude-opus-5-5, effort max | `harness-p1-10cd102-opus-max` | Failed: timed out after 3600 s while reasoning, after 32 reads; no review. Relaunched at the next commit with `--timeout 5400`. |
+
 **After the PASS at `48c7215`**, the author closed the case on 5 December 2026 without another
 round, since no item changes an output, a hash or a control:
 
