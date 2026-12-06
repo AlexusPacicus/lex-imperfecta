@@ -1,0 +1,170 @@
+[
+ {
+  "id": "B01",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_01_mutants_per_rule_are_d1s"
+  ]
+ },
+ {
+  "id": "B02",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_01_rules_csv_holds_d1s_lines"
+  ]
+ },
+ {
+  "id": "B03",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_02_accepts_the_fixed_inputs"
+  ]
+ },
+ {
+  "id": "B04",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_02_refuses_a_changed_input"
+  ]
+ },
+ {
+  "id": "B05",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_02_refuses_an_uncommitted_script"
+  ]
+ },
+ {
+  "id": "B06",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_02_refuses_another_cosmic_ray"
+  ]
+ },
+ {
+  "id": "B07",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_02_refuses_another_python_or_pytest"
+  ]
+ },
+ {
+  "id": "B08",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_03_strips_written_cases"
+  ]
+ },
+ {
+  "id": "B09",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_03_unparsable_file"
+  ]
+ },
+ {
+  "id": "B10",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_04_calling_suite"
+  ]
+ },
+ {
+  "id": "B11",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_04_committed_calling_suite_is_the_scripts"
+  ]
+ },
+ {
+  "id": "B12",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_05_evaluator_configuration"
+  ]
+ },
+ {
+  "id": "B13",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_05_suites_pass_on_the_original"
+  ]
+ },
+ {
+  "id": "B14",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_06_breadth_edges"
+  ]
+ },
+ {
+  "id": "B15",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_06_cleaning_steps"
+  ]
+ },
+ {
+  "id": "B16",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_06_counts"
+  ]
+ },
+ {
+  "id": "B17",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_06_kept_and_calling_other_than_the_floor_stops"
+  ]
+ },
+ {
+  "id": "B18",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_06_overall_separation"
+  ]
+ },
+ {
+  "id": "B19",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_06_review_of_a_wrong_mutant_stops"
+  ]
+ },
+ {
+  "id": "B20",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_06_suite_stopped_at_the_limit"
+  ]
+ },
+ {
+  "id": "B21",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_06_timeout_in_any_suite_needs_the_review"
+  ]
+ },
+ {
+  "id": "B22",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_07_two_runs_give_the_same_hashed_bytes"
+  ]
+ },
+ {
+  "id": "B23",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_08_bank_json_lists_the_bank"
+  ]
+ },
+ {
+  "id": "B24",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_08_invariants_of_the_real_bank"
+  ]
+ }
+]
