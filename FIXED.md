@@ -28,12 +28,14 @@ DOI.
 | `tests/conftest.py` of the case | `case/tests/conftest.py` | `b325305e7ed79dcd58501cbb85fd83384a7e1da6ca0ae511c88599f2c33af34e` | `1d40c9b` |
 | The rule lines (section 2) | | | |
 | The permission lists and the settings of the sandbox (section 2) | | | |
-| The configuration of cosmic-ray, with its operators (section 8) | | | |
-| The cleaning of the bank: each mutant removed and its reason, the equivalent ones | | | |
-| The calling suite, and the script that removes the assertions, for it and for each run's tests (section 8) | | | |
-| The assignment of lines to rules | | | |
-| The frozen bank, with the floor, the reference and the calling of each rule | | | |
-| The evaluator's configuration of pytest, for the collection and the scoring | | | |
+| The configuration of cosmic-ray, with its operators (section 8) | `bank/cosmic-ray.toml` | `6e8f06c26924c62b9877dd5e5b617abfc61b1c4b26ebac3b78a2913d035aed16` | `c922af1` |
+| The cleaning of the bank: each mutant removed and its reason, the equivalent ones | `bank/mutants.csv` | `4e24cfcdb0dfdb501e54b16162997a9cf9cfb56660057ab225efabb6e17063d1` | `c5f3222` |
+| | `bank/review.csv` | `3bd36e92e327bca567c3d87448640ab5873c3fc4ef2b5ea505e90b123ad495dd` | `c5f3222` |
+| The calling suite, and the script that removes the assertions, for it and for each run's tests (section 8) | `bank/calling/` | `0ab9a93061bd0a2f31beb9f90795a00d030b53e3f516e243a82a3e6c77f42990` | `c922af1` |
+| | `scripts/strip_asserts.py` | `0fcdeceebfd7c303786247252bc9e4ed6ece89cf36d72af6a12645e01f52b40b` | `c922af1` |
+| The assignment of lines to rules | `bank/rules.csv` | `29b5af8616dd74f80c282db29c7f97fdf2c7ed6b5f9c12d54ae6a6a21903ba13` | `c922af1` |
+| The frozen bank, with the floor, the reference and the calling of each rule | `bank/bank.json` | `1117f820f0c8ed3d75ccbbeda2af7db3cdf699778325a224697fad852d1196cc` | `c5f3222` |
+| The evaluator's configuration of pytest, for the collection and the scoring | `bank/pytest.ini` | `725f007877ae2375a3d0d481cc6c1f9389f4664ef02b87c93853e9df6c63be7e` | `c922af1` |
 | The versions of Python and of pytest that the runs and the scoring use | `versions.txt`: `python==3.11.6`, `pytest==9.1.1` | `37dcb928d80b5ac6ea0dfec2822a24170ce4d74f3de91e815fa72617a8029463` | `1622ecb` |
 
 ## Before the first row of `protocol/schedule.csv` runs

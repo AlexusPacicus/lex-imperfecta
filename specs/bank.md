@@ -1,6 +1,6 @@
 # The bank of mutants (Normative Specification)
 
-Status: **Draft** until section 5 is GREEN. Decisions D1–D5 by the author, 5 and 6 December 2026.
+Status: **Final**: section 5 GREEN at `c5f3222`, the hashes in `FIXED.md`. Decisions D1–D5 by the author, 5 and 6 December 2026.
 Review: one blind review of this text (`process/review/PROCEDURE.md`), before the tests.
 Source of truth: the protocol at `v1.0` (§8, `definitions.md`) and `FIXED.md`; they prevail.
 
