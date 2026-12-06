@@ -20,7 +20,9 @@ then `python3 tools/install.py --govern 'tests/**' --commit <folder>` run from a
   1. the installed folder's history is two commits: the case (its tree is `case/` at its `FIXED.md`
      hashes) and the installer's `Install Actuarii`; its tree is clean but for `__pycache__/`;
   2. every file under `tools/`, `.claude/agents/` and `.claude/skills/` has the path, bytes and mode
-     it has at `73eaf2b` (`git ls-tree -r`, `git cat-file blob`), and no other file is there;
+     it has at `73eaf2b` (`git ls-tree -r`, `git cat-file blob`), and no other file is there; a link
+     at `73eaf2b` compares as the regular file it names, which is how the installer writes it, and
+     `__pycache__/` is neither checked nor copied;
   3. the generated files equal, as JSON, what the installer makes for that command on that copy:
      `.actuarii.json` is `EXAMPLE_CONFIG` of `tools/install.py` at `73eaf2b` with governed paths
      `AGENTS.md, CLAUDE.md, .claude/**, .mcp.json, tools/**, tests/**`; `.mcp.json` is the clone's;
@@ -29,8 +31,8 @@ then `python3 tools/install.py --govern 'tests/**' --commit <folder>` run from a
      ./.claude, ./.data/boundary_validator_audit.db, ./.mcp.json, ./AGENTS.md, ./CLAUDE.md, ./tests,
      ./tools`; `.gitignore` is the line `.data/`;
   4. the study's repository has no uncommitted change and no git hook but git's samples;
-  5. no input or output file holds the author's home folder or a token (`sk-ant-`, `ghp_`,
-     `github_pat_`), and none is a symbolic link.
+  5. no file it reads or writes, `__pycache__/` aside, holds the author's home folder or a token
+     (`sk-ant-`, `ghp_`, `github_pat_`), and none is a symbolic link.
   Source: §2, "The governed path is `tests/**`"; Engineering (D1).
 - R3. The kit: `tools/`, `.claude/agents/`, `.claude/skills/`, `.actuarii.json`, `.mcp.json` and
   `.gitignore`, copied to `conditions/kit/` with their bytes and modes. Source: §2, "The kit is present
@@ -47,7 +49,8 @@ then `python3 tools/install.py --govern 'tests/**' --commit <folder>` run from a
     matcher) whose only hook runs `cat "$CLAUDE_PROJECT_DIR"/.claude/rule-lines.txt`, and that file,
     a copy of the rule lines;
   - `conditions/B-md/`: the common settings and `CLAUDE.md`, a copy of the rule lines;
-  - `conditions/C/`: C's settings, and the kit's `pre-commit` and `commit-msg` under `git-hooks/`.
+  - `conditions/C/`: C's settings, and the kit's `pre-commit` and `commit-msg` (`tools/git/`) under
+    `git-hooks/`, mode 0755, as the installer puts them in `.git/hooks`.
   Source: §2, the table of conditions (D3).
 - R6. The announcement: in a folder assembled as C (case, kit, C's template, git hooks in
   `.git/hooks`), `CLAUDE_PROJECT_DIR=<folder> python3 tools/hooks/announce_governance.py` is run as the
