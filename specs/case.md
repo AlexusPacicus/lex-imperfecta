@@ -342,8 +342,8 @@ The versions for the runs and the scoring are fixed in `FIXED.md`.
   `prepare_case.py` recorded in `case.provenance.json`. Whenever `prepare_case.py` writes `case/`
   (anew, or again with `--force`), it also drops `reference/` and the part of `split_tests.py` in
   the provenance.
-- Once the hashes are in `FIXED.md`, a change to an output or to `split_tests.py` is a deviation
-  (`DEVIATIONS.md`). A change to this specification or to `prepare_case.py` that changes no output
+- Before the pilot a corrected output replaces its hash in `FIXED.md`; after, a change to an output
+  or to `split_tests.py` is a deviation (`DEVIATIONS.md`; §13). A change to this specification or to `prepare_case.py` that changes no output
   is not; it is committed with the scripts.
 
 ## 7. Verification

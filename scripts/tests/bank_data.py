@@ -22,7 +22,7 @@ D1_MUTANTS = {
 FATES = ("bank", "timeout", "equivalent", "calling")
 SUITES = ("kept", "reference", "calling", "kept_calling")
 OUTCOMES = ("killed", "survived", "timeout")
-SECTION_3_HASHES = 8
+SECTION_3_HASHES = 9
 
 FIXED_HASHES = {
     "case/silabas/": "0ff54163087257aa213c5216db3565d1670f67ed075af53682239c9192e6c752",

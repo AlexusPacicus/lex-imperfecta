@@ -628,10 +628,27 @@ def test_bank_07_two_runs_give_the_same_hashed_bytes(tmp_path):
     hashes = [build_bank.freeze(root, check_committed=False) for root in roots]
     assert sorted(hashes[0].values()) == sorted(hashes[1].values())
     assert len(hashes[0]) == data.SECTION_3_HASHES
-    for name in ("mutants.csv", "bank.json"):
+    for name in ("mutants.csv", "bank.json", "kills.csv"):
         first, second = ((r / "bank" / name).read_bytes() for r in roots)
         assert first == second, name
         assert sha(first) in hashes[0].values(), name
+    assert_kills_match(roots[0] / "bank")
+
+
+def assert_kills_match(bank: Path) -> None:
+    """R4: kills.csv lists, per mutant, the failing ids of the reference suite whose SHA-256 is its killers."""
+    rows = read_csv(bank / "mutants.csv")
+    kills = read_csv(bank / "kills.csv")
+    assert list(kills[0]) == ["id", "test"] if kills else True
+    assert [(k["id"], k["test"]) for k in kills] == sorted((k["id"], k["test"]) for k in kills)
+    failing: dict[str, list[str]] = {}
+    for k in kills:
+        failing.setdefault(k["id"], []).append(k["test"])
+    assert set(failing) <= {r["id"] for r in rows}
+    for r in rows:
+        ids = failing.get(r["id"], [])
+        assert r["killers"] == (sha("".join(f"{i}\n" for i in sorted(ids)).encode()) if ids else ""), r["id"]
+        assert bool(ids) == (r["reference"] == "killed"), r["id"]
 
 
 # 8. The real bank.
@@ -685,3 +702,9 @@ def test_bank_08_bank_json_lists_the_bank():
     bank = sorted(r["id"] for r in read_csv(committed("mutants.csv")) if r["fate"] == "bank")
     listed = [sorted(ids) for ids in id_lists(json.loads(committed("bank.json").read_text(encoding="utf-8")))]
     assert bank in listed
+
+
+def test_bank_08_kills_csv_matches_killers():
+    """R4: the committed bank/kills.csv gives each mutant the failing ids whose SHA-256 is its killers."""
+    committed("kills.csv")
+    assert_kills_match(REPO / "bank")

@@ -26,8 +26,9 @@ versions of `versions.txt`.
 - R4. Each mutant runs in a fresh copy laid out as `silabas/`, `tests/` (kept), `reference/` and
   `calling/` (each with its own `data/`), with `bank/pytest.ini`, against four suites given by
   path: **kept**; **reference** (kept + reference tests); **calling**; **kept+calling**. Exit ≠ 0
-  kills; 30 s times out (D4). The outcome of each test of the reference suite is recorded. Each
-  suite must pass on the original code.
+  kills; 30 s times out (D4). The node ids of the reference suite's tests that fail are recorded in
+  `bank/kills.csv` (`id,test`, one line per mutant and failing test, sorted), and `killers` in
+  `bank/mutants.csv` is the SHA-256 of that list. Each suite must pass on the original code.
   Source: §8, "Floor: what the kept tests already kill"; "Reference: the kept tests plus the
   reference tests"; Engineering (exit code, outcomes, the layout).
 - R5. `scripts/strip_asserts.py` writes the calling suite to `bank/calling/` from `reference/`:
@@ -54,11 +55,12 @@ versions of `versions.txt`.
 - R8. After cleaning: stop, "nothing runs", if reference − floor < 5 overall. A rule enters the
   breadth count with ≥ 8 mutants and reference − floor ≥ 5; otherwise it is reported apart.
   Source: §8, "Separation"; "A rule with fewer than 8 mutants after cleaning".
-- R9. Two passes. `--measure` writes `bank/mutants.csv` with every mutant's outcomes, and
+- R9. Two passes. `--measure` writes `bank/mutants.csv` with every mutant's outcomes, `bank/kills.csv`,
+  and
   `bank/timings.json` (not hashed) with the slowest run of each suite; it lists what the author
   reviews. `--freeze` reads `bank/review.csv`, stops if a timed-out mutant is not in it, rewrites
   `bank/mutants.csv` with each final fate, reason and class, writes `bank/bank.json`, and prints the
-  eight hashes of section 3. Mutant id: `<line>:<operator>:<occurrence>`. The hashed outputs are
+  nine hashes of section 3. Mutant id: `<line>:<operator>:<occurrence>`. The hashed outputs are
   sorted and reproducible. Source: Engineering.
 - R10. `bank/bank.json` records the scripts' commit, the versions (with cosmic-ray's parser,
   parso), the input hashes, the ids of the mutants in the bank, and the counts of R7–R8.
@@ -72,11 +74,12 @@ versions of `versions.txt`.
 | The cleaning of the bank | `bank/mutants.csv`, `bank/review.csv` (`id,fate,reason`) |
 | The calling suite, and the script that removes the assertions | `bank/calling/`, `scripts/strip_asserts.py` |
 | The assignment of lines to rules | `bank/rules.csv` (`first,last,rule`) |
-| The frozen bank | `bank/bank.json` |
+| The frozen bank | `bank/bank.json`, `bank/kills.csv` |
 | The evaluator's configuration of pytest | `bank/pytest.ini` |
 
 On any failure the script stops, names it and writes nothing (it writes to a temporary folder).
-After `FIXED.md`, a change to an output is a deviation.
+Before the pilot a corrected output replaces its hash in `FIXED.md`; after, a change is a deviation
+(§13: "A change to an item after its moment is a deviation").
 
 ## 4. Invariants
 
@@ -101,7 +104,8 @@ After `FIXED.md`, a change to an output is a deviation.
    `review.csv` (stop), the classes, the edges of R8 (4/5 apart, 7/8 mutants), the stop of R7, and a
    suite stopped at the limit (R6–R8).
 7. Two runs give the same hashed bytes (R9).
-8. The real bank: I1–I3 hold, and `bank.json` lists exactly the mutants whose fate is bank (R10).
+8. The real bank: I1–I3 hold, `bank.json` lists exactly the mutants whose fate is bank (R10), and
+   `bank/kills.csv` gives each mutant the failing ids whose SHA-256 is its `killers` (R4).
 
 ## Decisions
 

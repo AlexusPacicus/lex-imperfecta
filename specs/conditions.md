@@ -77,8 +77,8 @@ then `python3 tools/install.py --govern 'tests/**' --commit <folder>` run from a
 | The permission lists and the settings of the sandbox (section 2) | the same folder |
 
 One folder hash covers both rows: every file a run uses for its condition, the kit included, since
-the kit prints C's rule lines from its `.actuarii.json`. After `FIXED.md`, a change to it is a
-deviation.
+the kit prints C's rule lines from its `.actuarii.json`. Before the pilot a corrected output replaces its hash in
+`FIXED.md`; after, a change is a deviation (§13).
 
 ## 4. Invariants
 
