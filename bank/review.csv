@@ -1,0 +1,3 @@
+id,fate,reason
+349:core/ReplaceComparisonOperator_Eq_Is:8,equivalent,"both sides are booleans, and True and False are single objects, so is gives what == gives"
+349:core/ReplaceComparisonOperator_NotEq_Lt:0,equivalent,"evaluated only when the last letter is in ""nsy""; for n, s and y, < ""y"" gives what != ""y"" gives"
