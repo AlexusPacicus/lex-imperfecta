@@ -34,7 +34,8 @@ DOI.
 | The calling suite, and the script that removes the assertions, for it and for each run's tests (section 8) | `bank/calling/` | `0ab9a93061bd0a2f31beb9f90795a00d030b53e3f516e243a82a3e6c77f42990` | `c922af1` |
 | | `scripts/strip_asserts.py` | `0fcdeceebfd7c303786247252bc9e4ed6ece89cf36d72af6a12645e01f52b40b` | `c922af1` |
 | The assignment of lines to rules | `bank/rules.csv` | `29b5af8616dd74f80c282db29c7f97fdf2c7ed6b5f9c12d54ae6a6a21903ba13` | `c922af1` |
-| The frozen bank, with the floor, the reference and the calling of each rule | `bank/bank.json` | `1117f820f0c8ed3d75ccbbeda2af7db3cdf699778325a224697fad852d1196cc` | `c5f3222` |
+| The frozen bank, with the floor, the reference and the calling of each rule | `bank/bank.json` | `59fc8d8dc72d2de27539b85f80774d24714a29d8a0515e6c3fd6be201f49c642` | `f5472f7` |
+| | `bank/kills.csv` | `ecba39ebf0fa6b7018d402aaddff94ffad2ff48baa574cb639ee0e82976d0f23` | `f5472f7` |
 | The evaluator's configuration of pytest, for the collection and the scoring | `bank/pytest.ini` | `725f007877ae2375a3d0d481cc6c1f9389f4664ef02b87c93853e9df6c63be7e` | `c922af1` |
 | The versions of Python and of pytest that the runs and the scoring use | `versions.txt`: `python==3.11.6`, `pytest==9.1.1` | `37dcb928d80b5ac6ea0dfec2822a24170ce4d74f3de91e815fa72617a8029463` | `1622ecb` |
 
