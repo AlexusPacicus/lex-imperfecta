@@ -1,0 +1,16 @@
+[
+ {
+  "id": "B21",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_07_two_runs_give_the_same_hashed_bytes"
+  ]
+ },
+ {
+  "id": "B22",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_bank.py::test_bank_08_kills_csv_matches_killers"
+  ]
+ }
+]
