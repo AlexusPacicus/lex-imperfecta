@@ -26,8 +26,8 @@ DOI.
 | | `case/tests/data/` | `8625bed904ef02ef49c9df9d74156639d0ca294851ea28cc19eb600a58b5f490` | `1d40c9b` |
 | | `reference/` | `e80d875ff8ca0ba01021cd14166803920cccb0addb59ae5d3ab3952d1235a941` | `1d40c9b` |
 | `tests/conftest.py` of the case | `case/tests/conftest.py` | `b325305e7ed79dcd58501cbb85fd83384a7e1da6ca0ae511c88599f2c33af34e` | `1d40c9b` |
-| The rule lines (section 2) | `conditions/` | `662e2dd1a1ff0ab30cd34846c75dace0f21adbd3c5d29606e01b498e9101603e` | `ec67f4a` |
-| The permission lists and the settings of the sandbox (section 2) | `conditions/`, the same folder | `662e2dd1a1ff0ab30cd34846c75dace0f21adbd3c5d29606e01b498e9101603e` | `ec67f4a` |
+| The rule lines (section 2) | `conditions/` | `e31ffb77dcdb3ce341f204288e667b59500675a950377af77035a0ea295ef155` | `c9aee93` |
+| The permission lists and the settings of the sandbox (section 2) | `conditions/`, the same folder | `e31ffb77dcdb3ce341f204288e667b59500675a950377af77035a0ea295ef155` | `c9aee93` |
 | The configuration of cosmic-ray, with its operators (section 8) | `bank/cosmic-ray.toml` | `6e8f06c26924c62b9877dd5e5b617abfc61b1c4b26ebac3b78a2913d035aed16` | `c922af1` |
 | The cleaning of the bank: each mutant removed and its reason, the equivalent ones | `bank/mutants.csv` | `4e24cfcdb0dfdb501e54b16162997a9cf9cfb56660057ab225efabb6e17063d1` | `c5f3222` |
 | | `bank/review.csv` | `3bd36e92e327bca567c3d87448640ab5873c3fc4ef2b5ea505e90b123ad495dd` | `c5f3222` |

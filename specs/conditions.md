@@ -1,6 +1,7 @@
 # The four conditions (Normative Specification)
 
-Status: **Final**: section 5 GREEN at `ec67f4a`, the hash in `FIXED.md`. Decisions D1–D3 by the author, 6 December 2026.
+Status: **Final**: section 5 GREEN at `ec67f4a`; R4 changed by deviation 1, GREEN again at `c9aee93`, the hash in `FIXED.md`.
+Decisions D1–D3 by the author, 6 December 2026.
 Review: one blind review of this text (`process/review/PROCEDURE.md`), before the tests.
 Source of truth: the protocol at `v1.0` (§2, §4) and `FIXED.md`; they prevail.
 
