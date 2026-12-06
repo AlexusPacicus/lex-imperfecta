@@ -153,6 +153,18 @@ RECORDS = {
         "phase2": ("conditions/",),
         "outputs": "conditions/provenance.json",
     },
+    "specs/harness.md": {
+        "upstream": {},
+        "not_in_package": {
+            "The proof of concept's traces": "outside the repository; the tests get redacted copies (D4)",
+            "Claude Code 2.1.330": "the client itself; its record of a session is described in the record",
+        },
+        "sources": ("harness/poc/", "protocol/schedule.csv", "protocol/INSTRUMENT-POC.md", "conditions/A/",
+                    "conditions/B-hook/", "conditions/B-md/", "conditions/C/", "conditions/rule-lines.txt"),
+        "code": ("harness/harness.py",),
+        "phase2": ("harness/",),
+        "outputs": "harness/contexts/",
+    },
 }
 
 
