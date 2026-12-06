@@ -34,6 +34,8 @@ its id.
 
 | 5 December 2026 | `specs/bank.md` | 1 | `8ca7313` | claude-opus-5-5, effort max | `bank-p1-8ca7313-opus-max` | CHANGES: 2 blocking (timings make `bank.json` unreproducible; no output holds the final fates), 8 non-blocking. 5.26 USD, 25 minutes. All answered in `ecf0316`; no second round (one review for the bank, by the author's proportional process). |
 
+| 6 December 2026 | `specs/conditions.md` | 1 | `0ac3365` | claude-opus-5-5, effort max | `cond-p1-0ac3365-opus-max` | CHANGES: 3 blocking (the installer's run not fixed; generated files unchecked; the rows miss files the runs use), 9 non-blocking. 4.31 USD, 19 minutes. All answered in `14f10aa`; no second round. |
+
 **After the PASS at `48c7215`**, the author closed the case on 5 December 2026 without another
 round, since no item changes an output, a hash or a control:
 
