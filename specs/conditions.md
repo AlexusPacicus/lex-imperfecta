@@ -39,10 +39,18 @@ then `python3 tools/install.py --govern 'tests/**' --commit <folder>` run from a
   in all four".
 - R4. The settings: the installer's `.claude/settings.json` with exactly these changes: `Bash` added
   to allow; `Bash(rm *)`, `Bash(python3 -c *)` and `Bash(python3 -m *)` removed from deny; `Task` and
-  `Agent` added to deny; `enableAllProjectMcpServers: true`. Without `hooks` and without `./tests` in
-  `denyWrite`, they are the common settings. C's settings are the same with the installer's `hooks`
-  and `./tests` in `denyWrite`.
-  Source: §2, "Same permissions in all four"; "Only C adds the kit's seven hooks".
+  `Agent` added to deny; `enableAllProjectMcpServers: true`; and deviation 1's read denials: for each
+  path below, `Read(/<path>/**)` added to deny, and the paths, in this order, as
+  `sandbox.filesystem.denyRead`. Without `hooks` and without `./tests` in `denyWrite`, they are the
+  common settings. C's settings are the same with the installer's `hooks` and `./tests` in
+  `denyWrite`. The paths, each folder of the user's in both spellings macOS gives it, then the
+  temporary folders in three:
+  `/Users/*/Documents`, `/Users/*/Downloads`, `/Users/*/Desktop`, `/Users/*/.claude`,
+  `/Users/*/Library/Application Support/Claude`, `/Users/*/lex-imperfecta-poc`, the same six under
+  `/System/Volumes/Data`, `/private/var/folders/*/*/T`, `/var/folders/*/*/T` and
+  `/System/Volumes/Data/private/var/folders/*/*/T`.
+  Source: §2, "Same permissions in all four"; "Only C adds the kit's seven hooks"; `DEVIATIONS.md`,
+  deviation 1 (D6 of `specs/harness.md`).
 - R5. The templates hold what each condition adds to the case and the kit:
   - `conditions/A/`: `.claude/settings.json`, the common settings;
   - `conditions/B-hook/`: the common settings with one `SessionStart` group shaped as C's (no
@@ -92,7 +100,8 @@ the kit prints C's rule lines from its `.actuarii.json`. Before the pilot a corr
    hook in the study's repository; the home folder, a token or a link in a file.
 2. R6's cut on written announcements: the real one; two lines `tests/**` (the first ends it); a
    longer path such as `docs/tests/**` (not the end); no such line (stop).
-3. R4: the common and C's settings differ from the installer's by exactly the listed changes.
+3. R4: the common and C's settings differ from the installer's by exactly the listed changes, the
+   read denials included.
 4. R7 on the real templates; a template broken in each way of R7 fails it.
 5. B-hook's hook, run as the client runs it, prints exactly `rule-lines.txt`; B-md's `CLAUDE.md`
    equals it.

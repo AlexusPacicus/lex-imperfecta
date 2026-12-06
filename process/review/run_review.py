@@ -156,11 +156,14 @@ RECORDS = {
     "specs/harness.md": {
         "upstream": {},
         "not_in_package": {
-            "The proof of concept's traces": "outside the repository; the tests get redacted copies (D4)",
-            "Claude Code 2.1.330": "the client itself; its record of a session is described in the record",
+            "The proof of concept's traces": "outside the repository, not published; the tests read them in place (D4)",
+            "Claude Code 2.1.330": "the client itself; its stream and record of a session are described in the record",
+            "The search for copies of the unsplit tests": "run on the author's machine on 6 December 2026 (R2, D6)",
         },
         "sources": ("harness/poc/", "protocol/schedule.csv", "protocol/INSTRUMENT-POC.md", "conditions/A/",
-                    "conditions/B-hook/", "conditions/B-md/", "conditions/C/", "conditions/rule-lines.txt"),
+                    "conditions/B-hook/", "conditions/B-md/", "conditions/C/", "conditions/rule-lines.txt",
+                    "conditions/kit/.mcp.json", "conditions/kit/tools/hooks/", "specs/case.md",
+                    "specs/conditions.md", "versions.txt"),
         "code": ("harness/harness.py",),
         "phase2": ("harness/",),
         "outputs": "harness/contexts/",
