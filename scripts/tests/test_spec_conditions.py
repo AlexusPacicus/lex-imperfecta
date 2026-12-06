@@ -301,8 +301,9 @@ def assert_r4(got: dict, installer: dict, c: bool) -> None:
     allow, deny = got["permissions"].pop("allow"), got["permissions"].pop("deny")
     assert inserted(allow, want["permissions"].pop("allow"), data.ADDED_ALLOW), allow
     base_deny = [entry for entry in want["permissions"].pop("deny") if entry not in data.REMOVED_DENY]
-    assert inserted(deny, base_deny, data.ADDED_DENY), deny
+    assert inserted(deny, base_deny, data.ADDED_DENY + data.READ_DENY), deny
     assert got.pop("enableAllProjectMcpServers", None) is True
+    assert got["sandbox"]["filesystem"].pop("denyRead", None) == list(data.DENY_READ)
     if not c:
         want.pop("hooks")
         want["sandbox"]["filesystem"]["denyWrite"].remove(data.TESTS_DENY_WRITE)

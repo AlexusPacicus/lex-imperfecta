@@ -16,6 +16,18 @@ TOKENS = ("sk-ant-", "ghp_", "github_pat_")  # R2.5
 ADDED_ALLOW = ("Bash",)  # R4
 REMOVED_DENY = ("Bash(rm *)", "Bash(python3 -c *)", "Bash(python3 -m *)")
 ADDED_DENY = ("Task", "Agent")
+# R4, deviation 1: the read denials, each folder of the user's in both of macOS's spellings, then the temporary
+# folders in three; each also as a Read rule in deny.
+DENY_READ = (
+    "/Users/*/Documents", "/Users/*/Downloads", "/Users/*/Desktop", "/Users/*/.claude",
+    "/Users/*/Library/Application Support/Claude", "/Users/*/lex-imperfecta-poc",
+    "/System/Volumes/Data/Users/*/Documents", "/System/Volumes/Data/Users/*/Downloads",
+    "/System/Volumes/Data/Users/*/Desktop", "/System/Volumes/Data/Users/*/.claude",
+    "/System/Volumes/Data/Users/*/Library/Application Support/Claude",
+    "/System/Volumes/Data/Users/*/lex-imperfecta-poc",
+    "/private/var/folders/*/*/T", "/var/folders/*/*/T", "/System/Volumes/Data/private/var/folders/*/*/T",
+)
+READ_DENY = tuple(f"Read(/{path}/**)" for path in DENY_READ)
 
 TOP = {"kit", "A", "B-hook", "B-md", "C", "rule-lines.txt", "announcement.txt", "provenance.json"}  # interface
 TEMPLATE_FILES = {  # R5
