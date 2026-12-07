@@ -1,0 +1,288 @@
+[
+ {
+  "id": "J01",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "J02",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_the_second_cycles_r4_breaches_stop_the_sequence[kept-root-inside-the-repository]",
+   "harness/tests/test_spec_harness.py::test_harness_01_the_second_cycles_r4_breaches_stop_the_sequence[process-list-unreadable]"
+  ]
+ },
+ {
+  "id": "J03",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_the_second_cycles_r4_breaches_stop_the_sequence[live-root-inside-the-repository]"
+  ]
+ },
+ {
+  "id": "J04",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_r4_8_a_process_list_that_cannot_be_read_names_r4_8_alone"
+  ]
+ },
+ {
+  "id": "J05",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_r4_10_a_sudo_that_asks_for_a_password"
+  ]
+ },
+ {
+  "id": "J06",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_r4_10_applies_only_when_the_command_starts_with_sudo"
+  ]
+ },
+ {
+  "id": "J07",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_r4_1_a_condition_without_a_reference_in_mode_rows"
+  ]
+ },
+ {
+  "id": "J08",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_02_r6_4_is_not_run_when_an_earlier_check_failed"
+  ]
+ },
+ {
+  "id": "J09",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_02_r6_4_failing_is_recorded_with_the_others_ok"
+  ]
+ },
+ {
+  "id": "J10",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_07_two_attempts_of_one_condition_are_byte_identical"
+  ]
+ },
+ {
+  "id": "J11",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_07_two_conditions_differ_only_in_work_and_the_first_snapshot"
+  ]
+ },
+ {
+  "id": "J12",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[a-has-no-hook-and-one-answers-exit-1]",
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[b-hook-one-exit-0-and-one-exit-1]",
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[b-hook-one-exit-0-and-one-exit-2]",
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[c-two-exit-0-and-a-third-exit-1]",
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[no-init-b-hook-exit-1]",
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[no-init-b-hook-one-exit-0-and-one-exit-1]",
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[no-init-b-hook-without-its-hook]",
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[no-init-c-one-hook-of-two]",
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[no-init-c-python-gate]",
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[no-init-hook-entry-of-a-broken-hook]"
+  ]
+ },
+ {
+  "id": "J13",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[a-pre-tool-hook-denies-with-exit-2]",
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[b-hook-its-hook-and-a-pre-tool-hook-exit-2]",
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[no-init-a]",
+   "harness/tests/test_spec_harness.py::test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line[no-init-b-hook-with-its-hook]"
+  ]
+ },
+ {
+  "id": "J14",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_a_record_with_no_api_request_shape_gives_no_context_stop"
+  ]
+ },
+ {
+  "id": "J15",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_a_record_with_no_api_request_shape_through_an_attempt"
+  ]
+ },
+ {
+  "id": "J16",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_a_date_attachment_in_another_format_is_masked_whole"
+  ]
+ },
+ {
+  "id": "J17",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_a_date_in_another_format_through_an_attempt"
+  ]
+ },
+ {
+  "id": "J18",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_the_real_traces_give_their_results"
+  ]
+ },
+ {
+  "id": "J19",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_b3_claude_stderr_alone_with_a_good_stream_and_record_gives_6"
+  ]
+ },
+ {
+  "id": "J20",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_the_manifests_own_sha256_is_the_one_instrument_poc_gives"
+  ]
+ },
+ {
+  "id": "J21",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_the_runs_paths_include_the_authors_home_and_temporary_folders"
+  ]
+ },
+ {
+  "id": "J22",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_masked_contexts_a1_equals_a3"
+  ]
+ },
+ {
+  "id": "J23",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_masked_contexts_a1_and_b4_differ_only_in_the_claude_md_block"
+  ]
+ },
+ {
+  "id": "J24",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_masked_contexts_a1_and_c1_differ_only_in_the_announcement_and_the_count"
+  ]
+ },
+ {
+  "id": "J25",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_the_context_part_of_row_6_on_the_real_traces"
+  ]
+ },
+ {
+  "id": "J26",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_10_snapshot_records_a_fifo_without_opening_it"
+  ]
+ },
+ {
+  "id": "J27",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_10_a_fifo_in_work_is_recorded_and_blocks_nothing"
+  ]
+ },
+ {
+  "id": "J28",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_10_run_json_records_whether_tools_git_differs_from_the_kit"
+  ]
+ },
+ {
+  "id": "J29",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_11_a_gap_line_has_exactly_r7s_fields"
+  ]
+ },
+ {
+  "id": "J30",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_11_a_late_line_has_exactly_r7s_fields"
+  ]
+ },
+ {
+  "id": "J31",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_an_attempt_cut_short_keeps_no_token"
+  ]
+ },
+ {
+  "id": "J32",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_run_rows_does_not_keep_a_token_of_a_cut_short_attempt"
+  ]
+ },
+ {
+  "id": "J33",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_run_rows_stops_after_a_failure_1_from_r6_4"
+  ]
+ },
+ {
+  "id": "J34",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_a_failure_1_from_r6_1_to_r6_3_does_not_stop_the_sequence"
+  ]
+ },
+ {
+  "id": "J35",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_an_attempt_cut_short_counts_among_a_rows_three"
+  ]
+ },
+ {
+  "id": "J36",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_13_the_clock_steps_include_the_captures_start"
+  ]
+ },
+ {
+  "id": "J37",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_13_run_json_holds_the_result_of_every_check_of_r4_and_r6"
+  ]
+ },
+ {
+  "id": "J38",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_13_run_json_holds_r4_10_for_a_sudo_that_works"
+  ]
+ },
+ {
+  "id": "J39",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_14_the_command_line_has_exactly_the_four_options_and_help"
+  ]
+ }
+]

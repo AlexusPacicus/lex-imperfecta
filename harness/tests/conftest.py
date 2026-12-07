@@ -173,6 +173,8 @@ for op in call["ops"]:
         shutil.rmtree(p) if p.is_dir() and not p.is_symlink() else p.unlink()
     elif kind == "chmod":
         os.chmod(path_of(op["path"]), op["mode"])
+    elif kind == "mkfifo":
+        os.mkfifo(path_of(op["path"]))
     elif kind == "record":
         p = Path(os.environ["CLAUDE_CONFIG_DIR"]) / "projects" / slug / f"{{session}}.jsonl"
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -290,7 +292,25 @@ m.mkdir(exist_ok=True)
     "has_token": "CLAUDE_CODE_OAUTH_TOKEN" in os.environ}}))
 '''
 
+SUDO = r'''#!/bin/sh
+# A fake `sudo -n`: `sudo -n true` and `sudo -n <command>` fail when "$0.fails" exists, and otherwise run the command.
+[ "$1" = "-n" ] && shift
+[ -e "$0.fails" ] && exit 1
+[ "$1" = "true" ] && exit 0
+exec "$@"
+'''
+
 PIP_LINES = "fakedep==1.0\npytest==9.1.1\n"
+
+
+def write_fake_sudo(folder: Path, name: str = "sudo", fails: bool = False) -> Path:
+    """A fake executable named `name` in `folder` (under tmp_path); `fails` makes it exit 1, as a sudo that asks for a password."""
+    path = write_exec(folder / name, SUDO)
+    marker = Path(str(path) + ".fails")
+    marker.unlink(missing_ok=True)
+    if fails:
+        marker.write_text("")
+    return path
 
 
 def write_exec(path: Path, text: str) -> Path:

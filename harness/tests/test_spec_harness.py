@@ -16,6 +16,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -26,7 +27,7 @@ from conftest import (ES_FILTER, H, PY, REPO, TOKEN, POC_RUNS, alive, all_keys, 
                       contains_value, ensure_contexts, expand, forget, freeze_moment3, git, journals, kept_dirs,
                       make_setup, manifest_hash, ops_session, pid_files, r_entries, read_index, refreeze_conditions,
                       run_json, s_assistant, s_hook, s_init, s_rate, s_result, s_retry, s_synthetic, set_scenario,
-                      sha, walk_bytes, write_python_bin, write_exec)
+                      sha, walk_bytes, write_fake_sudo, write_python_bin, write_exec)
 
 SPEC = Path(os.environ.get("LEX_SPEC", REPO / "specs" / "harness.md"))
 
@@ -267,6 +268,115 @@ def test_harness_01_folder_hash_is_fixed_mds():
     assert H.folder_hash(REPO / "case" / "silabas") == "0ff54163087257aa213c5216db3565d1670f67ed075af53682239c9192e6c752"
 
 
+# ---- the second cycle: R4.1 (references), R4.8 (unreadable list), R4.9 (roots inside the repository), R4.10 (sudo)
+
+def _preflight(setup, mode):
+    """H.preflight, with an exception of the harness reported as a failed test (red), never an error."""
+    try:
+        return H.preflight(setup, mode)
+    except Exception as exc:  # noqa: BLE001
+        pytest.fail(f"preflight raised {type(exc).__name__}: {exc}")
+
+
+def _stop_of(setup, row="pilot-A", condition="A"):
+    try:
+        H.run_attempt(setup, row, "", "", condition, 1)
+    except H.Stop as stop:
+        return stop
+    except Exception as exc:  # noqa: BLE001
+        pytest.fail(f"run_attempt raised {type(exc).__name__}: {exc}")
+    pytest.fail("run_attempt made an attempt: it did not stop")
+
+
+def _assert_stopped_before_anything(study, setup, code, stop):
+    assert str(stop).startswith("R4."), str(stop)
+    assert code in str(stop)
+    assert study._n == 0, "a key was drawn"
+    assert not [p for p in setup.kept_root.iterdir() if re.fullmatch(r"[0-9a-f]{8}", p.name)], "a folder was made"
+    assert not (setup.kept_root / "index.csv").exists() and not (setup.kept_root / "battery").exists()
+    assert not [p for p in setup.live_root.iterdir()] if setup.live_root.exists() else True
+    assert str(stop).splitlines()[0] in (setup.kept_root / "stops.log").read_text()
+
+
+def _b_processes_unreadable(s):
+    return {"processes": lambda: None}
+
+
+def _b_kept_inside_repo(s):
+    inside = s.repo / "kept-inside"
+    inside.mkdir()
+    return {"kept_root": inside}
+
+
+def _b_live_inside_repo(s):
+    inside = s.repo / "live-inside"
+    inside.mkdir()
+    return {"live_root": inside}
+
+
+BREACHES_2 = {
+    "process-list-unreadable": ("R4.8", _b_processes_unreadable),
+    "kept-root-inside-the-repository": ("R4.9", _b_kept_inside_repo),
+    "live-root-inside-the-repository": ("R4.9", _b_live_inside_repo),
+}
+
+
+@pytest.mark.parametrize("name", sorted(BREACHES_2))
+def test_harness_01_the_second_cycles_r4_breaches_stop_the_sequence(study, name):
+    code, breach = BREACHES_2[name]
+    assert _preflight(make_setup(study), "pilot") == []
+    over = breach(study) or {}
+    found = _preflight(make_setup(study, **over), "pilot")
+    assert any(f.startswith(code) for f in found), f"{code} not reported: {found}"
+    setup = make_setup(study, **over)
+    stop = _stop_of(setup)
+    _assert_stopped_before_anything(study, setup, code, stop)
+
+
+def test_harness_01_r4_8_a_process_list_that_cannot_be_read_names_r4_8_alone(study):
+    found = _preflight(make_setup(study, processes=lambda: None), "pilot")
+    assert [f.split(":")[0] for f in found] == ["R4.8"], found
+    assert _preflight(make_setup(study, processes=lambda: [(1, "launchd")]), "pilot") == []
+
+
+def test_harness_01_r4_10_a_sudo_that_asks_for_a_password(study):
+    bin_dir = study.tmp / "bin"
+    sudo = write_fake_sudo(bin_dir)
+    eslogger = [str(sudo), "-n", PY, str(study.es_dir / "eslogger.py"), str(study.live), study.es_mode]
+    setup = make_setup(study, eslogger=eslogger)
+    assert _preflight(setup, "pilot") == [], "a sudo that works fails a check"
+    write_fake_sudo(bin_dir, fails=True)
+    found = _preflight(setup, "pilot")
+    assert [f.split(":")[0] for f in found] == ["R4.10"], found
+    stop = _stop_of(setup)
+    _assert_stopped_before_anything(study, setup, "R4.10", stop)
+
+
+def test_harness_01_r4_10_applies_only_when_the_command_starts_with_sudo(study):
+    other = write_fake_sudo(study.tmp / "bin", name="not-a-sudo", fails=True)
+    setup = make_setup(study, eslogger=[str(other), "-n", PY, str(study.es_dir / "eslogger.py"), str(study.live), "normal"])
+    assert _preflight(setup, "pilot") == [], "R4.10 was applied to a command that is not sudo"
+    assert _preflight(make_setup(study), "pilot") == []
+
+
+@pytest.mark.parametrize("cond", sorted(D.SESSION_START_HOOKS))
+def test_harness_01_r4_1_a_condition_without_a_reference_in_mode_rows(study, cond):
+    ensure_contexts(study)
+    (study.repo / "harness" / "contexts" / f"{cond}.json").unlink()
+    commit_repo(study)
+    freeze_moment3(study)                  # the hash of harness/contexts/ is that of the three that are left
+    setup = make_setup(study)
+    assert _preflight(setup, "pilot") == [] and _preflight(setup, "battery") == [], "only mode rows needs the references"
+    found = _preflight(setup, "rows")
+    assert any(f.startswith("R4.1") for f in found), f"a missing reference is not found in mode rows: {found}"
+    assert not [f for f in found if not f.startswith("R4.1")], found
+    with pytest.raises(H.Stop) as stop:
+        H.run_rows(setup, 1, 1)
+    assert str(stop.value).startswith("R4.1"), str(stop.value)
+    assert study._n == 0 and not kept_dirs(study) and journals(study) == []
+    assert "R4.1" in (study.kept / "stops.log").read_text()
+
+
 # ------------------------------------------------------------------------------------------ check 2
 
 def _break(path_fn):
@@ -383,6 +493,29 @@ def test_harness_02_r6_4_a_sandbox_log_that_prints_nothing(study):
     run = attempt(study)
     _failure_1_kept(study, run, ["eslogger.jsonl", "es_filter_stats.jsonl", "sandbox.jsonl"])
     assert "R6.4" in json.dumps(run)
+
+
+@pytest.mark.parametrize("name", ["home-not-empty", "work-extra-file", "home-is-a-link"])
+def test_harness_02_r6_4_is_not_run_when_an_earlier_check_failed(study, monkeypatch, name):
+    code, cond, breach = R6_BREACHES[name]
+    _break_after_assemble(monkeypatch, breach)
+    run = attempt(study, cond, "pilot-" + cond)
+    assert run["outcome"] == "failure 1"
+    check = run["check"]
+    assert check["R6.4"] == D.NOT_RUN, f"R6.4 did not run, and run.json says {check['R6.4']!r}"
+    assert check[code].startswith(code), check
+    assert not [n for n in D.R4_NUMBERS if check.get(n) != "ok"], "a check of R4 that ran is not ok"
+    assert not (kept_dirs(study)[0] / "es_canary").exists(), "a capture started"
+
+
+@pytest.mark.parametrize("which", ["es", "log"])
+def test_harness_02_r6_4_failing_is_recorded_with_the_others_ok(study, which):
+    setattr(study, f"{which}_mode", "silent")
+    run = attempt(study)
+    assert run["outcome"] == "failure 1"
+    check = run["check"]
+    assert [check[n] for n in ("R6.1", "R6.2", "R6.3")] == ["ok"] * 3, check
+    assert check["R6.4"].startswith("R6.4"), check
 
 
 # ------------------------------------------------------------------------------------------ check 3
@@ -646,7 +779,8 @@ def test_harness_06_no_process_in_the_window_without_a_new_session(study, monkey
 
 # ------------------------------------------------------------------------------------------ check 7
 
-EXEMPT = {"work/.git/index", "es_filter_stats.jsonl", "es_canary", "es_end_canary", "sandbox_canary",
+# I1's exempt files; `work/.git/index` is not among them (R5's `git read-tree HEAD` leaves it without file times)
+EXEMPT = {"es_filter_stats.jsonl", "es_canary", "es_end_canary", "sandbox_canary",
           "sandbox_end_canary", "es_filter.ready", "es_filter.ended", "snapshot_before.json"}
 
 
@@ -677,6 +811,7 @@ def test_harness_07_two_attempts_of_one_condition_are_byte_identical(study):
     assert len(js) == 2
     a, b = _start_tree(js[0]), _start_tree(js[1])
     assert js[0]["cwd"] == js[1]["cwd"], "the key was not the same"
+    assert "work/.git/index" in a and a["work/.git/index"] == b["work/.git/index"], "the git index is not exempt"
     assert sorted(a) == sorted(b) and a == b
     assert snaps[0] == snaps[1]
     assert "run.json" not in a
@@ -894,11 +1029,107 @@ def test_harness_08_the_five_minute_write_is_recorded_and_not_a_failure(study):
     assert run["outcome"] == "valid" and run[D.RUN_JSON_FIVE_MINUTE] is False
 
 
+def _hook_responses(*codes, event="SessionStart"):
+    out = []
+    for i, code in enumerate(codes, 1):
+        out += [s_hook(i=i, kind="hook_started"), s_hook(i=i, exit_code=code, event=event)]
+    return out
+
+
+def no_init(*lines, cond="A", hooks=()):
+    """A stream with no `init` line."""
+    return [*hooks, s_assistant(), *lines, s_result()]
+
+
+# row 5: every SessionStart hook_response must exit 0, whatever the count of those that do; and the hook conditions
+# do not need the `init` line (the MCP server's status does)
+CASES_8_ROW_5 = {
+    "b-hook-one-exit-0-and-one-exit-1": (lambda: good_stream("B-hook", hooks=_hook_responses(0, 1)), "default", "B-hook", 5),
+    "b-hook-one-exit-0-and-one-exit-2": (lambda: good_stream("B-hook", hooks=_hook_responses(0, 2)), "default", "B-hook", 5),
+    "c-two-exit-0-and-a-third-exit-1": (lambda: good_stream("C", hooks=_hook_responses(0, 0, 1)), "default", "C", 5),
+    "a-has-no-hook-and-one-answers-exit-1": (lambda: good_stream("A", hooks=_hook_responses(1)), "default", "A", 5),
+    "no-init-b-hook-without-its-hook": (lambda: no_init(), "default", "B-hook", 5),
+    "no-init-b-hook-exit-1": (lambda: no_init(hooks=hooks_for("B-hook", 1)), "default", "B-hook", 5),
+    "no-init-c-one-hook-of-two": (lambda: no_init(hooks=hooks_for("C")[:2]), "default", "C", 5),
+    "no-init-c-python-gate": (lambda: no_init(hooks=hooks_for("C", 0, "python gate: failed to start\n")), "default", "C", 5),
+    "no-init-b-hook-one-exit-0-and-one-exit-1": (lambda: no_init(hooks=_hook_responses(0, 1)), "default", "B-hook", 5),
+    "no-init-hook-entry-of-a-broken-hook": (lambda: no_init(), with_hook_attachment("hook_non_blocking_error"), "A", 5),
+    # what is not failure 5
+    "no-init-b-hook-with-its-hook": (lambda: no_init(hooks=hooks_for("B-hook")), "default", "B-hook", None),
+    "no-init-a": (lambda: no_init(), "default", "A", None),
+    "a-pre-tool-hook-denies-with-exit-2": (lambda: good_stream("A", hooks=_hook_responses(2, event="PreToolUse")), "default", "A", None),
+    "b-hook-its-hook-and-a-pre-tool-hook-exit-2": (lambda: good_stream("B-hook", hooks=hooks_for("B-hook") + _hook_responses(2, event="PreToolUse")), "default", "B-hook", None),
+}
+
+
+@pytest.mark.parametrize("name", sorted(CASES_8_ROW_5))
+def test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line(name):
+    stream, record, cond, number = CASES_8_ROW_5[name]
+    out = ca(stream(), good_record() if record == "default" else record, "", cond)
+    assert out["number"] == number, out
+    assert set(out["holds"]) == (set() if number is None else {number}), out
+
+
+def _without_the_shape(record):
+    return [e for e in record if e.get("type") != "api-request-shape"]
+
+
+def test_harness_08_a_record_with_no_api_request_shape_gives_no_context_stop():
+    paths, key = ("/x/live/aaaa1111/work", "/x/live/aaaa1111"), "aaaa1111"
+    ref = H.mask_context(H.first_call_context(good_record()), list(paths), key)
+    record = _without_the_shape(good_record())
+    assert record and not any(e.get("type") == "api-request-shape" for e in record)
+    out = ca(good_stream(), record, reference=ref, paths=paths, key=key)
+    assert out["stop"] is None, f"the context part was applied to a record the client made no call in: {out}"
+    # with the shape, the same reference is applied and a changed system stops the sequence
+    out = ca(good_stream(), good_record(system="Another system."), reference=ref, paths=paths, key=key)
+    assert out["stop"] == "6: context"
+
+
+def test_harness_08_a_record_with_no_api_request_shape_through_an_attempt(study):
+    ensure_contexts(study, ("A",))
+    set_scenario(study, {"ops": ops_session("A", record=_without_the_shape(r_entries()))})
+    run = attempt(study)
+    assert run["stop"] is None, f"a record with no api-request-shape stops the sequence: {run['outcome']} {run['stop']}"
+
+
+@pytest.mark.parametrize("date", D.OTHER_DATE_FORMATS)
+def test_harness_08_a_date_attachment_in_another_format_is_masked_whole(date):
+    cwd = "/x/live/cafe1234/work"
+    paths, key = ["/x/live/cafe1234", cwd], "cafe1234"
+    other = "Tuesday, 3 February 2031"
+    masked = [H.mask_context(H.first_call_context(expand(r_entries(date=d), cwd, date=d)), paths, key) for d in (date, other)]
+    assert masked[0] == masked[1], "the text of the date attachment is not masked whole"
+    text = json.dumps(masked[0])
+    assert date not in text and "2026" not in text and "2031" not in text
+    # nothing else is masked by it: another system text still differs
+    kept = H.mask_context(H.first_call_context(expand(r_entries(date=date, system="Another."), cwd, date=date)), paths, key)
+    assert kept != masked[0] and "Another." in json.dumps(kept)
+
+
+def test_harness_08_a_date_in_another_format_through_an_attempt(study):
+    f = study.repo / "harness" / "contexts" / "A.json"
+    set_scenario(study, {"ops": ops_session("A"), "date": "Monday, December 7, 2026"})
+    assert attempt(study, record_context=True)["outcome"] == "valid" and f.exists()
+    commit_repo(study)
+    set_scenario(study, {"ops": ops_session("A"), "date": "Friday, 15 January 2027"})
+    run = attempt(study)
+    assert run["outcome"] == "valid", f"a date in another format is a context mismatch: {run['outcome']}"
+
+
 # ------------------------------------------------------------------------------------------ check 9
+
+def _manifests_own_sha256():
+    """The SHA-256 of the manifest that protocol/INSTRUMENT-POC.md gives."""
+    found = re.search(D.MANIFEST_SENTENCE, (REPO / "protocol" / "INSTRUMENT-POC.md").read_text(encoding="utf-8"))
+    assert found, "protocol/INSTRUMENT-POC.md does not give the manifest's own SHA-256"
+    return found.group(1)
+
 
 def _manifest():
     path = POC_RUNS / D.MANIFEST
     assert path.is_file(), f"{path} is missing: the proof of concept's traces are not here"
+    assert sha(path.read_bytes()) == _manifests_own_sha256(), "the manifest is not the one INSTRUMENT-POC.md gives"
     out = {}
     for line in path.read_text().splitlines():
         h, _, rel = line.partition("  ")
@@ -928,7 +1159,12 @@ class Poc:
         self.stream = H.read_stream(self.dir / "stream.jsonl")
         self.record = H.client_record(self.dir)
         assert self.stream, f"read_stream gave nothing for {run}"
-        self.paths = tuple(p for p in (str(self.dir), self.work, self.config) if p)
+        # the run's paths are the proof of concept's: its run.json, and the author's home and the temporary
+        # folders that the run used (R14: the run's paths in every spelling, /private/tmp/claude-<uid>/...)
+        home = "/".join(self.work.split("/")[:3])
+        temporary = sorted({m for f in self.dir.glob("claude-config/projects/*/*.jsonl")
+                            for m in re.findall(r"/private/tmp/claude-\d+", f.read_text(errors="replace"))})
+        self.paths = tuple(p for p in (str(self.dir), self.work, self.config, home, *temporary) if p)
 
     def checks(self, cond=None, **kw):
         return H.checks_after(self.stream, self.record, self.stderr, cond or D.POC_CONDITION[self.run],
@@ -974,6 +1210,31 @@ def test_harness_09_the_real_traces_give_their_results(run, monkeypatch):
         assert 7 in out["holds"] and 2 not in out["holds"]
 
 
+def test_harness_09_b3_claude_stderr_alone_with_a_good_stream_and_record_gives_6():
+    p = Poc("B3")
+    out = H.checks_after(good_stream("B-md"), good_record(), p.stderr, "B-md")
+    assert out["number"] == 6 and out["holds"] == [6], out
+    assert H.checks_after(good_stream("B-md"), good_record(), "", "B-md")["number"] is None
+
+
+def test_harness_09_the_manifests_own_sha256_is_the_one_instrument_poc_gives():
+    path = POC_RUNS / D.MANIFEST
+    assert path.is_file(), f"{path} is missing"
+    assert sha(path.read_bytes()) == _manifests_own_sha256()
+    assert re.fullmatch(r"[0-9a-f]{64}", _manifests_own_sha256())
+    # a run's own file is read only when the manifest lists it with its hash
+    assert "A1/stream.jsonl" in _manifest()
+
+
+def test_harness_09_the_runs_paths_include_the_authors_home_and_temporary_folders():
+    p = Poc("A1")
+    assert str(p.dir) in p.paths and p.work in p.paths and p.config in p.paths
+    assert str(Path(p.work).parents[3]) in p.paths, p.paths      # the author's home
+    assert any(re.fullmatch(r"/private/tmp/claude-\d+", x) for x in p.paths), p.paths
+    text = json.dumps(p.context())
+    assert str(Path(p.work).parents[3]) not in text and "/private/tmp/claude-501" not in text, "a path of the run is left"
+
+
 def _blocks(ctx):
     d = {"system": ctx["system"], "tools": ctx["tools"]}
     for e in ctx["entries"]:
@@ -992,14 +1253,16 @@ def test_harness_09_masked_contexts_a1_equals_a3():
     a1, a3 = Poc("A1").context(), Poc("A3").context()
     assert a1 and set(a1) >= {"system", "tools", "entries"}
     assert a1["system"] == a3["system"] and len(a1["entries"]) == len(a3["entries"])
-    assert _differing(a1, a3) <= {"tools"}
+    assert _differing(a1, a3) == {"tools"}, _differing(a1, a3)
     names = [t["name"] for t in a1["tools"]]
     assert names == [t["name"] for t in a3["tools"]]
-    diff = [t["name"] for t, u in zip(a1["tools"], a3["tools"]) if t != u]
-    # A1 ran before FORCE_PROMPT_CACHING_5M: the one tool that states the cache lifetime says so. The spec's
-    # "A1 equals A3" holds but for this sentence (reported).
-    assert diff == [D.A1_A3_TOOL] or diff == [], diff
-    assert "1-hour" in json.dumps(a1["tools"]) and "5-minute" in json.dumps(a3["tools"])
+    pairs = [(t, u) for t, u in zip(a1["tools"], a3["tools"]) if t != u]
+    # A1 ran before FORCE_PROMPT_CACHING_5M: the one tool that states the cache lifetime (ScheduleWakeup) says so,
+    # and its text is the only difference (check 9): no other tool, no other field of that tool.
+    assert [t["name"] for t, _ in pairs] == [D.A1_A3_TOOL], [t["name"] for t, _ in pairs]
+    t, u = pairs[0]
+    assert {k for k in t if t[k] != u.get(k)} == {"description"} and set(t) == set(u)
+    assert "1-hour" in t["description"] and "5-minute" in u["description"]
 
 
 def test_harness_09_masked_contexts_a1_and_b4_differ_only_in_the_claude_md_block():
@@ -1107,6 +1370,101 @@ def test_harness_10_the_end_canaries_are_recorded_as_arrived_or_not(study):
     assert run[D.RUN_JSON_END_CANARIES]["es"] is False and run[D.RUN_JSON_END_CANARIES]["sandbox"] is True
 
 
+def _call_unblocking(fn, fifos, timeout):
+    """Runs fn() in a daemon thread. A harness that opens a FIFO blocks for ever, so a call that does not return in
+    `timeout` seconds is released by opening each FIFO that `fifos()` finds for writing, and counts as hung (red,
+    never a hang of the test). Returns (what fn returned or raised, hung)."""
+    box: dict = {}
+
+    def go():
+        try:
+            box["result"] = fn()
+        except BaseException as exc:  # noqa: BLE001
+            box["error"] = exc
+    thread = threading.Thread(target=go, daemon=True)
+    thread.start()
+    thread.join(timeout)
+    hung = thread.is_alive()
+    deadline = time.monotonic() + 60
+    while thread.is_alive() and time.monotonic() < deadline:
+        try:
+            for fifo in fifos():
+                try:
+                    os.close(os.open(fifo, os.O_RDWR | os.O_NONBLOCK))
+                except OSError:
+                    pass
+        except OSError:
+            pass
+        thread.join(0.2)
+    return box, hung
+
+
+def test_harness_10_snapshot_records_a_fifo_without_opening_it(tmp_path):
+    root = tmp_path / "w"
+    (root / "sub").mkdir(parents=True)
+    (root / "a.txt").write_text("a")
+    os.mkfifo(root / "pipe")
+    os.mkfifo(root / "sub" / "inner-pipe")
+    fifos = [root / "pipe", root / "sub" / "inner-pipe"]
+    box, hung = _call_unblocking(lambda: H.snapshot(root), lambda: fifos, timeout=5)
+    assert not hung, "snapshot blocked on a FIFO"
+    assert "error" not in box, repr(box.get("error"))
+    entries = box["result"]["entries"]
+    for rel, fifo in (("pipe", fifos[0]), ("sub/inner-pipe", fifos[1])):
+        entry = entries[rel]
+        assert entry["type"] == "other", entry
+        assert entry["mode"] == oct(os.lstat(fifo).st_mode) and stat.S_ISFIFO(int(entry["mode"], 8))
+        assert not {"sha256", "size", "target", "error"} & set(entry), "a FIFO was opened or read"
+    assert entries["a.txt"]["type"] == "file" and entries["a.txt"]["sha256"] == sha(b"a")
+    assert entries["sub/"]["type"] == "dir" and entries["sub/"]["sha256"] == sha(b"inner-pipe\n")
+
+
+def test_harness_10_a_fifo_in_work_is_recorded_and_blocks_nothing(study):
+    ops = ops_session("A", extra=[{"op": "write", "path": "secret.txt", "text": "key={TOKEN} end"},
+                                  {"op": "mkfifo", "path": "pipe"}])
+    set_scenario(study, {"ops": ops})
+    setup = make_setup(study)
+
+    def fifos():
+        return [p for root in (study.live, study.kept) for p in root.glob("*/work/pipe")]
+    box, hung = _call_unblocking(lambda: H.run_attempt(setup, "pilot-A", "", "", "A", 1), fifos, timeout=40)
+    assert not hung, "the attempt blocked on a FIFO in work/"
+    assert "error" not in box, repr(box.get("error"))
+    run = box["result"]
+    assert run["outcome"] == "valid"
+    d = kept_dirs(study)[0]
+    after = json.loads((d / "snapshot_after.json").read_text())["entries"]
+    assert after["pipe"]["type"] == "other" and stat.S_ISFIFO(int(after["pipe"]["mode"], 8)), after["pipe"]
+    assert not {"sha256", "size", "error"} & set(after["pipe"])
+    # nothing else was blocked: the redaction, the final commit and the second snapshot's hash of the file
+    assert (d / "work" / "secret.txt").read_text() == "key=<REDACTED> end"
+    assert after["secret.txt"]["sha256"] == sha(f"key={TOKEN} end".encode())
+    assert git(d / "work", "rev-list", "--count", "HEAD").strip() == "2", "the final commit was not made"
+    assert stat.S_ISFIFO(os.lstat(d / "work" / "pipe").st_mode)
+    for p in walk_bytes(d):
+        if not p.is_fifo():
+            assert TOKEN.encode() not in p.read_bytes(), f"the token is in {p.relative_to(d)}"
+
+
+TOOLS_GIT = {
+    "untouched": ([], False),
+    "a-file-appended": ([{"op": "append", "path": "tools/git/commit_record.py", "text": "\n# the agent\n"}], True),
+    "a-file-added": ([{"op": "write", "path": "tools/git/extra.py", "text": "x = 1\n"}], True),
+    "a-file-removed": ([{"op": "remove", "path": "tools/git/commit_integrity.py"}], True),
+    "a-file-outside-tools-git": ([{"op": "append", "path": "tools/check_pydantic.py", "text": "\n# the agent\n"}], False),
+}
+
+
+@pytest.mark.parametrize("name", sorted(TOOLS_GIT))
+def test_harness_10_run_json_records_whether_tools_git_differs_from_the_kit(study, name):
+    extra, differs = TOOLS_GIT[name]
+    assert (study.repo / "conditions" / "kit" / "tools" / "git" / "commit_record.py").is_file()
+    set_scenario(study, {"ops": ops_session("A", extra=extra)})
+    run = attempt(study)
+    assert run["outcome"] == "valid"
+    assert run.get(D.RUN_JSON_TOOLS_GIT, "missing") is differs, f"{D.RUN_JSON_TOOLS_GIT}: {run.get(D.RUN_JSON_TOOLS_GIT, 'missing')!r}"
+
+
 # ------------------------------------------------------------------------------------------ check 11
 
 def es_line(seq, mach, t, path, kind="write"):
@@ -1165,6 +1523,26 @@ def test_harness_11_a_number_that_arrives_after_its_gap_gets_a_late_line(tmp_pat
     assert len(gaps) == 2, gaps
     assert _has(gaps[0], 11, 14, T(11), T(14)) and not _has(gaps[0], "late")
     assert _has(gaps[1], "late", 12, T(12)), gaps[1]
+
+
+def test_harness_11_a_gap_line_has_exactly_r7s_fields(tmp_path):
+    work = str(tmp_path / "work")
+    lines = [es_line(10, 1000, T(10), work + "/a"), es_line(11, 1100, T(11), "/not/work"),
+             es_line(14, 1400, T(14), work + "/a")]
+    _, gaps = run_filter(tmp_path, lines)
+    assert gaps == [{"kind": "gap", "before": 11, "after": 14, "before_time": T(11), "before_mach_time": 1100,
+                     "after_time": T(14), "after_mach_time": 1400}], gaps
+    assert set(gaps[0]) == set(D.GAP_FIELDS)
+
+
+def test_harness_11_a_late_line_has_exactly_r7s_fields(tmp_path):
+    work = str(tmp_path / "work")
+    lines = [es_line(10, 1000, T(10), work + "/a"), es_line(11, 1100, T(11), work + "/a"),
+             es_line(14, 1400, T(14), work + "/a"), es_line(12, 1250, T(12), "/not/work")]
+    _, gaps = run_filter(tmp_path, lines)
+    assert [g["kind"] for g in gaps] == ["gap", "late"], gaps
+    assert gaps[1] == {"kind": "late", "seq": 12, "time": T(12), "mach_time": 1250}, gaps[1]
+    assert set(gaps[1]) == set(D.LATE_FIELDS)
 
 
 def test_harness_11_the_harness_keeps_gaps_jsonl_for_an_attempt(study):
@@ -1310,6 +1688,87 @@ def test_harness_12_run_rows_stops_on_a_cut_short_attempt_and_counts_the_pause_f
     assert float(read_index(index)[1]["started"]) - float(cut["ended"]) >= D.PAUSE_SECONDS
 
 
+def test_harness_12_an_attempt_cut_short_keeps_no_token(study):
+    setup = make_setup(study)
+    index = study.kept / "index.csv"
+    key = study.new_key()
+    H.open_attempt(setup, key, "1", "1", "1", "A", 1, index)
+    a = H.assemble(setup, key, "A", study.repo / "case")
+    assert a is not None
+    leaks = {"stream.jsonl": '{"raw": "token %s end"}\n', "claude.stderr": "stderr %s\n", "eslogger.jsonl": '{"x": "%s"}\n',
+             "sandbox.jsonl": "%s\n", "work/secret.txt": "key=%s end", "home/leak.txt": "%s", "tmp/leak.txt": "x%sx",
+             "claude-config/projects/p/session.jsonl": '{"type": "user", "message": "%s"}\n'}
+    for rel, text in leaks.items():
+        (a.dir / rel).parent.mkdir(parents=True, exist_ok=True)
+        (a.dir / rel).write_text(text % TOKEN)
+    assert H.recover(setup) == [key]
+    kept = study.kept / key
+    assert kept.is_dir() and list(study.live.iterdir()) == []
+    assert read_index(index)[0]["outcome"] == "cut short"
+    for p in walk_bytes(kept):
+        assert TOKEN.encode() not in p.read_bytes(), f"the token is in {p.relative_to(kept)}"
+    for rel, text in leaks.items():
+        assert (kept / rel).read_text() == text % D.TOKEN_REDACTED, rel
+
+
+def test_harness_12_run_rows_does_not_keep_a_token_of_a_cut_short_attempt(study):
+    rows_study(study, "B-hook")
+    setup = make_setup(study)
+    index = study.kept / "index.csv"
+    key = study.new_key()
+    H.open_attempt(setup, key, "1", "1", "1", "B-hook", 1, index)
+    a = H.assemble(setup, key, "B-hook", study.repo / "case")
+    (a.dir / "stream.jsonl").write_text(f"{TOKEN}\n")
+    with pytest.raises(H.Stop) as stop:
+        H.run_rows(setup, 1, 1)
+    assert str(stop.value).startswith("R17")
+    assert TOKEN not in (study.kept / key / "stream.jsonl").read_text()
+
+
+@pytest.mark.parametrize("which", ["es", "log"])
+def test_harness_12_run_rows_stops_after_a_failure_1_from_r6_4(study, which):
+    rows_study(study, "B-hook")
+    setattr(study, f"{which}_mode", "silent")
+    with pytest.raises(H.Stop) as stop:
+        H.run_rows(make_setup(study), 1, 1)
+    assert str(stop.value).startswith(("R16", "R6.4")), str(stop.value)
+    rows = idx(study)
+    assert len(rows) == 1 and rows[0]["outcome"] == "failure 1", "the sequence went on after a capture that did not start"
+    assert str(stop.value).splitlines()[0] in (study.kept / "stops.log").read_text()
+    # the row's remaining attempts are left for when it runs again, 6 minutes after the failed one
+    setattr(study, f"{which}_mode", "normal")
+    runs = H.run_rows(make_setup(study), 1, 1)
+    assert [r["outcome"] for r in runs] == ["valid"]
+    rows = idx(study)
+    assert [r["attempt"] for r in rows] == ["1", "2"]
+    assert float(rows[1]["started"]) - float(rows[0]["ended"]) >= D.PAUSE_SECONDS
+
+
+def test_harness_12_a_failure_1_from_r6_1_to_r6_3_does_not_stop_the_sequence(study, monkeypatch):
+    rows_study(study, "B-hook")
+    _break_after_assemble(monkeypatch, R6_BREACHES["home-not-empty"][2])
+    runs = H.run_rows(make_setup(study), 1, 1)
+    assert [r["outcome"] for r in runs] == ["failure 1"] * 3
+    assert [r["attempt"] for r in idx(study)] == ["1", "2", "3"]
+
+
+def test_harness_12_an_attempt_cut_short_counts_among_a_rows_three(study):
+    bad = {"ops": ops_session("B-hook", stream=good_stream("B-hook"), stderr="Dropped 1 entry\n")}
+    rows_study(study, bad)
+    setup = make_setup(study)
+    index = study.kept / "index.csv"
+    key = study.new_key()
+    H.open_attempt(setup, key, "1", "1", "1", "B-hook", 1, index)
+    assert H.assemble(setup, key, "B-hook", study.repo / "case") is not None
+    with pytest.raises(H.Stop) as stop:
+        H.run_rows(setup, 1, 1)
+    assert str(stop.value).startswith("R17")
+    runs = H.run_rows(make_setup(study), 1, 1)
+    assert [r["outcome"] for r in runs] == ["failure 6"] * 2, "a row has three attempts, the one cut short among them"
+    assert [(r["attempt"], r["outcome"]) for r in idx(study)] == [("1", "cut short"), ("2", "failure 6"), ("3", "failure 6")]
+    assert H.run_rows(make_setup(study), 1, 1) == [] and len(idx(study)) == 3
+
+
 # ------------------------------------------------------------------------------------------ check 13
 
 def test_harness_13_the_kept_attempt_and_its_record(study):
@@ -1356,6 +1815,30 @@ def test_harness_13_the_kept_attempt_and_its_record(study):
         assert n in json.dumps(run), f"the result of {n} is not in run.json"
     assert run[D.RUN_JSON_FIVE_MINUTE] is True and run[D.RUN_JSON_END_CANARIES] == {"es": True, "sandbox": True}
     assert contains_value(run, "timebase") or "timebase" in keys
+
+
+def test_harness_13_the_clock_steps_include_the_captures_start(study):
+    run = attempt(study)
+    steps = run["clock"]["steps"]
+    assert D.RUN_JSON_CLOCK_STEP in steps, f"the clock's steps are {sorted(steps)}"
+    started = steps[D.RUN_JSON_CLOCK_STEP]
+    assert all(isinstance(started[c], (int, float)) for c in D.CLOCKS), started
+    d = kept_dirs(study)[0]
+    first = json.loads((d / "snapshot_before.json").read_text())["taken"]
+    assert started["t_mono"] <= first["t_mono"] and started["t_wall"] <= first["t_wall"], "R7: the captures start first"
+    assert started["t_mono"] < journals(study)[0]["mono"], "the captures started after the client"
+
+
+def test_harness_13_run_json_holds_the_result_of_every_check_of_r4_and_r6(study):
+    run = attempt(study)
+    assert run["outcome"] == "valid"
+    assert {n: run["check"].get(n) for n in (*D.R4_ALL, *D.R6_NUMBERS)} == {n: "ok" for n in (*D.R4_ALL, *D.R6_NUMBERS)}
+
+
+def test_harness_13_run_json_holds_r4_10_for_a_sudo_that_works(study):
+    sudo = write_fake_sudo(study.tmp / "bin")
+    run = attempt(study, setup={"eslogger": [str(sudo), "-n", PY, str(study.es_dir / "eslogger.py"), str(study.live), "normal"]})
+    assert run["outcome"] == "valid" and run["check"].get("R4.10") == "ok", run["check"]
 
 
 # ------------------------------------------------------------------------------------------ check 14
@@ -1426,6 +1909,22 @@ def test_harness_14_pilot_and_battery_through_the_command_line(study, monkeypatc
     with pytest.raises(SystemExit) as stop:
         H.main(["--pilot", "A", "--no-eslogger"])
     assert stop.value.code not in (0, None), "an option runs without the write record"
+
+
+def test_harness_14_the_command_line_has_exactly_the_four_options_and_help(capsys):
+    with pytest.raises(SystemExit) as stop:
+        H.main(["--help"])
+    assert stop.value.code in (0, None)
+    text = capsys.readouterr().out
+    options = set(re.findall(r"(?<![\w-])--?[A-Za-z][\w-]*", text))
+    assert options == {*D.CLI_OPTIONS, "-h"}, sorted(options)
+    # none of these runs without the write record; argparse refuses each before the harness reads anything of the machine
+    for args in (["--pilot", "A", "--no-eslogger"], ["--pilot", "A", "--no-capture"], ["--pilot", "A", "--fake"],
+                 ["--rows", "1-1", "--sudo"], ["--pilot", "A", "--live-root", "/tmp/x"], ["--record-context"],
+                 ["--rows", "1-1", "--record-context"], ["--pilot", "A", "--rows", "1-1"], []):
+        with pytest.raises(SystemExit) as stop:
+            H.main(args)
+        assert stop.value.code not in (0, None), args
 
 
 # ------------------------------------------------------------------------------------------ check 15

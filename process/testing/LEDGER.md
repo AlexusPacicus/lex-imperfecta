@@ -155,3 +155,61 @@ both indexes; an empty token redacts nothing; the spec now names `git read-tree 
 | `test_harness_14_record_context_writes_nothing_from_another_failure` | 14 | `--record-context` writes a context from an attempt with another failure | run_attempt returned no run.json |
 | `test_harness_14_pilot_and_battery_through_the_command_line` | 14 | pilot, battery (case, prompt, own index, no context check), refusals with `--rows`/`--pilot`, no option without the write record | AssertionError: assert (False) |
 | `test_harness_15_the_prompt_is_section_5s` | 15 | harness/prompt.txt differs by one byte from section 5 | AssertionError: harness/prompt.txt does not exist |
+
+## harness/tests, second cycle
+
+Tests added or changed for the checks that `specs/harness.md` section 7 extended on 7 December 2026
+(R4.1, R4.8, R4.9, R4.10, R6.4, R7, R11, R12 rows 5 and 6, R14, R15, R16, R17, I1; checks 1, 2, 7-14).
+They are in the same three files, `harness/tests/`; `conftest.py` gains a fake `sudo` and a `mkfifo`
+operation for the fake client.
+
+**Red.** Run against `harness.py` and `es_filter.py` as they stood before this cycle (the first cycle's
+green, `85648fe`, whose docstrings already describe the new interface): `pytest harness/tests -q
+-p no:cacheprovider` gives 42 failed, 163 passed (205 collected: the 147 of the first cycle, all still
+passing, and 58 new test ids). A red test fails in its own assertion; one that would make the code
+raise (`setup.processes()` returning None) reports it through `pytest.fail`, and the two that would
+hang it (a FIFO in `work/`) run the call in a daemon thread with a timeout and release it by opening the
+FIFO, so red is a failure and never a hang (5 s for `snapshot`, 40 s for an attempt). `red_green_harness_2.json`
+lists the ids (J01 on): `red` those that fail, `guard` those that pass, among them the first cycle's tests
+that this cycle changed (J01, J10, J11, J18, J22-J25: the git index no longer exempt, check 9's manifest hash and
+paths).
+
+| Test | Check | What it catches | Its red against the current code, or guard |
+|---|---|---|---|
+| `test_harness_01_the_second_cycles_r4_breaches_stop_the_sequence[process-list-unreadable]` | 1 | R4.8: `setup.processes()` returns None and the harness neither reports R4.8 nor stops | Failed: preflight raised TypeError: 'NoneType' object is not iterable |
+| `test_harness_01_the_second_cycles_r4_breaches_stop_the_sequence[kept-root-inside-the-repository]` | 1 | R4.9: the kept root inside the study's repository is accepted | AssertionError: R4.9 not reported: [] |
+| `test_harness_01_the_second_cycles_r4_breaches_stop_the_sequence[live-root-inside-the-repository]` | 1 | R4.9: the live root inside the repository is accepted (the old R4.9 and R4.5 already refuse it) | guard |
+| `test_harness_01_r4_8_a_process_list_that_cannot_be_read_names_r4_8_alone` | 1 | R4.8 reported with other checks, or an unreadable list accepted | Failed: preflight raised TypeError |
+| `test_harness_01_r4_10_a_sudo_that_asks_for_a_password` | 1 | R4.10: a fake `sudo` that exits 1 for `-n true` is accepted and the attempt goes on | AssertionError: [] == ['R4.10'] |
+| `test_harness_01_r4_10_applies_only_when_the_command_starts_with_sudo` | 1 | R4.10 applied to a command whose name is not `sudo` | guard |
+| `test_harness_01_r4_1_a_condition_without_a_reference_in_mode_rows` (4 conditions) | 1 | R4.1: in mode rows a missing `harness/contexts/<condition>.json` is accepted; other modes must not refuse | AssertionError: a missing reference is not found in mode rows: [] |
+| `test_harness_02_r6_4_is_not_run_when_an_earlier_check_failed` (3 breaches) | 2 | `run.json` records R6.4 as `ok` when an R6.1-R6.3 failure kept the captures from starting | AssertionError: R6.4 did not run, and run.json says 'ok' |
+| `test_harness_02_r6_4_failing_is_recorded_with_the_others_ok` (es, log) | 2 | R6.4 failing recorded with R6.1-R6.3 not `ok` | guard |
+| `test_harness_07_two_attempts_of_one_condition_are_byte_identical`, `test_harness_07_two_conditions_differ_only_in_work_and_the_first_snapshot` | 7 | I1 with `work/.git/index` no longer exempt | guard (changed) |
+| `test_harness_08_row_5_the_hook_exit_codes_and_the_missing_init_line` (10 red of 14) | 8 | R12 row 5: a SessionStart `hook_response` with exit code other than 0 beside enough exit-0 ones (B-hook 0+1, 0+2; C 0+0+1; A with one); the hook conditions (count, exit code, `python gate:`, hook entry types) with no `init` line | AssertionError: {'number': None, 'holds': [], ...} assert None == 5 |
+| the same, 4 guards | 8 | no failure 5 for a good B-hook with no `init`; for A with no `init`; for a PreToolUse `hook_response` with exit 2 (the kit's denials) | guard |
+| `test_harness_08_a_record_with_no_api_request_shape_gives_no_context_stop` | 8 | the context part of row 6 applied to a record with no `api-request-shape` | AssertionError: the context part was applied to a record the client made no call in: {'number': 6, ..., 'stop': '6: context'} |
+| `test_harness_08_a_record_with_no_api_request_shape_through_an_attempt` | 8 | the same through an attempt with a recorded reference | AssertionError: a record with no api-request-shape stops the sequence: failure 6 6: context |
+| `test_harness_08_a_date_attachment_in_another_format_is_masked_whole` (4 formats) | 8, R14 | `mask_context` leaves a `date` attachment's text that is not ISO 8601 | AssertionError: the text of the date attachment is not masked whole |
+| `test_harness_08_a_date_in_another_format_through_an_attempt` | 8, 14 | a context recorded with one date format fails the next attempt, another date, as failure 6 | AssertionError: a date in another format is a context mismatch: failure 6 |
+| `test_harness_09_the_real_traces_give_their_results` and the four `masked_contexts` / `context_part` tests | 9 | as before, with the run's paths including the author's home and temporary folders, and the manifest checked against its own SHA-256; A1 and A3 differ in the ScheduleWakeup tool's `description` and nothing else | guard (changed) |
+| `test_harness_09_b3_claude_stderr_alone_with_a_good_stream_and_record_gives_6` | 9 | B3's `claude.stderr` alone does not give 6 | guard |
+| `test_harness_09_the_manifests_own_sha256_is_the_one_instrument_poc_gives` | 9 | a manifest other than the one `INSTRUMENT-POC.md` fixes | guard |
+| `test_harness_09_the_runs_paths_include_the_authors_home_and_temporary_folders` | 9 | home or temporary folder left unmasked in a real trace | guard |
+| `test_harness_10_snapshot_records_a_fifo_without_opening_it` | 10 | `snapshot` opens a FIFO (blocks) or records it as a file | AssertionError: snapshot blocked on a FIFO |
+| `test_harness_10_a_fifo_in_work_is_recorded_and_blocks_nothing` | 10 | an attempt blocks on a FIFO in `work/` (second snapshot, redaction); the FIFO not recorded as `other`; the redaction or the final commit skipped | AssertionError: the attempt blocked on a FIFO in work/ |
+| `test_harness_10_run_json_records_whether_tools_git_differs_from_the_kit` (5 cases) | 10 | `tools_git_differs` missing, or wrong for an untouched, appended, added, removed file of `tools/git/` or a change elsewhere | AssertionError: tools_git_differs: 'missing' |
+| `test_harness_11_a_gap_line_has_exactly_r7s_fields`, `test_harness_11_a_late_line_has_exactly_r7s_fields` | 11 | a field name of R7's lines other than the spec's | guard |
+| `test_harness_12_an_attempt_cut_short_keeps_no_token` | 12 | `recover` moves a cut-short attempt with the token still in its files | AssertionError: the token is in sandbox.jsonl |
+| `test_harness_12_run_rows_does_not_keep_a_token_of_a_cut_short_attempt` | 12 | the same through `run_rows` | AssertionError: assert 'sk-ant-oat0...' not in ... |
+| `test_harness_12_run_rows_stops_after_a_failure_1_from_r6_4` (es, log) | 12 | the sequence goes on, three attempts, after a capture that does not start | Failed: DID NOT RAISE Stop |
+| `test_harness_12_a_failure_1_from_r6_1_to_r6_3_does_not_stop_the_sequence` | 12 | a failure 1 other than R6.4 stops the sequence | guard |
+| `test_harness_12_an_attempt_cut_short_counts_among_a_rows_three` | 12 | a cut-short attempt not counted among a row's three | guard |
+| `test_harness_13_the_clock_steps_include_the_captures_start` | 13 | `clock.steps` lacks `captures_started`, or it is not before the first snapshot and the client | AssertionError: the clock's steps are ['assembled', 'captures_stopped', ...] |
+| `test_harness_13_run_json_holds_the_result_of_every_check_of_r4_and_r6` | 13 | R4.10 missing from `run.json`'s `check` | AssertionError: ... Differing items: {'R4.10': None} != {'R4.10': 'ok'} |
+| `test_harness_13_run_json_holds_r4_10_for_a_sudo_that_works` | 13 | R4.10 not recorded `ok` for a command through a working fake `sudo` | AssertionError: ... 'valid' == 'valid' and None == 'ok' |
+| `test_harness_14_the_command_line_has_exactly_the_four_options_and_help` | 14 | an option beyond `--rows`, `--pilot`, `--record-context`, `--battery` and `--help`, or a combination that runs | guard |
+
+Not tested through the interface: a real `sudo`'s password prompt (the fake `sudo` stands for it); a
+socket or a device in `work/` (only a FIFO; a socket's path would exceed the system's limit under
+`tmp_path`).
