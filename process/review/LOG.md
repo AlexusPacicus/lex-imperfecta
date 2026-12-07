@@ -44,6 +44,8 @@ its id.
 
 | 6 December 2026 | `specs/harness.md` | 1 | `10cd102` | claude-opus-5-5, effort max | `harness-p1-10cd102-opus-max` | Failed: timed out after 3600 s while reasoning, after 32 reads; no review. Relaunched at the next commit with `--timeout 5400`. |
 
+| 6–7 December 2026 | `specs/harness.md` | 1 | `1a99756` | claude-opus-5-5, effort max | `harness-p1-1a99756-opus-max` | Failed after 77 minutes: one response passed the model's 128,000 output tokens (512,359 of the 515,926 were reasoning), after 32 reads; no review. About 11.64 USD of the plan; seven-day use at 70%. |
+
 **After the PASS at `48c7215`**, the author closed the case on 5 December 2026 without another
 round, since no item changes an output, a hash or a control:
 
