@@ -50,6 +50,8 @@ its id.
 
 | 7 December 2026 | `specs/harness.md` | 2 | `2943e7c` | claude-opus-5-5, effort xhigh | `harness-p2-2943e7c-opus-xhigh` | CHANGES: 4 blocking (run.json reports R6.4 as ok when it never ran; attempts cut short are kept unredacted; a missing reference turns off row 6's context check in `--rows`; R2's search is not in the repository), 14 non-blocking. 6.72 USD, 24 minutes. |
 
+| 7 December 2026 | `specs/harness.md` | 2 | `a43f643` | claude-opus-5-5, effort xhigh | `harness-p2-a43f643-opus-xhigh` | CHANGES: 1 blocking (the harness starts `ps` before it marks the end of the wait, so inside the recorded window), 14 non-blocking. 6.67 USD, 25 minutes. |
+
 **After the phase 2 review of `specs/harness.md` at `2943e7c`**, every item was answered on 7 December 2026: the record in `7adc388`; a second test-first cycle for the code, red `a609d9a`, green `c11f61e`, verified (`79c5437`); the search for copies, widened to every folder a run can read and the user's programs write, in `process/reach/` (`e319cf1`).
 
 **After the review of `specs/harness.md` at `1a99756`** (CHANGES, 3 blocking, 14 non-blocking), the author closed phase 1 on 7 December 2026 without a third round. Every item was answered in `265c068`: the three blocking items were missing checks (where the kept root lies, a stray file in `case/`, the items of moment 3), each added with a test in section 7. The answers' own changes are reviewed in phase 2, against the code. `Library/Caches` joined deviation 1 after a second search found a copy of the unsplit tests in a browser's cache (`7a28650`, `66b59dc`).
