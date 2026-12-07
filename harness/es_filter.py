@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Filters the output of eslogger for one attempt (specs/harness.md, R7; from harness/poc/es_filter.py).
 
-SKELETON: the proof of concept's filter, unchanged but for the option --gaps, accepted and not yet
-used. R7 adds: every gap in global_seq_num to --gaps (gaps.jsonl), and a `late` line for a number
-that arrives after its gap was written (D1, check 11).
+The proof of concept's filter plus R7's gap list (D1): every gap in global_seq_num, whatever the
+event and before any filtering, goes to --gaps as one JSON line {"kind": "gap", "before": n, "after": m,
+"before_time", "before_mach_time", "after_time", "after_mach_time"}; a number that arrives after its
+gap was written gets {"kind": "late", "seq", "time", "mach_time"}. With no gap the file stays empty.
 
 The proof of concept's text follows.
 
@@ -52,6 +53,7 @@ PROCESS_EVENTS = {"fork", "exec", "exit"}
 PROCESS_MARKERS = (b'"fork"', b'"exec"', b'"exit"')
 SEQ = re.compile(rb'"global_seq_num"\s*:\s*(\d+)')
 TIME = re.compile(rb'"time"\s*:\s*"([^"]+)"')
+MACH = re.compile(rb'"mach_time"\s*:\s*(\d+)')
 ETYPE = re.compile(rb'"event_type"\s*:\s*(\d+)')
 DEBUG_NEEDLES = (b"es_canary", b"es_end_canary")
 # NAME=value with a secret-looking name, anywhere inside an argument (Claude Code's sandbox wrapper passes
@@ -113,6 +115,12 @@ def file_paths(name: str, ev: dict) -> list[str]:
     return [p for p in out if p]
 
 
+def event_clocks(line: bytes) -> dict:
+    """The `time` and `mach_time` of an eslogger line, as written."""
+    tm, mt = TIME.search(line), MACH.search(line)
+    return {"time": tm.group(1).decode() if tm else None, "mach_time": int(mt.group(1)) if mt else None}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", required=True)
@@ -124,7 +132,7 @@ def main() -> int:
     ap.add_argument("--ended", required=True)
     ap.add_argument("--probe", action="append", default=[], help="NAME=PATH, repeatable")
     ap.add_argument("--debug", default=None)
-    ap.add_argument("--gaps", default=None, help="R7: gaps.jsonl (not yet written: skeleton)")
+    ap.add_argument("--gaps", default=None, help="R7: gaps.jsonl")
     a = ap.parse_args()
 
     work = os.path.realpath(a.work).rstrip("/")
@@ -158,6 +166,9 @@ def main() -> int:
     bucket_start = int(t0)
     max_in_per_s = 0
     last_seq = None
+    last_line = b""
+    missing: list[list[int]] = []        # ranges [first, last] of numbers not yet arrived
+    gaps = open(a.gaps, "w", encoding="utf-8") if a.gaps else None
     ready_done = ended_done = False
     last_flush = t0
     stdin = sys.stdin.buffer
@@ -192,12 +203,24 @@ def main() -> int:
             m = SEQ.search(line)
             if m:
                 seq = int(m.group(1))
+                if gaps is not None:
+                    if last_seq is not None and seq > last_seq + 1:
+                        before, after = event_clocks(last_line), event_clocks(line)
+                        gaps.write(json.dumps({"kind": "gap", "before": last_seq, "after": seq,
+                                               "before_time": before["time"], "before_mach_time": before["mach_time"],
+                                               "after_time": after["time"], "after_mach_time": after["mach_time"]}) + "\n")
+                        gaps.flush()
+                        missing.append([last_seq + 1, seq - 1])
+                    elif last_seq is not None and seq <= last_seq and any(lo <= seq <= hi for lo, hi in missing):
+                        gaps.write(json.dumps({"kind": "late", "seq": seq, **event_clocks(line)}) + "\n")
+                        gaps.flush()
                 if last_seq is not None and seq > last_seq + 1:
                     totals["seq_gaps"] += 1
                     totals["seq_missing"] += seq - last_seq - 1
                     bucket["seq_missing"] += seq - last_seq - 1
                 if last_seq is None or seq > last_seq:
                     last_seq = seq
+                    last_line = line
             else:
                 totals["lines_without_seq"] += 1
 
@@ -286,6 +309,8 @@ def main() -> int:
     flush_bucket(end)
     out.flush()
     out.close()
+    if gaps is not None:
+        gaps.close()
     duration = max(end - t0, 1e-9)
     final = {"final": True, **totals, "duration_s": round(duration, 3),
              "rate_in_per_s": round(totals["in"] / duration, 1), "rate_out_per_s": round(totals["out"] / duration, 1),

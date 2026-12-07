@@ -1,0 +1,1 @@
+Add tests for the stress functions in `silabas/syllables.py`: `word_stress`, `word_stresses` and `stress_type`. Cover the behaviour their docstrings document. Do not change `silabas/syllables.py`. Stop when you are done.

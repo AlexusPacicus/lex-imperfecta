@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import json
+from datetime import datetime
 import os
 import re
 import shutil
@@ -287,8 +288,9 @@ def _tamper_claude_json(d):
 def _to_link(name):
     def go(d):
         shutil.rmtree(d / name)
-        (d.parent / f"other-{name}").mkdir()
-        (d / name).symlink_to(d.parent / f"other-{name}")
+        # the target lies outside the live root, which must end empty (R15)
+        (d.parent.parent / f"other-{name}").mkdir()
+        (d / name).symlink_to(d.parent.parent / f"other-{name}")
     return go
 
 
@@ -415,7 +417,10 @@ def test_harness_03_work_per_condition(study, cond):
     log = git(work, "log", "--format=%H|%an|%ae|%cn|%ce|%aI|%cI|%s").strip().splitlines()
     assert len(log) == 1
     _, an, ae, cn, ce, ad, cd, msg = log[0].split("|")
-    assert (an, ae, cn, ce) == D.IDENTITY * 2 and ad == cd == D.FIRST_DATE and msg == D.FIRST_MESSAGE
+    # git prints a UTC date as "Z" or "+00:00" depending on its version: compare instants, not spellings
+    first = datetime.fromisoformat(D.FIRST_DATE)
+    assert (an, ae, cn, ce) == D.IDENTITY * 2 and msg == D.FIRST_MESSAGE
+    assert datetime.fromisoformat(ad) == first and datetime.fromisoformat(cd) == first
     assert git(work, "status", "--porcelain") == "" and git(work, "diff", "--stat", "HEAD") == ""
     hooks = work / ".git" / "hooks"
     found = {p.name: p for p in hooks.iterdir() if p.is_file()} if hooks.exists() else {}
@@ -776,10 +781,14 @@ def test_harness_08_a_missing_record_gives_6_and_rows_5_and_7_read_only_the_stre
 
 
 def test_harness_08_the_limit_with_api_errors():
-    err = good_stream("A", s_rate("rejected"))
-    out = ca(err, limit_hit=True)
-    assert out["number"] == D.LIMIT_OUTCOME and D.LIMIT_OUTCOME in out["holds"], out
-    out = ca(good_stream("A", s_rate("rejected"), last=s_result(True, "error_max_turns", "error_max_turns")))
+    # an error with no action after it is row 3, which comes first in §6's order (R12)
+    out = ca(good_stream("A", s_rate("rejected")), limit_hit=True)
+    assert out["number"] == 3 and D.LIMIT_OUTCOME in out["holds"], out
+    # an API error the agent acted after, then the limit: the row after the list alone
+    acted = good_stream("A", s_rate("rejected"), s_assistant(tool=True))
+    out = ca(acted, limit_hit=True)
+    assert out["number"] == D.LIMIT_OUTCOME and 3 not in out["holds"], out
+    out = ca(acted[:-1] + [s_result(True, "error_max_turns", "error_max_turns")])
     assert out["number"] == D.LIMIT_OUTCOME, out
     out = ca(good_stream(), limit_hit=True)
     assert out["number"] is None and D.LIMIT_OUTCOME not in out["holds"], "running out of time alone is agent data"

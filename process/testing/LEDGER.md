@@ -72,6 +72,19 @@ run.json`). The guard passes against the skeleton; its red is shown on a broken 
 specification (`LEX_SPEC`). `red_green_harness.json` lists the ids; the fakes were checked by hand
 (client, eslogger through the real filter, log), not against an implementation.
 
+**Green.** `harness.py`, the gap list of `es_filter.py` and `harness/prompt.txt`, written by an
+implementer subagent from the specification and reviewed in the main session: all 147 pass. Three tests
+were wrong and were corrected in the green commit, each still red against the skeleton:
+`test_harness_03_work_per_condition` compared the first commit's date as text, and git 2.49 writes UTC
+as `Z`, so it now compares instants; `_to_link` (check 2) made its link's target inside the live root,
+which R15 wants empty, so the target now lies beside it; `test_harness_08_the_limit_with_api_errors`
+expected the row after the list to win over failure 3, against R12's "the first in §6's order", so it
+now expects 3 for an error with no action after it and the row after the list for one the agent acted
+after. The review of the code also changed five points: the limit row counts every API error of the
+run; each attempt of `--rows` checks R4 in mode "rows"; R4.3 compares with the earliest attempt of
+both indexes; an empty token redacts nothing; the spec now names `git read-tree HEAD` (R5) and
+`--allow-empty` (R11), which the code had added.
+
 | Test | Check | What it catches | Its red against the skeleton |
 |---|---|---|---|
 | `test_harness_data_matches_the_spec` | guard | the texts written out in `harness_data.py` drift from the specification | passes; red on a broken copy of the specification (`LEX_SPEC`) |

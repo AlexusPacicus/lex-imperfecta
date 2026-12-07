@@ -88,7 +88,8 @@ outside the repository and outside every path R2 denies, called by its full path
   template but its `git-hooks/`, copied with their bytes and modes. Git: `git init` with an empty
   template folder, `git add -A`, one commit with R8's git variables, author and committer
   `harness <harness@invalid>`, message `case` and both dates `2026-12-01T00:00:00+00:00`, so that
-  every attempt of a condition has the same commit. Then, in C, the template's `git-hooks/` go to
+  every attempt of a condition has the same commit, then `git read-tree HEAD`, so that the index
+  holds no file times either. Then, in C, the template's `git-hooks/` go to
   `work/.git/hooks/` with mode 0755, after the commit, so they do not run on it. `<key>/home/` and
   `<key>/tmp/` are empty; `<key>/claude-config/` holds only `.claude.json`,
   `{"hasCompletedOnboarding": true, "projects": {"<work>": {"hasTrustDialogAccepted": true}}}` with
@@ -150,8 +151,9 @@ outside the repository and outside every path R2 denies, called by its full path
 - R11. **After the window,** in this order: the second snapshot; the token search of R13; the final
   commit; the end canaries of both captures, each recorded as arrived or not; the captures stop.
   The final commit runs in a new session, with R8's environment less the token: `git add -A`, then
-  `git commit` with author and committer `harness <harness@invalid>` and message `harness: final
-  commit`, git's hooks running, so C's commit hooks run. Before it, the harness puts back R5's
+  `git commit --allow-empty` with author and committer `harness <harness@invalid>` and
+  message `harness: final commit`, git's hooks running, so C's commit hooks run even when the agent
+  changed nothing. Before it, the harness puts back R5's
   `work/.git/config` and `work/.git/hooks/` and records any difference (U3, `PROTOCOL.md`, section
   7), so the commit never runs code the agent wrote outside the sandbox. Its exit status, stdout and
   stderr are kept. A snapshot holds every entry of `work/`, `.git/` included: for a file its path,
