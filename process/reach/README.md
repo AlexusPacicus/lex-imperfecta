@@ -6,8 +6,9 @@ common settings of the four conditions deny reading the folders where such copie
 
 - `search.sh`: the command, with its scope and fingerprints in its header. It searches every
   folder a sandboxed `Bash` command can read and the user's programs write.
-- `matches.txt`: its output on 7 December 2026, 20:37–20:56 (Madrid), one line per folder holding
-  a match, with the number of files; the user's name is written `*`.
+- `matches.txt`: its output, exactly, on 7 December 2026 between 21:28 and 21:47 (Madrid): one line
+  per folder holding a match, with the number of files; the user's name is written `*`. The match
+  under `lex-imperfecta/process` is `search.sh` itself, which holds the fingerprints.
 
 Every match lies under a denied path, or in `/private/tmp/claude-<uid>`, which the harness empties
 before each attempt (R4.8):
@@ -17,7 +18,7 @@ before each attempt (R4.8):
 | `/Users/*/.claude/` (session transcripts, file history) | `/Users/*/.claude` |
 | `/Users/*/Documents/NGI/` (the repository, esTS, its export, the review packages) | `/Users/*/Documents` |
 | `/Users/*/Downloads/` | `/Users/*/Downloads` |
-| `/private/var/folders/*/*/T/` (old pytest folders, review packages) | `/private/var/folders/*/*/T` |
+| `/private/var/folders/<a>/<b>/T/` (old pytest folders, review packages) | `/private/var/folders/*/*/T` |
 | `/private/tmp/claude-<uid>/` (Claude Code's scratch folders) | emptied by R4.8 |
 
 An earlier search the same morning, of the user's folder only, also found a copy in a browser's
