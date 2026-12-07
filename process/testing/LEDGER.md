@@ -243,3 +243,8 @@ blocking item, whose test follows the review's own correction, and three small p
 | `test_harness_01_r4_2_covers_fixed_md_and_the_schedule` (2 cases) | 1 | an uncommitted change to `FIXED.md` or `protocol/schedule.csv` is not refused | `R4.2` not reported: `[]` |
 | `test_harness_10_a_directory_the_snapshot_cannot_read` | 10 | a directory the harness cannot list stops the snapshot | `PermissionError` turned into a failure |
 | `test_harness_02_r12_is_not_run_after_a_failure_1` | 2 | run.json has no R12 result when the session never started | `None == 'not run'` |
+
+**Green (third cycle).** The harness lists the client's process group through libproc
+(`proc_listpids`, `proc_name`) after the wait, which now ends before anything else, so no process starts
+in the window; R4.2 also covers `FIXED.md` and `protocol/schedule.csv`; a directory the snapshot cannot
+list is recorded with its error; run.json records R12 as `not run` after a failure 1. All 210 pass.

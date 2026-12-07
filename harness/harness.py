@@ -302,7 +302,7 @@ def _check_fixed(setup: Setup, mode: str) -> list[str]:
 def _check_clean(setup: Setup) -> list[str]:
     """R4.2."""
     done = _run(["git", "-C", str(setup.repo), "status", "--porcelain", "--untracked-files=all", "--",
-                 "case", "conditions", "harness", "versions.txt"],
+                 "case", "conditions", "harness", "versions.txt", "FIXED.md", "protocol/schedule.csv"],
                 env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"}, capture_output=True, text=True)
     if done.returncode != 0:
         return [f"R4.2: git status failed: {done.stderr.strip()}"]
@@ -627,7 +627,12 @@ def snapshot(root: Path) -> dict:
             if stat.S_ISLNK(st.st_mode):
                 entries[rel] = {"type": "link", "target": os.readlink(path)}
             elif stat.S_ISDIR(st.st_mode):
-                listing = "".join(n + "\n" for n in sorted(os.listdir(path), key=os.fsencode))
+                try:
+                    names = sorted(os.listdir(path), key=os.fsencode)
+                except OSError as exc:             # recorded, never a stop
+                    entries[rel + "/"] = {"type": "dir", "mode": oct(st.st_mode), "error": str(exc)}
+                    continue
+                listing = "".join(n + "\n" for n in names)
                 entries[rel + "/"] = {"type": "dir", "mode": oct(st.st_mode),
                                       "sha256": hashlib.sha256(listing.encode()).hexdigest()}
                 walk(path)
@@ -1006,13 +1011,16 @@ def stop_captures(setup: Setup, attempt: Attempt, cap: dict, end: bool) -> dict:
 # ------------------------------------------------------------------------------------------ R9, R10: the session
 
 def _group_members(pgid: int) -> list[dict]:
-    """The processes still in the client's group (not zombies). `ps` runs in a new session (R10)."""
-    out = _text(["/bin/ps", "-axo", "pid=,pgid=,stat=,comm="])
+    """The processes still in the client's group, read through libproc (proc_listpids, proc_name) as the
+    clocks are, so that no process starts here (R10, I4)."""
+    buf = (ctypes.c_int32 * 4096)()
+    size = _mach().proc_listpids(2, pgid, buf, ctypes.sizeof(buf))      # 2: PROC_PGRP_ONLY
+    name = ctypes.create_string_buffer(256)
     members = []
-    for line in out.splitlines():
-        parts = line.split(None, 3)
-        if len(parts) == 4 and int(parts[1]) == pgid and not parts[2].startswith("Z"):
-            members.append({"pid": int(parts[0]), "command": parts[3]})
+    for i in range(max(size, 0) // ctypes.sizeof(ctypes.c_int32)):
+        if buf[i] > 0:
+            got = _mach().proc_name(buf[i], name, ctypes.sizeof(name))
+            members.append({"pid": buf[i], "command": name.value.decode(errors="replace") if got > 0 else ""})
     return members
 
 
@@ -1065,9 +1073,9 @@ def run_session(setup: Setup, attempt: Attempt, command: list[str], env: dict[st
     status = proc.wait()
     marks["client_exit"] = setup.clock()
     setup.sleep(limits["settle_seconds"])
+    marks["wait_end"] = setup.clock()          # the end of the window (definitions.md), before anything else
     left_over = _group_members(proc.pid)
     _kill_group(proc.pid)
-    marks["wait_end"] = setup.clock()
     return {"pid": proc.pid, "status": status, "limit_hit": limit_hit, "left": left_over, "marks": marks}
 
 
@@ -1164,6 +1172,7 @@ def run_attempt(setup: Setup, row: str, block: str, position: str, condition: st
             rec["check"]["R6.4"] = "not run"
         if problems:
             rec["outcome"] = "failure 1"
+            rec["check"]["R12"] = "not run"
             if any(p.startswith("R6.4") for p in problems):
                 rec["stop"] = "R6.4: a capture that does not start"    # R16
         else:

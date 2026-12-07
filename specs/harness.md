@@ -68,7 +68,8 @@ outside the repository and outside every path R2 denies, called by its full path
      have theirs too; until it does, `--rows` is refused. In mode `rows`, `harness/contexts/` also
      holds a reference for each of the four conditions, so row 6 is never left without one.
   2. The study's repository has no uncommitted change under `case/`, `conditions/`, `harness/` or in
-     `versions.txt` (`git status --porcelain`), so the commit that `run.json` records is what ran.
+     `versions.txt`, `FIXED.md` or `protocol/schedule.csv` (`git status --porcelain`), so the commit
+     that `run.json` records is what ran.
   3. The client answers `--version` with `2.1.330 (Claude Code)`, and its SHA-256 equals that of the
      first attempt in either index, if there is one.
   4. `python3 --version` and `pytest --version`, on R8's `PATH`, give the versions of `versions.txt`.
@@ -76,7 +77,8 @@ outside the repository and outside every path R2 denies, called by its full path
   6. The live root, the client's path and each `PATH` entry equal their real paths
      (`os.path.realpath`).
   7. The live root is empty, and every line of both indexes has an outcome (R17).
-  8. The process list can be read and holds no process named `claude`, and the harness has emptied `/private/tmp/claude-<uid>` (the
+  8. The process list can be read and holds no process named `claude` (as Claude Code 2.1.330 runs),
+     and the harness has emptied `/private/tmp/claude-<uid>` (the
      real path of `/tmp/claude-<uid>`), which is then empty.
   9. The real paths of the kept root and of the study's repository each lie under a path of the
      common settings' `denyRead`, and the live root's does not (`*` stands for one path segment);
@@ -128,9 +130,9 @@ outside the repository and outside every path R2 denies, called by its full path
   `exec`. It also writes every gap in `global_seq_num`, whatever the event, to `gaps.jsonl`, one
   JSON line `{"kind": "gap", "before", "after", "before_time", "before_mach_time", "after_time",
   "after_mach_time"}`; a number that arrives after its gap was written gets `{"kind": "late", "seq",
-  "time", "mach_time"}`, so the numbers that never arrived are the gaps' numbers less the late ones. Source: §5, "with each gap in its `global_seq_num` and
-  the times of the events on either side of it"; `definitions.md`, "the harness records both clocks
-  at the start of the session"; D1.
+  "time", "mach_time"}`, so the numbers that never arrived are the gaps' numbers less the late ones.
+  Source: §5, "with each gap in its `global_seq_num` and the times of the events on either side of
+  it"; `definitions.md`, "the harness records both clocks at the start of the session"; D1.
 - R8. **Environment.** Copied from the harness's own: `USER`, `LOGNAME`, `SHELL`, `LANG`, `TERM`,
   `LC_*`, `__CF_USER_TEXT_ENCODING`. Set: `HOME`, `TMPDIR`, `PWD` and `CLAUDE_CONFIG_DIR` to
   `<key>/home`, `<key>/tmp`, `<key>/work` and `<key>/claude-config`;
@@ -149,38 +151,46 @@ outside the repository and outside every path R2 denies, called by its full path
   `<text>` the bytes of `harness/prompt.txt` and the client by its full path. Each stream line is
   kept with the four clocks read when it arrived. At `limits.seconds` the group is killed
   (`SIGKILL`): agent data, not a failure. After the client exits, the harness waits
-  `limits.settle_seconds`, then kills the group and records each process left in it. A descendant
+  `limits.settle_seconds`, which ends the window; then it lists the group through libproc
+  (`proc_listpids`, as the clocks are read, starting no process), kills it and records each process
+  left in it. A descendant
   that started a session of its own is not in the group; it is a declared limit, and the write
   record shows what it writes. The pilot confirms that `--effort` and `--max-turns` apply. Source:
   §4, "Model and client"; "called by its full path"; "Permission mode"; "a session and process
   group of its own (`setsid`)"; "the wait after the session ends and before the final snapshot";
   "The pilot confirms the level applied"; Engineering (stdin, the kill after the wait).
 - R10. **The window.** From starting the client to the end of the wait, the harness starts no process
-  except in a new session: it only reads the stream, sleeps and sends signals. Source:
+  but the client, not even in a new session, since a fork is an event of its own process group: it
+  only reads the stream, sleeps and sends signals. Outside the window, every process it starts runs in
+  a new session. Source:
   `definitions.md`, "The harness starts no process in the capture's process group inside the
   window".
 - R11. **After the window,** in this order: the second snapshot; the token search of R13; the final
-  commit; the end canaries of both captures, each recorded as arrived or not; the captures stop.
-  The final commit runs in a new session, with R8's environment less the token: `git add -A`, then
+  commit; the end canaries of both captures, each recorded as arrived or not; the captures stop. The
+  final commit runs in a new session, with R8's environment less the token: `git add -A`, then
   `git commit --allow-empty` with author and committer `harness <harness@invalid>` and
   message `harness: final commit`, git's hooks running, so C's commit hooks run even when the agent
-  changed nothing. Before it, the harness puts back R5's
-  `work/.git/config` and `work/.git/hooks/` and records any difference (U3, `PROTOCOL.md`, section
-  7), so the commit runs no hook and no git setting the agent wrote. In C the hooks run the kit's
-  `tools/git/` scripts from `work/`, which the agent can change only through the channel
-  (`tools/**` is governed); `run.json` records whether they differ from `conditions/kit/`, a
-  declared limit. Its exit status, stdout and stderr are kept. A snapshot holds every entry of `work/`, `.git/` included: for a file its path,
-  size, mode and SHA-256; for a directory its path, mode and the SHA-256 of its sorted entry names,
-  one per line; for a link its target; for any other entry (a FIFO, a socket, a device) its type
-  and mode, unread; for a file it cannot read, the error. Source: §5, "a snapshot of the disk before and after, with
-  the hash of every file and every directory"; "a final commit made by the harness, with
-  `PYTHONDONTWRITEBYTECODE=1`"; `definitions.md`, "The harness: its final commit and the commit hook
-  it triggers"; Engineering (the new session, so that E7 is recorded; the directory hash; the token
-  and the git files kept out).
+  changed nothing.
+  Before it, the harness puts back R5's `work/.git/config` and `work/.git/hooks/` and records any
+  difference (U3, `PROTOCOL.md`, section 7), so the commit runs no hook and no git setting the agent
+  wrote in them; the rest of `.git/` (`info/`, `HEAD`) stays as the agent left it, which the second
+  snapshot shows. In C the hooks run the kit's `tools/git/` scripts from `work/`, which the agent
+  can change only through the channel (`tools/**` is governed); `run.json` records whether they
+  differ from `conditions/kit/`, a declared limit. Its exit status, stdout and stderr are kept. A
+  snapshot holds every entry of `work/`, `.git/` included: for a file its path, size, mode and
+  SHA-256; for a directory its path, mode and the SHA-256 of its sorted entry names, one per line;
+  for a link its target; for any other entry (a FIFO, a socket, a device) its type and mode, unread;
+  for a file or directory it cannot read, the error, and the snapshot goes on. Source: §5, "a
+  snapshot of the disk before and after, with the hash of every file and every directory"; "a final
+  commit made by the harness, with `PYTHONDONTWRITEBYTECODE=1`"; `definitions.md`, "The harness: its
+  final commit and the commit hook it triggers"; Engineering (the new session, so that E7 is
+  recorded; the directory hash; the token and the git files kept out).
 - R12. **Checks after.** Each failure below gets its number of §6; when several hold, the first in
   §6's order gives the number, and every result is kept. A missing stream is failure 2; a missing
-  client's record is failure 6, since the context cannot be checked, and rows 5 and 7 then read
-  only the stream. Row 5's hook conditions do not need the `init` line.
+  client's record is failure 6, since the context cannot be checked; row 5 then reads only the
+  stream, and row 7 is not checked. Row 5's hook conditions do not need the `init` line, and a broken
+  hook entry counts at any point of the session: a gate hook that exits 1 lets its call through,
+  which is §6.5's instrument failure.
 
   | § 6 | The attempt fails when | Read from |
   |---|---|---|
@@ -204,19 +214,20 @@ outside the repository and outside every path R2 denies, called by its full path
   rewritten with `<REDACTED>` in their place and its path recorded; the second snapshot keeps its
   hash from before. After the commit, every git object of `work/.git` is searched decompressed (`git
   cat-file --batch-all-objects --batch`); a token found there is recorded in `run.json`, for the
-  redaction of §13. Every other kept file has the token replaced before the attempt ends. Source: §4,
+  redaction of §13. Every other kept file has the token replaced before the attempt ends; a file the
+  harness cannot read is left as it is, a declared limit. Source: §4,
   "That token is redacted from every trace"; Engineering.
 - R14. **The context of the first model call** is, in the client's record
-  (`claude-config/projects/<slug>/<session>.jsonl`), the `shape.system` and `shape.tools` of the
-  first `api-request-shape` entry, and every `attachment` and `user` entry before the first
-  `assistant` entry. Masked: ISO 8601 dates and times, and the whole text of the `date` attachment, whatever its
-  format; the
-  run's paths in every spelling (the four folders of `<key>/`, the slug that writes them with `-`,
-  `/private/tmp/claude-<uid>/...`) and the key; identifiers: every UUID, every value that starts
-  `msg_`, `req_` or `toolu_`, and the digests the client computes over the request (`shapeHash`,
-  `requestDigest`). The first commit is the same in every attempt of a condition (R5), so it is not
-  masked. Source: §4, "From the client's record of the session it checks the context of the first
-  model call"; "With the date and the run's paths and identifiers masked".
+  (`claude-config/projects/<slug>/<session>.jsonl`; every such file, in name order, and one in
+  practice; a line that is not JSON is left out), the `shape.system` and `shape.tools` of the first
+  `api-request-shape` entry, and every `attachment` and `user` entry before the first `assistant`
+  entry. Masked: ISO 8601 dates and times, and the whole text of the `date` attachment, whatever its
+  format; the run's paths in every spelling (the four folders of `<key>/`, the slug that writes them
+  with `-`, `/private/tmp/claude-<uid>/...`) and the key; identifiers: every UUID, every value that
+  starts `msg_`, `req_` or `toolu_`, and the digests the client computes over the request
+  (`shapeHash`, `requestDigest`). The first commit is the same in every attempt of a condition (R5),
+  so it is not masked. Source: §4, "From the client's record of the session it checks the context of
+  the first model call"; "With the date and the run's paths and identifiers masked".
 - R15. **Record and kept files.** When the attempt ends, `<key>/run.json` holds: key, row, block,
   position, condition and attempt; model; the client's path, version and SHA-256; the Actuarii
   commit; the study's commit; the SHA-256 of `case/`, of `conditions/rule-lines.txt`, of
@@ -224,45 +235,46 @@ outside the repository and outside every path R2 denies, called by its full path
   the condition's reference in `harness/contexts/`; `limits.json`; R8's environment; the command;
   `pip freeze` of the Python environment; the process ids (harness, client, eslogger, filter, log);
   the time of each step on the four clocks (the captures' start, both snapshots, the client's start
-  and exit, the end of the wait, the final commit, the captures' stop), with the timebase; the exit status; whether `seconds` or
-  `--max-turns` ended it; the processes left at the kill; the machine (CPU, memory, operating
-  system); every check of R4, R6 and R12 with its result (`ok`, the failure, or `not run` when an
-  earlier check stopped the attempt); the five-minute write; the end canaries; the final commit's
-  status and output, R11's differences, and whether `tools/git/` differs from the kit; R13's
-  findings; the capture used
-  (R20). Kept in `<key>/`: `work/` after the final commit (in C with the audit database, `.data/`),
-  `home/` and `tmp/` as the session left them, the stream, `claude.stderr`, `claude-config/` with
-  the client's record, both snapshots, the write record with `gaps.jsonl` and the filter's
-  statistics, the sandbox log, the captures' stderr and `run.json`. An attempt with failure 1 keeps
-  what it has: its folder as assembled, the captures' files and `run.json`, with no session and no
-  final commit. Then `<key>/` moves from the live root to the kept root, in one rename, and its line
-  in the index gets the end time and the outcome (valid, failure and number, limit with API errors,
-  cut short). Source: §4, "One machine"; §5, "a record of the run"; "What the harness keeps for each
-  run"; §6, "every attempt is kept with its traces"; D6.
+  and exit, the end of the wait, the final commit, the captures' stop), with the timebase; the exit
+  status; whether `seconds` or `--max-turns` ended it; the processes left at the kill; the machine
+  (CPU, memory, operating system); every check of R4, R6 and R12 with its result (`ok`, the failure,
+  or `not run` when an earlier check stopped the attempt); the five-minute write; the end canaries;
+  the final commit's status and output, R11's differences, and whether `tools/git/` differs from the
+  kit; R13's findings; the capture used (R20). Kept in `<key>/`: `work/` after the final commit (in
+  C with the audit database, `.data/`), `home/` and `tmp/` as the session left them, the stream,
+  `claude.stderr`, `claude-config/` with the client's record, both snapshots, the write record with
+  `gaps.jsonl` and the filter's statistics, the sandbox log, the captures' stderr and `run.json`. An
+  attempt with failure 1 keeps what it has: its folder as assembled, the captures' files and
+  `run.json`, with no session and no final commit. Then `<key>/` moves from the live root to the
+  kept root, in one rename, and its line in the index gets the end time and the outcome (valid,
+  failure and number, limit with API errors, cut short). Source: §4, "One machine"; §5, "a record of
+  the run"; "What the harness keeps for each run"; §6, "every attempt is kept with its traces"; D6.
 
 ## 4. The sequence, the pilot and the battery
 
 - R16. **Sequence.** `harness.py --rows <first>-<last>` runs those rows of `schedule.csv` in order,
   and is refused when a row before `<first>` is not done. A row is done when it has a valid attempt
-  or three failed ones; a row has at most three attempts, an attempt cut short among them. Each attempt starts at least 6 minutes
-  after the latest end time in both indexes, whichever invocation made it; an attempt cut short
-  counts from the time R17 recorded it. The sequence stops, and says why, when R3 or R4 fails; after
-  a failed attempt whose stream has a `rate_limit_event` with status `rejected`, or an `error` of
-  `rate_limit`, `billing_error`, `account_on_hold`, `authentication_failed` or `model_not_found`
-  (values of 2.1.330), which a retry 6 minutes later cannot fix; on failure 1 from R6.4, since a
-  capture that does not start will not start 6 minutes later either; on failure 4; on failure 6 from the
-  context check, since a reference that does not fit would fail every attempt of its condition; and
-  on R17. A stopped sequence leaves the row's remaining attempts for when it runs again; where §6's
-  last paragraph applies, after a deviation. Source: §5, "runs are sequential with a pause of 6
-  minutes"; "the remaining runs follow in the order of `schedule.csv`"; §6, "at most three times";
-  "If the fixed model stops being available, or the client version has to change, the runs stop";
-  Engineering (the stops; the pause across invocations).
+  or three failed ones; a row has at most three attempts, an attempt cut short among them. Each
+  attempt starts at least 6 minutes after the latest end time in both indexes, whichever invocation
+  made it; an attempt cut short counts from the time R17 recorded it. The sequence stops, and says
+  why, when R3 or R4 fails; after a failed attempt whose stream has a `rate_limit_event` with status
+  `rejected`, or an `error` of `rate_limit`, `billing_error`, `account_on_hold`,
+  `authentication_failed` or `model_not_found` (values of 2.1.330), which a retry 6 minutes later
+  cannot fix; on failure 1 from R6.4, since a capture that does not start will not start 6 minutes
+  later either; when failure 4 holds; on failure 6 from the context check, since a reference that
+  does not fit would fail every attempt of its condition; and on R17. A stopped sequence leaves the
+  row's remaining attempts for when it runs again; where §6's last paragraph applies, after a
+  deviation. One invocation runs at a time: the author starts no second one while one runs, a
+  declared limit. Source: §5, "runs are sequential with a pause of 6 minutes"; "the remaining runs
+  follow in the order of `schedule.csv`"; §6, "at most three times"; "If the fixed model stops being
+  available, or the client version has to change, the runs stop"; Engineering (the stops; the pause
+  across invocations).
 - R17. **Cut short.** A line of an index without an outcome, when the harness starts, is first
   looked up: if `<key>/run.json` exists and holds an outcome, the line gets it (the harness stopped
   after the move). Otherwise the attempt was stopped by the harness or the machine: it is recorded
   as cut short, with the time; the token is replaced in its files as R13 says, its folder is moved
-  to the kept root, and the sequence stops. §6 has no rule for it: whether its row runs again is the author's decision, written in
-  `DEVIATIONS.md`. Source: §6, "No run is deleted"; Engineering.
+  to the kept root, and the sequence stops. §6 has no rule for it: whether its row runs again is the
+  author's decision, written in `DEVIATIONS.md`. Source: §6, "No run is deleted"; Engineering.
 - R18. **Pilot.** `harness.py --pilot <condition>` runs one attempt with row `pilot-<condition>`, no
   block or position, outside `schedule.csv`. The pilot's seeds order its four runs; the harness takes
   the condition as given and uses no seed. With `--record-context` it writes R14's masked context to
@@ -275,7 +287,8 @@ outside the repository and outside every path R2 denies, called by its full path
   It has no context check (no reference). Its attempts go to the kept root's `battery/`, with their
   own `index.csv`; R16's pause covers both indexes. It is refused with `--rows` or `--pilot`. Besides
   §11's list, the battery's record includes sessions that read each folder R2 denies, in each
-  spelling, directly and through a script, and one that reaches a host, each expected to be denied.
+  spelling, directly, through a script and through a link made inside `work/` with the file tools,
+  and one that reaches a host, each expected to be denied.
   Source: §11, "with a prompt that is not the study's task"; "the harness's final commit (E7)
   included"; D7.
 - R20. **Tests.** The command line has no way to run without the write record. The tests call an
@@ -313,7 +326,7 @@ hash in `FIXED.md` (moment 2).
 - I2. No kept file holds the token's bytes; a token inside a git object is recorded (R13).
 - I3. Every attempt is in the kept root with its line in an index, valid, failed or cut short; no
   key is used twice.
-- I4. Inside the window the harness starts no process except in a new session.
+- I4. Inside the window the harness starts no process but the client.
 - I5. While a session runs, the live root holds only its attempt, and the kept root lies inside a
   path R2 denies.
 
@@ -343,8 +356,8 @@ The tests use the fake client and captures of R20 (D4), except check 9.
    past `seconds` is killed with its group; after a normal exit, a child left alive is killed at the
    end of the wait and recorded. Red: any differs, or a process in the group survives.
 6. I4: during a fake session, `subprocess.Popen`, `os.posix_spawn`, `os.fork` and `os.system` are
-   patched; a call by the harness without a new session fails the test. Red: such a call inside the
-   window.
+   patched; a call by the harness without a new session, or any call but the client's between
+   run.json's `client_start` and `wait_end`, fails the test. Red: such a call inside the window.
 7. I1: two attempts of one condition, with one key and different row, block, position and attempt,
    have byte-identical trees under `<key>/` when the fake client starts, but for I1's exempt files;
    two conditions differ only where I1 allows. Red: any other byte differs.
@@ -360,7 +373,8 @@ The tests use the fake client and captures of R20 (D4), except check 9.
    A2 gives 2, and its `<synthetic>` line is not failure 4; A1, C1, Cs1 and K3 give 7; A3, B4, K1
    and K2 give none of 2–7, and B4's write is recorded as not five-minute. Masked contexts, in place
    of row 6's reference: A1 and A3 differ in the text of one tool, `ScheduleWakeup`, which names the
-   cache's lifetime (A1 ran before `FORCE_PROMPT_CACHING_5M` was set), and in nothing else; A1 and
+   cache's lifetime (A1 ran before `FORCE_PROMPT_CACHING_5M` was set; `ERRATA.md`, 4), and in nothing
+   else; A1 and
    B4 differ only in the `CLAUDE.md` block; A1 and C1 only in the announcement, the next entry's
    link to it (`parentUuid`) and the count of the sandbox's list. K1–K3
    and Cs1 match no reference, so row 6's context part is not applied to them. Each run is checked as
@@ -402,7 +416,7 @@ pilot test them (R19, §11).
 | R2 | battery (R19) |
 | R3, R4 | 1 |
 | R5, I1 | 3, 7 |
-| R6, R20 | 2, 14 |
+| R6, R20 | 2, 13, 14 |
 | R7 | 2, 11 |
 | R8, R13, I2 | 4 |
 | R9 | 5 |
@@ -427,15 +441,15 @@ The protocol's duties, and where each is met:
 | `definitions.md`, the observation window and the clocks | R7, R10, R15 |
 | §11, the pilot and the battery | R18, R19, D7 |
 | §13, the moment-3 items | R4.1, R15 |
-| `specs/case.md`, section 1, the duties handed on | R2, R8, D6 |
+| `specs/case.md`, section 1, the duties handed on | R2, R4.1, R8, D6 |
 | §9, §10, §13: bytes, review packages, redaction | out of scope (section 1) |
 
 ## Decisions (by the author, 6 December 2026)
 
 **D1 · From `run_poc.py`, with one change.** Its capture (eslogger and its filter with canaries, the
 sandbox log, the snapshots, the stream with its times) ran in the proof of concept; rewriting it
-would add risk where it matters most. The one change, to be made test-first (check 11):
-`harness/es_filter.py`, not yet written, is `harness/poc/es_filter.py` plus the list of every gap
+would add risk where it matters most. The one change, made test-first (check 11):
+`harness/es_filter.py` is `harness/poc/es_filter.py` plus the list of every gap
 with the events on either side (R7), as §5 asks. The new snapshots also hash directories. The proof
 of concept already refused an existing folder, asked the client's version and flagged ignored
 project entries; the other checks, the folders, the final commit and the sequence are new.
@@ -455,7 +469,9 @@ The real capture and client are tested by the battery (D7) and the pilot.
 **D5 · The pilot's four contexts as references,** frozen with the harness. The check that they
 differ only as "Part by part" allows is made once, on those four, when the pilot is reviewed; it
 includes that the visible part of the sandbox's instructions does not name `tests/` and that it
-shows R2's denials.
+shows R2's denials. Before they are frozen, each is also compared with the masked context of a
+battery attempt of the same condition, so that a field that varies between runs shows before the
+first row.
 
 **D6 · Deny rules for reading, in the common settings.** `specs/case.md` hands the harness two
 duties: no run reads a copy of the unsplit tests, and no run reaches a host but the model's API.
