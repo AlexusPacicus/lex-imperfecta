@@ -1,7 +1,7 @@
 # The harness (Normative Specification)
 
-Status: section 7's first cycle GREEN at `85648fe` (`process/testing/LEDGER.md`); its second cycle,
-for the checks extended on 7 December, in progress. Fixed in `FIXED.md` after the pilot.
+Status: section 7 GREEN at `85648fe` and, for the checks extended on 7 December, at `c11f61e`
+(`process/testing/LEDGER.md`). Fixed in `FIXED.md` after the pilot.
 Decisions D1–D7 by the author, 6 December 2026; D6 is deviation 1 (`DEVIATIONS.md`).
 Review: phase 1 of this text before the tests, phase 2 of the code before the pilot
 (`process/review/PROCEDURE.md`).

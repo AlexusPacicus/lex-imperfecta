@@ -226,3 +226,8 @@ regular files, as the redactions do; `recover` redacts a folder cut short; `run.
 which R4.1 in mode rows now requires; `test_harness_01_r4_1_a_condition_without_a_reference_in_mode_rows`
 counted the attempts its fixture ran to record the references, so it failed for its first parameter
 only, and now counts only those run_rows makes. Both still fail against the code of `7adc388`.
+
+**Proof (second cycle).** Red at `a609d9a`, green at `c11f61e`: `verify_red_green.py --base a609d9a
+--final c11f61e --tests process/testing/red_green_harness_2.json --suite harness/tests` exits 0 on
+7 December 2026: the 19 red ids fail at the base and pass at the final commit, each alone; the 20
+guards pass at both; the full suite (205) passes. `scripts/tests` (170) passes at `c11f61e`.
