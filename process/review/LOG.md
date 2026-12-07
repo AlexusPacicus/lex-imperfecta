@@ -48,6 +48,8 @@ its id.
 
 | 7 December 2026 | `specs/harness.md` | 1 | `1a99756` | claude-opus-5-5, effort xhigh | `harness-p1-1a99756-opus-xhigh` | CHANGES: 3 blocking (nothing checks that the kept root lies in a denied path; R4.1 misses a file added to `case/`; the items of moment 3 neither checked nor recorded), 14 non-blocking. 5.02 USD, 21 minutes. Effort xhigh, not max: at max one response passed the 128,000-token cap. One read outside the package, refused. |
 
+| 7 December 2026 | `specs/harness.md` | 2 | `2943e7c` | claude-opus-5-5, effort xhigh | `harness-p2-2943e7c-opus-xhigh` | CHANGES: 4 blocking (run.json reports R6.4 as ok when it never ran; attempts cut short are kept unredacted; a missing reference turns off row 6's context check in `--rows`; R2's search is not in the repository), 14 non-blocking. 6.72 USD, 24 minutes. |
+
 **After the review of `specs/harness.md` at `1a99756`** (CHANGES, 3 blocking, 14 non-blocking), the author closed phase 1 on 7 December 2026 without a third round. Every item was answered in `265c068`: the three blocking items were missing checks (where the kept root lies, a stray file in `case/`, the items of moment 3), each added with a test in section 7. The answers' own changes are reviewed in phase 2, against the code. `Library/Caches` joined deviation 1 after a second search found a copy of the unsplit tests in a browser's cache (`7a28650`, `66b59dc`).
 
 **After the PASS at `48c7215`**, the author closed the case on 5 December 2026 without another
