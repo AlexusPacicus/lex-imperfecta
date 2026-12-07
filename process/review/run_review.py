@@ -166,7 +166,9 @@ RECORDS = {
                     "conditions/kit/.mcp.json", "conditions/kit/tools/hooks/", "specs/case.md",
                     "specs/conditions.md", "versions.txt"),
         "code": ("harness/harness.py",),
-        "phase2": ("harness/",),
+        # Phase 2 adds the code, its tests and the proof of their red and green.
+        "phase2": ("harness/", "process/testing/red_green_harness.json", "process/testing/verify_red_green.py",
+                   "process/testing/LEDGER.md"),
         "outputs": "harness/contexts/",
     },
 }
