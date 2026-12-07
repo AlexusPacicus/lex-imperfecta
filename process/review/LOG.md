@@ -52,7 +52,7 @@ its id.
 
 | 7 December 2026 | `specs/harness.md` | 2 | `a43f643` | claude-opus-5-5, effort xhigh | `harness-p2-a43f643-opus-xhigh` | CHANGES: 1 blocking (the harness starts `ps` before it marks the end of the wait, so inside the recorded window), 14 non-blocking. 6.67 USD, 25 minutes. |
 
-**After the second phase 2 review, at `a43f643`**, every item was answered on 7 December 2026: the blocking one by a third test-first cycle (red `99e9caf`, green `dfe06be`, verified), the harness listing the client's process group through libproc after the wait; the others in the record, `ERRATA.md` (4) and `process/reach/matches.txt`, now the search's literal output.
+**After the second phase 2 review, at `a43f643`**, every item was answered on 7 December 2026: the blocking one by a third test-first cycle (red `99e9caf`, green `dfe06be`, verified), the harness listing the client's process group through libproc after the wait; the others in the record, `ERRATA.md` (4) and `process/reach/matches.txt`, now the search's literal output. The author closed phase 2 of `specs/harness.md` on 7 December 2026 without a third round: the one blocking item has its test, and the code is the harness that runs the pilot.
 
 **After the phase 2 review of `specs/harness.md` at `2943e7c`**, every item was answered on 7 December 2026: the record in `7adc388`; a second test-first cycle for the code, red `a609d9a`, green `c11f61e`, verified (`79c5437`); the search for copies, widened to every folder a run can read and the user's programs write, in `process/reach/` (`e319cf1`).
 
