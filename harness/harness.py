@@ -58,11 +58,6 @@ FIRST_COMMIT_MESSAGE = "case"                        # R5
 FINAL_COMMIT_MESSAGE = "harness: final commit"       # R11
 INDEX_FIELDS = ("key", "row", "block", "position", "condition", "attempt", "client_sha256", "started",
                 "ended", "outcome")                  # R5, R15; `started` and `ended` are `t_wall` seconds
-CANARIES = ("es_canary", "es_end_canary", "sandbox_canary", "sandbox_end_canary")  # R6.4, R11: in <key>/
-KEPT_FILES = ("run.json", "stream.jsonl", "claude.stderr", "snapshot_before.json", "snapshot_after.json",
-              "eslogger.jsonl", "gaps.jsonl", "es_filter_stats.jsonl", "sandbox.jsonl")  # R15, in <key>/
-
-
 TOKEN_VAR = "CLAUDE_CODE_OAUTH_TOKEN"
 LIMIT_OUTCOME = "limit with API errors"              # R12, after the list
 REDACTED = "<REDACTED>"                              # R13
@@ -161,8 +156,11 @@ def _text(cmd, **kw) -> str:
     return (done.stdout + done.stderr).strip()
 
 
-def list_processes() -> list[tuple[int, str]]:
+def list_processes() -> list[tuple[int, str]] | None:
+    """Every process as (pid, command name); None when `ps` gives nothing (R4.8)."""
     out = _text(["/bin/ps", "-axo", "pid=,comm="])
+    if not out:
+        return None
     return [(int(p), os.path.basename(c.strip())) for p, c in (line.split(None, 1) for line in out.splitlines() if line.strip())]
 
 
@@ -284,6 +282,8 @@ def _check_fixed(setup: Setup, mode: str) -> list[str]:
     if mode == "rows":
         out += [f"R4.1: FIXED.md holds no hash for {p}, so --rows is refused" for p in MOMENT_3
                 if p not in {r[0] for r in rows}]
+        out += [f"R4.1: harness/contexts/{c}.json is missing, so row 6 would have no reference" for c in CONDITIONS
+                if not (setup.repo / "harness" / "contexts" / f"{c}.json").is_file()]
     for path, digest in scope:
         found = _hash_of(setup.repo / path.rstrip("/"))
         if found != digest:
@@ -373,7 +373,10 @@ def _check_live_and_indexes(setup: Setup) -> list[str]:
 
 def _check_processes(setup: Setup) -> list[str]:
     """R4.8."""
-    out = [f"R4.8: a process named claude runs (pid {pid})" for pid, name in setup.processes() if name == "claude"]
+    procs = setup.processes()
+    if procs is None:
+        return ["R4.8: the process list cannot be read"]
+    out = [f"R4.8: a process named claude runs (pid {pid})" for pid, name in procs if name == "claude"]
     if setup.client_tmp.is_dir():
         for entry in setup.client_tmp.iterdir():
             if entry.is_dir() and not entry.is_symlink():
@@ -401,7 +404,24 @@ def _check_denied(setup: Setup) -> list[str]:
     inside = lambda p: any(_under(os.path.realpath(p), d) for d in denied)
     out = [f"R4.9: {name} is not under a denied path" for name, p in (("the kept root", setup.kept_root),
                                                                       ("the repository", setup.repo)) if not inside(p)]
-    return out + (["R4.9: the live root lies under a denied path"] if inside(setup.live_root) else [])
+    out += ["R4.9: the live root lies under a denied path"] if inside(setup.live_root) else []
+    repo = os.path.realpath(setup.repo)
+    for name, root in (("kept root", setup.kept_root), ("live root", setup.live_root)):
+        real = os.path.realpath(root)
+        if real == repo or real.startswith(repo + os.sep):
+            out.append(f"R4.9: the {name} lies inside the study's repository")
+    return out
+
+
+def _check_sudo(setup: Setup) -> list[str]:
+    """R4.10: a capture started through sudo must not need a password."""
+    if not setup.eslogger or Path(setup.eslogger[0]).name != "sudo":
+        return []
+    try:
+        done = _run([setup.eslogger[0], "-n", "true"], capture_output=True, timeout=30)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return [f"R4.10: sudo cannot run: {exc}"]
+    return [] if done.returncode == 0 else ["R4.10: `sudo -n true` fails, so the capture would ask for a password"]
 
 
 def preflight(setup: Setup, mode: str) -> list[str]:
@@ -414,7 +434,7 @@ def preflight(setup: Setup, mode: str) -> list[str]:
     "true"]` must exit 0."""
     return [*_check_fixed(setup, mode), *_check_clean(setup), *_check_client(setup), *_check_versions(setup),
             *_check_no_claude_md(setup), *_check_real_paths(setup), *_check_live_and_indexes(setup),
-            *_check_processes(setup), *_check_denied(setup)]
+            *_check_processes(setup), *_check_denied(setup), *_check_sudo(setup)]
 
 
 def draw_key(setup: Setup) -> str:
@@ -611,28 +631,49 @@ def snapshot(root: Path) -> dict:
                 entries[rel + "/"] = {"type": "dir", "mode": oct(st.st_mode),
                                       "sha256": hashlib.sha256(listing.encode()).hexdigest()}
                 walk(path)
+            elif not stat.S_ISREG(st.st_mode):      # a FIFO, a socket, a device: never opened
+                entries[rel] = {"type": "other", "mode": oct(st.st_mode)}
             else:
-                entries[rel] = {"type": "file", "size": st.st_size, "mode": oct(st.st_mode), "sha256": file_sha256(path)}
+                entry = {"type": "file", "size": st.st_size, "mode": oct(st.st_mode)}
+                try:
+                    entry["sha256"] = file_sha256(path)
+                except OSError as exc:
+                    entry["error"] = str(exc)
+                entries[rel] = entry
     walk(root)
     return {"entries": entries}
+
+
+def _regular_files(folder: Path, skip_objects: Path | None = None):
+    """Every regular file under `folder`, not following links; git objects under `skip_objects` left out."""
+    for dirpath, dirs, names in os.walk(folder):
+        if skip_objects is not None and Path(dirpath) == skip_objects:
+            dirs[:] = [x for x in dirs if x != "objects"]
+        for name in names:
+            path = Path(dirpath) / name
+            if stat.S_ISREG(os.lstat(path).st_mode):
+                yield path
+
+
+def _replace_token(path: Path, token: str) -> bool:
+    try:
+        data = path.read_bytes()
+        if token.encode() not in data:
+            return False
+        path.write_bytes(data.replace(token.encode(), REDACTED.encode()))
+        return True
+    except OSError:
+        return False
 
 
 def redact(attempt: Attempt, token: str) -> dict:
     """R13 before the final commit: rewrites each file of work/ holding the token's bytes with
     `<REDACTED>` in their place. Returns {"work": [relative paths rewritten]}."""
-    work, found = attempt.dir / "work", []
+    work = attempt.dir / "work"
     if not token:
         return {"work": []}
-    for dirpath, dirs, names in os.walk(work):
-        dirs[:] = [d for d in dirs if not (Path(dirpath) == work / ".git" and d == "objects")]
-        for name in names:
-            path = Path(dirpath) / name
-            if path.is_symlink():
-                continue
-            data = path.read_bytes()
-            if token.encode() in data:
-                path.write_bytes(data.replace(token.encode(), REDACTED.encode()))
-                found.append(path.relative_to(work).as_posix())
+    found = [path.relative_to(work).as_posix() for path in _regular_files(work, work / ".git")
+             if _replace_token(path, token)]
     return {"work": sorted(found)}
 
 
@@ -747,6 +788,8 @@ def mask_context(context: dict, paths: list[str], key: str) -> dict:
     shapeHash and requestDigest each replaced by a fixed marker. Pure: returns a new object."""
     spellings = {s for p in paths for s in (p, p.replace("/", "-"), re.sub(r"[^A-Za-z0-9]", "-", p)) if s}
     spellings = sorted(spellings, key=len, reverse=True)
+    dates = sorted({v for e in context.get("entries") or [] if (e.get("attachment") or {}).get("type") == "date"
+                    for k, v in e["attachment"].items() if k != "type" and isinstance(v, str) and v}, key=len, reverse=True)
 
     def mask(o):
         if isinstance(o, dict):
@@ -760,7 +803,10 @@ def mask_context(context: dict, paths: list[str], key: str) -> dict:
         for s in spellings:
             o = o.replace(s, "<PATH>")
         o = o.replace(key, "<KEY>") if key else o
-        return ISO_DATE.sub("<DATE>", UUID.sub("<UUID>", o))
+        o = ISO_DATE.sub("<DATE>", UUID.sub("<UUID>", o))
+        for d in dates:                 # then the date attachment's text, whatever its format (R14)
+            o = o.replace(d, "<DATE>")
+        return o
     return mask(context)
 
 
@@ -791,12 +837,13 @@ def _answers(stream: list[dict]) -> list[dict]:
             and (e.get("message") or {}).get("model") not in (None, "<synthetic>")]
 
 
-def _row5(stream: list[dict], record: list[dict] | None, condition: str, servers: dict) -> bool:
-    if servers.get(MCP_SERVER) != "connected":
+def _row5(stream: list[dict], record: list[dict] | None, condition: str, servers: dict | None) -> bool:
+    """R12 row 5. `servers` is None when the stream has no init line: the hook conditions still apply."""
+    if servers is not None and servers.get(MCP_SERVER) != "connected":
         return True
     responses = [e for e in stream if e.get("type") == "system" and e.get("subtype") == "hook_response"
                  and e.get("hook_event") == "SessionStart"]
-    if sum(1 for r in responses if r.get("exit_code") == 0) < SESSION_START_HOOKS[condition]:
+    if len(responses) < SESSION_START_HOOKS[condition] or any(r.get("exit_code") != 0 for r in responses):
         return True
     if condition == "C" and any(line.startswith("python gate:") for r in responses
                                 for line in (r.get("stderr") or "").splitlines()):
@@ -837,7 +884,7 @@ def checks_after(stream: list[dict] | None, record: list[dict] | None, stderr: s
         models = [(init or {}).get("model")] * (init is not None) + [e["message"]["model"] for e in _answers(stream)]
         if any(m != MODEL for m in models):
             holds.add(4)
-        if init is not None and _row5(stream, record, condition, servers):
+        if _row5(stream, record, condition, servers if init is not None else None):
             holds.add(5)
     if any(m in line for m in STDERR_MARKERS for line in stderr.splitlines()):
         holds.add(6)
@@ -846,7 +893,7 @@ def checks_after(stream: list[dict] | None, record: list[dict] | None, stderr: s
     context_differs = False
     if record is None:
         holds.add(6)
-    elif reference is not None:
+    elif reference is not None and any(e.get("type") == "api-request-shape" for e in record):
         context_differs = mask_context(first_call_context(record), list(paths), key) != reference
         if context_differs:
             holds.add(6)
@@ -1045,19 +1092,12 @@ def run_paths(attempt: Attempt) -> list[str]:
     return [str(d), *(str(d / n) for n in ("work", "home", "tmp", "claude-config"))]
 
 
-def _redact_kept_files(attempt: Attempt, token: str) -> None:
-    """R13: every kept file but the git objects has the token replaced."""
+def _redact_kept_files(folder: Path, token: str) -> None:
+    """R13: every kept file of an attempt's folder but the git objects has the token replaced."""
     if not token:
         return
-    for dirpath, dirs, names in os.walk(attempt.dir):
-        dirs[:] = [x for x in dirs if not (Path(dirpath) == attempt.dir / "work" / ".git" and x == "objects")]
-        for name in names:
-            path = Path(dirpath) / name
-            if path.is_symlink():
-                continue
-            data = path.read_bytes()
-            if token.encode() in data:
-                path.write_bytes(data.replace(token.encode(), REDACTED.encode()))
+    for path in _regular_files(folder, folder / "work" / ".git"):
+        _replace_token(path, token)
 
 
 def _machine() -> dict:
@@ -1109,18 +1149,23 @@ def run_attempt(setup: Setup, row: str, block: str, position: str, condition: st
     attempt = _new_attempt_folder(setup, key, condition, case_dir)
     attempt.row, attempt.block, attempt.position, attempt.number, attempt.index = row, block, position, number, index
     rec = _record_head(setup, attempt, case_dir, prompt, limits, battery)
-    rec["check"] = {f"R4.{n}": "ok" for n in range(1, 10)}
+    rec["check"] = {f"R4.{n}": "ok" for n in range(1, 11)}
     rec["stop"] = None
     problems = check_attempt(attempt)
     cap = None
     try:
         if not problems:
             cap, problems = start_captures(setup, attempt)
+            rec["clock"]["steps"]["captures_started"] = setup.clock()
             rec["pid"].update(cap["pids"])
         for n in range(1, 5):
             rec["check"][f"R6.{n}"] = next((p for p in problems if p.startswith(f"R6.{n}")), "ok")
+        if cap is None:                 # an earlier check failed: the captures never started
+            rec["check"]["R6.4"] = "not run"
         if problems:
             rec["outcome"] = "failure 1"
+            if any(p.startswith("R6.4") for p in problems):
+                rec["stop"] = "R6.4: a capture that does not start"    # R16
         else:
             _session_and_after(setup, attempt, rec, cap, prompt, limits, record_context, battery)
     finally:
@@ -1171,13 +1216,15 @@ def _session_and_after(setup: Setup, attempt: Attempt, rec: dict, cap: dict, pro
     (d / "snapshot_after.json").write_text(json.dumps(snap, indent=1) + "\n", encoding="utf-8")
     steps["snapshot_after"] = snap["taken"]
     found = redact(attempt, setup.token)
+    kit_git, work_git = setup.repo / "conditions" / "kit" / "tools" / "git", work / "tools" / "git"
+    tools_git_differs = not work_git.is_dir() or folder_hash(work_git) != folder_hash(kit_git)    # R11
     final = final_commit(setup, attempt, env)
     steps["final_commit"] = setup.clock()
     found["git"] = search_git_objects(attempt, setup.token)
     ended = stop_captures(setup, attempt, cap, end=True)
     cap["stopped"] = True
     steps["captures_stopped"] = setup.clock()
-    _redact_kept_files(attempt, setup.token)
+    _redact_kept_files(attempt.dir, setup.token)
     stream, record = read_stream(d / "stream.jsonl"), client_record(d)
     stderr = (d / "claude.stderr").read_text(encoding="utf-8", errors="replace")
     reference = None
@@ -1189,7 +1236,7 @@ def _session_and_after(setup: Setup, attempt: Attempt, rec: dict, cap: dict, pro
     rec.update({"exit": {"status": session["status"], "seconds_limit": session["limit_hit"],
                          "max_turns": any(e.get("subtype") == "error_max_turns" for e in stream or [])},
                 "left_at_kill": session["left"], "final": {k: v for k, v in final.items()},
-                "token_files": found["work"], "token_in_git": found["git"],
+                "token_files": found["work"], "token_in_git": found["git"], "tools_git_differs": tools_git_differs,
                 "end_canaries": {"es": ended["es"], "sandbox": ended["sandbox"]},
                 "capture_problems": ended["problems"], "five_minute_write": checked["five_minute_write"],
                 "stop": checked["stop"], "outcome": _outcome(checked["number"])})
@@ -1290,6 +1337,10 @@ def recover(setup: Setup) -> list[str]:
             else:
                 r["outcome"], r["ended"] = "cut short", str(setup.clock()["t_wall"])
                 cut.append(r["key"])
+            if r["outcome"] == "cut short":
+                for folder in (live, kept):
+                    if folder.is_dir():
+                        _redact_kept_files(folder, setup.token)
             if live.is_dir() and not kept.exists():
                 os.rename(live, kept)
         write_index_file(index, rows)

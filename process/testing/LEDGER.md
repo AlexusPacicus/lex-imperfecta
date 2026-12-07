@@ -213,3 +213,16 @@ paths).
 Not tested through the interface: a real `sudo`'s password prompt (the fake `sudo` stands for it); a
 socket or a device in `work/` (only a FIFO; a socket's path would exceed the system's limit under
 `tmp_path`).
+
+**Green (second cycle).** `harness.py` written in the main session: R4.1 in mode rows needs the four
+references; R4.8 fails on an unreadable process list; R4.9 refuses a root inside the repository; R4.10
+checks `sudo -n true`; R6.4 is recorded `not run` when the captures never started, and a failure 1 from
+R6.4 stops the sequence; row 5 checks every `SessionStart` response and needs no `init` line; row 6's
+context part needs an `api-request-shape` entry; R14 masks the `date` attachment's text wherever it
+appears, after the ISO dates; snapshots record a FIFO, socket or device as `other` and read only
+regular files, as the redactions do; `recover` redacts a folder cut short; `run.json` gains
+`captures_started` and `tools_git_differs`. All 205 pass. Two tests changed: the first cycle's
+`test_harness_01_moment_3_rows_and_hashes` now writes the four references before freezing moment 3,
+which R4.1 in mode rows now requires; `test_harness_01_r4_1_a_condition_without_a_reference_in_mode_rows`
+counted the attempts its fixture ran to record the references, so it failed for its first parameter
+only, and now counts only those run_rows makes. Both still fail against the code of `7adc388`.

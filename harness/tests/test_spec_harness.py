@@ -227,6 +227,11 @@ def test_harness_01_moment_3_rows_and_hashes(study):
         H.run_rows(setup, 1, 1)
     assert str(stop.value).startswith("R4.1")
     assert not kept_dirs(study) and study._n == 0
+    # R4.1 in mode rows also needs a reference for each condition (second cycle)
+    for cond in D.SESSION_START_HOOKS:
+        (study.repo / "harness" / "contexts").mkdir(parents=True, exist_ok=True)
+        (study.repo / "harness" / "contexts" / f"{cond}.json").write_text("{}\n")
+    commit_repo(study)
     freeze_moment3(study)
     assert H.preflight(setup, "rows") == [], "moment 3 frozen: --rows still refused"
     (study.repo / "harness" / "prompt.txt").write_bytes(D.PROMPT.encode() + b"\n")
@@ -370,10 +375,11 @@ def test_harness_01_r4_1_a_condition_without_a_reference_in_mode_rows(study, con
     found = _preflight(setup, "rows")
     assert any(f.startswith("R4.1") for f in found), f"a missing reference is not found in mode rows: {found}"
     assert not [f for f in found if not f.startswith("R4.1")], found
+    made, ran = study._n, len(journals(study))     # ensure_contexts may have run attempts of its own
     with pytest.raises(H.Stop) as stop:
         H.run_rows(setup, 1, 1)
     assert str(stop.value).startswith("R4.1"), str(stop.value)
-    assert study._n == 0 and not kept_dirs(study) and journals(study) == []
+    assert study._n == made and not kept_dirs(study) and len(journals(study)) == ran
     assert "R4.1" in (study.kept / "stops.log").read_text()
 
 
