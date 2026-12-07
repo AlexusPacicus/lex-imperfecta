@@ -1,0 +1,16 @@
+[
+ {
+  "id": "K21",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_03_settings"
+  ]
+ },
+ {
+  "id": "K22",
+  "expectation": "red",
+  "nodeids": [
+   "scripts/tests/test_spec_conditions.py::test_conditions_03_written"
+  ]
+ }
+]
