@@ -42,10 +42,12 @@ outside the repository and outside every path R2 denies, called by its full path
   gives each spelling): the user's `Documents`, `Downloads`, `Desktop`, `.claude`, `Library/Caches`,
   `Library/Application Support/Claude` and `lex-imperfecta-poc`, written `/Users/*/...`, and the
   macOS temporary folders, `/private/var/folders/*/*/T`. They hold every copy of the unsplit tests
-  that a search of the user's folder found on 6 and 7 December 2026 (the study's repository with
-  `reference/`, the esTS clone, an export of it, the review packages, a download, the author's
-  session transcripts, a browser's cache, old pytest folders), the kept root, and the proof of
-  concept. `/private/tmp/claude-<uid>`, the client's own, is emptied before each attempt (R4.8). No
+  that the search of `process/reach/` found on 7 December 2026, in every folder a sandboxed command
+  can read and the user's programs write (the study's repository with `reference/`, the esTS clone,
+  an export of it, the review packages, a download, the author's session transcripts, a browser's
+  cache, old pytest folders), but for those in `/private/tmp/claude-<uid>`, the client's own, which
+  is emptied before each attempt (R4.8); and they hold the kept root and the proof of concept. The
+  search runs again before the pilot and before the first row. No
   host but the model's API: `WebFetch` and `WebSearch` are denied, `Bash` runs only in the sandbox,
   whose settings allow its proxy no host, and the MCP server is the kit's local process. R4.1 and
   R6.2 make each run use these settings; the battery tests that they hold (R19). Source: §2, "Same

@@ -1,0 +1,13 @@
+Mon Dec  7 20:36:49 CET 2026
+   9 /Users/*/.claude/file-history/b1e98df9-1a83-4242-8b6c-c0d9badaad6c
+  26 /Users/*/.claude/file-history/ce265080-3968-49dc-ac94-6dcd69df8112
+   4 /Users/*/.claude/projects/-Users-*-Documents-NGI-lex-imperfecta
+   2 /Users/*/Documents/NGI/esTS
+   2 /Users/*/Documents/NGI/esTS-notebooklm
+  11 /Users/*/Documents/NGI/lex-imperfecta
+  92 /Users/*/Documents/NGI/lex-imperfecta-review
+   1 /Users/*/Downloads
+  57 /private/tmp/claude-501/-Users-*-Documents-NGI-lex-imperfecta/b1e98df9-1a83-4242-8b6c-c0d9badaad6c
+  58 /private/tmp/claude-501/-Users-*-Documents-NGI-lex-imperfecta/ce265080-3968-49dc-ac94-6dcd69df8112
+ 129 /private/var/folders/*/*/T
+Mon Dec  7 20:55:51 CET 2026
