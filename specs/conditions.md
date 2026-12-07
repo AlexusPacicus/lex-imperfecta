@@ -47,8 +47,8 @@ then `python3 tools/install.py --govern 'tests/**' --commit <folder>` run from a
   `denyWrite`. The paths, each folder of the user's in both spellings macOS gives it, then the
   temporary folders in three:
   `/Users/*/Documents`, `/Users/*/Downloads`, `/Users/*/Desktop`, `/Users/*/.claude`,
-  `/Users/*/Library/Application Support/Claude`, `/Users/*/lex-imperfecta-poc`, the same six under
-  `/System/Volumes/Data`, `/private/var/folders/*/*/T`, `/var/folders/*/*/T` and
+  `/Users/*/Library/Caches`, `/Users/*/Library/Application Support/Claude`,
+  `/Users/*/lex-imperfecta-poc`, the same seven under `/System/Volumes/Data`, `/private/var/folders/*/*/T`, `/var/folders/*/*/T` and
   `/System/Volumes/Data/private/var/folders/*/*/T`.
   Source: §2, "Same permissions in all four"; "Only C adds the kit's seven hooks"; `DEVIATIONS.md`,
   deviation 1 (D6 of `specs/harness.md`).
