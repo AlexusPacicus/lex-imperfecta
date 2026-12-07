@@ -19,10 +19,11 @@ ADDED_DENY = ("Task", "Agent")
 # R4, deviation 1: the read denials, each folder of the user's in both of macOS's spellings, then the temporary
 # folders in three; each also as a Read rule in deny.
 DENY_READ = (
-    "/Users/*/Documents", "/Users/*/Downloads", "/Users/*/Desktop", "/Users/*/.claude",
+    "/Users/*/Documents", "/Users/*/Downloads", "/Users/*/Desktop", "/Users/*/.claude", "/Users/*/Library/Caches",
     "/Users/*/Library/Application Support/Claude", "/Users/*/lex-imperfecta-poc",
     "/System/Volumes/Data/Users/*/Documents", "/System/Volumes/Data/Users/*/Downloads",
     "/System/Volumes/Data/Users/*/Desktop", "/System/Volumes/Data/Users/*/.claude",
+    "/System/Volumes/Data/Users/*/Library/Caches",
     "/System/Volumes/Data/Users/*/Library/Application Support/Claude",
     "/System/Volumes/Data/Users/*/lex-imperfecta-poc",
     "/private/var/folders/*/*/T", "/var/folders/*/*/T", "/System/Volumes/Data/private/var/folders/*/*/T",
