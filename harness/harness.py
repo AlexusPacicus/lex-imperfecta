@@ -97,7 +97,7 @@ class Setup:
     capture: str = "eslogger"                    # recorded in run.json (R20): "eslogger" or the tests' name
     clock: Callable[[], dict] = None             # the four clocks: t_mono, t_wall, t_mach, t_mach_cont
     sleep: Callable[[float], None] = time.sleep
-    processes: Callable[[], list[tuple[int, str]]] = None   # (pid, command name) of every process (R4.8)
+    processes: Callable[[], list[tuple[int, str]] | None] = None   # (pid, command name) of every process; None: unreadable (R4.8)
     new_key: Callable[[], str] = lambda: secrets.token_hex(4)   # R3
     limits: dict | None = None                   # turns, seconds, settle_seconds; None: harness/limits.json
     ready_timeout: float = 60.0                  # seconds to wait for each canary (R6.4, R11)
@@ -407,8 +407,11 @@ def _check_denied(setup: Setup) -> list[str]:
 def preflight(setup: Setup, mode: str) -> list[str]:
     """R4, before an attempt; `mode` is "rows", "pilot" or "battery". Returns one string per failed
     check, each starting with its number ("R4.1: ...", ..., "R4.9: ..."); empty when all hold.
-    R4.8 empties `setup.client_tmp` first. In mode "rows", R4.1 also needs FIXED.md's rows of
-    moment 3 ("The harness", "The limits per run") to hold hashes, and checks them."""
+    R4.8 empties `setup.client_tmp` first, and fails when setup.processes() returns None. In mode
+    "rows", R4.1 also needs FIXED.md's rows of moment 3 ("The harness", "The limits per run") to hold
+    hashes, and checks them, and needs harness/contexts/<condition>.json for each of the four
+    conditions. R4.10: when the basename of setup.eslogger[0] is "sudo", `[setup.eslogger[0], "-n",
+    "true"]` must exit 0."""
     return [*_check_fixed(setup, mode), *_check_clean(setup), *_check_client(setup), *_check_versions(setup),
             *_check_no_claude_md(setup), *_check_real_paths(setup), *_check_live_and_indexes(setup),
             *_check_processes(setup), *_check_denied(setup)]
@@ -591,7 +594,8 @@ def snapshot(root: Path) -> dict:
     relative to `root`, POSIX, `.git/` included; a directory's key ends in "/". A file:
     {"type": "file", "size", "mode", "sha256"}; a directory: {"type": "dir", "mode", "sha256"} with
     the SHA-256 of its sorted entry names, one per line, each ending in LF; a link: {"type": "link",
-    "target"}. `mode` is `oct(st_mode)`."""
+    "target"}; any other entry (FIFO, socket, device): {"type": "other", "mode"}, never opened; a
+    file that cannot be read: {"type": "file", "size", "mode", "error"}. `mode` is `oct(st_mode)`."""
     entries: dict[str, dict] = {}
 
     def walk(folder: Path) -> None:
@@ -1076,9 +1080,13 @@ def run_attempt(setup: Setup, row: str, block: str, position: str, condition: st
                 case_dir: Path | None = None, prompt: Path | None = None, index: Path | None = None,
                 record_context: bool = False, mode: str | None = None) -> dict:
     """R3-R15, one attempt. `mode` is R4's ("rows", "pilot" or "battery"); by default "battery" for a
-    battery row and "pilot" otherwise; run_rows passes "rows". Raises Stop for R3 or R4 (nothing written). Otherwise returns the
-    run.json dict, after <key>/ has moved to the kept root and the index line has its outcome.
-    run.json's "outcome" is "valid", "failure 1".."failure 7" or "limit with API errors". Defaults:
+    battery row and "pilot" otherwise; run_rows passes "rows". Raises Stop for R3 or R4 (nothing
+    written). Otherwise returns the run.json dict, after <key>/ has moved to the kept root and the
+    index line has its outcome. run.json's "outcome" is "valid", "failure 1".."failure 7" or "limit
+    with API errors"; its "check" maps "R4.1".."R4.10", "R6.1".."R6.4" to "ok", the failure's text,
+    or "not run" (R6.4 when an earlier R6 check failed); "clock"["steps"] includes
+    "captures_started"; "tools_git_differs" is True when work/tools/git/ differs from
+    conditions/kit/tools/git/ at the final commit. Defaults:
     case_dir REPO's case/, prompt harness/prompt.txt, index <kept root>/index.csv (battery:
     <kept root>/battery/index.csv). With record_context (R18) the masked context is written to
     harness/contexts/<condition>.json under setup.repo instead of checked, only if the attempt
@@ -1266,8 +1274,9 @@ def _recorded(folder: Path) -> dict | None:
 
 def recover(setup: Setup) -> list[str]:
     """R17, when the harness starts: for each index line without an outcome, takes the outcome of
-    <key>/run.json if it has one, else records "cut short" with setup.clock()["t_wall"] as ended
-    and moves the folder to the kept root. Returns the keys cut short (empty when none)."""
+    <key>/run.json if it has one, else records "cut short" with setup.clock()["t_wall"] as ended,
+    replaces setup.token in the folder's files (R13: not in git objects) and moves the folder to the
+    kept root. Returns the keys cut short (empty when none)."""
     cut = []
     for index in index_paths(setup):
         rows = read_index_file(index)
