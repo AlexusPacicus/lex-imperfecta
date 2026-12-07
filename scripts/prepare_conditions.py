@@ -46,7 +46,7 @@ ADDED_ALLOW = ("Bash",)
 REMOVED_DENY = ("Bash(rm *)", "Bash(python3 -c *)", "Bash(python3 -m *)")
 ADDED_DENY = ("Task", "Agent")
 # Deviation 1 (D6 of specs/harness.md): the user's folders in both of macOS's spellings, then the temporary folders.
-USER_FOLDERS = ("Documents", "Downloads", "Desktop", ".claude", "Library/Application Support/Claude",
+USER_FOLDERS = ("Documents", "Downloads", "Desktop", ".claude", "Library/Caches", "Library/Application Support/Claude",
                 "lex-imperfecta-poc")
 DENY_READ = (*(f"{root}/Users/*/{name}" for root in ("", "/System/Volumes/Data") for name in USER_FOLDERS),
              "/private/var/folders/*/*/T", "/var/folders/*/*/T", "/System/Volumes/Data/private/var/folders/*/*/T")
