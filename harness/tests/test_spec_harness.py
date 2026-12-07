@@ -383,6 +383,37 @@ def test_harness_01_r4_1_a_condition_without_a_reference_in_mode_rows(study, con
     assert "R4.1" in (study.kept / "stops.log").read_text()
 
 
+
+@pytest.mark.parametrize("path", ["FIXED.md", "protocol/schedule.csv"])
+def test_harness_01_r4_2_covers_fixed_md_and_the_schedule(study, path):
+    """R4.2 (third cycle): an uncommitted change to FIXED.md or protocol/schedule.csv stops the sequence."""
+    setup = make_setup(study)
+    assert _preflight(setup, "pilot") == []
+    with open(study.repo / path, "a", encoding="utf-8") as f:
+        f.write("\n" if path.endswith(".csv") else "\n<!-- an uncommitted edit -->\n")
+    found = _preflight(setup, "pilot")
+    assert any(x.startswith("R4.2") for x in found), f"an uncommitted change to {path} is not found: {found}"
+
+
+def test_harness_10_a_directory_the_snapshot_cannot_read(tmp_path):
+    """R11 (third cycle): a directory the harness cannot list is recorded with its error, and the snapshot
+    goes on; it never stops the attempt."""
+    root = tmp_path / "work"
+    (root / "closed").mkdir(parents=True)
+    (root / "open.txt").write_text("x")
+    (root / "closed").chmod(0)
+    try:
+        try:
+            snap = H.snapshot(root)
+        except OSError as exc:
+            pytest.fail(f"snapshot raised on a directory it cannot read: {exc}")
+    finally:
+        (root / "closed").chmod(0o755)
+    entries = snap.get("entries", {})
+    assert "open.txt" in entries and "closed/" in entries, sorted(entries)
+    assert "error" in entries["closed/"], entries["closed/"]
+
+
 # ------------------------------------------------------------------------------------------ check 2
 
 def _break(path_fn):
@@ -485,6 +516,16 @@ def test_harness_02_a_breach_of_r6_is_failure_1_and_no_session(study, monkeypatc
     run = attempt(study, cond, "pilot-" + cond)
     _failure_1_kept(study, run, [])
     assert code in json.dumps(run)
+
+
+
+def test_harness_02_r12_is_not_run_after_a_failure_1(study, monkeypatch):
+    """R15 (third cycle): when the session never starts, run.json records R12 as `not run`."""
+    code, cond, breach = R6_BREACHES["home-not-empty"]
+    _break_after_assemble(monkeypatch, breach)
+    run = attempt(study, cond, "pilot-" + cond)
+    assert run["outcome"] == "failure 1"
+    assert run.get("check", {}).get("R12") == "not run", run.get("check")
 
 
 def test_harness_02_r6_4_a_write_record_that_prints_nothing(study):
@@ -781,6 +822,48 @@ def test_harness_06_no_process_in_the_window_without_a_new_session(study, monkey
     assert any(c[0] == "Popen" and c[2] and c[1] <= j["mono"] for c in calls), "the client was not started by Popen"
     bad = [c for c in calls if j["mono"] <= c[1] <= end and not (c[0] == "Popen" and c[2])]
     assert bad == [], f"inside the window the harness started a process outside a new session: {bad}"
+
+
+
+def test_harness_06_no_process_starts_between_the_client_and_the_end_of_the_wait(study, monkeypatch):
+    """R10, I4 (third cycle): from the client's start to the end of the wait the harness starts no process
+    at all, in a new session or not, but the client itself: the fork is an event of the harness's own
+    process group, which eslogger does not report. The window's ends are run.json's steps."""
+    import subprocess as sp
+    calls = []
+    real_popen, real_spawn, real_fork, real_system = sp.Popen, os.posix_spawn, os.fork, os.system
+
+    class Rec(real_popen):
+        def __init__(self, *a, **k):
+            calls.append(("Popen", time.monotonic(), a[0] if a else k.get("args")))
+            super().__init__(*a, **k)
+
+    def spawn(*a, **k):
+        calls.append(("posix_spawn", time.monotonic(), a[:1]))
+        return real_spawn(*a, **k)
+
+    def fork():
+        calls.append(("fork", time.monotonic(), ()))
+        return real_fork()
+
+    def system(*a):
+        calls.append(("system", time.monotonic(), a))
+        return real_system(*a)
+    set_scenario(study, {"ops": STREAM_OPS + [{"op": "sleep", "s": 0.5}]})
+    monkeypatch.setattr(sp, "Popen", Rec)
+    monkeypatch.setattr(os, "posix_spawn", spawn)
+    monkeypatch.setattr(os, "fork", fork)
+    monkeypatch.setattr(os, "system", system)
+    run = attempt(study)
+    monkeypatch.undo()
+    assert run["outcome"] == "valid"
+    steps = run["clock"]["steps"]
+    start, end = steps["client_start"]["t_mono"] - study.clock.offset, steps["wait_end"]["t_mono"] - study.clock.offset
+    client = [c for c in calls if c[0] == "Popen" and isinstance(c[2], (list, tuple)) and c[2]
+              and str(c[2][0]) == str(study.client) and start <= c[1] <= end]
+    assert len(client) == 1, f"the client's own start is not in the window: {client}"
+    inside = [c for c in calls if start <= c[1] <= end and c is not client[0]]
+    assert inside == [], f"between the client's start and the end of the wait the harness started {inside}"
 
 
 # ------------------------------------------------------------------------------------------ check 7

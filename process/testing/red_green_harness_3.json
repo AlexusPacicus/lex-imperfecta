@@ -1,0 +1,30 @@
+[
+ {
+  "id": "I01",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_06_no_process_starts_between_the_client_and_the_end_of_the_wait"
+  ]
+ },
+ {
+  "id": "I02",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_r4_2_covers_fixed_md_and_the_schedule"
+  ]
+ },
+ {
+  "id": "I03",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_10_a_directory_the_snapshot_cannot_read"
+  ]
+ },
+ {
+  "id": "I04",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_02_r12_is_not_run_after_a_failure_1"
+  ]
+ }
+]

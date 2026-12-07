@@ -231,3 +231,15 @@ only, and now counts only those run_rows makes. Both still fail against the code
 --final c11f61e --tests process/testing/red_green_harness_2.json --suite harness/tests` exits 0 on
 7 December 2026: the 19 red ids fail at the base and pass at the final commit, each alone; the 20
 guards pass at both; the full suite (205) passes. `scripts/tests` (170) passes at `c11f61e`.
+
+## harness/tests, third cycle
+
+Four tests for the second phase 2 review, written in the main session, not by a blind subagent: one
+blocking item, whose test follows the review's own correction, and three small points.
+
+| Test | Check | What it catches | Its red against `a43f643` |
+|---|---|---|---|
+| `test_harness_06_no_process_starts_between_the_client_and_the_end_of_the_wait` | 6 | a process the harness starts, even in a new session, between run.json's `client_start` and `wait_end` | the `ps` that lists the group before `wait_end` |
+| `test_harness_01_r4_2_covers_fixed_md_and_the_schedule` (2 cases) | 1 | an uncommitted change to `FIXED.md` or `protocol/schedule.csv` is not refused | `R4.2` not reported: `[]` |
+| `test_harness_10_a_directory_the_snapshot_cannot_read` | 10 | a directory the harness cannot list stops the snapshot | `PermissionError` turned into a failure |
+| `test_harness_02_r12_is_not_run_after_a_failure_1` | 2 | run.json has no R12 result when the session never started | `None == 'not run'` |
