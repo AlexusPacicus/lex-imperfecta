@@ -120,7 +120,7 @@ both indexes; an empty token redacts nothing; the spec now names `git read-tree 
 | `test_harness_06_no_process_in_the_window_without_a_new_session` | 6 | I4: the harness starts a process inside the window outside a new session | AssertionError: run_attempt returned no run.json |
 | `test_harness_07_two_attempts_of_one_condition_are_byte_identical` | 7 | I1: a byte under the key depends on row, block, position or attempt | AssertionError: run_attempt returned no run.json |
 | `test_harness_07_two_conditions_differ_only_in_work_and_the_first_snapshot` | 7 | I1: two conditions differ outside work/ and the first snapshot | assertion on a missing output |
-| `test_harness_08_r12_numbers` | 8 | R12's numbers, holds and five-minute write (31 cases, including precedence) | AssertionError: {'number': None, 'holds': [], 'five_minute_write': None, 'stop': None |
+| `test_harness_08_r12_numbers` | 8 | R12's numbers, holds and five-minute write (29 cases, including precedence) | AssertionError: {'number': None, 'holds': [], 'five_minute_write': None, 'stop': None |
 | `test_harness_08_the_qualifiers_of_rows_3_and_the_retry_line` | 8 | failure 3 despite a later tool_use; an api_retry line alone read as an error | assert None == 3 |
 | `test_harness_08_a_missing_record_gives_6_and_rows_5_and_7_read_only_the_stream` | 8 | a missing record is not failure 6; row 7 read without the record | assertion on a missing output |
 | `test_harness_08_the_limit_with_api_errors` | 8 | 'limit with API errors' not recorded, or recorded without API errors | AssertionError: {'number': None, 'holds': [], 'five_minute_write': None, 'stop': None |
