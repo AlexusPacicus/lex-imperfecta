@@ -1315,6 +1315,7 @@ def test_harness_12_run_rows_stops_on_a_cut_short_attempt_and_counts_the_pause_f
 def test_harness_13_the_kept_attempt_and_its_record(study):
     ensure_contexts(study, ("A",))
     study.clock.offset += 0
+    earlier = {*pid_files(study.es_dir), *pid_files(study.log_dir)}   # captures of the attempts ensure_contexts ran
     run = attempt(study)
     assert run["outcome"] == "valid"
     d = kept_dirs(study)
@@ -1344,7 +1345,9 @@ def test_harness_13_the_kept_attempt_and_its_record(study):
         assert contains_value(run, v), f"run.json does not hold {v!r}"
     assert contains_equal(run, study.limits)
     assert contains_equal(run, [str(study.client), "-p", D.PROMPT, *D.COMMAND_TAIL, str(study.limits["turns"])])
-    for pid in (*pid_files(study.es_dir), *pid_files(study.log_dir)):
+    own = {*pid_files(study.es_dir), *pid_files(study.log_dir)} - earlier
+    assert own, "no capture of this attempt wrote its process id"
+    for pid in own:
         assert contains_value(run, pid), "a capture's process id is missing"
     keys = " ".join(k.lower() for k in all_keys(run))
     for stem in D.RUN_JSON_STEMS:

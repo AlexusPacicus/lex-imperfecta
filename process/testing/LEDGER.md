@@ -80,7 +80,9 @@ as `Z`, so it now compares instants; `_to_link` (check 2) made its link's target
 which R15 wants empty, so the target now lies beside it; `test_harness_08_the_limit_with_api_errors`
 expected the row after the list to win over failure 3, against R12's "the first in §6's order", so it
 now expects 3 for an error with no action after it and the row after the list for one the agent acted
-after. The review of the code also changed five points: the limit row counts every API error of the
+after. `test_harness_13_the_kept_attempt_and_its_record` failed when run alone (verify_red_green.py runs each
+test alone): it also counted the capture process ids of the attempt its fixture ran to record the
+context, so it now looks only at its own attempt's. The review of the code also changed five points: the limit row counts every API error of the
 run; each attempt of `--rows` checks R4 in mode "rows"; R4.3 compares with the earliest attempt of
 both indexes; an empty token redacts nothing; the spec now names `git read-tree HEAD` (R5) and
 `--allow-empty` (R11), which the code had added.
