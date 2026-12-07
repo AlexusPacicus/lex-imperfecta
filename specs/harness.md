@@ -1,7 +1,7 @@
 # The harness (Normative Specification)
 
-Status: **Draft** until section 7 is GREEN. Decisions D1–D7 by the author, 6 December 2026; D6 is
-deviation 1 (`DEVIATIONS.md`).
+Status: section 7 GREEN at `85648fe` (`process/testing/LEDGER.md`); fixed in `FIXED.md` after the
+pilot. Decisions D1–D7 by the author, 6 December 2026; D6 is deviation 1 (`DEVIATIONS.md`).
 Review: phase 1 of this text before the tests, phase 2 of the code before the pilot
 (`process/review/PROCEDURE.md`).
 Source of truth: the protocol at `v1.0` (§2–§6, §11–§13; `definitions.md`), `FIXED.md` and

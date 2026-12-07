@@ -82,7 +82,13 @@ expected the row after the list to win over failure 3, against R12's "the first 
 now expects 3 for an error with no action after it and the row after the list for one the agent acted
 after. `test_harness_13_the_kept_attempt_and_its_record` failed when run alone (verify_red_green.py runs each
 test alone): it also counted the capture process ids of the attempt its fixture ran to record the
-context, so it now looks only at its own attempt's. The review of the code also changed five points: the limit row counts every API error of the
+context, so it now looks only at its own attempt's.
+
+**Proof.** Red at `b294f36`, green at `85648fe`: `verify_red_green.py --base b294f36 --final 85648fe
+--tests process/testing/red_green_harness.json --suite harness/tests` exits 0 on 7 December 2026: the
+59 red tests fail at the base and pass at the final commit, each alone; the guard passes at both; the
+full suite passes. The real client, eslogger and sandbox log are not tested here (the battery and the
+pilot test them). This repository has no CI. The review of the code also changed five points: the limit row counts every API error of the
 run; each attempt of `--rows` checks R4 in mode "rows"; R4.3 compares with the earliest attempt of
 both indexes; an empty token redacts nothing; the spec now names `git read-tree HEAD` (R5) and
 `--allow-empty` (R11), which the code had added.
