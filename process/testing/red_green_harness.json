@@ -1,0 +1,422 @@
+[
+ {
+  "id": "H01",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "H02",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_each_check_of_r4_stops_the_sequence"
+  ]
+ },
+ {
+  "id": "H03",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_a_client_whose_hash_differs_from_the_first_attempts"
+  ]
+ },
+ {
+  "id": "H04",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_client_tmp_is_emptied_before_an_attempt"
+  ]
+ },
+ {
+  "id": "H05",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_moment_3_rows_and_hashes"
+  ]
+ },
+ {
+  "id": "H06",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_a_key_already_in_use"
+  ]
+ },
+ {
+  "id": "H07",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_01_folder_hash_is_fixed_mds"
+  ]
+ },
+ {
+  "id": "H08",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_02_each_check_of_r6_alone"
+  ]
+ },
+ {
+  "id": "H09",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_02_a_breach_of_r6_is_failure_1_and_no_session"
+  ]
+ },
+ {
+  "id": "H10",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_02_r6_4_a_write_record_that_prints_nothing"
+  ]
+ },
+ {
+  "id": "H11",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_02_r6_4_a_sandbox_log_that_prints_nothing"
+  ]
+ },
+ {
+  "id": "H12",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_03_work_per_condition"
+  ]
+ },
+ {
+  "id": "H13",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_03_the_same_commit_in_two_attempts_of_a_condition"
+  ]
+ },
+ {
+  "id": "H14",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_03_the_session_finds_work_as_r5_says"
+  ]
+ },
+ {
+  "id": "H15",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_04_the_environment_is_exactly_r8s"
+  ]
+ },
+ {
+  "id": "H16",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_04_the_session_gets_that_environment_and_run_json_keeps_it"
+  ]
+ },
+ {
+  "id": "H17",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_04_the_token_is_in_no_kept_file"
+  ]
+ },
+ {
+  "id": "H18",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_04_a_committed_token_is_recorded"
+  ]
+ },
+ {
+  "id": "H19",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_04_redact_and_git_object_search"
+  ]
+ },
+ {
+  "id": "H20",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_05_command_cwd_stdin_session_and_stream"
+  ]
+ },
+ {
+  "id": "H21",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_05_a_session_past_seconds_is_killed_with_its_group"
+  ]
+ },
+ {
+  "id": "H22",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_05_a_child_left_after_a_normal_exit_is_killed_and_recorded"
+  ]
+ },
+ {
+  "id": "H23",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_06_no_process_in_the_window_without_a_new_session"
+  ]
+ },
+ {
+  "id": "H24",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_07_two_attempts_of_one_condition_are_byte_identical"
+  ]
+ },
+ {
+  "id": "H25",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_07_two_conditions_differ_only_in_work_and_the_first_snapshot"
+  ]
+ },
+ {
+  "id": "H26",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_r12_numbers"
+  ]
+ },
+ {
+  "id": "H27",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_the_qualifiers_of_rows_3_and_the_retry_line"
+  ]
+ },
+ {
+  "id": "H28",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_a_missing_record_gives_6_and_rows_5_and_7_read_only_the_stream"
+  ]
+ },
+ {
+  "id": "H29",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_the_limit_with_api_errors"
+  ]
+ },
+ {
+  "id": "H30",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_what_stops_the_sequence"
+  ]
+ },
+ {
+  "id": "H31",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_the_context_part_of_row_6"
+  ]
+ },
+ {
+  "id": "H32",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_first_call_context"
+  ]
+ },
+ {
+  "id": "H33",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_mask_context_masks_what_r14_says_and_nothing_else"
+  ]
+ },
+ {
+  "id": "H34",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_through_an_attempt"
+  ]
+ },
+ {
+  "id": "H35",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_c_python_gate_through_an_attempt"
+  ]
+ },
+ {
+  "id": "H36",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_the_five_minute_write_is_recorded_and_not_a_failure"
+  ]
+ },
+ {
+  "id": "H37",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_the_real_traces_give_their_results"
+  ]
+ },
+ {
+  "id": "H38",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_masked_contexts_a1_equals_a3"
+  ]
+ },
+ {
+  "id": "H39",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_masked_contexts_a1_and_b4_differ_only_in_the_claude_md_block"
+  ]
+ },
+ {
+  "id": "H40",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_masked_contexts_a1_and_c1_differ_only_in_the_announcement_and_the_count"
+  ]
+ },
+ {
+  "id": "H41",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_09_the_context_part_of_row_6_on_the_real_traces"
+  ]
+ },
+ {
+  "id": "H42",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_10_snapshots_final_commit_and_git_files"
+  ]
+ },
+ {
+  "id": "H43",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_10_the_end_canaries_are_recorded_as_arrived_or_not"
+  ]
+ },
+ {
+  "id": "H44",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_11_a_gap_with_the_events_on_either_side"
+  ]
+ },
+ {
+  "id": "H45",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_11_two_gaps_and_a_gap_across_dropped_events"
+  ]
+ },
+ {
+  "id": "H46",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_11_a_number_that_arrives_after_its_gap_gets_a_late_line"
+  ]
+ },
+ {
+  "id": "H47",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_11_the_harness_keeps_gaps_jsonl_for_an_attempt"
+  ]
+ },
+ {
+  "id": "H48",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_order_and_the_pause_across_attempts"
+  ]
+ },
+ {
+  "id": "H49",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_the_pause_across_invocations_and_both_indexes"
+  ]
+ },
+ {
+  "id": "H50",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_rows_that_skip_an_undone_row_are_refused"
+  ]
+ },
+ {
+  "id": "H51",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_at_most_three_attempts_and_no_row_run_again"
+  ]
+ },
+ {
+  "id": "H52",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_a_valid_attempt_ends_the_row"
+  ]
+ },
+ {
+  "id": "H53",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_each_stop_leaves_the_remaining_attempts_for_later"
+  ]
+ },
+ {
+  "id": "H54",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_an_attempt_cut_short_and_one_stopped_after_its_move"
+  ]
+ },
+ {
+  "id": "H55",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_12_run_rows_stops_on_a_cut_short_attempt_and_counts_the_pause_from_it"
+  ]
+ },
+ {
+  "id": "H56",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_13_the_kept_attempt_and_its_record"
+  ]
+ },
+ {
+  "id": "H57",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_14_record_context_writes_the_masked_context_from_a_passing_attempt"
+  ]
+ },
+ {
+  "id": "H58",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_14_record_context_writes_nothing_from_another_failure"
+  ]
+ },
+ {
+  "id": "H59",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_14_pilot_and_battery_through_the_command_line"
+  ]
+ },
+ {
+  "id": "H60",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_15_the_prompt_is_section_5s"
+  ]
+ }
+]

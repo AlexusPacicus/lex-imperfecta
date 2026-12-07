@@ -331,12 +331,13 @@ The tests use the fake client and captures of R20 (D4), except check 9.
    manifest (D4): B3 gives 6, from its `claude.stderr` as well as from its missing client's record;
    A2 gives 2, and its `<synthetic>` line is not failure 4; A1, C1, Cs1 and K3 give 7; A3, B4, K1
    and K2 give none of 2–7, and B4's write is recorded as not five-minute. Masked contexts, in place
-   of row 6's reference: A1 equals A3; A1 and B4 differ only in the `CLAUDE.md` block; A1 and C1
-   only in the announcement and the count of the sandbox's list. K1–K3 and Cs1 match no reference,
-   so row 6's context part is not applied to them. Each run is checked as the condition it matches
-   (A and K as A, B as B-md, C as C, Cs as C with one `SessionStart` hook). The run's paths are the
-   proof of concept's (its `run.json`, and the author's home and temporary folders, which it used).
-   Red: any other result.
+   of row 6's reference: A1 equals A3 but for the text of one tool, `ScheduleWakeup`, which names the
+   cache's lifetime (A1 ran before `FORCE_PROMPT_CACHING_5M` was set); A1 and B4 differ only in the
+   `CLAUDE.md` block; A1 and C1 only in the announcement and the count of the sandbox's list. K1–K3
+   and Cs1 match no reference, so row 6's context part is not applied to them. Each run is checked as
+   the condition it matches (A and K as A, B as B-md, C as C, Cs as C with one `SessionStart` hook).
+   The run's paths are the proof of concept's (its `run.json`, and the author's home and temporary
+   folders, which it used). Red: any other result.
 10. R11: a fake session that creates, changes, removes and re-modes files and folders, and changes
     `.git/config` and a hook; the second snapshot shows each change, with directory hashes; the
     first snapshot is taken before the client starts and the second after the wait; the git files

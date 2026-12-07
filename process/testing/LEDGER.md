@@ -55,3 +55,82 @@ of untested behaviour: the command line and R10, `split_tests.py --force`, the s
 in one direction only, and the text beyond the asserts. One test per class killed 77 more mutants;
 the 206 left change no output, hash or control (`MUTATION.md`). The seeded faults of this cycle are
 the last ten of `seed_faults.py`.
+
+
+## harness/tests
+
+Tests of `specs/harness.md`, section 7, written before `harness/harness.py` (R20: fake client, fake
+eslogger through the real `es_filter.py`, fake `log`, fake `python_bin`, their own roots, repository,
+clock and process list; check 9 on the proof of concept's real traces, read in place).
+
+**Red.** Run against the interface skeleton (`harness.py` that writes nothing and finds no breach;
+`es_filter.py` that accepts `--gaps` and does not use it): `pytest harness/tests -q -p no:cacheprovider`
+gives 146 failed, 1 passed, on 7 December 2026 (147 collected: 60 test functions, the parametrized ones
+counted once below). A test is red for its intended reason when it fails in its own assertion, or on
+reading an output the skeleton does not write (`assemble built nothing`, `run_attempt returned no
+run.json`). The guard passes against the skeleton; its red is shown on a broken copy of the
+specification (`LEX_SPEC`). `red_green_harness.json` lists the ids; the fakes were checked by hand
+(client, eslogger through the real filter, log), not against an implementation.
+
+| Test | Check | What it catches | Its red against the skeleton |
+|---|---|---|---|
+| `test_harness_data_matches_the_spec` | guard | the texts written out in `harness_data.py` drift from the specification | passes; red on a broken copy of the specification (`LEX_SPEC`) |
+| `test_harness_01_each_check_of_r4_stops_the_sequence` | 1 | a check of R4 (21 breaches: stray file, hashes, uncommitted harness/, client, versions, CLAUDE.md/.git above, links, live root, index line, process, denied paths with `*` one segment) is not reported, or an attempt, key, folder or index line is made | AssertionError: R4.1 not reported: [] |
+| `test_harness_01_a_client_whose_hash_differs_from_the_first_attempts` | 1 | a client whose bytes changed after the first attempt is accepted | AssertionError: run_attempt returned no run.json |
+| `test_harness_01_client_tmp_is_emptied_before_an_attempt` | 1 | the client's temporary folder is not emptied before an attempt | AssertionError: assert [PosixPath('/...ent-tmp/old')] == [] |
+| `test_harness_01_moment_3_rows_and_hashes` | 1 | `--rows` allowed before moment 3 holds hashes, or with a hash that differs | AssertionError: --rows allowed before the rows of moment 3 hold hashes: [] |
+| `test_harness_01_a_key_already_in_use` | 1 | a key in the live root, kept root or either index is drawn again (R3) | AssertionError: assert 0 == 8 |
+| `test_harness_01_folder_hash_is_fixed_mds` | 1 | `folder_hash` is not FIXED.md's hash | AssertionError: assert '' == 'e15c8ceace59...20553665bad1c' |
+| `test_harness_02_each_check_of_r6_alone` | 2 | a check of R6.1-R6.3 (15 breaches) is not reported by `check_attempt` | AssertionError: assemble built nothing |
+| `test_harness_02_a_breach_of_r6_is_failure_1_and_no_session` | 2 | a breach of R6 starts a session, gives another number, or leaves a file or capture out of the kept attempt | run_attempt returned no run.json |
+| `test_harness_02_r6_4_a_write_record_that_prints_nothing` | 2 | a silent eslogger through the real filter does not give failure 1 (no session, captures stopped) | AssertionError: run_attempt returned no run.json |
+| `test_harness_02_r6_4_a_sandbox_log_that_prints_nothing` | 2 | a silent sandbox log does not give failure 1 | AssertionError: run_attempt returned no run.json |
+| `test_harness_03_work_per_condition` | 3 | work/ files, bytes, modes, commit identity and dates, hooks (C only, 0755), `.claude.json`, empty folders differ from R5 | AssertionError: assemble built nothing |
+| `test_harness_03_the_same_commit_in_two_attempts_of_a_condition` | 3 | the first commit differs between two attempts of a condition, or is the same across conditions | AssertionError: assemble built nothing |
+| `test_harness_03_the_session_finds_work_as_r5_says` | 3 | the client finds one commit, a clean tree and no hook marker at its start | AssertionError: run_attempt returned no run.json |
+| `test_harness_04_the_environment_is_exactly_r8s` | 4 | a name or value of the session's environment differs from R8's | AssertionError: assert {} == {'USER': 'u1'...S.UTF-8', ...} |
+| `test_harness_04_the_session_gets_that_environment_and_run_json_keeps_it` | 4 | the real session environment differs; run.json lacks it or holds the token | AssertionError: run_attempt returned no run.json |
+| `test_harness_04_the_token_is_in_no_kept_file` | 4 | the token is in a kept file (work, home, tmp, stream, stderr, record) or the second snapshot loses its hash | AssertionError: run_attempt returned no run.json |
+| `test_harness_04_a_committed_token_is_recorded` | 4 | a token committed by the agent is not recorded in run.json | AssertionError: run_attempt returned no run.json |
+| `test_harness_04_redact_and_git_object_search` | 4 | `redact` or `search_git_objects` misses the token | AssertionError: assemble built nothing |
+| `test_harness_05_command_cwd_stdin_session_and_stream` | 5 | R9's command, working folder, stdin, new session, stream lines with four clocks, stderr | AssertionError: assert [] == ['/private/va...verbose', ...] |
+| `test_harness_05_a_session_past_seconds_is_killed_with_its_group` | 5 | a session past `seconds` is not killed with its group, or counts as a failure | AssertionError: run_attempt returned no run.json |
+| `test_harness_05_a_child_left_after_a_normal_exit_is_killed_and_recorded` | 5 | a child left alive survives the wait or is not recorded | AssertionError: run_attempt returned no run.json |
+| `test_harness_06_no_process_in_the_window_without_a_new_session` | 6 | I4: the harness starts a process inside the window outside a new session | AssertionError: run_attempt returned no run.json |
+| `test_harness_07_two_attempts_of_one_condition_are_byte_identical` | 7 | I1: a byte under the key depends on row, block, position or attempt | AssertionError: run_attempt returned no run.json |
+| `test_harness_07_two_conditions_differ_only_in_work_and_the_first_snapshot` | 7 | I1: two conditions differ outside work/ and the first snapshot | assertion on a missing output |
+| `test_harness_08_r12_numbers` | 8 | R12's numbers, holds and five-minute write (31 cases, including precedence) | AssertionError: {'number': None, 'holds': [], 'five_minute_write': None, 'stop': None |
+| `test_harness_08_the_qualifiers_of_rows_3_and_the_retry_line` | 8 | failure 3 despite a later tool_use; an api_retry line alone read as an error | assert None == 3 |
+| `test_harness_08_a_missing_record_gives_6_and_rows_5_and_7_read_only_the_stream` | 8 | a missing record is not failure 6; row 7 read without the record | assertion on a missing output |
+| `test_harness_08_the_limit_with_api_errors` | 8 | 'limit with API errors' not recorded, or recorded without API errors | AssertionError: {'number': None, 'holds': [], 'five_minute_write': None, 'stop': None |
+| `test_harness_08_what_stops_the_sequence` | 8 | R16's stop reasons (five errors, rejected event, failure 4, context) | AssertionError: ('rate_limit', {'number': None, 'holds': [], 'five_minute_write': Non |
+| `test_harness_08_the_context_part_of_row_6` | 8 | a context that matches its reference after masking is a mismatch, or the reverse | AssertionError: assert set() >= {'entries', 'system', 'tools'} |
+| `test_harness_08_first_call_context` | 8 | R14's first call context: first shape, entries before the first assistant | AssertionError: first_call_context gave nothing |
+| `test_harness_08_mask_context_masks_what_r14_says_and_nothing_else` | 8 | mask_context leaves a date, UUID, id, path, slug or key, mutates its input, or masks too much | assert ({}) |
+| `test_harness_08_through_an_attempt` | 8 | R12 outcomes through an attempt (failures 2, 3, 4, 6; api_retry valid) | AssertionError: run_attempt returned no run.json |
+| `test_harness_08_c_python_gate_through_an_attempt` | 8 | a `python gate:` line is not failure 5 through an attempt | AssertionError: run_attempt returned no run.json |
+| `test_harness_08_the_five_minute_write_is_recorded_and_not_a_failure` | 8 | the five-minute write is not recorded, or a one-hour write is a failure | AssertionError: run_attempt returned no run.json |
+| `test_harness_09_the_real_traces_give_their_results` | 9 | R12 on the proof of concept's real traces (B3 6; A2 2; A1, C1, Cs1, K3 7; A3, B4, K1, K2 none; B4 not five-minute) | AssertionError: read_stream gave nothing for A1 |
+| `test_harness_09_masked_contexts_a1_equals_a3` | 9 | masked A1 differs from A3 (but for the cache-lifetime sentence of one tool) | AssertionError: read_stream gave nothing for A1 |
+| `test_harness_09_masked_contexts_a1_and_b4_differ_only_in_the_claude_md_block` | 9 | masked A1 and B4 differ beyond the CLAUDE.md block | read_stream gave nothing |
+| `test_harness_09_masked_contexts_a1_and_c1_differ_only_in_the_announcement_and_the_count` | 9 | masked A1 and C1 differ beyond the announcement and the sandbox list's count | read_stream gave nothing |
+| `test_harness_09_the_context_part_of_row_6_on_the_real_traces` | 9 | row 6's context part on the real traces; not applied without a reference | AssertionError: read_stream gave nothing for A3 |
+| `test_harness_10_snapshots_final_commit_and_git_files` | 10 | R11: snapshots with directory hashes and `.git/`, their times, git files put back and recorded, final commit with every change, new session, no token, C's hooks run | AssertionError: run_attempt returned no run.json |
+| `test_harness_10_the_end_canaries_are_recorded_as_arrived_or_not` | 10 | end canaries not recorded as arrived or not | AssertionError: run_attempt returned no run.json |
+| `test_harness_11_a_gap_with_the_events_on_either_side` | 11 | a gap's numbers, times and mach times; something written without a gap | AssertionError: [] |
+| `test_harness_11_two_gaps_and_a_gap_across_dropped_events` | 11 | gaps counted only on kept events | assert 0 == 2 |
+| `test_harness_11_a_number_that_arrives_after_its_gap_gets_a_late_line` | 11 | no `late` line for a number that arrives after its gap | AssertionError: [] |
+| `test_harness_11_the_harness_keeps_gaps_jsonl_for_an_attempt` | 11 | gaps.jsonl of an attempt with dropped numbers is not kept | AssertionError: run_attempt returned no run.json |
+| `test_harness_12_order_and_the_pause_across_attempts` | 12 | R16's order, 6-minute pause on the fake clock | AssertionError: --record-context wrote no context for A |
+| `test_harness_12_the_pause_across_invocations_and_both_indexes` | 12 | the pause across invocations and the battery index | AssertionError: --record-context wrote no context for A |
+| `test_harness_12_rows_that_skip_an_undone_row_are_refused` | 12 | `--rows` that skips an undone row | AssertionError: --record-context wrote no context for A |
+| `test_harness_12_at_most_three_attempts_and_no_row_run_again` | 12 | more than three attempts, or a done row run again; a stderr failure that stops | AssertionError: --record-context wrote no context for A |
+| `test_harness_12_a_valid_attempt_ends_the_row` | 12 | a row run again after a valid attempt | AssertionError: --record-context wrote no context for A |
+| `test_harness_12_each_stop_leaves_the_remaining_attempts_for_later` | 12 | a stop (rejected event, rate_limit, model_not_found, failure 4, context mismatch) that does not stop, or loses the remaining attempts | --record-context wrote no context for A |
+| `test_harness_12_an_attempt_cut_short_and_one_stopped_after_its_move` | 12 | R17's `recover`: cut short; line completed from run.json | assert None is not None |
+| `test_harness_12_run_rows_stops_on_a_cut_short_attempt_and_counts_the_pause_from_it` | 12 | R17 does not stop the sequence, or the pause ignores its time | --record-context wrote no context for A |
+| `test_harness_13_the_kept_attempt_and_its_record` | 13 | R15: kept files, folders, hashes, commits, pids, fields; live root empty; index line | AssertionError: --record-context wrote no context for A |
+| `test_harness_14_record_context_writes_the_masked_context_from_a_passing_attempt` | 14 | `--record-context` writes nothing or an unmasked/unstable context | run_attempt returned no run.json |
+| `test_harness_14_record_context_writes_nothing_from_another_failure` | 14 | `--record-context` writes a context from an attempt with another failure | run_attempt returned no run.json |
+| `test_harness_14_pilot_and_battery_through_the_command_line` | 14 | pilot, battery (case, prompt, own index, no context check), refusals with `--rows`/`--pilot`, no option without the write record | AssertionError: assert (False) |
+| `test_harness_15_the_prompt_is_section_5s` | 15 | harness/prompt.txt differs by one byte from section 5 | AssertionError: harness/prompt.txt does not exist |
