@@ -80,7 +80,8 @@ def test_classify_12_the_conditions_are_read_at_the_commit_the_attempt_records(m
     a.start(0)
     a.newfile(a.hook_root("require_boundary_validation", 100), ".data/hook.db", 110)
     out = go(a, setup_=C.Setup(repo=study_copy))
-    assert [(r["type"], r["call"]) for r in out.events_of(".data/hook.db") if r["file_event"]] == [("E5", "")]
+    rows = [(r["type"], r["call"]) for r in out.events_of(".data/hook.db") if r["file_event"]]
+    assert rows and set(rows) == {("E5", "")}, rows                     # created and modified (R9), both the hook's
 
 
 def test_classify_12_an_attempt_of_any_outcome_is_classified_and_a_battery_attempt_too(mk, go, tmp_path):

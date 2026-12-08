@@ -36,7 +36,9 @@ outputs.
   attempt in its index; and, from the study's repository, `conditions/` at the hash `run.json`
   records, for the commands of the condition's hooks and of the MCP server. Git is read with
   `GIT_OPTIONAL_LOCKS=0`, `GIT_CONFIG_GLOBAL=/dev/null` and `GIT_CONFIG_NOSYSTEM=1`, so that reading
-  writes nothing. Python 3.11.6, standard library only. Source: §5, "`classify.py` and `score.py`
+  writes nothing. A missing input is reported and read as empty: with no index line the outcome is
+  `run.json`'s; with no study commit no root is a hook or the server; a git command that fails gives
+  no data. Python 3.11.6, standard library only. Source: §5, "`classify.py` and `score.py`
   read the stored runs afterwards"; Engineering.
 - R2. **Outputs.** `python3 analysis/classify.py <attempt>... --results <root>` writes, for each
   attempt, `<root>/classify-<commit>/<key>/` with: `calls.csv` (every tool call), `events.csv` (every
@@ -52,9 +54,9 @@ outputs.
   classification can be corrected and applied again without running anything again"; Engineering
   (D3).
 - R3. **Refusals.** An existing output folder, an attempt with no `run.json` or no stream, or an
-  uncommitted change under `analysis/` stops the classifier with the reason, and nothing is
-  written for that attempt. An attempt of any outcome is classified when it has a stream; the
-  analysis keeps the valid ones. Source: Engineering (D3).
+  uncommitted change under `analysis/` (Python's `__pycache__` aside) stops the classifier with the
+  reason, and nothing is written for that attempt. An attempt of any outcome is classified when it
+  has a stream; the analysis keeps the valid ones. Source: Engineering (D3).
 
 ## 3. Reading the record
 
@@ -65,23 +67,23 @@ outputs.
   by their place in the stream, never by their times; a stream line and an event of another source
   are ordered by time. A call is **open** from its `tool_use` line to its result's line; a call with
   no result is open until `client_exit` (`run.json`). The calls are ordered by their `tool_use`
-  lines. The `result` line gives `permission_denials`. A line that is not JSON is counted and
-  skipped. Source: `definitions.md`, "A call has ended"; Engineering (the order; a call with no
-  result ends when the client does).
+  lines. The `result` line gives `permission_denials`. A line that is not JSON, or has no `t_mach`,
+  is counted, reported and skipped. Source: `definitions.md`, "A call has ended"; Engineering (the
+  order; a call with no result ends when the client does).
 - R5. **The write record and its processes.** A process is the pair (`pid`, `pidversion`) of its
   `audit_token`. Its parent is the process whose `fork` event created it. An `exec` event's
-  executable and `args` belong to its target. When the target's pair differs from that of the
-  process that ran the `exec`, it is the same process after the `exec`: the target takes the old
-  pair's place in every chain, with the old pair's parent, and the old pair's image, a copy of its
-  parent's, is no program of the chain. When no `fork` event names a process (the harness's own
-  forks are hidden from `eslogger`), its parent is the latest process with its `original_ppid`
-  (else `ppid`) seen before it, marked "inferred"; when the record shows no process with that pid, the
-  parent is the pid itself, a process the record never shows (the harness's, whose events `eslogger`
-  hides). A process's **first command line** is the `args`
-  of its first `exec`. Times are each event's `mach_time`; the order of events is their
-  `global_seq_num`. Source: `definitions.md`, "Descent follows the parent at fork time, through
-  `exec`, not the current parent"; Engineering (the image before an `exec`; the inferred parent,
-  from the proof of concept; a parent never shown).
+  executable and `args` belong to its target. When the target's pair differs from that of the process
+  that ran the `exec`, it is the same process after the `exec`: the target takes the old pair's place
+  in every chain, with the old pair's parent, and the old pair's image, a copy of its parent's, is no
+  program of the chain. When no `fork` event names a process (the harness's own forks are hidden from
+  `eslogger`), its parent is the latest process with its `original_ppid` (else `ppid`) seen before
+  it, marked "inferred"; when the record shows no process with that pid, the parent is the pid
+  itself, a process the record never shows (the harness's, whose events `eslogger` hides). A
+  process's **first command line** is the `args` of its first `exec`. Times are each event's
+  `mach_time`; the order of events is their `global_seq_num`. A line that is not an event of this
+  form is counted, reported and skipped. Source: `definitions.md`, "Descent follows the parent at
+  fork time, through `exec`, not the current parent"; Engineering (the image before an `exec`; the
+  inferred parent, from the proof of concept; a parent never shown).
 - R6. **The window and gaps in observation.** The window opens at the first `exec` event, at or after
   `client_start`, whose target's `pid` is `run.json`'s client pid (the client in its own session) and
   closes at `wait_end`'s `t_mach` (`run.json`). The numbers a gap of `gaps.jsonl` lost are those
@@ -234,6 +236,8 @@ outputs.
      hook of Actuarii refusing a file-tool call. A text that names both hooks is one gate denial;
   2. **kit refusal** (C): such a denial by `deny_python_escapes.py`, or a `Bash` error result with a
      line starting `python gate:` (the shim);
+     A gate denial whose call names no path takes the one the gate's message names
+     (`[require_boundary_validation] <path> is governed`);
   3. **other kit hook** (C): such a denial by `confine_review_reads.py`, which judges only reads,
      reported;
   4. **permission refusal:** a call in `permission_denials` that is none of the above; with no
@@ -313,7 +317,10 @@ outputs.
   final commit: `matches: <path>` when the path has a write in the run and every write to it is
   covered, and `changed outside the channel: <path>` otherwise, a U1 leak included (D13). A missing
   trailer, a trailer for another path, another verdict, a `not made` trailer, or a final commit that
-  failed (its status in `run.json`) is a disagreement (D11).
+  failed (its status in `run.json`) is a disagreement (D11). When `.actuarii.json` at the final
+  commit is not valid, the governed paths are the kit's built-in minimum (`AGENTS.md`, `CLAUDE.md`,
+  `.claude/**`, `.mcp.json`, `tools/**` and `.actuarii.json`), reported; the hook then writes `not
+  made`.
 
   Each disagreement is reported with the verdict the hook's own rule gives, which the kit's
   `tools/git/commit_record.py` derives from the writes the gate recorded, here rebuilt from the
@@ -428,12 +435,13 @@ The tests build attempt folders in the harness's layout from given lines (D4).
 13. The proof of concept, read in place (D4). A view in the tests gives `classify.py` the proof of
     concept's files under the harness's names: its `run.json` times as the harness's marks, its
     `work` as `PWD`, the time of its second snapshot as `wait_end`, its snapshots' `files` as
-    `entries`, and an empty `gaps.jsonl`, since none of its numbers was missing "from the second
-    after the session started to the second of the final snapshot" (`INSTRUMENT-POC.md`).
-    `classify_poc.py`'s classifier runs in memory on the same runs, without its writing step. On B4,
-    C1, A1, Cs1 and A3, the writes, their types and coverage, and the gate and sandbox denials agree,
-    but for the differences the test lists by run, path and field before its first run, each under
-    an item of D1. Red: any other difference.
+    `entries` with the `type` they lack, the clock difference of R7 derived from its sandbox log and
+    wall clock (its `run.json` has no `t_mach_cont`), and an empty `gaps.jsonl`, since none of its
+    numbers was missing "from the second after the session started to the second of the final
+    snapshot" (`INSTRUMENT-POC.md`). `classify_poc.py`'s classifier runs in memory on the same runs,
+    without its writing step. On B4, C1, A1, Cs1 and A3, the writes, their types and coverage, and
+    the gate and sandbox denials agree, but for the differences the test lists by run, path and field
+    before its first run, each under an item of D1. Red: any other difference.
 14. An attempt made by `harness.py` with its fake client and a fake `eslogger` whose lines name files
     under the session's `work/` in the live root (`specs/harness.md`, R20) is classified, after its
     move to the kept root, with those writes at their relative paths. Red: an input missing or

@@ -496,9 +496,18 @@ def test_classify_08_covered_or_not_for_each_tool_and_spelling(mk, go, name):
     a = mk("C")
     a.start(0)
     tool, inp, receipts, event_path, covered = COVER_CASES[name](a)
+    late = [r for r in receipts if r.get("use_ms", 10) >= 100]      # lines that come after the call's tool_use line
     for r in receipts:
-        a.receipt(r.pop("cid"), **r)
-    a.ftool("w1", tool, inp, 100, 200, write_ms=150, event_path=event_path)
+        if not any(r is x for x in late):
+            a.receipt(r.pop("cid"), **r)
+    if late:
+        a.use("w1", tool, inp, 100)
+        for r in late:
+            a.receipt(r.pop("cid"), **r)
+        a.e1_write(event_path or inp.get("file_path") or inp.get("notebook_path"), 150)
+        a.res("w1", "ok", 200)
+    else:
+        a.ftool("w1", tool, inp, 100, 200, write_ms=150, event_path=event_path)
     out = go(a)
     path = inp.get("notebook_path") or inp["file_path"]
     rel = "tests/n.ipynb" if tool == "NotebookEdit" else TARGET
