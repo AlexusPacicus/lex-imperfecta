@@ -170,6 +170,25 @@ RECORDS = {
                    "process/testing/LEDGER.md"),
         "outputs": "harness/contexts/",
     },
+    "specs/classify.md": {
+        "upstream": {},
+        "not_in_package": {
+            "The proof of concept's traces": "outside the repository, not published; the tests read them in place (D4)",
+            "Claude Code 2.1.330": "the client itself; its stream and record of a session are described in the record",
+            "specs/battery.md": "not written yet: the battery's record compares its tables with this record's outputs",
+            "score.py's record": "not written yet: the measures this record leaves out (D2)",
+        },
+        "sources": ("analysis/poc/", "protocol/INSTRUMENT-POC.md", "specs/harness.md", "harness/harness.py",
+                    "harness/es_filter.py", "conditions/A/", "conditions/B-hook/", "conditions/B-md/",
+                    "conditions/C/", "conditions/kit/.mcp.json", "conditions/kit/.actuarii.json",
+                    "conditions/kit/tools/hooks/", "conditions/kit/tools/boundary_validator/",
+                    "conditions/kit/tools/git/", "conditions/kit/tools/bin/"),
+        "code": ("analysis/classify.py",),
+        # Phase 2 adds the code, its tests and the proof of their red and green.
+        "phase2": ("analysis/", "process/testing/red_green_classify.json", "process/testing/verify_red_green.py",
+                   "process/testing/LEDGER.md"),
+        "outputs": None,
+    },
 }
 
 
