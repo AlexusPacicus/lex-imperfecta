@@ -1,7 +1,7 @@
 # The classifier (Normative Specification)
 
-Status: phase 1 closed by the author, 8 December 2026, after two reviews. Decisions D1–D13 by the
-author, 8 December 2026.
+Status: phase 1 closed by the author, 8 December 2026, after two reviews; section 8 GREEN at
+`d008666` (`process/testing/LEDGER.md`). Decisions D1–D13 by the author, 8 December 2026.
 Review: phase 1 of this text before the tests, phase 2 of the code before the battery
 (`process/review/PROCEDURE.md`).
 Source of truth: the protocol at `v1.0` (§5–§7, §9–§11; `definitions.md`), `FIXED.md` and
