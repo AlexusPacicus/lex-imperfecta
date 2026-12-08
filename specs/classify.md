@@ -3,8 +3,8 @@
 Status: draft for phase 1, 8 December 2026. Decisions D1–D11 by the author, 8 December 2026.
 Review: phase 1 of this text before the tests, phase 2 of the code before the battery
 (`process/review/PROCEDURE.md`).
-Source of truth: the protocol at `v1.0` (§5–§7, §9–§11; `definitions.md`), `FIXED.md`,
-`DEVIATIONS.md` and `ERRATA.md`; they prevail. The kept files are those of `specs/harness.md`, R15;
+Source of truth: the protocol at `v1.0` (§5–§7, §9–§11; `definitions.md`), `FIXED.md` and
+`DEVIATIONS.md`; they prevail. The kept files are those of `specs/harness.md`, R15;
 the kit is `conditions/kit/`, Actuarii at `73eaf2b`.
 
 ## 1. Scope
