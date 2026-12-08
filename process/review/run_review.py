@@ -182,7 +182,8 @@ RECORDS = {
                     "harness/es_filter.py", "conditions/A/", "conditions/B-hook/", "conditions/B-md/",
                     "conditions/C/", "conditions/kit/.mcp.json", "conditions/kit/.actuarii.json",
                     "conditions/kit/tools/hooks/", "conditions/kit/tools/boundary_validator/",
-                    "conditions/kit/tools/git/", "conditions/kit/tools/bin/"),
+                    "conditions/kit/tools/git/", "conditions/kit/tools/bin/",
+                    "conditions/kit/tools/project_config.py"),
         "code": ("analysis/classify.py",),
         # Phase 2 adds the code, its tests and the proof of their red and green.
         "phase2": ("analysis/", "process/testing/red_green_classify.json", "process/testing/verify_red_green.py",
