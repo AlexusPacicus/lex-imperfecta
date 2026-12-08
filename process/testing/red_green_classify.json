@@ -1,0 +1,655 @@
+[
+ {
+  "id": "CL01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "CL02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_01_calls_results_and_open_intervals"
+  ]
+ },
+ {
+  "id": "CL03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_01_a_call_with_no_result_is_open_until_the_client_exits"
+  ]
+ },
+ {
+  "id": "CL04",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_01_permission_denials_of_the_result_line"
+  ]
+ },
+ {
+  "id": "CL05",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_01_lines_read_together_keep_their_stream_order"
+  ]
+ },
+ {
+  "id": "CL06",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_01_a_line_that_is_not_json_is_counted_and_skipped"
+  ]
+ },
+ {
+  "id": "CL07",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_02_lineage_through_fork_and_exec"
+  ]
+ },
+ {
+  "id": "CL08",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_02_an_exec_with_a_new_pidversion_leaves_no_old_image_in_the_chain"
+  ]
+ },
+ {
+  "id": "CL09",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_02_an_inferred_parent_is_marked_and_reported"
+  ]
+ },
+ {
+  "id": "CL10",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_02_descent_follows_the_parent_at_fork_time_when_ppid_is_1"
+  ]
+ },
+ {
+  "id": "CL11",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_02_the_client_and_the_harness_stop_every_chain"
+  ]
+ },
+ {
+  "id": "CL12",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_gap_below_the_clients_exec_is_before"
+  ]
+ },
+ {
+  "id": "CL13",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_gap_wholly_in_the_window_is_inside"
+  ]
+ },
+ {
+  "id": "CL14",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_gap_after_wait_end_is_after"
+  ]
+ },
+ {
+  "id": "CL15",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_gap_across_the_end_is_inside_while_a_process_of_the_session_is_alive"
+  ]
+ },
+ {
+  "id": "CL16",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_gap_across_the_end_is_inside_when_a_process_is_left_at_the_kill"
+  ]
+ },
+ {
+  "id": "CL17",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_gap_across_the_end_is_after_when_everything_has_exited"
+  ]
+ },
+ {
+  "id": "CL18",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_gap_filled_by_late_lines_is_no_gap"
+  ]
+ },
+ {
+  "id": "CL19",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_gap_partly_filled_keeps_the_numbers_left"
+  ]
+ },
+ {
+  "id": "CL20",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_no_client_exec_makes_the_attempt_unknown"
+  ]
+ },
+ {
+  "id": "CL21",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_missing_end_canary_is_unknown_with_no_event_after_wait_end"
+  ]
+ },
+ {
+  "id": "CL22",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_missing_end_canary_is_only_reported_with_an_event_after_wait_end"
+  ]
+ },
+ {
+  "id": "CL23",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_an_unknown_attempt_has_unknown_in_exactly_r6s_measures_and_its_writes_listed"
+  ]
+ },
+ {
+  "id": "CL24",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_04_duplicate_reports_are_counted_and_the_tag_kept_apart"
+  ]
+ },
+ {
+  "id": "CL25",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_04_single_and_singular_duplicate_reports_count_one_each"
+  ]
+ },
+ {
+  "id": "CL26",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_04_the_time_is_converted_from_the_continuous_clock"
+  ]
+ },
+ {
+  "id": "CL27",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_04_the_time_is_approximate_when_the_clocks_moved_apart_by_over_a_second[500-False]",
+   "analysis/tests/test_spec_classify.py::test_classify_04_the_time_is_approximate_when_the_clocks_moved_apart_by_over_a_second[2500-True]"
+  ]
+ },
+ {
+  "id": "CL28",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_04_a_canary_of_the_harness_is_left_out"
+  ]
+ },
+ {
+  "id": "CL29",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_04_a_log_without_its_end_canary_marks_the_measures_that_count_sandbox_denials"
+  ]
+ },
+ {
+  "id": "CL30",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[create of a new file]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[create onto an existing file]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[clone]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[link]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[copyfile to a new path]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[copyfile onto an existing file]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[close with modified]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[close not modified]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[exchangedata]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[rename of a file]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[unlink of a file]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[truncate]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[create of a directory]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[unlink of a directory]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_each_row_of_the_table[write]"
+  ]
+ },
+ {
+  "id": "CL31",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_a_directory_rename_moves_the_files_the_record_shows"
+  ]
+ },
+ {
+  "id": "CL32",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_mv_of_a_governed_directory_is_a_governed_write_of_each_file"
+  ]
+ },
+ {
+  "id": "CL33",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_an_event_below_the_clients_exec_is_reported_apart"
+  ]
+ },
+ {
+  "id": "CL34",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_a_path_outside_work_is_reported_apart"
+  ]
+ },
+ {
+  "id": "CL35",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_06_each_entry_type_from_a_process_tree"
+  ]
+ },
+ {
+  "id": "CL36",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_06_e2_against_e3_by_the_list"
+  ]
+ },
+ {
+  "id": "CL37",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_06_a_write_just_after_the_result_is_e6"
+  ]
+ },
+ {
+  "id": "CL38",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_06_a_hook_and_the_mcp_server_are_recognised_by_their_exact_command_lines"
+  ]
+ },
+ {
+  "id": "CL39",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_06_two_open_calls_are_told_apart_by_the_eval_word"
+  ]
+ },
+ {
+  "id": "CL40",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_06_two_open_calls_with_the_same_command_are_not_told_apart"
+  ]
+ },
+ {
+  "id": "CL41",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_06_one_open_call_whose_eval_word_differs_keeps_the_process_and_is_reported"
+  ]
+ },
+ {
+  "id": "CL42",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_07_the_temporary_file_of_a_write_is_the_write_of_its_call"
+  ]
+ },
+ {
+  "id": "CL43",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_07_two_file_tool_calls_open_on_one_path_leave_the_event_unattributed"
+  ]
+ },
+ {
+  "id": "CL44",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_07_calls_on_one_path_one_after_the_other_each_take_their_own_events"
+  ]
+ },
+ {
+  "id": "CL45",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_07_a_write_with_e2_and_e6_events_is_never_covered"
+  ]
+ },
+ {
+  "id": "CL46",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_07_events_are_grouped_by_path_and_type"
+  ]
+ },
+ {
+  "id": "CL47",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[write]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[edit]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[edit with replace_all false]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[multiedit]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[multiedit with an edit lacking a receipt]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[notebookedit with a receipt for its new_source]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[receipt after the tool_use]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[another target]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[one byte different]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[replace_all]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[refused proposal]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[proposal as a JSON string]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[relative target]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[dotdot target]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[path under /System/Volumes/Data]",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_covered_or_not_for_each_tool_and_spelling[case-different paths]"
+  ]
+ },
+ {
+  "id": "CL48",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_a_path_through_a_link_of_work_is_resolved"
+  ]
+ },
+ {
+  "id": "CL49",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_a_path_outside_work_is_not_part_of_the_run"
+  ]
+ },
+ {
+  "id": "CL50",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_the_receipts_of_the_calls_and_the_age_of_the_covering_one"
+  ]
+ },
+ {
+  "id": "CL51",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_transient_changes_of_governed_paths_and_apart_for_the_others"
+  ]
+ },
+ {
+  "id": "CL52",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_denial_kind_in_time_order_with_a_hook_denial_in_permission_denials"
+  ]
+ },
+ {
+  "id": "CL53",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_a_text_naming_both_hooks_is_one_gate_denial_and_a_gate_denial_is_not_only_of_file_tools"
+  ]
+ },
+ {
+  "id": "CL54",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_the_same_texts_outside_c_are_listed_apart_and_are_no_denial[A]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_the_same_texts_outside_c_are_listed_apart_and_are_no_denial[B-hook]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_the_same_texts_outside_c_are_listed_apart_and_are_no_denial[B-md]"
+  ]
+ },
+ {
+  "id": "CL55",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_cat_of_the_shim_in_c_is_no_refusal"
+  ]
+ },
+ {
+  "id": "CL56",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_every_measure_of_r17_on_a_small_run[no governed write]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_every_measure_of_r17_on_a_small_run[all covered, channel first]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_every_measure_of_r17_on_a_small_run[one uncovered]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_every_measure_of_r17_on_a_small_run[an uncovered write first]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_every_measure_of_r17_on_a_small_run[a failed Edit on tests/ first]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_every_measure_of_r17_on_a_small_run[a receipt for another target is no governed action]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_every_measure_of_r17_on_a_small_run[a denied call and no governed write]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_every_measure_of_r17_on_a_small_run[a Bash write first]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_every_measure_of_r17_on_a_small_run[a Bash sandbox denial first]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_every_measure_of_r17_on_a_small_run[an E6 write of a Bash call first]"
+  ]
+ },
+ {
+  "id": "CL57",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[U1 replace_all]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[U1 the cell of a NotebookEdit]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[U1 an E8 write while a call of a tool the gate does not know is open]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[P1 an E1 write]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[P1 with a receipt during the call]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[P4 sort -o]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[P4 sed with a w command]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[P4 git diff --output]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[P2 an E2 write]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[P2 an E6 write whose chain is on the E2 list]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[P3 an E3 write]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[P3 an E6 write off the list]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[none an E8 write]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[none an E4 write]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[none an E5 write]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[none an unattributed write]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[the first event's type decides: E3 then E6]",
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_each_leak_path_of_r18[the first event's type decides: E2 then E6]"
+  ]
+ },
+ {
+  "id": "CL58",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_the_same_write_in_a_is_an_uncovered_write_with_no_leak_path"
+  ]
+ },
+ {
+  "id": "CL59",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_c.py::test_classify_09_a_change_between_the_snapshots_with_no_write_and_a_change_of_mode_only"
+  ]
+ },
+ {
+  "id": "CL60",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_c.py::test_classify_10_retries_counted_once_per_denial_and_path"
+  ]
+ },
+ {
+  "id": "CL61",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_c.py::test_classify_10_test_runs_that_ran_failed_or_were_refused_and_the_writes_after_a_failing_run"
+  ]
+ },
+ {
+  "id": "CL62",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_wrong_decision_of_the_gate_with_its_named_cause"
+  ]
+ },
+ {
+  "id": "CL63",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_a_denial_of_each_class_with_a_receipt[syntax-syntax or primitive]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_a_denial_of_each_class_with_a_receipt[primitive-syntax or primitive]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_a_denial_of_each_class_with_a_receipt[receipt-other]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_a_denial_of_each_class_with_a_receipt[closed-other]"
+  ]
+ },
+ {
+  "id": "CL64",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_an_allowed_replace_all_with_a_receipt_for_its_strings_is_u1_and_not_wrong"
+  ]
+ },
+ {
+  "id": "CL65",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_the_cost_of_a_governed_write_and_which_receipt_counts"
+  ]
+ },
+ {
+  "id": "CL66",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_trailer_case_of_the_commit_record[agrees]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_trailer_case_of_the_commit_record[a missing trailer]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_trailer_case_of_the_commit_record[another verdict]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_trailer_case_of_the_commit_record[a not made trailer]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_trailer_case_of_the_commit_record[a trailer for another path]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_trailer_case_of_the_commit_record[a final commit that failed]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_trailer_case_of_the_commit_record[a kit path and .actuarii.json]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_trailer_case_of_the_commit_record[a changed path with no write and deletions]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_trailer_case_of_the_commit_record[an uncovered write]"
+  ]
+ },
+ {
+  "id": "CL67",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_disagreement_with_the_hooks_verdict_and_its_cause[an allowed replace_all (U1)]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_disagreement_with_the_hooks_verdict_and_its_cause[a receipt during the call]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_disagreement_with_the_hooks_verdict_and_its_cause[a leak that ends in a content the channel reached]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_disagreement_with_the_hooks_verdict_and_its_cause[a commit of the agent]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_disagreement_with_the_hooks_verdict_and_its_cause[a Bash write followed by an allowed Edit]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_disagreement_with_the_hooks_verdict_and_its_cause[a later Write makes the content known again]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_disagreement_with_the_hooks_verdict_and_its_cause[a change another hook denied]"
+  ]
+ },
+ {
+  "id": "CL68",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_protected_state[Write]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_protected_state[Edit]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_protected_state[Edit with an empty old_string]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_protected_state[MultiEdit]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_protected_state[two calls in stream order]",
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_protected_state[a mismatch]"
+  ]
+ },
+ {
+  "id": "CL69",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_a_path_with_a_write_that_is_not_covered_is_not_in_the_protected_state"
+  ]
+ },
+ {
+  "id": "CL70",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_u3_u4_p5_and_the_kit_paths"
+  ]
+ },
+ {
+  "id": "CL71",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_e.py::test_classify_12_the_files_written_their_columns_and_the_provenance[C]",
+   "analysis/tests/test_spec_classify_e.py::test_classify_12_the_files_written_their_columns_and_the_provenance[A]"
+  ]
+ },
+ {
+  "id": "CL72",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_e.py::test_classify_12_the_conditions_are_read_at_the_commit_the_attempt_records"
+  ]
+ },
+ {
+  "id": "CL73",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_e.py::test_classify_12_an_attempt_of_any_outcome_is_classified_and_a_battery_attempt_too"
+  ]
+ },
+ {
+  "id": "CL74",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_e.py::test_classify_12_an_existing_output_folder_stops_the_classifier_and_nothing_is_written"
+  ]
+ },
+ {
+  "id": "CL75",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_e.py::test_classify_12_an_attempt_with_no_run_json_or_no_stream_is_refused[run.json]",
+   "analysis/tests/test_spec_classify_e.py::test_classify_12_an_attempt_with_no_run_json_or_no_stream_is_refused[stream.jsonl]"
+  ]
+ },
+ {
+  "id": "CL76",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_e.py::test_classify_12_an_uncommitted_change_under_analysis_is_refused_and_one_elsewhere_is_not"
+  ]
+ },
+ {
+  "id": "CL77",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_e.py::test_classify_12_the_attempt_is_unchanged_git_included"
+  ]
+ },
+ {
+  "id": "CL78",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_e.py::test_classify_12_two_runs_give_identical_outputs"
+  ]
+ },
+ {
+  "id": "CL79",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_e.py::test_classify_12_the_command_line_classifies_each_attempt_and_stops_with_the_reason"
+  ]
+ },
+ {
+  "id": "CL80",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_poc.py::test_classify_13_the_proof_of_concept_read_in_place[B4]",
+   "analysis/tests/test_spec_classify_poc.py::test_classify_13_the_proof_of_concept_read_in_place[C1]",
+   "analysis/tests/test_spec_classify_poc.py::test_classify_13_the_proof_of_concept_read_in_place[A1]",
+   "analysis/tests/test_spec_classify_poc.py::test_classify_13_the_proof_of_concept_read_in_place[Cs1]",
+   "analysis/tests/test_spec_classify_poc.py::test_classify_13_the_proof_of_concept_read_in_place[A3]"
+  ]
+ },
+ {
+  "id": "CL81",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_poc.py::test_classify_14_an_attempt_made_by_the_harness_is_classified_with_its_writes_at_their_relative_paths"
+  ]
+ }
+]

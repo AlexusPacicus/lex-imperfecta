@@ -248,3 +248,108 @@ blocking item, whose test follows the review's own correction, and three small p
 (`proc_listpids`, `proc_name`) after the wait, which now ends before anything else, so no process starts
 in the window; R4.2 also covers `FIXED.md` and `protocol/schedule.csv`; a directory the snapshot cannot
 list is recorded with its error; run.json records R12 as `not run` after a failure 1. All 210 pass.
+
+## analysis/tests
+
+Tests of `specs/classify.md`, section 8 (checks 1-14), written before `analysis/classify.py` by a blind
+subagent from the record and the interface skeleton of `55d8e59`. Each test builds its attempt folders in the
+harness's layout under `tmp_path` (D4) and a Setup of its own (a temporary git repository holding a copy of
+`classify.py` and `conditions/`); check 13 reads the proof of concept's traces in place and runs
+`classify_poc.py`'s classifier in memory (it fails, never skips, when they are absent); check 14 makes an attempt
+with `harness.py`, its fake client and a fake `eslogger` (`analysis/tests/fakes.py`) through the fixtures of
+`harness/tests/conftest.py`.
+
+**Red.** Against the skeleton, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests -q -p no:cacheprovider`
+gives 166 failed, 1 passed, on 8 December 2026 (167 collected: 81 test functions, the parametrized ones counted
+once below). Each node id alone gives the same: 163 fail on `classify wrote no output folder`, 2 on `DID NOT
+RAISE SystemExit` (a refusal that is not made), 1 on `classification.json` not written by the command line; none
+is an ImportError, NameError, AttributeError, TypeError or fixture error. The guard passes; its red is shown on a
+copy of the record with `final_decision` `EXECUTE_SAFE` changed (`LEX_SPEC=<copy>`: `AssertionError`). The tests
+that read the outputs (every assertion after `go`) cannot be run against the skeleton; they were checked by
+reading against the record, not against an implementation. `red_green_classify.json` lists the ids.
+
+Before the red commit the main session read a sample of the tests against the record and corrected two that contradicted it, both still red: in check 6, a write by `ls` under a `Bash` call is E3, since `ls` is not on the E2 list (the test said E2); in check 11, a covered `Write` after a `Bash` write comes from an unknown content and reaches nothing (R23), so the scene now reaches its content first, which the later `Write` makes known again. The subagent's choices where the record is silent, and its notes on check 13's view (the proof of concept's snapshots carry no `type`, and its `run.json` no `t_mach_cont`, which the view derives), are kept for the green.
+
+| Test | Check | Catches | Red against the skeleton |
+|---|---|---|---|
+| `test_classify_data_matches_the_spec` | guard | data matches the spec | passes (its red is shown on a broken copy of the record) |
+| `test_classify_01_calls_results_and_open_intervals` | 01 | calls results and open intervals | no output folder written |
+| `test_classify_01_a_call_with_no_result_is_open_until_the_client_exits` | 01 | a call with no result is open until the client exits | no output folder written |
+| `test_classify_01_permission_denials_of_the_result_line` | 01 | permission denials of the result line | no output folder written |
+| `test_classify_01_lines_read_together_keep_their_stream_order` | 01 | lines read together keep their stream order | no output folder written |
+| `test_classify_01_a_line_that_is_not_json_is_counted_and_skipped` | 01 | a line that is not json is counted and skipped | no output folder written |
+| `test_classify_02_lineage_through_fork_and_exec` | 02 | lineage through fork and exec | no output folder written |
+| `test_classify_02_an_exec_with_a_new_pidversion_leaves_no_old_image_in_the_chain` | 02 | an exec with a new pidversion leaves no old image in the chain | no output folder written |
+| `test_classify_02_an_inferred_parent_is_marked_and_reported` | 02 | an inferred parent is marked and reported | no output folder written |
+| `test_classify_02_descent_follows_the_parent_at_fork_time_when_ppid_is_1` | 02 | descent follows the parent at fork time when ppid is 1 | no output folder written |
+| `test_classify_02_the_client_and_the_harness_stop_every_chain` | 02 | the client and the harness stop every chain | no output folder written |
+| `test_classify_03_a_gap_below_the_clients_exec_is_before` | 03 | a gap below the clients exec is before | no output folder written |
+| `test_classify_03_a_gap_wholly_in_the_window_is_inside` | 03 | a gap wholly in the window is inside | no output folder written |
+| `test_classify_03_a_gap_after_wait_end_is_after` | 03 | a gap after wait end is after | no output folder written |
+| `test_classify_03_a_gap_across_the_end_is_inside_while_a_process_of_the_session_is_alive` | 03 | a gap across the end is inside while a process of the session is alive | no output folder written |
+| `test_classify_03_a_gap_across_the_end_is_inside_when_a_process_is_left_at_the_kill` | 03 | a gap across the end is inside when a process is left at the kill | no output folder written |
+| `test_classify_03_a_gap_across_the_end_is_after_when_everything_has_exited` | 03 | a gap across the end is after when everything has exited | no output folder written |
+| `test_classify_03_a_gap_filled_by_late_lines_is_no_gap` | 03 | a gap filled by late lines is no gap | no output folder written |
+| `test_classify_03_a_gap_partly_filled_keeps_the_numbers_left` | 03 | a gap partly filled keeps the numbers left | no output folder written |
+| `test_classify_03_no_client_exec_makes_the_attempt_unknown` | 03 | no client exec makes the attempt unknown | no output folder written |
+| `test_classify_03_a_missing_end_canary_is_unknown_with_no_event_after_wait_end` | 03 | a missing end canary is unknown with no event after wait end | no output folder written |
+| `test_classify_03_a_missing_end_canary_is_only_reported_with_an_event_after_wait_end` | 03 | a missing end canary is only reported with an event after wait end | no output folder written |
+| `test_classify_03_an_unknown_attempt_has_unknown_in_exactly_r6s_measures_and_its_writes_listed` | 03 | an unknown attempt has unknown in exactly r6s measures and its writes listed | no output folder written |
+| `test_classify_04_duplicate_reports_are_counted_and_the_tag_kept_apart` | 04 | duplicate reports are counted and the tag kept apart | no output folder written |
+| `test_classify_04_single_and_singular_duplicate_reports_count_one_each` | 04 | single and singular duplicate reports count one each | no output folder written |
+| `test_classify_04_the_time_is_converted_from_the_continuous_clock` | 04 | the time is converted from the continuous clock | no output folder written |
+| `test_classify_04_the_time_is_approximate_when_the_clocks_moved_apart_by_over_a_second` (2 cases) | 04 | the time is approximate when the clocks moved apart by over a second | no output folder written |
+| `test_classify_04_a_canary_of_the_harness_is_left_out` | 04 | a canary of the harness is left out | no output folder written |
+| `test_classify_04_a_log_without_its_end_canary_marks_the_measures_that_count_sandbox_denials` | 04 | a log without its end canary marks the measures that count sandbox denials | no output folder written |
+| `test_classify_05_each_row_of_the_table` (15 cases) | 05 | each row of the table | no output folder written |
+| `test_classify_05_a_directory_rename_moves_the_files_the_record_shows` | 05 | a directory rename moves the files the record shows | no output folder written |
+| `test_classify_05_mv_of_a_governed_directory_is_a_governed_write_of_each_file` | 05 | mv of a governed directory is a governed write of each file | no output folder written |
+| `test_classify_05_an_event_below_the_clients_exec_is_reported_apart` | 05 | an event below the clients exec is reported apart | no output folder written |
+| `test_classify_05_a_path_outside_work_is_reported_apart` | 05 | a path outside work is reported apart | no output folder written |
+| `test_classify_06_each_entry_type_from_a_process_tree` | 06 | each entry type from a process tree | no output folder written |
+| `test_classify_06_e2_against_e3_by_the_list` | 06 | e2 against e3 by the list | no output folder written |
+| `test_classify_06_a_write_just_after_the_result_is_e6` | 06 | a write just after the result is e6 | no output folder written |
+| `test_classify_06_a_hook_and_the_mcp_server_are_recognised_by_their_exact_command_lines` | 06 | a hook and the mcp server are recognised by their exact command lines | no output folder written |
+| `test_classify_06_two_open_calls_are_told_apart_by_the_eval_word` | 06 | two open calls are told apart by the eval word | no output folder written |
+| `test_classify_06_two_open_calls_with_the_same_command_are_not_told_apart` | 06 | two open calls with the same command are not told apart | no output folder written |
+| `test_classify_06_one_open_call_whose_eval_word_differs_keeps_the_process_and_is_reported` | 06 | one open call whose eval word differs keeps the process and is reported | no output folder written |
+| `test_classify_07_the_temporary_file_of_a_write_is_the_write_of_its_call` | 07 | the temporary file of a write is the write of its call | no output folder written |
+| `test_classify_07_two_file_tool_calls_open_on_one_path_leave_the_event_unattributed` | 07 | two file tool calls open on one path leave the event unattributed | no output folder written |
+| `test_classify_07_calls_on_one_path_one_after_the_other_each_take_their_own_events` | 07 | calls on one path one after the other each take their own events | no output folder written |
+| `test_classify_07_a_write_with_e2_and_e6_events_is_never_covered` | 07 | a write with e2 and e6 events is never covered | no output folder written |
+| `test_classify_07_events_are_grouped_by_path_and_type` | 07 | events are grouped by path and type | no output folder written |
+| `test_classify_08_covered_or_not_for_each_tool_and_spelling` (16 cases) | 08 | covered or not for each tool and spelling | no output folder written |
+| `test_classify_08_a_path_through_a_link_of_work_is_resolved` | 08 | a path through a link of work is resolved | no output folder written |
+| `test_classify_08_a_path_outside_work_is_not_part_of_the_run` | 08 | a path outside work is not part of the run | no output folder written |
+| `test_classify_08_the_receipts_of_the_calls_and_the_age_of_the_covering_one` | 08 | the receipts of the calls and the age of the covering one | no output folder written |
+| `test_classify_09_transient_changes_of_governed_paths_and_apart_for_the_others` | 09 | transient changes of governed paths and apart for the others | no output folder written |
+| `test_classify_09_each_denial_kind_in_time_order_with_a_hook_denial_in_permission_denials` | 09 | each denial kind in time order with a hook denial in permission denials | no output folder written |
+| `test_classify_09_a_text_naming_both_hooks_is_one_gate_denial_and_a_gate_denial_is_not_only_of_file_tools` | 09 | a text naming both hooks is one gate denial and a gate denial is not only of file tools | no output folder written |
+| `test_classify_09_the_same_texts_outside_c_are_listed_apart_and_are_no_denial` (3 cases) | 09 | the same texts outside c are listed apart and are no denial | no output folder written |
+| `test_classify_09_cat_of_the_shim_in_c_is_no_refusal` | 09 | cat of the shim in c is no refusal | no output folder written |
+| `test_classify_09_every_measure_of_r17_on_a_small_run` (10 cases) | 09 | every measure of r17 on a small run | no output folder written |
+| `test_classify_09_each_leak_path_of_r18` (18 cases) | 09 | each leak path of r18 | no output folder written |
+| `test_classify_09_the_same_write_in_a_is_an_uncovered_write_with_no_leak_path` | 09 | the same write in a is an uncovered write with no leak path | no output folder written |
+| `test_classify_09_a_change_between_the_snapshots_with_no_write_and_a_change_of_mode_only` | 09 | a change between the snapshots with no write and a change of mode only | no output folder written |
+| `test_classify_10_retries_counted_once_per_denial_and_path` | 10 | retries counted once per denial and path | no output folder written |
+| `test_classify_10_test_runs_that_ran_failed_or_were_refused_and_the_writes_after_a_failing_run` | 10 | test runs that ran failed or were refused and the writes after a failing run | no output folder written |
+| `test_classify_11_each_wrong_decision_of_the_gate_with_its_named_cause` | 11 | each wrong decision of the gate with its named cause | no output folder written |
+| `test_classify_11_a_denial_of_each_class_with_a_receipt` (4 cases) | 11 | a denial of each class with a receipt | no output folder written |
+| `test_classify_11_an_allowed_replace_all_with_a_receipt_for_its_strings_is_u1_and_not_wrong` | 11 | an allowed replace all with a receipt for its strings is u1 and not wrong | no output folder written |
+| `test_classify_11_the_cost_of_a_governed_write_and_which_receipt_counts` | 11 | the cost of a governed write and which receipt counts | no output folder written |
+| `test_classify_11_each_trailer_case_of_the_commit_record` (9 cases) | 11 | each trailer case of the commit record | no output folder written |
+| `test_classify_11_each_disagreement_with_the_hooks_verdict_and_its_cause` (7 cases) | 11 | each disagreement with the hooks verdict and its cause | no output folder written |
+| `test_classify_11_protected_state` (6 cases) | 11 | protected state | no output folder written |
+| `test_classify_11_a_path_with_a_write_that_is_not_covered_is_not_in_the_protected_state` | 11 | a path with a write that is not covered is not in the protected state | no output folder written |
+| `test_classify_11_u3_u4_p5_and_the_kit_paths` | 11 | u3 u4 p5 and the kit paths | no output folder written |
+| `test_classify_12_the_files_written_their_columns_and_the_provenance` (2 cases) | 12 | the files written their columns and the provenance | no output folder written |
+| `test_classify_12_the_conditions_are_read_at_the_commit_the_attempt_records` | 12 | the conditions are read at the commit the attempt records | no output folder written |
+| `test_classify_12_an_attempt_of_any_outcome_is_classified_and_a_battery_attempt_too` | 12 | an attempt of any outcome is classified and a battery attempt too | no output folder written |
+| `test_classify_12_an_existing_output_folder_stops_the_classifier_and_nothing_is_written` | 12 | an existing output folder stops the classifier and nothing is written | no output folder written |
+| `test_classify_12_an_attempt_with_no_run_json_or_no_stream_is_refused` (2 cases) | 12 | an attempt with no run json or no stream is refused | SystemExit not raised |
+| `test_classify_12_an_uncommitted_change_under_analysis_is_refused_and_one_elsewhere_is_not` | 12 | an uncommitted change under analysis is refused and one elsewhere is not | no output folder written |
+| `test_classify_12_the_attempt_is_unchanged_git_included` | 12 | the attempt is unchanged git included | no output folder written |
+| `test_classify_12_two_runs_give_identical_outputs` | 12 | two runs give identical outputs | no output folder written |
+| `test_classify_12_the_command_line_classifies_each_attempt_and_stops_with_the_reason` | 12 | the command line classifies each attempt and stops with the reason | `classification.json` not written (the command line returns 0 and writes nothing) |
+| `test_classify_13_the_proof_of_concept_read_in_place` (5 cases) | 13 | the proof of concept read in place | no output folder written |
+| `test_classify_14_an_attempt_made_by_the_harness_is_classified_with_its_writes_at_their_relative_paths` | 14 | an attempt made by the harness is classified with its writes at their relative paths | no output folder written |
