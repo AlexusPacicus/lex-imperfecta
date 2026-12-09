@@ -77,8 +77,9 @@ def remove_events(attempt: Path, case: str, out: Path) -> Path:
     Refusals: raise Refused, writing nothing, when `case` is not one of CASES; the folder exists;
     `run.json` lists a process left at the kill; the window cannot be opened (no client `exec`); the
     case's run cannot be found (no client `exit`, no line after `wait_end`, no `exit` before it); a
-    neighbour of the run is missing (no line below or above it); or the run holds the number of a
-    `late` line of `gaps.jsonl`.
+    neighbour of the run is missing (no line below or above it); the run holds the number of a
+    `late` line of `gaps.jsonl`; or, for `inside`, the line removed or the line just above it is
+    after `wait_end`.
     """
     if case not in CASES:
         raise Refused(f"R18: {case!r} is not one of the cases {', '.join(CASES)}")
@@ -159,6 +160,8 @@ def _run(lines: list, run: dict, case: str) -> tuple[int, int]:
         i = next((i for i in range(len(lines)) if 2 * mach[i] >= mach[opening] + wait_end), None)
         if i is None:
             raise Refused("R17: the case's run cannot be found (no line at or after the midpoint)")
+        if mach[i] > wait_end or (i + 1 < len(lines) and mach[i + 1] > wait_end):
+            raise Refused("R17: inside: the line removed or the line just above it is after wait_end")
         return i, i
     if after is None:
         raise Refused("R17: the case's run cannot be found (no line after wait_end)")

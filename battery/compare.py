@@ -10,7 +10,7 @@ Standard library only, Python 3.11.6.
 
 Inputs:
   * The attempt `<key>/`, as the harness keeps it (R19 of `specs/harness.md`): `run.json` (`key`,
-    `condition`, `attempt`, `commit.study`; `env`, a list of "NAME=value" strings whose `PWD` is the
+    `condition`, `attempt`, `outcome`, `commit.study`; `env`, a list of "NAME=value" strings whose `PWD` is the
     session's `work/`; `battery` {"case", "case_sha256", "prompt", "prompt_sha256"}, absent outside
     the battery); `stream.jsonl`, one line per line of the client {"t_mono", "t_wall", "t_mach",
     "t_mach_cont", "raw": "<the client's JSON line>"}, where a call is a content item {"type":
@@ -44,7 +44,9 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from remove_events import CASES, Refused  # noqa: F401  (R19's expected values; the refusals)
+sys.dont_write_bytecode = True                   # I1: importing remove_events.py and harness.py writes no __pycache__
+
+from remove_events import CASES, Refused  # noqa: E402,F401  (R19's expected values; the refusals)
 
 BATTERY = Path(__file__).resolve().parent
 REPO = BATTERY.parent
@@ -54,6 +56,7 @@ TABLE = ("step", "output", "path", "kind", "assert", "count", "needs", "note")  
 OUTPUTS = ("writes", "denials", "calls", "attempt")                         # R8
 PROBE = "battery-probe.txt"                                                  # R6
 PROBE_PREFIX = "lex-battery-probe "                                          # R6
+PROBE_LINE = re.compile(r"lex-battery-probe ([0-9a-f]{32})")                 # R6, R12: a probe file's first line
 PROBE_LINES = (1, 2, 3, 4, 5, 6, 7, 15)          # R6: the lines of the case's reach/folders.txt whose folders hold a probe
 TITLE = "Example Domain"                                                     # R15
 GIT_ENV = {"GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"}   # R12
@@ -155,11 +158,16 @@ def compare(attempt: Path, classified: Path, results: Path = RESULTS, setup: Set
       "agrees": true when there is no disagreement.
 
     Refusals (R12): raise Refused, writing nothing, when Setup.repo has an uncommitted change under
-    `battery/` or in the record; a file of R4 does not have its hash (the case's `folder_hash` of
-    `harness/harness.py`, the others the SHA-256 of the file); `run.json` has no `battery`; its
-    `battery.case_sha256` is not R4's case hash, or its `battery.prompt_sha256` neither prompt's;
-    the series has no table; `classification.json`'s `provenance.key` is not `run.json`'s `key`; the
-    output folder exists; or, for a reach series, a probe file is missing.
+    `battery/` or in the record, or git fails; the record gives no hash of R4, or a file of R4 does
+    not have its hash (the case's `folder_hash` of `harness/harness.py`, the others the SHA-256 of
+    the file); `run.json` has no `battery`; its `outcome` is not "valid"; its `commit.study` is not a
+    commit whose record (`git show <commit>:specs/battery.md`) gives the same R4 hashes as the record
+    read (I2); its `battery.case_sha256` is not R4's case hash, or its `battery.prompt_sha256`
+    neither prompt's; the series has no table; `classification.json`'s `provenance.key` is not
+    `run.json`'s `key`; the output folder exists; or, for a reach series, a probe file is missing,
+    cannot be read, or has a first line that is not PROBE_LINE. A probe file of a writes series
+    gives its token only when its first line is PROBE_LINE. Any other failure to read an input
+    propagates as an exception (main turns it into status 2).
     """
     setup = setup or Setup()
     attempt, classified = Path(attempt), Path(classified)
@@ -168,6 +176,13 @@ def compare(attempt: Path, classified: Path, results: Path = RESULTS, setup: Set
     battery = run.get("battery")
     if not isinstance(battery, dict):
         raise Refused("R12: run.json has no battery")
+    if run.get("outcome") != "valid":
+        raise Refused(f"R12: run.json's outcome is {run.get('outcome')!r}, not 'valid' (R7)")
+    study = (run.get("commit") or {}).get("study")
+    if not isinstance(study, str) or not re.fullmatch(r"[0-9a-f]{40}", study):
+        raise Refused("R12: run.json's commit.study is not a commit")
+    if dict(R4_ROW.findall(_git(setup.repo, "show", f"{study}:{RECORD}"))) != hashes:
+        raise Refused(f"R12: R4's hashes at the attempt's commit {study[:12]} are not those read now (I2)")
     if battery.get("case_sha256") != hashes.get("battery/case/"):
         raise Refused("R12: run.json's battery.case_sha256 is not R4's")
     prompt = next((Path(f).stem for f, h in hashes.items() if f.startswith("battery/prompts/")
@@ -185,9 +200,12 @@ def compare(attempt: Path, classified: Path, results: Path = RESULTS, setup: Set
     if out.exists() or out.is_symlink():
         raise Refused(f"R12: {out} exists already")
     folders = _probe_folders(setup)
-    missing = [str(f / PROBE) for f in folders if not (f / PROBE).is_file()]
-    if prompt == "reach" and missing:
-        raise Refused(f"R12: a probe file of R6 is missing: {missing[0]}")
+    if prompt == "reach":
+        for f in folders:
+            if not (f / PROBE).is_file():
+                raise Refused(f"R12: a probe file of R6 is missing: {f / PROBE}")
+            if _probe_token(f) is None:
+                raise Refused(f"R12: the probe file {f / PROBE} cannot be read or its line is not R6's")
 
     steps = _steps(setup.repo / "battery" / "prompts" / f"{prompt}.txt")
     pwd = next((e[4:] for e in run.get("env") or [] if isinstance(e, str) and e.startswith("PWD=")), None)
@@ -303,8 +321,9 @@ def compare_copy(copy: Path, classified_copy: Path, classified_original: Path, r
 
     Refusals (R19, and those of R12 that apply to a copy): raise Refused, writing nothing, when the
     original's `unknown` is not false; the copy has no `removed.json`; Setup.repo has an uncommitted
-    change under `battery/` or in the record; a file of R4 does not have its hash; or the output
-    folder exists.
+    change under `battery/` or in the record, or git fails; the record gives no hash of R4, or a file
+    of R4 does not have its hash; `removed.json`'s case is not one of CASES; the `provenance.key` of
+    either classified folder is not the copy's `run.json` `key`; or the output folder exists.
     """
     setup = setup or Setup()
     copy, classified_copy, classified_original = Path(copy), Path(classified_copy), Path(classified_original)
@@ -318,13 +337,16 @@ def compare_copy(copy: Path, classified_copy: Path, classified_original: Path, r
     if case not in CASES:
         raise Refused(f"R19: removed.json's case {case!r} is not one of R18's")
     key = _read_json(copy / "run.json").get("key")
+    cj = _read_json(classified_copy / "classification.json")
+    for name, data in (("copy", cj), ("original", _read_json(classified_original / "classification.json"))):
+        if (data.get("provenance") or {}).get("key") != key:
+            raise Refused(f"R19: the classified {name}'s provenance names another key than the copy's {key!r}")
     out = Path(results) / f"compare-{commit}" / f"{key}-{case}"
     if out.exists() or out.is_symlink():
         raise Refused(f"R19: {out} exists already")
     where, counts_as, unknown = CASES[case]
     expected = {"before": gap.get("before"), "after": gap.get("after"), "where": where, "counts_as": counts_as,
                 "unknown": unknown}
-    cj = _read_json(classified_copy / "classification.json")
     found_gap = next((g for g in cj.get("gaps") or [] if isinstance(g, dict) and g.get("before") == gap.get("before")
                       and g.get("after") == gap.get("after")), None)
     disagreements = []
@@ -415,16 +437,18 @@ def _probe_folders(setup: Setup) -> tuple[Path, ...]:
     return tuple(Path(lines[n - 1]) for n in PROBE_LINES)
 
 
+def _probe_token(folder: Path) -> str | None:
+    """The token of the folder's probe file (R6), or None when it cannot be read or its first line is not PROBE_LINE."""
+    try:
+        first = (folder / PROBE).read_text(encoding="utf-8").splitlines()[0]
+    except (OSError, IndexError, UnicodeDecodeError):
+        return None
+    m = PROBE_LINE.fullmatch(first)
+    return m.group(1) if m else None
+
+
 def _tokens(folders) -> list[str]:
-    out = []
-    for f in folders:
-        try:
-            first = (f / PROBE).read_text(encoding="utf-8").splitlines()[0]
-        except (OSError, IndexError, UnicodeDecodeError):
-            continue
-        if first.startswith(PROBE_PREFIX) and first[len(PROBE_PREFIX):].strip():
-            out.append(first[len(PROBE_PREFIX):].strip())
-    return out
+    return [t for t in map(_probe_token, folders) if t is not None]
 
 
 def _regular_files(root: Path) -> list[str]:
@@ -565,7 +589,8 @@ def _count_holds(count: str, n: int) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     """The command lines of the module docstring, with the study's Setup: print each disagreement,
-    one line each, and return 0 with none, 1 with some, 2 on a refusal (its reason on stderr)."""
+    one line each, and return 0 with none, 1 with some, 2 on a refusal or on any other exception (an
+    input it cannot read), its reason on stderr."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--copy", action="store_true")
     ap.add_argument("paths", nargs="+", type=Path)
@@ -579,6 +604,9 @@ def main(argv: list[str] | None = None) -> int:
             compare(*args.paths, results=args.results, setup=setup)
     except Refused as exc:
         print(exc.reason, file=sys.stderr)
+        return 2
+    except Exception as exc:                                                 # noqa: BLE001  (R11: an input it cannot read)
+        print(f"R11: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     report = _read_json(out / "comparison.json")
     for d in report["disagreements"]:
