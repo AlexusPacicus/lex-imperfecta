@@ -416,3 +416,10 @@ E7 on `.data/boundary_validator_audit.db` keeps `governed` `kit` and gets the ve
 not covered, with no leak path and no cost; a write there of any other type is judged as before. The
 docstring of `writes.csv` names the new verdict. No test was changed.
 
+**Proof (third cycle).** Red at `155cd46`, green at `3bce42d`: `verify_red_green.py --base 155cd46
+--final 3bce42d --tests process/testing/red_green_classify_3.json --suite analysis/tests` exits 0 on
+9 December 2026: the red id (three cases) fails at the base and passes at the final commit, each
+alone; the guard passes at both; the full suite (177) passes. `scripts/tests` (170) and
+`harness/tests` (210) pass, each run on its own; neither reads `analysis/`. This repository has no
+CI.
+
