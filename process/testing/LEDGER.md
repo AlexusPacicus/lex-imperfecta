@@ -516,3 +516,15 @@ Tests of `specs/battery.md`, section 9 (checks 1-9), written before `battery/com
 | `test_battery_09_two_runs_of_compare_give_the_same_bytes` | 9 | a time, a path or an ordering in `comparison.json` | empty output tree (`assert {}`) |
 | `test_battery_09_two_runs_of_compare_copy_give_the_same_bytes` | 9 | the same, for a copy's report | empty output tree (`assert {}`) |
 | `test_battery_09_two_runs_of_remove_events_give_the_same_copy` | 9 | a copy that differs between runs, in bytes or mode | empty output tree (`assert {}`) |
+
+**Green.** `battery/compare.py` and `battery/remove_events.py`, in the main session, from the record
+and the skeletons' contracts. The record gained what the code adds: the refusal of a series with no
+table (R12); of a copy with no `removed.json` or whose case is not one of R18's (R19); and, in
+`remove_events.py`, the exit status 2, a case not of R18 and a run that cannot be found (R17). No
+test was changed.
+
+**Proof.** Red at `4972748`, green at `9c79c87`: `verify_red_green.py --base 4972748 --final 9c79c87
+--tests process/testing/red_green_battery.json --suite battery/tests` exits 0 on 9 December 2026:
+the 83 red ids (96 cases) fail at the base and pass at the final commit, each alone; the guard
+passes at both; the full suite (97) passes. `scripts/tests` (170), `analysis/tests` (177) and
+`harness/tests` (210) pass, each run on its own. This repository has no CI.

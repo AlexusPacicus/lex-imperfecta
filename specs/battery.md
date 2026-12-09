@@ -1,7 +1,7 @@
 # The battery (Normative Specification)
 
-Status: section 9 GREEN (`process/testing/LEDGER.md`). Decisions D1–D5 by the author, 9 December
-2026.
+Status: section 9 GREEN at `9c79c87` (`process/testing/LEDGER.md`). Decisions D1–D5 by the
+author, 9 December 2026.
 Review: phase 1 of this text, with the case, the prompts and the tables, before the tests; phase 2
 of the code before the first session (`process/review/PROCEDURE.md`).
 Source of truth: the protocol at `v1.0` (§7, §11; `definitions.md`), `FIXED.md` and
