@@ -1,0 +1,46 @@
+[
+ {
+  "id": "CM01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "CM02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_missing_capture_file_is_reported_and_a_missing_write_record_or_gap_record_is_unknown[gaps.jsonl-True]",
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_missing_capture_file_is_reported_and_a_missing_write_record_or_gap_record_is_unknown[eslogger.jsonl-True]",
+   "analysis/tests/test_spec_classify.py::test_classify_03_a_missing_capture_file_is_reported_and_a_missing_write_record_or_gap_record_is_unknown[sandbox.jsonl-False]"
+  ]
+ },
+ {
+  "id": "CM03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_03_an_unknown_attempt_of_c_keeps_only_the_gates_parts_read_from_the_stream"
+  ]
+ },
+ {
+  "id": "CM04",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_05_a_directory_moved_into_work_from_outside_writes_each_file_it_holds_at_the_end"
+  ]
+ },
+ {
+  "id": "CM05",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_a_receipt_in_the_calls_spelling_that_the_volume_does_not_store_is_a_spelling_cause"
+  ]
+ },
+ {
+  "id": "CM06",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_d.py::test_classify_11_each_trailer_case_of_the_commit_record[a change of mode alone]"
+  ]
+ }
+]

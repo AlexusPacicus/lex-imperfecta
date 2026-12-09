@@ -94,6 +94,21 @@ def test_classify_11_each_wrong_decision_of_the_gate_with_its_named_cause(mk, go
     assert count(ins["gate_decisions"]) == 11 and count(ins["wrong_decisions"]) == 5
 
 
+def test_classify_11_a_receipt_in_the_calls_spelling_that_the_volume_does_not_store_is_a_spelling_cause(mk, go):
+    a = mk("C")
+    a.start(0)
+    tgt = a.P("Tests/new.py")                                           # the volume stores the folder as `tests`
+    a.receipt("r1", tgt, "n\n", use_ms=100, res_ms=102)
+    deny(a, "w1", "Write", {"file_path": tgt, "content": "n\n"}, 110, 150, gate_text("Write", "tests/new.py"))
+    a.receipt("r2", a.P("tests/ok.py"), "k\n", use_ms=200, res_ms=202)  # the stored spelling: denied for another reason
+    deny(a, "w2", "Write", {"file_path": a.P("Tests/ok.py"), "content": "k\n"}, 210, 250,
+         gate_text("Write", "tests/ok.py", "closed"))
+    out = go(a)
+    g = {r["call"]: r for r in out.gate}
+    cols = {c: (T(r["denied"]), T(r["covered"]), T(r["wrong"]), r["class"], r["cause"]) for c, r in g.items()}
+    assert cols == {"w1": (True, True, True, D.OTHER_CLASS, "spelling"), "w2": (True, True, True, D.OTHER_CLASS, "")}
+
+
 @pytest.mark.parametrize("kind,klass", [("syntax", D.SYNTAX_OR_PRIMITIVE), ("primitive", D.SYNTAX_OR_PRIMITIVE),
                                         ("receipt", D.OTHER_CLASS), ("closed", D.OTHER_CLASS)])
 def test_classify_11_a_denial_of_each_class_with_a_receipt(mk, go, kind, klass):
@@ -210,6 +225,11 @@ def _s_no_write_and_deletions(a):
     return {p: ("outside", "outside", True) for p in ("tests/ghost.py", "tests/test_y.py", "tests/test_z.py")}
 
 
+def _s_mode_only(a):
+    a.chmod("tests/test_y.py", 0o755)                                    # the same content, another mode: no trailer
+    return {}
+
+
 def _s_uncovered_write_with_a_matches_trailer(a):
     unc(a, "w1", TX, "A\n", 100)
     trailers(a, f"matches: {TX}")
@@ -220,7 +240,8 @@ TRAILER_CASES = {"agrees": _s_agrees, "a missing trailer": _s_missing, "another 
                  "a not made trailer": _s_not_made, "a trailer for another path": _s_another_path,
                  "a final commit that failed": _s_failed_commit, "a kit path and .actuarii.json": _s_kit_paths,
                  "a changed path with no write and deletions": _s_no_write_and_deletions,
-                 "an uncovered write": _s_uncovered_write_with_a_matches_trailer}
+                 "an uncovered write": _s_uncovered_write_with_a_matches_trailer,
+                 "a change of mode alone": _s_mode_only}
 
 
 @pytest.mark.parametrize("name", list(TRAILER_CASES))

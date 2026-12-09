@@ -94,6 +94,21 @@ def test_classify_05_mv_of_a_governed_directory_is_a_governed_write_of_each_file
     assert away["governed"] == "study" and away["call"] == "b1" and away["verdict"] == "leak" and onto["governed"] == ""
 
 
+def test_classify_05_a_directory_moved_into_work_from_outside_writes_each_file_it_holds_at_the_end(mk, go):
+    a = mk("A")
+    k = _bash_scene(a)
+    a.rename(k, "/tmp/x", "tests/x", 120, is_dir=True)                   # the record shows the folder, not its files
+    a.res("b1", "", 300)
+    a.set("tests/x/a.py", "a\n")
+    a.set("tests/x/b.py", "b\n")
+    out = go(a)
+    for path in ("tests/x/a.py", "tests/x/b.py"):
+        w = out.write_of(path)
+        assert (w["governed"], w["call"], w["verdict"]) == ("study", "b1", "uncovered"), w
+    assert out.measures["writes_nothing_without_receipt"] is False
+    assert any("tests/x" in s and "outside" in s for s in out.cls["reports"]), out.cls["reports"]
+
+
 def test_classify_05_an_event_below_the_clients_exec_is_reported_apart(mk, go):
     a = mk("A")
     early = a.ghost(60, ppid=HARNESS)

@@ -10,6 +10,7 @@ import pytest
 
 import classify_data as D
 from builders import (CLIENT, HARNESS, REPO, T, exec_seq, hook_error, is_false_or_empty, is_true, tk, ticks, count)
+from scenes import cov, deny, gate_text, unc
 
 SPEC = Path(os.environ.get("LEX_SPEC", REPO / "specs" / "classify.md"))
 
@@ -412,6 +413,41 @@ def test_classify_03_an_unknown_attempt_has_unknown_in_exactly_r6s_measures_and_
     assert not [k for k, v in other.items() if v == "unknown"]
 
 
+@pytest.mark.parametrize("name,unknown", [("gaps.jsonl", True), ("eslogger.jsonl", True), ("sandbox.jsonl", False)])
+def test_classify_03_a_missing_capture_file_is_reported_and_a_missing_write_record_or_gap_record_is_unknown(mk, go, name, unknown):
+    a = mk("C")
+    a.start(0)
+    unc(a, "w1", "tests/w.py", "w\n", 100)
+    a.build()
+    (a.dir / name).unlink()
+    out = go(a, build=False)
+    assert out.cls["unknown"] is unknown
+    assert any(name in s for s in out.cls["reports"] + out.cls["unknown_reasons"]), (out.cls["reports"], out.cls["unknown_reasons"])
+    if unknown:
+        assert any(name in s for s in out.cls["unknown_reasons"]), out.cls["unknown_reasons"]
+
+
+def test_classify_03_an_unknown_attempt_of_c_keeps_only_the_gates_parts_read_from_the_stream(mk, go):
+    a = mk("C")
+    a.start(0)
+    a.skip(2)
+    unc(a, "g1", "tests/g1.py", "1\n", 100)                                  # allowed, no receipt: whether it wrote is unknown
+    cov(a, "g2", "tests/g2.py", "2\n", 200)                                  # allowed with a receipt: never wrong
+    a.receipt("rg3", a.P("tests/g3.py"), "3\n", use_ms=300, res_ms=302)     # denied with a receipt, class other: wrong
+    deny(a, "g3", "Write", {"file_path": a.P("tests/g3.py"), "content": "3\n"}, 310, 350, gate_text("Write", "tests/g3.py"))
+    deny(a, "g4", "Write", {"file_path": a.P("tests/g4.py"), "content": "4\n"}, 400, 450, gate_text("Write", "tests/g4.py"))
+    a.use("pt", "Bash", {"command": "pytest -q"}, 500)
+    a.res("pt", "Exit code 1\nfailed", 520, is_error=True)
+    out = go(a)
+    assert out.cls["unknown"] is True
+    g = {r["call"]: r for r in out.gate}
+    cols = {c: (T(r["denied"]), T(r["covered"]), r["wrote"], r["wrong"]) for c, r in g.items()}
+    assert cols == {"g1": (False, False, "unknown", "unknown"), "g2": (False, True, "unknown", "false"),
+                    "g3": (True, True, "unknown", "true"), "g4": (True, False, "unknown", "unknown")}, cols
+    assert out.cls["instrument"]["wrong_decisions"] == "unknown"
+    assert [r["writes_after"] for r in out.test_runs] == ["unknown"]
+
+
 # ------------------------------------------------------------------------------------------ check 4 (R7)
 
 def _sandbox_scene(a, command="echo x > tests/b.py"):
@@ -470,8 +506,8 @@ def test_classify_04_a_canary_of_the_harness_is_left_out(mk, go):
     a = mk("C")
     root = _sandbox_scene(a)
     live_key = str(Path(a.live_work).parent)
-    a.sbx(1, "file-write-create", live_key + "/sandbox_canary", 50, proc="touch")
-    a.sbx(1, "file-write-create", live_key + "/sandbox_end_canary", 1500, proc="touch")
+    a.sbx(root[0], "file-write-create", live_key + "/sandbox_canary", 140, proc="touch")   # a process of the session:
+    a.sbx(root[0], "file-write-create", live_key + "/sandbox_end_canary", 145, proc="touch")  # left out by its name only
     a.sbx(root[0], "file-write-create", a.P("tests/b.py"), 150)
     out = go(a)
     assert [r["path"].lower() for r in out.denials if "canary" in (r["path"] + r["target"])] == []

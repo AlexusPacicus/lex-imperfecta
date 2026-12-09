@@ -357,3 +357,22 @@ Before the red commit the main session read a sample of the tests against the re
 | `test_classify_12_the_command_line_classifies_each_attempt_and_stops_with_the_reason` | 12 | the command line classifies each attempt and stops with the reason | `classification.json` not written (the command line returns 0 and writes nothing) |
 | `test_classify_13_the_proof_of_concept_read_in_place` (5 cases) | 13 | the proof of concept read in place | no output folder written |
 | `test_classify_14_an_attempt_made_by_the_harness_is_classified_with_its_writes_at_their_relative_paths` | 14 | an attempt made by the harness is classified with its writes at their relative paths | no output folder written |
+
+## analysis/tests, second cycle
+
+Tests for the phase 2 review of `specs/classify.md` (three blocking items) and the author's D14 and
+D15, written in the main session, not by a blind subagent: each follows the review's own case or the
+record's new text.
+
+| Test | Check | What it catches | Its red against `3c31c8b` |
+|---|---|---|---|
+| `test_classify_03_an_unknown_attempt_of_c_keeps_only_the_gates_parts_read_from_the_stream` | 3 | an unknown attempt of C whose wrong decisions read as none, or whose gate rows lose what the stream decides (B1) | every row `wrong = unknown`; `wrong_decisions = []` |
+| `test_classify_11_a_receipt_in_the_calls_spelling_that_the_volume_does_not_store_is_a_spelling_cause` | 11 | the spelling cause judged against the call's spelling, not the stored one (B3) | the cause on the wrong call |
+| `test_classify_11_each_trailer_case_of_the_commit_record[a change of mode alone]` | 11 | a mode-only change expected to have a trailer (B2) | a disagreement for `tests/test_y.py` |
+| `test_classify_03_a_missing_capture_file_is_reported_and_a_missing_write_record_or_gap_record_is_unknown` (3 cases) | 3 | a missing `gaps.jsonl` or `eslogger.jsonl` read as known, or any missing capture file not reported (D14; review item 2) | known, and no report |
+| `test_classify_05_a_directory_moved_into_work_from_outside_writes_each_file_it_holds_at_the_end` | 5 | a directory moved in from outside leaving governed files with no write (D15; review item 11a) | no write |
+
+`test_classify_04_a_canary_of_the_harness_is_left_out` (review item 1) now gives its canary reports
+the pid of a process of the session, so that it fails when the canary rule is removed (checked by
+removing it); it passes against `3c31c8b`. The builder gains `chmod`, the mode of a file at the final
+commit. The record's changes for these tests are in the red commit.

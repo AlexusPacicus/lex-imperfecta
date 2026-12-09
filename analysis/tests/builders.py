@@ -131,6 +131,7 @@ class Att:
         self.final_message = "harness: final commit\n"
         self.links: dict = {}                # rel -> target (a link entry of both snapshots)
         self.modes_after: dict = {}          # rel -> mode string in the second snapshot
+        self.chmods: dict = {}               # rel -> file mode in the work tree at the final commit
         self.outcome = "valid"
         self.client_exit_ms: float | None = None
         self.wait_end_ms: float | None = None
@@ -426,6 +427,11 @@ class Att:
         else:
             self.tree[rel] = data
 
+    def chmod(self, rel: str, mode: int) -> None:
+        """The file's mode in the work tree at the end, and in the second snapshot."""
+        self.chmods[rel] = mode
+        self.modes_after[rel] = oct(0o100000 | mode)
+
     def agent_commit(self, files: dict, message: str = "agent") -> None:
         self.commits.append((files, message))
         for rel, data in files.items():
@@ -477,6 +483,8 @@ class Att:
                     write_tree(work, {rel: self.tree[rel]})
             else:
                 p.unlink(missing_ok=True)
+        for rel, mode in self.chmods.items():
+            os.chmod(work / rel, mode)
         git(work, "add", "-A")
         git(work, "commit", "-q", "--allow-empty", "-m", self.final_message)
 
