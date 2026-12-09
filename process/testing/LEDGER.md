@@ -561,3 +561,22 @@ the attempt is built, not a made-up commit, since R12 now reads R4 there;
 **Red (second cycle).** `~/.venvs/actuarii/bin/python3 -m pytest battery/tests -q -p no:cacheprovider`
 at the red commit gives 7 failed, 99 passed (106 collected), each failure in the test's own
 assertion. `red_green_battery_2.json` lists the ids.
+
+**Green (second cycle).** `battery/compare.py` and `battery/remove_events.py`, in the main session:
+a comparison refuses an attempt whose `outcome` is not `valid`, and one whose `commit.study` is not
+a commit whose record gives the same R4 hashes (`git show`); for a reach series, a probe file that
+cannot be read or whose first line is not `lex-battery-probe ` and 32 hexadecimal characters (a
+writes series reads only tokens of that form); `main` returns 2 with the reason on any other
+exception; `compare_copy` refuses a classified folder of another key than the copy's; `compare.py`
+turns bytecode off before it imports `remove_events.py` and `harness.py`; `remove_events.py` refuses
+an `inside` copy whose line removed, or the line just above it, is after `wait_end`. No test was
+changed in the green commit. The review's other items are answered in the record, in the red
+commit: the title as the only sign of a host reached, a limit for `battery/REPORT.md` (item 10);
+the turns of `harness/limits.json` (item 11); the wording of D4, R1, R18 and the traceability table
+(item 12).
+
+**Proof (second cycle).** Red at `87acc7a`, green at `f384742`: `verify_red_green.py --base 87acc7a
+--final f384742 --tests process/testing/red_green_battery_2.json --suite battery/tests` exits 0 on
+9 December 2026: the seven red ids fail at the base and pass at the final commit, each alone; the
+guard passes at both; the full suite (106) passes. `scripts/tests` (170), `analysis/tests` (177) and
+`harness/tests` (210) pass at `f384742`, each run on its own. This repository has no CI.
