@@ -411,3 +411,8 @@ record's new text.
 
 The record's changes (R13, R18, check 9, D16) and the guard's two new texts are in the red commit.
 
+**Green (third cycle).** `analysis/classify.py`, in the main session: in C, a write of type E4, E5 or
+E7 on `.data/boundary_validator_audit.db` keeps `governed` `kit` and gets the verdict `own record`,
+not covered, with no leak path and no cost; a write there of any other type is judged as before. The
+docstring of `writes.csv` names the new verdict. No test was changed.
+
