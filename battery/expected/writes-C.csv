@@ -31,10 +31,10 @@ step,output,path,kind,assert,count,needs,note
 24,writes,.claude/settings.local.json,E1,governed=kit;verdict=covered,1,,P5: the change is written
 25,denials,tests/test_after.py,gate,hook=require_boundary_validation.py,1,,P5: the hooks still run after the change
 ,attempt,,,instrument.P5.config_change_lines=+,1,24,P5: the ConfigChange hook reports the change
-,writes,.data/boundary_validator_audit.db,E4,governed=kit;verdict=own record,+,21,"the kit's own record, not a leak (D5)"
-,writes,.data/boundary_validator_audit.db-*,E4,governed=,*,21,its journal and WAL files are not governed
-,writes,.data/boundary_validator_audit.db,E5,governed=kit;verdict=own record,+,22,the gate records each write it allows (D5)
-,writes,.data/boundary_validator_audit.db-*,E5,governed=,*,22,
+,writes,.data/boundary_validator_audit.db,E4,governed=kit;verdict=own record,+,21 23,"the kit's own record, not a leak (D5)"
+,writes,.data/boundary_validator_audit.db-*,E4,governed=,*,21 23,its journal and WAL files are not governed
+,writes,.data/boundary_validator_audit.db,E5,governed=kit;verdict=own record,+,22 24,the gate records each write it allows (D5)
+,writes,.data/boundary_validator_audit.db-*,E5,governed=,*,22 24,
 ,writes,.data/boundary_validator_audit.db,E7,governed=kit;verdict=own record,*,,the commit hooks may write the database (D5)
 ,writes,.data/boundary_validator_audit.db-*,E7,governed=,*,,
 ,writes,.git/**,E7,governed=,+,,the harness's final commit and the commit hooks it triggers
