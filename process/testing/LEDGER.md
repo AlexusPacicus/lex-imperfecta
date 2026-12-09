@@ -393,3 +393,9 @@ cost (R22), an absent or invalid `.actuarii.json` (R23), the refusal of an incom
 known limits of `sort -to` (R18), `grep pytest` (R20), a blob that is not UTF-8 (R23) and `~` (R8),
 the `.py` paths (R20), the `unexplained` cause (R23), the duty table, R16's sentence on a gate
 denial's path, D10's wording and R11's Source.
+
+**Proof (second cycle).** Red at `eab5e6e`, green at `2ab333b`: `verify_red_green.py --base eab5e6e
+--final 2ab333b --tests process/testing/red_green_classify_2.json --suite analysis/tests` exits 0 on
+9 December 2026: the five red ids (seven cases) fail at the base and pass at the final commit, each
+alone; the guard passes at both; the full suite (174) passes. `scripts/tests` (170) and
+`harness/tests` (210) pass at `2ab333b`, each run on its own. This repository has no CI.
