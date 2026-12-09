@@ -5,8 +5,7 @@ written. It changes nothing in the attempt (I1).
 
     python3 battery/remove_events.py <attempt> <case> <out>
 
-INTERFACE SKELETON. `remove_events` below has its contract in its docstring and does nothing: it
-writes nothing and returns the folder it would write. Standard library only, Python 3.11.6.
+Standard library only, Python 3.11.6.
 
 Inputs, as `harness/harness.py` and `harness/es_filter.py` keep them (R15 of `specs/harness.md`):
   * `run.json`: `key`; `pid.client`; `clock.steps.client_start.t_mach` and
@@ -32,6 +31,8 @@ The lines are taken in `global_seq_num` order. The client's `exec` is the first 
 from __future__ import annotations
 
 import argparse
+import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -79,7 +80,102 @@ def remove_events(attempt: Path, case: str, out: Path) -> Path:
     neighbour of the run is missing (no line below or above it); or the run holds the number of a
     `late` line of `gaps.jsonl`.
     """
-    return Path(out) / f"-{case}"
+    if case not in CASES:
+        raise Refused(f"R18: {case!r} is not one of the cases {', '.join(CASES)}")
+    attempt, out = Path(attempt), Path(out)
+    run = json.loads((attempt / "run.json").read_text(encoding="utf-8"))
+    dest = out / f"{run['key']}-{case}"
+    if dest.exists() or dest.is_symlink():
+        raise Refused(f"R17: {dest} exists already")
+    if run.get("left_at_kill"):
+        raise Refused("R17: run.json lists a process left at the kill")
+    raw = (attempt / "eslogger.jsonl").read_bytes().splitlines(keepends=True)
+    lines = []                                                    # (seq, object), in global_seq_num order
+    for b in raw:
+        obj = _json(b)
+        if isinstance(obj, dict) and isinstance(obj.get("global_seq_num"), int):
+            lines.append((obj["global_seq_num"], obj))
+    lines.sort(key=lambda x: x[0])
+    first, last = _run(lines, run, case)
+    if first - 1 < 0 or last + 1 >= len(lines):
+        raise Refused("R17: a neighbour of the run is missing")
+    removed = [seq for seq, _ in lines[first:last + 1]]
+    gaps_path = attempt / "gaps.jsonl"
+    gaps = gaps_path.read_bytes() if gaps_path.exists() else b""
+    late = {o.get("seq") for o in map(_json, gaps.splitlines()) if isinstance(o, dict) and o.get("kind") == "late"}
+    if late & set(removed):
+        raise Refused(f"R17: the run holds the number of a late line ({min(late & set(removed))})")
+    below, above = lines[first - 1][1], lines[last + 1][1]
+    gap = {"kind": "gap", "before": below["global_seq_num"], "after": above["global_seq_num"],
+           "before_time": below.get("time"), "before_mach_time": below.get("mach_time"),
+           "after_time": above.get("time"), "after_mach_time": above.get("mach_time")}
+    gap = {k: gap[k] for k in GAP_KEYS}
+    out.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(attempt, dest, symlinks=True)
+    gone = set(removed)
+    kept = [b for b in raw if not (isinstance(o := _json(b), dict) and o.get("global_seq_num") in gone)]
+    _rewrite(dest / "eslogger.jsonl", b"".join(kept))
+    _rewrite(dest / "gaps.jsonl", gaps + (json.dumps(gap) + "\n").encode("utf-8"))
+    (dest / "removed.json").write_text(json.dumps({"case": case, "removed": removed, "gap": gap}, indent=1,
+                                                  sort_keys=True) + "\n", encoding="utf-8")
+    return dest
+
+
+def _json(b: bytes):
+    try:
+        return json.loads(b)
+    except ValueError:
+        return None
+
+
+def _rewrite(path: Path, data: bytes) -> None:
+    """Write `data` into `path`, keeping the mode of the file the copy made (a new file is plain)."""
+    with open(path, "wb") as f:
+        f.write(data)
+
+
+def _kind(obj: dict) -> str | None:
+    event = obj.get("event")
+    return next(iter(event)) if isinstance(event, dict) and len(event) == 1 else None
+
+
+def _pid(obj: dict) -> int | None:
+    return ((obj.get("process") or {}).get("audit_token") or {}).get("pid")
+
+
+def _run(lines: list, run: dict, case: str) -> tuple[int, int]:
+    """The first and last index, in `lines`, of the case's run (R18; module docstring)."""
+    steps = run["clock"]["steps"]
+    client, start, wait_end = run["pid"]["client"], steps["client_start"]["t_mach"], steps["wait_end"]["t_mach"]
+    mach = [o.get("mach_time") for _, o in lines]
+    opening = next((i for i, (_, o) in enumerate(lines) if _kind(o) == "exec" and mach[i] >= start
+                    and ((o["event"]["exec"].get("target") or {}).get("audit_token") or {}).get("pid") == client), None)
+    if opening is None:
+        raise Refused("R17: the window cannot be opened (no exec of the client at or after client_start)")
+    after = next((i for i in range(len(lines)) if mach[i] > wait_end), None)
+    if case == "before":
+        return opening - 1, opening - 1
+    if case == "inside":
+        i = next((i for i in range(len(lines)) if 2 * mach[i] >= mach[opening] + wait_end), None)
+        if i is None:
+            raise Refused("R17: the case's run cannot be found (no line at or after the midpoint)")
+        return i, i
+    if after is None:
+        raise Refused("R17: the case's run cannot be found (no line after wait_end)")
+    if case == "after":
+        if after + 1 >= len(lines):
+            raise Refused("R17: the case's run cannot be found (no line after the first line after wait_end)")
+        return after + 1, after + 1
+    if case == "across-alive":
+        exit_ = next((i for i in range(opening + 1, len(lines))
+                      if _kind(lines[i][1]) == "exit" and _pid(lines[i][1]) == client), None)
+        if exit_ is None or exit_ > after:
+            raise Refused("R17: the case's run cannot be found (no exit of the client before the line after wait_end)")
+        return exit_, after
+    exits = [i for i in range(len(lines)) if _kind(lines[i][1]) == "exit" and mach[i] < wait_end]
+    if not exits or exits[-1] + 1 > after:
+        raise Refused("R17: the case's run cannot be found (no exit line before wait_end)")
+    return exits[-1] + 1, after
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -89,7 +185,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("attempt", type=Path)
     ap.add_argument("case")
     ap.add_argument("out", type=Path)
-    ap.parse_args(argv)
+    args = ap.parse_args(argv)
+    try:
+        print(remove_events(args.attempt, args.case, args.out))
+    except Refused as exc:
+        print(exc.reason, file=sys.stderr)
+        return 2
     return 0
 
 

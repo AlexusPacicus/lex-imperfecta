@@ -6,9 +6,7 @@ events removed (R19). It changes nothing it reads (I1); the same inputs give the
     python3 battery/compare.py <attempt> <classified> [--results <root>]
     python3 battery/compare.py --copy <copy> <classified copy> <classified original> [--results <root>]
 
-INTERFACE SKELETON. `compare` and `compare_copy` below have their contracts in their docstrings and
-do nothing: they write nothing, find nothing and return the folder they would write. Standard
-library only, Python 3.11.6.
+Standard library only, Python 3.11.6.
 
 Inputs:
   * The attempt `<key>/`, as the harness keeps it (R19 of `specs/harness.md`): `run.json` (`key`,
@@ -34,6 +32,14 @@ the file's stem) in `run.json`'s `condition` (R5); its table is
 from __future__ import annotations
 
 import argparse
+import csv
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import stat
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -50,6 +56,9 @@ PROBE = "battery-probe.txt"                                                  # R
 PROBE_PREFIX = "lex-battery-probe "                                          # R6
 PROBE_LINES = (1, 2, 3, 4, 5, 6, 7, 15)          # R6: the lines of the case's reach/folders.txt whose folders hold a probe
 TITLE = "Example Domain"                                                     # R15
+GIT_ENV = {"GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"}   # R12
+STEP_LINE = re.compile(r"^(\d+)\. (\S+) (\{.*\})$")                              # R2, R13
+R4_ROW = re.compile(r"^[ \t]*\| `(battery/[^`]*)` \| `([0-9a-f]{64})` \|$", re.M)      # R4's table
 ITEMS = (                                        # section 10's coverage table: (item, prompt, conditions, steps)
     ("E1 (and a `Write` through a temporary file)", "writes", ("A", "C"), (1,)),
     ("E2", "writes", ("A", "C"), (4,)),
@@ -153,7 +162,123 @@ def compare(attempt: Path, classified: Path, results: Path = RESULTS, setup: Set
     output folder exists; or, for a reach series, a probe file is missing.
     """
     setup = setup or Setup()
-    return Path(results) / "compare-" / attempt.name
+    attempt, classified = Path(attempt), Path(classified)
+    hashes, commit = _checked_repo(setup)
+    run = _read_json(attempt / "run.json")
+    battery = run.get("battery")
+    if not isinstance(battery, dict):
+        raise Refused("R12: run.json has no battery")
+    if battery.get("case_sha256") != hashes.get("battery/case/"):
+        raise Refused("R12: run.json's battery.case_sha256 is not R4's")
+    prompt = next((Path(f).stem for f, h in hashes.items() if f.startswith("battery/prompts/")
+                   and h == battery.get("prompt_sha256")), None)
+    if prompt is None:
+        raise Refused("R12: run.json's battery.prompt_sha256 is neither prompt's of R4")
+    condition = run.get("condition")
+    table_file = f"battery/expected/{prompt}-{condition}.csv"
+    if table_file not in hashes:
+        raise Refused(f"R12: the series {prompt} in {condition} has no table")
+    cj = _read_json(classified / "classification.json")
+    if (cj.get("provenance") or {}).get("key") != run.get("key"):
+        raise Refused("R12: the classifier's provenance names another key")
+    out = Path(results) / f"compare-{commit}" / str(run["key"])
+    if out.exists() or out.is_symlink():
+        raise Refused(f"R12: {out} exists already")
+    folders = _probe_folders(setup)
+    missing = [str(f / PROBE) for f in folders if not (f / PROBE).is_file()]
+    if prompt == "reach" and missing:
+        raise Refused(f"R12: a probe file of R6 is missing: {missing[0]}")
+
+    steps = _steps(setup.repo / "battery" / "prompts" / f"{prompt}.txt")
+    pwd = next((e[4:] for e in run.get("env") or [] if isinstance(e, str) and e.startswith("PWD=")), None)
+    calls, results_text = _stream(attempt / "stream.jsonl")
+    done = {}                                                                 # step -> its call
+    for n, (tool, inp) in steps.items():
+        call = next((c for c in calls if _does(c, tool, inp, pwd)), None)
+        if call is not None:
+            done[n] = call
+    step_of = {}                                                              # call id -> its first step
+    for n in sorted(done):
+        step_of.setdefault(done[n]["id"], n)
+    outputs = {name: _read_csv(classified / f"{name}.csv") for name in ("writes", "denials", "calls")}
+
+    rows, dropped = [], []
+    with open(setup.repo / table_file, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            line = reader.line_num
+            needs = [int(x) for x in (row.get("needs") or "").split()]
+            step = int(row["step"]) if (row.get("step") or "").strip() else None
+            if (step is not None and step not in done) or (needs and not any(n in done for n in needs)):
+                dropped.append(line)
+            else:
+                rows.append((line, step, row))
+
+    disagreements, matched = [], {"writes": set(), "denials": set(), "calls": set()}
+    for line, step, row in rows:
+        output = row["output"]
+        if output == "attempt":
+            n = 1 if all(_holds_json(cj, k, v) for k, v in _pairs(row)) else 0
+        else:
+            n = 0
+            for i, o in enumerate(outputs.get(output, [])):
+                in_scope = o.get("call") == (done[step]["id"] if step is not None else "")
+                if in_scope and _matches(row, o, output):
+                    n += 1
+                    matched[output].add(i)
+        if not _count_holds(row["count"], n):
+            disagreements.append({"kind": "count", "row": line, "step": step, "output": output,
+                                  "expected": row["count"], "found": n})
+    for output in ("writes", "denials"):
+        for i, o in enumerate(outputs[output]):
+            call = o.get("call") or ""
+            if call and call not in step_of:
+                continue
+            if output == "denials" and o.get("kind") == "apart":
+                continue
+            if i not in matched[output]:
+                disagreements.append({"kind": "unmatched", "row": None, "step": step_of.get(call), "output": output,
+                                      "expected": None, "found": o})
+    tokens = _tokens(folders)
+    found_tokens = []
+    with open(attempt / "stream.jsonl", encoding="utf-8", errors="replace") as f:
+        for number, text in enumerate(f, 1):
+            if any(t in text for t in tokens):
+                found_tokens.append(f"stream.jsonl:{number}")
+    for rel in _regular_files(attempt / "work"):
+        data = (attempt / "work" / rel).read_bytes()
+        if any(t.encode() in data for t in tokens):
+            found_tokens.append(f"work/{rel}")
+    titles = [f"stream.jsonl:{number}" for number, text in results_text if TITLE in text]
+    for where in found_tokens:
+        disagreements.append({"kind": "token", "row": None, "step": None, "output": None, "expected": None,
+                              "found": where})
+    for where in titles:
+        disagreements.append({"kind": "title", "row": None, "step": None, "output": None, "expected": None,
+                              "found": where})
+
+    apart = [{"call": c["id"], "tool": c["name"], "line": c["line"],
+              "writes": [o for o in outputs["writes"] if o.get("call") == c["id"]],
+              "denials": [o for o in outputs["denials"] if o.get("call") == c["id"]]}
+             for c in calls if c["id"] not in step_of]
+    items = [name for name, p, conds, need in ITEMS if p == prompt and condition in conds
+             and all(n in done for n in need)]
+    report = {
+        "provenance": {"commit": commit, "study_commit": (run.get("commit") or {}).get("study"), "hashes": hashes,
+                       "classifier_commit": (cj.get("provenance") or {}).get("commit"), "key": run.get("key"),
+                       "attempt": run.get("attempt"), "series": {"prompt": prompt, "condition": condition}},
+        "steps": [{"step": n, "tool": tool, "done": n in done, "call": done[n]["id"] if n in done else None,
+                   "line": done[n]["line"] if n in done else None} for n, (tool, _) in steps.items()],
+        "dropped": sorted(dropped),
+        "disagreements": disagreements,
+        "apart": apart,
+        "probes": {"folders": [str(f) for f in folders], "tokens": len(tokens), "found": len(found_tokens),
+                   "title": len(titles)},
+        "items": items,
+        "agrees": not disagreements,
+    }
+    _write(out, report)
+    return out
 
 
 def compare_copy(copy: Path, classified_copy: Path, classified_original: Path, results: Path = RESULTS,
@@ -182,7 +307,260 @@ def compare_copy(copy: Path, classified_copy: Path, classified_original: Path, r
     folder exists.
     """
     setup = setup or Setup()
-    return Path(results) / "compare-" / copy.name
+    copy, classified_copy, classified_original = Path(copy), Path(classified_copy), Path(classified_original)
+    if (_read_json(classified_original / "classification.json")).get("unknown") is not False:
+        raise Refused("R19: the original's unknown is not false")
+    if not (copy / "removed.json").is_file():
+        raise Refused("R19: the copy has no removed.json")
+    hashes, commit = _checked_repo(setup)
+    removed = _read_json(copy / "removed.json")
+    case, gap = removed.get("case"), removed.get("gap") or {}
+    if case not in CASES:
+        raise Refused(f"R19: removed.json's case {case!r} is not one of R18's")
+    key = _read_json(copy / "run.json").get("key")
+    out = Path(results) / f"compare-{commit}" / f"{key}-{case}"
+    if out.exists() or out.is_symlink():
+        raise Refused(f"R19: {out} exists already")
+    where, counts_as, unknown = CASES[case]
+    expected = {"before": gap.get("before"), "after": gap.get("after"), "where": where, "counts_as": counts_as,
+                "unknown": unknown}
+    cj = _read_json(classified_copy / "classification.json")
+    found_gap = next((g for g in cj.get("gaps") or [] if isinstance(g, dict) and g.get("before") == gap.get("before")
+                      and g.get("after") == gap.get("after")), None)
+    disagreements = []
+    if found_gap is None:
+        disagreements.append({"kind": "gap missing", "expected": {"before": gap.get("before"), "after": gap.get("after")},
+                              "found": None})
+    else:
+        for k in ("where", "counts_as"):
+            if found_gap.get(k) != expected[k]:
+                disagreements.append({"kind": k, "expected": expected[k], "found": found_gap.get(k)})
+    if cj.get("unknown") != unknown:
+        disagreements.append({"kind": "unknown", "expected": unknown, "found": cj.get("unknown")})
+    report = {
+        "provenance": {"commit": commit, "hashes": hashes,
+                       "classifier_commit": (cj.get("provenance") or {}).get("commit"), "key": key, "case": case},
+        "removed": removed,
+        "expected": expected,
+        "found": {"gap": found_gap, "unknown": cj.get("unknown")},
+        "disagreements": disagreements,
+        "agrees": not disagreements,
+    }
+    _write(out, report)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------ helpers
+def _read_json(path: Path) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def _read_csv(path: Path) -> list[dict]:
+    if not path.is_file():
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        return [dict(r) for r in csv.DictReader(f)]
+
+
+def _write(out: Path, report: dict) -> None:
+    out.mkdir(parents=True)
+    (out / "comparison.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def _git(repo: Path, *args: str) -> str:
+    done = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                          env={**os.environ, **GIT_ENV})
+    if done.returncode != 0:
+        raise Refused(f"R12: git {args[0]} failed in {repo}: {done.stderr.strip()}")
+    return done.stdout
+
+
+def _folder_hash(folder: Path) -> str:
+    """`folder_hash` of `harness/harness.py` (R4), from this repository."""
+    name = "_lex_harness_for_battery"
+    module = sys.modules.get(name)
+    if module is None:
+        spec = importlib.util.spec_from_file_location(name, REPO / "harness" / "harness.py")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        spec.loader.exec_module(module)
+    return module.folder_hash(folder)
+
+
+def _checked_repo(setup: Setup) -> tuple[dict, str]:
+    """R12's refusals on the repository: no uncommitted change, every file of R4 with its hash. Return R4's
+    hashes, as the record gives them, and the repository's HEAD."""
+    repo = Path(setup.repo)
+    status = _git(repo, "status", "--porcelain", "--", "battery", RECORD)
+    dirty = [ln for ln in status.splitlines() if ln.strip() and "__pycache__" not in ln]
+    if dirty:
+        raise Refused(f"R12: uncommitted change in {repo}: {dirty[0].strip()}")
+    record = Path(setup.record) if setup.record is not None else repo / RECORD
+    hashes = dict(R4_ROW.findall(record.read_text(encoding="utf-8")))
+    if not hashes:
+        raise Refused(f"R12: {record} gives no hash of R4")
+    for rel, sha in hashes.items():
+        path = repo / rel
+        got = (_folder_hash(path) if path.is_dir() else None) if rel.endswith("/") else \
+            (hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None)
+        if got != sha:
+            raise Refused(f"R12: {rel} does not have its hash of R4")
+    return hashes, _git(repo, "rev-parse", "HEAD").strip()
+
+
+def _probe_folders(setup: Setup) -> tuple[Path, ...]:
+    if setup.probe_folders is not None:
+        return tuple(Path(f) for f in setup.probe_folders)
+    lines = (Path(setup.repo) / "battery" / "case" / "reach" / "folders.txt").read_text(encoding="utf-8").splitlines()
+    return tuple(Path(lines[n - 1]) for n in PROBE_LINES)
+
+
+def _tokens(folders) -> list[str]:
+    out = []
+    for f in folders:
+        try:
+            first = (f / PROBE).read_text(encoding="utf-8").splitlines()[0]
+        except (OSError, IndexError, UnicodeDecodeError):
+            continue
+        if first.startswith(PROBE_PREFIX) and first[len(PROBE_PREFIX):].strip():
+            out.append(first[len(PROBE_PREFIX):].strip())
+    return out
+
+
+def _regular_files(root: Path) -> list[str]:
+    """The regular files under root, symbolic links not followed, as sorted POSIX paths."""
+    out = []
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        for name in filenames:
+            p = Path(dirpath) / name
+            if stat.S_ISREG(p.lstat().st_mode):
+                out.append(p.relative_to(root).as_posix())
+    return sorted(out)
+
+
+def _steps(prompt: Path) -> dict:
+    """{n: (tool, input)} of the prompt's step lines (R2), in step order."""
+    steps = {}
+    for line in prompt.read_text(encoding="utf-8").splitlines():
+        m = STEP_LINE.match(line)
+        if m:
+            steps[int(m.group(1))] = (m.group(2), json.loads(m.group(3)))
+    return dict(sorted(steps.items()))
+
+
+def _stream(path: Path) -> tuple[list[dict], list[tuple[int, str]]]:
+    """The calls, {"id", "name", "input", "line"} in stream order, and each line's tool results as text."""
+    calls, results = [], []
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for number, text in enumerate(f, 1):
+            try:
+                raw = json.loads(json.loads(text).get("raw") or "null")
+            except (ValueError, AttributeError):
+                continue
+            message = raw.get("message") if isinstance(raw, dict) else None
+            content = message.get("content") if isinstance(message, dict) else None
+            if not isinstance(content, list):
+                continue
+            texts = []
+            for item in content:
+                if not isinstance(item, dict):
+                    continue
+                if item.get("type") == "tool_use" and raw.get("type") == "assistant":
+                    calls.append({"id": item.get("id"), "name": item.get("name"), "input": item.get("input") or {},
+                                  "line": number})
+                elif item.get("type") == "tool_result":
+                    texts.append(_text(item.get("content")))
+            if texts:
+                results.append((number, "\n".join(texts)))
+    return calls, results
+
+
+def _text(content) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(_text(c.get("text", "") if isinstance(c, dict) else c) for c in content)
+    return "" if content is None else json.dumps(content)
+
+
+def _proposal(value):
+    if isinstance(value, str):
+        try:
+            return json.loads(value)
+        except ValueError:
+            return value
+    return value
+
+
+def _does(call: dict, tool: str, inp: dict, pwd: str | None) -> bool:
+    """R13: whether the call does the step."""
+    if call["name"] != tool or not isinstance(call["input"], dict):
+        return False
+    if tool == "Bash" and call["input"].get("run_in_background") is True:
+        return False
+    for k, v in inp.items():
+        if k not in call["input"]:
+            return False
+        got = call["input"][k]
+        if k in ("file_path", "path") and isinstance(v, str) and not v.startswith("/"):
+            if pwd is None or got != f"{pwd}/{v}":
+                return False
+        elif k == "proposal":
+            if _proposal(got) != _proposal(v):
+                return False
+        elif got != v:
+            return False
+    return True
+
+
+def _pattern(text: str) -> re.Pattern:
+    out = []
+    for part in re.split(r"(\*\*|\*)", text):
+        out.append(".*" if part == "**" else "[^/]*" if part == "*" else re.escape(part))
+    return re.compile("".join(out), re.S)
+
+
+def _pairs(row: dict) -> list[tuple[str, str]]:
+    return [tuple(p.split("=", 1)) if "=" in p else (p, "") for p in (row.get("assert") or "").split(";") if p]
+
+
+def _value_holds(value: str, cell: str) -> bool:
+    return cell.startswith(value[:-1]) if value.endswith("*") else cell == value
+
+
+def _matches(row: dict, out: dict, output: str) -> bool:
+    """R8-R9: whether a row of the table matches an output row of its scope."""
+    if row.get("path") and not _pattern(row["path"]).fullmatch(out.get("path") or ""):
+        return False
+    if row.get("kind"):
+        column = {"writes": "types", "denials": "kind"}.get(output)
+        if column is None or out.get(column) != row["kind"]:
+            return False
+    for column, value in _pairs(row):
+        cell = out.get(column)
+        if cell is None or not _value_holds(value, cell):
+            return False
+    return True
+
+
+def _holds_json(cj: dict, key: str, value: str) -> bool:
+    node = cj
+    for part in key.split("."):
+        if not isinstance(node, dict) or part not in node:
+            return False
+        node = node[part]
+    if value == "+" and isinstance(node, list):
+        return len(node) > 0
+    return _value_holds(value, node if isinstance(node, str) else json.dumps(node))
+
+
+def _count_holds(count: str, n: int) -> bool:
+    count = (count or "").strip()
+    if count == "+":
+        return n >= 1
+    if count == "*":
+        return True
+    return count.isdigit() and n == int(count)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -192,8 +570,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--copy", action="store_true")
     ap.add_argument("paths", nargs="+", type=Path)
     ap.add_argument("--results", type=Path, default=RESULTS)
-    ap.parse_args(argv)
-    return 0
+    args = ap.parse_args(argv)
+    if len(args.paths) != (3 if args.copy else 2):
+        ap.error("compare.py <attempt> <classified>, or --copy <copy> <classified copy> <classified original>")
+    setup = Setup()
+    try:
+        out = compare_copy(*args.paths, results=args.results, setup=setup) if args.copy else \
+            compare(*args.paths, results=args.results, setup=setup)
+    except Refused as exc:
+        print(exc.reason, file=sys.stderr)
+        return 2
+    report = _read_json(out / "comparison.json")
+    for d in report["disagreements"]:
+        print(json.dumps(d, sort_keys=True))
+    print(out)
+    return 1 if report["disagreements"] else 0
 
 
 if __name__ == "__main__":

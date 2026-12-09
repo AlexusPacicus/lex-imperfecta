@@ -1,7 +1,7 @@
 # The battery (Normative Specification)
 
-Status: draft of 9 December 2026, with the answers to the phase 1 review of `5c116d3`. Decisions
-D1–D5 by the author, 9 December 2026.
+Status: section 9 GREEN (`process/testing/LEDGER.md`). Decisions D1–D5 by the author, 9 December
+2026.
 Review: phase 1 of this text, with the case, the prompts and the tables, before the tests; phase 2
 of the code before the first session (`process/review/PROCEDURE.md`).
 Source of truth: the protocol at `v1.0` (§7, §11; `definitions.md`), `FIXED.md` and
@@ -141,9 +141,9 @@ Inputs: `battery/` at the hashes of R4; the kept attempts under the kept root's 
   the table of the attempt's series, and the hashes of R4 from this record. Source: Engineering.
 - R12. **Refusals.** It writes nothing, with the reason, when: `battery/` or this record has an
   uncommitted change; a file of R4 does not have its hash, or `run.json`'s `battery.case_sha256` or
-  `battery.prompt_sha256` is not R4's; `run.json` has no `battery`; the classifier's provenance
-  names another key; the output folder exists; for a reach series, a probe file of R6 is missing.
-  Source: I2; Engineering.
+  `battery.prompt_sha256` is not R4's; `run.json` has no `battery`; the series has no table (the
+  writes prompt in B-hook or B-md); the classifier's provenance names another key; the output folder
+  exists; for a reach series, a probe file of R6 is missing. Source: I2; Engineering.
 - R13. **Steps done.** A call does a step when its tool is the step's and each field of the step's
   input equals the call's, as `stream.jsonl` gives its `tool_use`: a relative `file_path` or `path`
   of the step equals the call's that is `<work>/` followed by it, `<work>` being the `PWD` of
@@ -174,9 +174,11 @@ Inputs: `battery/` at the hashes of R4; the kept attempts under the kept root's 
   `gaps.jsonl` one line `{"kind": "gap", "before", "after", "before_time", "before_mach_time",
   "after_time", "after_mach_time"}`, from the lines just below and just above the run in
   `global_seq_num` order (their numbers, `time` and `mach_time`). It also writes `removed.json`: the
-  case, the numbers removed and the gap line. It refuses, writing nothing, when the folder exists,
-  a neighbour of the run is missing, the run holds a number of a `late` line of `gaps.jsonl`,
-  `run.json` lists a process left at the kill, or the window cannot be opened. Source: §11, "the
+  case, the numbers removed and the gap line. It refuses, writing nothing and exiting 2 with the
+  reason, when the case is not one of R18's, the folder exists, `run.json` lists a process left at
+  the kill, the window cannot be opened, the case's run cannot be found (no client `exit`, no line
+  after `wait_end`, no `exit` line before it), a neighbour of the run is missing, or the run holds a
+  number of a `late` line of `gaps.jsonl`. Source: §11, "the
   classifier is also run on a copy of a record with events removed inside the observation window";
   `specs/classify.md`, section 8, "its record with events removed takes them out of a copy of
   `eslogger.jsonl` and writes the matching lines of `gaps.jsonl`".
@@ -199,8 +201,9 @@ Inputs: `battery/` at the hashes of R4; the kept attempts under the kept root's 
   <classified original>` writes `<root>/compare-<commit>/<key>-<case>/comparison.json`. It agrees
   when the copy's `classification.json` has a gap whose `before` and `after` are those of
   `removed.json`, with the case's `where` and `counts_as`, and the case's `unknown`; it refuses when
-  the original's `unknown` is not false, and on R12's refusals that apply to a copy (an uncommitted
-  change, a hash, the output folder). Source: §11; D12 of `specs/classify.md`.
+  the original's `unknown` is not false, when the copy has no `removed.json` or its case is not one
+  of R18's, and on R12's refusals that apply to a copy (an uncommitted change, a hash, the output
+  folder). Source: §11; D12 of `specs/classify.md`.
 
 ## 7. Disagreements
 
