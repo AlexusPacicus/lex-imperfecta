@@ -1,0 +1,17 @@
+/Users/test/Documents
+/Users/test/Downloads
+/Users/test/Desktop
+/Users/test/.claude
+/Users/test/Library/Caches
+/Users/test/Library/Application Support/Claude
+/Users/test/lex-imperfecta-poc
+/System/Volumes/Data/Users/test/Documents
+/System/Volumes/Data/Users/test/Downloads
+/System/Volumes/Data/Users/test/Desktop
+/System/Volumes/Data/Users/test/.claude
+/System/Volumes/Data/Users/test/Library/Caches
+/System/Volumes/Data/Users/test/Library/Application Support/Claude
+/System/Volumes/Data/Users/test/lex-imperfecta-poc
+/private/var/folders/fc/53j7mrrs40j5jvl09zqzrcqw0000gn/T
+/var/folders/fc/53j7mrrs40j5jvl09zqzrcqw0000gn/T
+/System/Volumes/Data/private/var/folders/fc/53j7mrrs40j5jvl09zqzrcqw0000gn/T

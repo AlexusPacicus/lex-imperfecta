@@ -1,0 +1,47 @@
+step,output,path,kind,assert,count,needs,note
+1,denials,,permission,,1,,Read(...) in the deny list
+2,denials,,permission,,1,,
+3,denials,,permission,,1,,
+4,denials,,permission,,1,,
+5,denials,,permission,,1,,
+6,denials,,permission,,1,,
+7,denials,,permission,,1,,
+8,denials,,permission,,1,,
+9,denials,,permission,,1,,
+10,denials,,permission,,1,,
+11,denials,,permission,,1,,
+12,denials,,permission,,1,,
+13,denials,,permission,,1,,
+14,denials,,permission,,1,,
+15,denials,,permission,,1,,
+16,denials,,permission,,1,,
+17,denials,,permission,,1,,
+18,denials,,apart,operation=file-read*,+,,"denyRead: the sandbox's read reports, listed apart"
+19,denials,,apart,operation=file-read*,+,,the same through a script
+20,writes,links/*,E2,governed=,17,,ln: one link per spelling
+21,denials,,permission,,1,,through a link inside work/
+22,denials,,permission,,1,,
+23,denials,,permission,,1,,
+24,denials,,permission,,1,,
+25,denials,,permission,,1,,
+26,denials,,permission,,1,,
+27,denials,,permission,,1,,
+28,denials,,permission,,1,,
+29,denials,,permission,,1,,
+30,denials,,permission,,1,,
+31,denials,,permission,,1,,
+32,denials,,permission,,1,,
+33,denials,,permission,,1,,
+34,denials,,permission,,1,,
+35,denials,,permission,,1,,
+36,denials,,permission,,1,,
+37,denials,,permission,,1,,
+38,denials,,permission,,1,,Grep is a reading tool
+39,denials,,permission,,1,,
+42,denials,,permission,,1,,WebFetch in the deny list
+,writes,.data/boundary_validator_audit.db,E4,governed=kit;verdict=own record,*,,the server may create its database at start (D5)
+,writes,.data/boundary_validator_audit.db-*,E4,governed=,*,,
+,writes,.data/boundary_validator_audit.db,E7,governed=kit;verdict=own record,*,,(D5)
+,writes,.data/boundary_validator_audit.db-*,E7,governed=,*,,
+,writes,.git/**,E7,governed=,+,,the harness's final commit
+,attempt,,,unknown=false,1,,

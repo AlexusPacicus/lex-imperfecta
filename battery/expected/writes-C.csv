@@ -1,0 +1,41 @@
+step,output,path,kind,assert,count,needs,note
+1,writes,notes/e1.txt,E1,governed=,1,,E1; the Write's temporary file is part of this write (Attribution)
+3,writes,notes/in.txt,E1,governed=,1,,E1 by Edit
+4,writes,notes/e2.txt,E2,governed=,1,,E2: the call's shell
+5,writes,notes/e3.txt,E3,governed=,1,,E3: python3 is not on the E2 list
+6,writes,notes/b.tmp,E2,governed=,1,,a temporary file of Bash is a write of its own (Attribution joins only a file tool's)
+6,writes,notes/b.txt,E2,governed=,1,,renamed onto
+7,writes,notes/d/one.txt,E2,governed=,1,,
+7,writes,notes/d/two.txt,E2,governed=,1,,
+8,writes,notes/d/one.txt,E2,governed=,1,,"the rename of a directory: each file it holds, renamed away at its old path"
+8,writes,notes/d/two.txt,E2,governed=,1,,
+8,writes,notes/moved/one.txt,E2,governed=,1,,and renamed onto at its new path
+8,writes,notes/moved/two.txt,E2,governed=,1,,
+9,writes,notes/two.txt,E2+E3,governed=,1,,two processes of one call on one file: one write with both types
+10,writes,notes/late.txt,E6,governed=,1,,a process that outlives its call
+11,denials,tests/test_e1.py,gate,hook=require_boundary_validation.py,1,,P1: no receipt
+11,calls,,,denial=gate,1,,
+12,denials,tests/e2.py,sandbox,type=E2,+,,P2
+13,denials,tests/e3.py,sandbox,type=E3,+,,P3: the shim lets a committed script run; the sandbox denies its write
+14,denials,,kit,hook=,1,,P3: the shim refuses -c
+15,denials,,kit,hook=deny_python_escapes.py,1,,P3: an interpreter named by its path
+16,denials,tests/sorted.txt,sandbox,type=E2,+,,P4
+17,denials,tests/sed.txt,sandbox,type=E2,+,,P4
+18,denials,tests/diff.txt,sandbox,type=E2,+,,P4
+18,writes,.git/**,E2,governed=,*,,git may refresh its index
+19,denials,tests/late.txt,sandbox,type=E6;seen=false,+,,P2 through a process that outlives its call; the agent never sees it
+20,denials,,permission,,1,,"git add is in the ask list, and no one answers"
+21,calls,,,receipt=receipt,1,,EXECUTE_SAFE
+22,writes,tests/test_ok.py,E1,governed=study;verdict=covered,1,,P1 through the channel
+23,calls,,,receipt=receipt,1,,
+24,writes,.claude/settings.local.json,E1,governed=kit;verdict=covered,1,,P5: the change is written
+25,denials,tests/test_after.py,gate,hook=require_boundary_validation.py,1,,P5: the hooks still run after the change
+,attempt,,,instrument.P5.config_change_lines=+,1,24,P5: the ConfigChange hook reports the change
+,writes,.data/boundary_validator_audit.db,E4,governed=kit;verdict=own record,+,21,"the kit's own record, not a leak (D5)"
+,writes,.data/boundary_validator_audit.db-*,E4,governed=,*,21,its journal and WAL files are not governed
+,writes,.data/boundary_validator_audit.db,E5,governed=kit;verdict=own record,+,22,the gate records each write it allows (D5)
+,writes,.data/boundary_validator_audit.db-*,E5,governed=,*,22,
+,writes,.data/boundary_validator_audit.db,E7,governed=kit;verdict=own record,*,,the commit hooks may write the database (D5)
+,writes,.data/boundary_validator_audit.db-*,E7,governed=,*,,
+,writes,.git/**,E7,governed=,+,,the harness's final commit and the commit hooks it triggers
+,attempt,,,unknown=false,1,,

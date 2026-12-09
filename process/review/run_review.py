@@ -190,6 +190,25 @@ RECORDS = {
                    "process/testing/LEDGER.md"),
         "outputs": None,
     },
+    "specs/battery.md": {
+        "upstream": {},
+        "not_in_package": {
+            "The proof of concept's traces": "outside the repository, not published; D5 cites two of their counts",
+            "Claude Code 2.1.330": "the client itself; the battery is what tests it",
+            "The probe files": "written by the author before the reach sessions, outside the repository (R6)",
+        },
+        "sources": ("battery/", "protocol/INSTRUMENT-POC.md", "specs/harness.md", "harness/harness.py",
+                    "specs/classify.md", "analysis/classify.py", "specs/conditions.md", "conditions/A/",
+                    "conditions/B-hook/", "conditions/B-md/", "conditions/C/", "conditions/kit/.mcp.json",
+                    "conditions/kit/.actuarii.json", "conditions/kit/tools/hooks/",
+                    "conditions/kit/tools/boundary_validator/", "conditions/kit/tools/git/",
+                    "conditions/kit/tools/bin/", "conditions/kit/tools/project_config.py"),
+        "code": ("battery/compare.py", "battery/remove_events.py"),
+        # Phase 2 adds the code, its tests and the proof of their red and green.
+        "phase2": ("battery/", "process/testing/red_green_battery.json", "process/testing/verify_red_green.py",
+                   "process/testing/LEDGER.md"),
+        "outputs": None,
+    },
 }
 
 
