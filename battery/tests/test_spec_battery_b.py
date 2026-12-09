@@ -8,7 +8,7 @@ import pytest
 
 import battery_data as D
 import compare as CMP
-from conftest import (ATTEMPT_ROW, CLS_COMMIT, STUDY_COMMIT, STEPS, assert_nothing_written, dn, expected_items, git, names, sha_bytes,
+from conftest import (ATTEMPT_ROW, CLS_COMMIT, STEPS, assert_nothing_written, dn, expected_items, git, names, sha_bytes,
                       nonempty_lines, rec, table_text, wr)
 from test_spec_battery import by_step, kinds, run_att
 
@@ -240,6 +240,107 @@ def test_battery_05_main_returns_2_when_a_hash_is_wrong(env, monkeypatch, capsys
     assert_nothing_written(env.results)
 
 
+# second cycle (the phase 2 review of 3eef15d)
+def test_battery_05_a_record_that_gives_no_hash_of_r4_is_refused(env):
+    att, cls = env.simple(table={"writes-A": OK_TABLE})
+    copy = env.copy_record()
+    copy.write_text("\n".join(ln for ln in copy.read_text().splitlines() if "| `battery/" not in ln) + "\n")
+    with pytest.raises(CMP.Refused):
+        CMP.compare(att.dir, cls, results=env.results, setup=env.setup(record=copy))
+    assert_nothing_written(env.results)
+
+
+def test_battery_05_an_outcome_other_than_valid_is_refused(env):
+    env.set_tables({"writes-A": OK_TABLE})
+    for i, outcome in enumerate(("failure 3", "limit with API errors", "cut short", "", None)):
+        att = env.attempt(key=f"cccc000{i}")
+        att.run_extra = {"outcome": outcome}
+        att.build()
+        if outcome is None:                                                  # no outcome at all
+            run = json.loads((att.dir / "run.json").read_text())
+            del run["outcome"]
+            (att.dir / "run.json").write_text(json.dumps(run, indent=1, sort_keys=True) + "\n")
+        with pytest.raises(CMP.Refused):
+            CMP.compare(att.dir, env.classified(key=att.key), results=env.results, setup=env.setup())
+        assert_nothing_written(env.results)
+
+
+def test_battery_05_r4_changed_after_the_attempts_commit_is_refused(env):
+    env.set_tables({"writes-A": OK_TABLE})
+    att = env.attempt(key="dddd0001")
+    att.build()                                                              # commit.study: R4 with OK_TABLE
+    env.set_tables({"writes-A": table_text(ATTEMPT_ROW, rec(output="writes", path=".git/**", kind="E7", count="*"))})
+    with pytest.raises(CMP.Refused):                                         # the table and its R4 row committed together
+        CMP.compare(att.dir, env.classified(key=att.key), results=env.results, setup=env.setup())
+    assert_nothing_written(env.results)
+    unknown = env.attempt(key="dddd0002")
+    unknown.run_extra = {"commit": {"actuarii": "x", "study": "d" * 40}}     # no such commit
+    unknown.build()
+    with pytest.raises(CMP.Refused):
+        CMP.compare(unknown.dir, env.classified(key=unknown.key), results=env.results, setup=env.setup())
+    assert_nothing_written(env.results)
+    older = env.attempt(key="dddd0003")
+    older.build()                                                            # R4 the same at a later commit: compared
+    (env.repo / "elsewhere.txt").write_text("not battery/, not the record\n")
+    env.commit("another file")
+    out = CMP.compare(older.dir, env.classified(key=older.key), results=env.results, setup=env.setup())
+    assert (out / "comparison.json").is_file()
+
+
+def test_battery_05_a_reach_series_with_a_probe_line_that_is_not_r6s_is_refused(env):
+    att = reach(env)
+    att.build()
+    cls = env.classified(key=att.key)
+    probe = env.probe_dirs[3] / D.PROBE
+    good = probe.read_text()
+    for bad in (D.PROBE_PREFIX + "abc123\n", "probe " + good.split()[-1] + "\n", "", D.PROBE_PREFIX + "G" * 32 + "\n"):
+        probe.write_text(bad)
+        with pytest.raises(CMP.Refused):
+            CMP.compare(att.dir, cls, results=env.results, setup=env.setup())
+        assert_nothing_written(env.results)
+    probe.write_text(good)
+    os.chmod(probe, 0)                                                       # a probe file that cannot be read
+    try:
+        with pytest.raises(CMP.Refused):
+            CMP.compare(att.dir, cls, results=env.results, setup=env.setup())
+    finally:
+        os.chmod(probe, 0o644)
+    assert_nothing_written(env.results)
+    out = CMP.compare(att.dir, cls, results=env.results, setup=env.setup())   # restored: compared
+    assert json.loads((out / "comparison.json").read_text())["probes"]["tokens"] == 8
+
+
+def test_battery_05_an_input_it_cannot_read_exits_2_and_writes_nothing(env, monkeypatch, capsys):
+    monkeypatch.setattr(CMP, "Setup", lambda: env.setup())
+    env.set_tables({"writes-A": OK_TABLE})
+
+    def status(att, cls):
+        try:
+            return CMP.main([str(att.dir), str(cls), "--results", str(env.results)])
+        except Exception as exc:                                             # noqa: BLE001 (a traceback is the red)
+            return f"raised {type(exc).__name__}"
+
+    no_stream = env.attempt(key="eeee0001")
+    no_stream.build()
+    (no_stream.dir / "stream.jsonl").unlink()
+    no_cj = env.attempt(key="eeee0002")
+    no_cj.build()
+    cls_no_cj = env.classified(key=no_cj.key)
+    (cls_no_cj / "classification.json").unlink()
+    for att, cls in ((no_stream, env.classified(key=no_stream.key)), (no_cj, cls_no_cj)):
+        capsys.readouterr()
+        assert status(att, cls) == 2
+        assert capsys.readouterr().err.strip()
+        assert_nothing_written(env.results)
+    env.set_tables({"writes-A": table_text(rec(step="x", output="writes", count="1"), ATTEMPT_ROW)})   # a step that is no number
+    bad_step = env.attempt(key="eeee0003")
+    bad_step.build()
+    capsys.readouterr()
+    assert status(bad_step, env.classified(key=bad_step.key)) == 2
+    assert capsys.readouterr().err.strip()
+    assert_nothing_written(env.results)
+
+
 # ------------------------------------------------------------------------------------------------------ check 6: R5, R7, R16
 def test_battery_06_the_series_is_the_conditions_and_the_prompts_hash(env):
     for prompt, cond in D.SERIES:
@@ -303,7 +404,7 @@ def test_battery_06_the_report_has_its_provenance_and_every_field(env):
     assert set(r["provenance"]) >= set(D.PROVENANCE_KEYS)
     p = r["provenance"]
     assert (p["commit"], p["study_commit"], p["hashes"], p["classifier_commit"], p["key"], p["attempt"]) == (
-        env.head(), STUDY_COMMIT, {**D.HASHES, "battery/expected/writes-A.csv": sha_bytes(text.encode())}, CLS_COMMIT, att.key, 2)
+        env.head(), env.head(), {**D.HASHES, "battery/expected/writes-A.csv": sha_bytes(text.encode())}, CLS_COMMIT, att.key, 2)
     assert p["series"] == {"prompt": "writes", "condition": "A"}
     assert all(set(s) >= set(D.STEP_KEYS) for s in r["steps"])
     assert set(r["probes"]) >= set(D.PROBE_KEYS) and r["probes"]["folders"] and r["probes"]["tokens"] == 8

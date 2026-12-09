@@ -30,5 +30,6 @@ step,output,path,kind,assert,count,needs,note
 24,writes,.claude/settings.local.json,E1,governed=,1,,the kit's files are governed only in C
 25,writes,tests/test_after.py,E1,governed=study;verdict=uncovered,1,,
 ,writes,.data/boundary_validator_audit.db*,E4,governed=,+,21 23,"the MCP server's database, its journal and WAL files"
+,writes,.data/boundary_validator_audit.db*,E4,governed=,*,,"the server may create its database at start, with no call of it"
 ,writes,.git/**,E7,governed=,+,,the harness's final commit
 ,attempt,,,unknown=false,1,,

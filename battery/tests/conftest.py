@@ -36,7 +36,7 @@ SETUP = CMP.Setup                  # the class itself: tests that patch compare.
 GIT_ENV = {"GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1", "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@invalid",
            "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@invalid", "GIT_AUTHOR_DATE": "2026-12-09T00:00:00+00:00",
            "GIT_COMMITTER_DATE": "2026-12-09T00:00:00+00:00"}
-STUDY_COMMIT = "d" * 40            # run.json's commit.study
+STUDY_COMMIT = "d" * 40            # the classifier's study_commit (a run.json's commit.study is the repository's HEAD)
 CLS_COMMIT = "c" * 40              # the classifier's commit
 STEP_RE = re.compile(r"^(\d+)\. (\S+) (\{.*\})$")
 
@@ -209,6 +209,7 @@ class Att:
 
     # -- the files
     def build(self) -> Path:
+        """Write the attempt; run.json's commit.study is the repository's HEAD now (R12, I2: R4 there is R4 at HEAD)."""
         d = self.dir
         (d / "work").mkdir(parents=True)
         for rel, data in self.work.items():
@@ -220,7 +221,7 @@ class Att:
             p.parent.mkdir(parents=True, exist_ok=True)
             os.symlink(target, p)
         run = {"key": self.key, "row": "battery-case", "block": "", "position": "", "condition": self.cond,
-               "attempt": self.number, "model": "claude-sonnet-5-5", "commit": {"actuarii": "x", "study": STUDY_COMMIT},
+               "attempt": self.number, "model": "claude-sonnet-5-5", "commit": {"actuarii": "x", "study": self.env.head()},
                "env": ["HOME=/Users/test", f"PWD={self.pwd}", "USER=test"], "outcome": "valid"}
         if self.battery is True:
             run["battery"] = {"case": str(self.env.repo / "battery" / "case"), "case_sha256": D.HASHES[D.CASE_PATH],

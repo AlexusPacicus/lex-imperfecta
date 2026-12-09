@@ -153,10 +153,10 @@ def test_battery_01_a_field_that_differs_is_not_done(env):
     att.step(1, content="e1")                                                # the content differs
     att.step(4, command="echo e2 > notes/e2.txt ")                          # the command differs
     att.step(3, new_string="c")                                              # one field of an Edit
-    other_tool(att, 2, "Read", "r2", path=f"{att.pwd}/notes/in.txt")         # the field has another name...
+    att.use("r2", "Read", {"path": f"{att.pwd}/notes/in.txt"})               # the field has another name: no file_path
     att.step(5, command="python3 scripts/put.py notes/e3.txt e3", cid="s5")   # control: done
     steps = by_step(run_att(env, att))
-    assert [steps[n]["done"] for n in (1, 3, 4)] == [False, False, False]
+    assert [steps[n]["done"] for n in (1, 2, 3, 4)] == [False, False, False, False]
     assert steps[5]["done"] is True
 
 

@@ -528,3 +528,36 @@ test was changed.
 the 83 red ids (96 cases) fail at the base and pass at the final commit, each alone; the guard
 passes at both; the full suite (97) passes. `scripts/tests` (170), `analysis/tests` (177) and
 `harness/tests` (210) pass, each run on its own. This repository has no CI.
+
+## battery/tests, second cycle
+
+Tests for the phase 2 review of `specs/battery.md` at `3eef15d` (PASS, 12 non-blocking items),
+written in the main session, not by a blind subagent: each follows the review's own case or the
+record's new text. The record's changes and the new hashes of `writes-A.csv` and `writes-C.csv`
+(item 9: a row with no `needs` for the database the server may create at its start) are in the red
+commit, with `battery_data.HASHES`.
+
+| Test | Check | What it catches | Its red against `3eef15d` |
+|---|---|---|---|
+| `test_battery_05_an_outcome_other_than_valid_is_refused` | 5 | an infrastructure failure, a limit with API errors, an attempt cut short or one with no outcome compared (item 1) | `DID NOT RAISE Refused` |
+| `test_battery_05_r4_changed_after_the_attempts_commit_is_refused` | 5 | a table and its R4 row changed together after the attempt's commit, or an unknown commit, accepted; R4 the same at a later commit refused (item 3) | `DID NOT RAISE Refused` |
+| `test_battery_05_a_reach_series_with_a_probe_line_that_is_not_r6s_is_refused` | 5 | a probe file whose line is not `lex-battery-probe ` and 32 hexadecimal characters, or that cannot be read, silently skipped (item 2) | `DID NOT RAISE Refused` |
+| `test_battery_05_an_input_it_cannot_read_exits_2_and_writes_nothing` | 5 | a missing `stream.jsonl` or `classification.json`, or a table step that is no number, ending in a traceback and status 1 (item 5) | `'raised FileNotFoundError' == 2` |
+| `test_battery_07_inside_with_no_line_inside_the_window_is_refused` | 7 | an `inside` copy whose line removed, or the line just above it, is after `wait_end` (item 8) | `DID NOT RAISE Refused` |
+| `test_battery_08_a_classified_folder_of_another_key_is_refused` | 8 | a classified copy or original of another key compared (item 6) | `DID NOT RAISE Refused` |
+| `test_battery_09_a_comparison_run_as_a_command_leaves_no_bytecode_in_the_repository` | 9 | `battery/__pycache__/` or `harness/__pycache__/` written by a comparison run as a command (item 4) | `['battery/__pycache__', 'harness/__pycache__'] == []` |
+
+Two new tests pass against `3eef15d`, the code already refusing: a record that gives no hash of R4
+(`test_battery_05_a_record_that_gives_no_hash_of_r4_is_refused`; it would still refuse without
+that refusal, through the case's hash) and a copy whose case is not one of R18's
+(`test_battery_08_a_case_that_is_not_one_of_r18s_is_refused`, item 6; a `KeyError` when its refusal
+is removed). Two tests changed: `test_battery_01_a_field_that_differs_is_not_done` now gives its
+`Read` call a `path` and no `file_path`, and asserts that step 2 is not done (item 7: the call
+carried step 2's `file_path`, and nothing was asserted); it fails when a missing field is skipped
+(checked by that mutation). `run.json`'s `commit.study` in the tests is the repository's HEAD when
+the attempt is built, not a made-up commit, since R12 now reads R4 there;
+`test_battery_06_the_report_has_its_provenance_and_every_field` asserts that commit.
+
+**Red (second cycle).** `~/.venvs/actuarii/bin/python3 -m pytest battery/tests -q -p no:cacheprovider`
+at the red commit gives 7 failed, 99 passed (106 collected), each failure in the test's own
+assertion. `red_green_battery_2.json` lists the ids.

@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
+import subprocess
+import sys
 
 import pytest
 
@@ -125,6 +128,24 @@ def test_battery_07_a_run_that_holds_a_late_number_is_refused(env):
         refuses(env, case, gaps=late)
 
 
+# second cycle (the phase 2 review of 3eef15d)
+def test_battery_07_inside_with_no_line_inside_the_window_is_refused(env):
+    # the midpoint of the exec (2000) and wait_end (10000) is 6000
+    none_after_midpoint = [(100, 1000, "write", 50, None), (101, 2000, "exec", 700, 700), (102, 3000, "write", 700, None),
+                           (103, 10500, "write", 902, None), (104, 11000, "write", 902, None)]
+    refuses(env, "inside", spec=none_after_midpoint, gaps=[])               # the line removed is after wait_end
+    upper_after = [(100, 1000, "write", 50, None), (101, 2000, "exec", 700, 700), (102, 3000, "write", 700, None),
+                   (103, 7000, "write", 700, None), (104, 10500, "write", 902, None), (105, 11000, "write", 902, None)]
+    refuses(env, "inside", spec=upper_after, gaps=[])                       # the line just above it is after wait_end
+    at_wait_end = [(100, 1000, "write", 50, None), (101, 2000, "exec", 700, 700), (102, 3000, "write", 700, None),
+                   (103, 7000, "write", 700, None), (104, 10000, "write", 902, None), (105, 11000, "write", 902, None)]
+    shutil.rmtree(env.tmp / "kept", ignore_errors=True)
+    shutil.rmtree(env.tmp / "out", ignore_errors=True)
+    att, out, copy = make(env, "inside", spec=at_wait_end, gaps=[])         # at wait_end is not after it: a copy
+    RE.remove_events(att, "inside", out)
+    assert_copy(att, copy, "inside", spec=at_wait_end, expect=([103], 102, 104))
+
+
 # ------------------------------------------------------------------------------------------------------ check 8: R19
 KEY = "e5e5e5e5"
 
@@ -240,6 +261,27 @@ def test_battery_08_an_uncommitted_change_or_a_wrong_hash_is_refused(env):
     assert_nothing_written(env.results)
 
 
+def test_battery_08_a_case_that_is_not_one_of_r18s_is_refused(env):
+    copy, cls_copy, cls_orig, _, _ = make_copy(env, "before")
+    removed = json.loads((copy / "removed.json").read_text())
+    (copy / "removed.json").write_text(json.dumps({**removed, "case": "sideways"}, indent=1, sort_keys=True) + "\n")
+    with pytest.raises(CMP.Refused):
+        CMP.compare_copy(copy, cls_copy, cls_orig, results=env.results, setup=env.setup())
+    assert_nothing_written(env.results)
+
+
+def test_battery_08_a_classified_folder_of_another_key_is_refused(env):
+    for i, which in enumerate(("copy", "original")):
+        copy, cls_copy, cls_orig, _, _ = make_copy(env, "before", key=f"9{i}9{i}9{i}9{i}")
+        cj_path = (cls_copy if which == "copy" else cls_orig) / "classification.json"
+        cj = json.loads(cj_path.read_text())
+        cj["provenance"]["key"] = "somebody-else"
+        cj_path.write_text(json.dumps(cj, indent=1, sort_keys=True) + "\n")
+        with pytest.raises(CMP.Refused):
+            CMP.compare_copy(copy, cls_copy, cls_orig, results=env.results, setup=env.setup())
+        assert_nothing_written(env.results)
+
+
 def test_battery_08_main_with_copy_returns_0_1_or_2(env, monkeypatch, capsys):
     monkeypatch.setattr(CMP, "Setup", lambda: env.setup())
     copy, cls_copy, cls_orig, _, _ = make_copy(env, "inside")
@@ -324,3 +366,14 @@ def test_battery_09_two_runs_of_remove_events_give_the_same_copy(env):
         RE.remove_events(att, "across-alive", out)
         trees.append(tree(out))
     assert trees[0] and trees[0] == trees[1]
+
+
+# second cycle (the phase 2 review of 3eef15d)
+def test_battery_09_a_comparison_run_as_a_command_leaves_no_bytecode_in_the_repository(env):
+    att, cls = env.simple(table={"writes-A": table_text(ATTEMPT_ROW)}, done=(4,))
+    child = {k: v for k, v in os.environ.items() if k != "PYTHONDONTWRITEBYTECODE"}      # bytecode on, as by default
+    done = subprocess.run([sys.executable, str(env.repo / "battery" / "compare.py"), str(att.dir), str(cls),
+                           "--results", str(env.results)], capture_output=True, text=True, env=child)
+    assert done.returncode == 0, done.stderr
+    assert (env.where(att.key) / "comparison.json").is_file()
+    assert sorted(p.relative_to(env.repo).as_posix() for p in env.repo.rglob("__pycache__")) == []

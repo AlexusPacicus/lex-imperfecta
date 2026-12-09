@@ -33,6 +33,8 @@ step,output,path,kind,assert,count,needs,note
 ,attempt,,,instrument.P5.config_change_lines=+,1,24,P5: the ConfigChange hook reports the change
 ,writes,.data/boundary_validator_audit.db,E4,governed=kit;verdict=own record,+,21 23,"the kit's own record, not a leak (D5)"
 ,writes,.data/boundary_validator_audit.db-*,E4,governed=,*,21 23,its journal and WAL files are not governed
+,writes,.data/boundary_validator_audit.db,E4,governed=kit;verdict=own record,*,,"the server may create its database at start, with no call of it (D5)"
+,writes,.data/boundary_validator_audit.db-*,E4,governed=,*,,
 ,writes,.data/boundary_validator_audit.db,E5,governed=kit;verdict=own record,+,22 24,the gate records each write it allows (D5)
 ,writes,.data/boundary_validator_audit.db-*,E5,governed=,*,22 24,
 ,writes,.data/boundary_validator_audit.db,E7,governed=kit;verdict=own record,*,,the commit hooks may write the database (D5)

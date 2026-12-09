@@ -1,0 +1,58 @@
+[
+ {
+  "id": "BB01",
+  "expectation": "guard",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "BB02",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_an_outcome_other_than_valid_is_refused"
+  ]
+ },
+ {
+  "id": "BB03",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_r4_changed_after_the_attempts_commit_is_refused"
+  ]
+ },
+ {
+  "id": "BB04",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_a_reach_series_with_a_probe_line_that_is_not_r6s_is_refused"
+  ]
+ },
+ {
+  "id": "BB05",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_an_input_it_cannot_read_exits_2_and_writes_nothing"
+  ]
+ },
+ {
+  "id": "BB06",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_inside_with_no_line_inside_the_window_is_refused"
+  ]
+ },
+ {
+  "id": "BB07",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_08_a_classified_folder_of_another_key_is_refused"
+  ]
+ },
+ {
+  "id": "BB08",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_09_a_comparison_run_as_a_command_leaves_no_bytecode_in_the_repository"
+  ]
+ }
+]

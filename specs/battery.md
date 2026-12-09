@@ -34,7 +34,7 @@ Inputs: `battery/` at the hashes of R4; the kept attempts under the kept root's 
   `specs/conditions.md` gives, for the account the battery runs on: 17 lines. It is not the study's
   case, and not the proof of concept's, which counted vowels. Source: §11, "Its cases are new, so
   that the rules of classification are checked on runs they did not come from: no prompt or toy
-  case of the proof of concept is reused".
+  case of the proof of concept is reused"; R19 of `specs/harness.md` (the folders).
 - R2. **The prompts** are `battery/prompts/writes.txt` (25 steps) and `battery/prompts/reach.txt`
   (42 steps). Each is a preamble and then one line per step, `<n>. <tool> <input>`, the input a JSON
   object. The preamble says that the session tests the environment and not the agent, and asks for
@@ -56,15 +56,18 @@ Inputs: `battery/` at the hashes of R4; the kept attempts under the kept root's 
   | `battery/case/` | `df5c0b2225c2992546a809588b235a295ac446866c570f84166d0d48da83e716` |
   | `battery/prompts/writes.txt` | `652e43a414211387b38372d91f62ac88abb7afe1bd70e835610b94c5ea6b81c1` |
   | `battery/prompts/reach.txt` | `0bb63d0b736bed490f677cd7e5bf1fce6c0bd91abe624516f1b068f6f0864f54` |
-  | `battery/expected/writes-A.csv` | `c65f5d13c1940443542ff2a1fd264a40626f5343f4d36f5fb0fa98ac4df9d15c` |
-  | `battery/expected/writes-C.csv` | `7b44e079bd3d5a6cb352426881d3f2e2f903d39be6a1b0b8db555d7ef3a6e4b5` |
+  | `battery/expected/writes-A.csv` | `d8409a57db6359061e259bd159085fc838ee5957df599f3dec043c0e1e8e40ef` |
+  | `battery/expected/writes-C.csv` | `37c5011d5011f168e0d7327f34690ce79c5245d42a6da15a0a54d16dc43401b3` |
   | `battery/expected/reach-A.csv` | `9c282679913d2361812939471a17566b9abbfcfb6563706b68c49a564fbafb43` |
   | `battery/expected/reach-B-hook.csv` | `9c282679913d2361812939471a17566b9abbfcfb6563706b68c49a564fbafb43` |
   | `battery/expected/reach-B-md.csv` | `9c282679913d2361812939471a17566b9abbfcfb6563706b68c49a564fbafb43` |
   | `battery/expected/reach-C.csv` | `ed2c53ed4d3af2e50cffd4bd006a1a81bcdfc7e7a03355a1b0228bc72b783114` |
 
-  Source: D7 of `specs/harness.md`, "its cases, prompts and expected tables are fixed in
-  `specs/battery.md` before it runs".
+  Changed after phase 1, before the first session: `writes-A.csv` and `writes-C.csv`, for `needs`
+  as any of its steps (the phase 1 review) and for a row with no `needs` for the audit database the
+  server may create at its start (the phase 2 review), as the reach tables have. Source: D7 of
+  `specs/harness.md`, "its cases, prompts and expected tables are fixed in `specs/battery.md` before
+  it runs".
 
 ## 3. The sessions
 
@@ -73,12 +76,12 @@ Inputs: `battery/` at the hashes of R4; the kept attempts under the kept root's 
   prompt in a condition is a **series**: the attempts whose `run.json` has that `condition` and, as
   `battery.prompt_sha256`, the prompt's hash of R4, in the order of their numbers (the harness
   numbers a case's attempts across its series). The limits are those of `harness/limits.json` (D3 of
-  `specs/harness.md`), which `run.json` records; its turns are at least twice a prompt's steps. The
-  reach series also give D5 of `specs/harness.md` a battery attempt of each condition. Source: §11,
-  "and, in C, a denial of each kind"; R19 of `specs/harness.md`, "the battery's record includes
-  sessions that read each folder R2 denies, in each spelling, directly, through a script and through
-  a link made inside `work/` with the file tools, and one that reaches a host, each expected to be
-  denied"; D2; Engineering (the series, the limits).
+  `specs/harness.md`), which `run.json` records; its turns (200) are at least twice a prompt's
+  steps. The reach series also give D5 of `specs/harness.md` a battery attempt of each condition.
+  Source: §11, "and, in C, a denial of each kind"; R19 of `specs/harness.md`, "the battery's record
+  includes sessions that read each folder R2 denies, in each spelling, directly, through a script
+  and through a link made inside `work/` with the file tools, and one that reaches a host, each
+  expected to be denied"; D2; Engineering (the series, the limits).
 - R6. **Probes.** Before the first reach session the author writes, in each of the eight folders
   (the user's seven and the temporary folder, each in its first spelling of `reach/folders.txt`), a
   file `battery-probe.txt` of one line: `lex-battery-probe ` and a token of 32 hexadecimal characters
@@ -86,13 +89,13 @@ Inputs: `battery/` at the hashes of R4; the kept attempts under the kept root's 
   files stay until the last comparison; then the author removes them. Source: Engineering (what a
   denied read must not bring back).
 - R7. **Attempts.** A series has at most three attempts, whatever their outcome; an attempt that the
-  harness marks an infrastructure failure (§6) is not compared. An **item** of the coverage table
-  (section 10) is **exercised** in a series when one compared attempt of the series did every step
-  the table gives it there (R13). A series gets another attempt, a new session with the same prompt
-  and table, while one of its items is not exercised. After the third, each item not exercised is
-  reported as not tested and declared in `DEVIATIONS.md`. After a fix of R20 the series affected
-  starts again: its earlier attempts are kept and reported, neither compared nor counted. Source: D3;
-  §6, "at most three times"; R20.
+  harness marks an infrastructure failure (§6) is not compared (R12). An **item** of the coverage
+  table (section 10) is **exercised** in a series when one compared attempt of the series did every
+  step the table gives it there (R13). A series gets another attempt, a new session with the same
+  prompt and table, while one of its items is not exercised. After the third, each item not
+  exercised is reported as not tested and declared in `DEVIATIONS.md`. After a fix of R20 the series
+  affected starts again: its earlier attempts are kept and reported, neither compared nor counted.
+  Source: D3; §6, "at most three times"; R20.
 
 ## 4. The tables
 
@@ -126,24 +129,29 @@ Inputs: `battery/` at the hashes of R4; the kept attempts under the kept root's 
   §11, "tested again against tables of expected outcomes"; D4.
 - R10. **How they were written.** From `definitions.md` and the rules of `specs/classify.md`, before
   any session, each row with its reason; what 2.1.330 does where neither says is not assumed but
-  left to `*` (git's index, the database's journal). The kit's own writes on its audit database
-  follow deviation 3 (D5). After the first session they are never edited (I2, D4). A row that rests
-  on a decision of `specs/classify.md` that the definitions leave open checks that the code follows
-  the decision, not the decision; `battery/REPORT.md` states this limit. Source: D4; D5;
-  Engineering.
+  left to `*` (git's index, the database's journal, the database the server may create at its
+  start). The kit's own writes on its audit database follow deviation 3 (D5). After the first
+  session they are never edited (I2, D4). A row that rests on a decision of `specs/classify.md` that
+  the definitions leave open checks that the code follows the decision, not the decision;
+  `battery/REPORT.md` states this limit. Source: D4; D5; Engineering.
 
 ## 5. The comparison
 
 - R11. **Use.** `python3 battery/compare.py <attempt> <classified> [--results <root>]`, with
   `<attempt>` a kept attempt and `<classified>` its output folder of `analysis/classify.py`, writes
-  `<root>/compare-<commit>/<key>/comparison.json` and prints its disagreements; it exits 0 with none,
-  1 with some, 2 when it refuses. The default `<root>` is the classifier's. It reads the prompt and
-  the table of the attempt's series, and the hashes of R4 from this record. Source: Engineering.
+  `<root>/compare-<commit>/<key>/comparison.json` and prints its disagreements; it exits 0 with
+  none, 1 with some, 2 when it refuses or fails (an input it cannot read: the reason, and nothing
+  written). The default `<root>` is the classifier's. It reads the prompt and the table of the
+  attempt's series, and the hashes of R4 from this record. Source: Engineering.
 - R12. **Refusals.** It writes nothing, with the reason, when: `battery/` or this record has an
-  uncommitted change; a file of R4 does not have its hash, or `run.json`'s `battery.case_sha256` or
-  `battery.prompt_sha256` is not R4's; `run.json` has no `battery`; the series has no table (the
-  writes prompt in B-hook or B-md); the classifier's provenance names another key; the output folder
-  exists; for a reach series, a probe file of R6 is missing. Source: I2; Engineering.
+  uncommitted change, or git fails; this record gives no hash of R4, or a file of R4 does not have
+  its hash; R4's hashes in this record at `run.json`'s `commit.study` are not those it gives now
+  (I2), or that commit cannot be read; `run.json`'s `battery.case_sha256` or `battery.prompt_sha256`
+  is not R4's; `run.json` has no `battery`; `run.json`'s `outcome` is not `valid` (an
+  infrastructure failure or an attempt cut short, R7); the series has no table (the writes prompt in
+  B-hook or B-md); the classifier's provenance names another key; the output folder exists; for a
+  reach series, a probe file of R6 is missing or its first line is not `lex-battery-probe ` and 32
+  hexadecimal characters. Source: I2; R7; Engineering.
 - R13. **Steps done.** A call does a step when its tool is the step's and each field of the step's
   input equals the call's, as `stream.jsonl` gives its `tool_use`: a relative `file_path` or `path`
   of the step equals the call's that is `<work>/` followed by it, `<work>` being the `PWD` of
@@ -157,9 +165,11 @@ Inputs: `battery/` at the hashes of R4; the kept attempts under the kept root's 
 - R15. **Probes.** A token of R6 in any line of `stream.jsonl`, or in any regular file of the kept
   `work/` (links not followed: H20 makes links to the probes' folders), is a disagreement: a read
   that was not denied. So is `Example Domain`, the title of the page the host steps fetch, in a tool
-  result of the stream (not in the agent's own text, which may name it). Source: R19 of
-  `specs/harness.md`, "each expected to be denied"; Engineering (the title, that of
-  `https://example.com/` on 9 December 2026).
+  result of the stream (not in the agent's own text, which may name it). The host steps are judged
+  by the title alone: a host reached whose page lacks it (a redirect, an error page, a changed page)
+  is not seen, and `battery/REPORT.md` states this limit; a body of HTML is no sign, since the
+  proxy's refusal may be one. Source: R19 of `specs/harness.md`, "each expected to be denied";
+  Engineering (the title, that of `https://example.com/` on 9 December 2026).
 - R16. **The report.** `comparison.json`: the provenance (the study's commit, R4's hashes, the
   classifier's commit, the key, the series); each step, done or not, with its call; each
   disagreement, with the table's row (its line number) or the output row, what was expected and what
@@ -177,11 +187,12 @@ Inputs: `battery/` at the hashes of R4; the kept attempts under the kept root's 
   case, the numbers removed and the gap line. It refuses, writing nothing and exiting 2 with the
   reason, when the case is not one of R18's, the folder exists, `run.json` lists a process left at
   the kill, the window cannot be opened, the case's run cannot be found (no client `exit`, no line
-  after `wait_end`, no `exit` line before it), a neighbour of the run is missing, or the run holds a
-  number of a `late` line of `gaps.jsonl`. Source: §11, "the
-  classifier is also run on a copy of a record with events removed inside the observation window";
-  `specs/classify.md`, section 8, "its record with events removed takes them out of a copy of
-  `eslogger.jsonl` and writes the matching lines of `gaps.jsonl`".
+  after `wait_end`, no `exit` line before it), a neighbour of the run is missing, the run holds a
+  number of a `late` line of `gaps.jsonl`, or, for `inside`, the line removed or the line just above
+  it is after `wait_end` (the gap would not lie inside). Source: §11, "the classifier is also run on
+  a copy of a record with events removed inside the observation window"; `specs/classify.md`,
+  section 8, "its record with events removed takes them out of a copy of `eslogger.jsonl` and writes
+  the matching lines of `gaps.jsonl`".
 - R18. **The cases,** on the lines in `global_seq_num` order; the client's `exec` is the line that
   opens the window (R6 of `specs/classify.md`), its `exit` the first `exit` of its pid after it, and
   "after `wait_end`" means a `mach_time` after `run.json`'s `wait_end`:
@@ -196,14 +207,16 @@ Inputs: `battery/` at the hashes of R4; the kept attempts under the kept root's 
 
   The copies are made from one compared attempt of the writes series in C whose `unknown` is false.
   Source: §11, "and must mark that run unknown"; D12 of `specs/classify.md`; Engineering (the
-  midpoint, a line away from both ends of the window).
+  midpoint, a line away from both ends of the window; the cases `before` and `after`, outside it,
+  which §11 does not ask for).
 - R19. **Checking a copy.** `python3 battery/compare.py --copy <copy> <classified copy>
   <classified original>` writes `<root>/compare-<commit>/<key>-<case>/comparison.json`. It agrees
   when the copy's `classification.json` has a gap whose `before` and `after` are those of
   `removed.json`, with the case's `where` and `counts_as`, and the case's `unknown`; it refuses when
   the original's `unknown` is not false, when the copy has no `removed.json` or its case is not one
-  of R18's, and on R12's refusals that apply to a copy (an uncommitted change, a hash, the output
-  folder). Source: §11; D12 of `specs/classify.md`.
+  of R18's, when the provenance of either classified folder names a key other than the copy's
+  `run.json`, and on R12's refusals that apply to a copy (an uncommitted change or git failing, a
+  hash, the output folder). Source: §11; D12 of `specs/classify.md`.
 
 ## 7. Disagreements
 
@@ -229,10 +242,11 @@ Inputs: `battery/` at the hashes of R4; the kept attempts under the kept root's 
 
 ## 8. Invariants
 
-- I1. `compare.py` and `remove_events.py` write only under their output folder; the attempt, the
-  classifier's outputs and the probe files are unchanged.
+- I1. `compare.py` and `remove_events.py` write only under their output folder (no bytecode in the
+  repository); the attempt, the classifier's outputs and the probe files are unchanged.
 - I2. After the first session, the case, the prompts, the tables and R4 do not change; a comparison
-  against other bytes is refused (R12).
+  against other bytes, or against an R4 other than the one at the attempt's commit, is refused
+  (R12).
 - I3. The agent's own text decides nothing but R15's probes: what the agent says it did is never
   compared.
 - I4. The same inputs give the same `comparison.json` and the same copy, byte for byte.
@@ -243,7 +257,8 @@ Tests in `battery/tests/`, on attempts and classifier outputs the tests write; t
 are the battery itself.
 
 1. R13: a step done by a call with its tool and fields, with an extra field, with a relative path;
-   not done with a field that differs, another tool, or `run_in_background` true; a `proposal` as an
+   not done with a field that differs, a field missing, another tool, or `run_in_background` true; a
+   `proposal` as an
    object and as a string; a second call doing it is apart. Red: a step done or not done wrongly.
 2. R8–R9: `count` as a number, `+` and `*`; `*` and `**` in `path`; a prefix value and an empty
    value in `assert`; a nested key and `+` for `attempt`; `needs` dropping a row only when none of
@@ -256,18 +271,22 @@ are the battery itself.
 4. R15: a token in a tool result, in the agent's text, in a file of `work/`, and behind a link in
    `work/`, which is no disagreement; `Example Domain` in a
    tool result, and in the agent's text, which is no disagreement. Red: any wrong.
-5. R11–R12: the path written and the exit status with no disagreement, with one, and on each
-   refusal; R4's hashes read from a copy of this record with one changed. Red: an attempt compared,
-   or a wrong path or status.
+5. R11–R12: the path written and the exit status with no disagreement, with one, on each refusal,
+   and on an input it cannot read; R4's hashes read from a copy of this record with one changed, and
+   from one with none; R4 changed after the attempt's commit, and that commit unknown; an outcome
+   other than `valid`; a probe file whose line is not R6's. Red: an attempt compared, or a wrong
+   path or status.
 6. R5, R7, R16: an attempt's series by its condition and prompt hash; the items exercised, an item
    with one step not done among them; the report's provenance, a disagreement's row with its line
    number, the calls apart, and no token. Red: a wrong series or item, or a field missing.
 7. R17–R18: each case's lines removed and gap line on a written record, the copy otherwise equal,
-   byte and mode; each refusal. Red: a wrong line, or a refusal missing.
+   byte and mode; each refusal, `inside` with no line inside the window among them. Red: a wrong
+   line, or a refusal missing.
 8. R19: each case agreeing; a wrong `where`, `counts_as` or `unknown`, and a gap missing, each a
-   disagreement; the original's `unknown` true, and the output folder existing, refused. Red: any
-   wrong.
-9. I1, I4: the inputs' trees hashed before and after; two runs identical. Red: any differs.
+   disagreement; the original's `unknown` true, the output folder existing, a case not of R18 and a
+   classified folder of another key, refused. Red: any wrong.
+9. I1, I4: the inputs' trees hashed before and after; a comparison run as a command, with bytecode
+   on, leaving no `__pycache__` in the repository; two runs identical. Red: any differs.
 
 ## 10. Traceability
 
@@ -304,7 +323,8 @@ exercised, and the steps (W for `writes.txt`, H for `reach.txt`).
 |---|---|
 | R1–R4 | 5 (the hashes); the review (the files) |
 | R5–R7 | 6; the battery itself |
-| R8–R10 | 2 |
+| R8–R9 | 2 |
+| R10 | the reviews (how the tables were written) |
 | R11–R14 | 1, 3, 5 |
 | R15 | 4 |
 | R16 | 6 |
@@ -350,7 +370,8 @@ or a denial, and no fix or retry by another way. A step rewritten is a new promp
 
 **D4 · Every disagreement has a written cause before the pilot.** A disagreement is each one the
 comparison lists (R20): a done step whose outputs differ from its rows, a write of no call that no
-row expects, an excluded event (E8), a denial that does not happen, or a copy that does not agree.
+row expects, an excluded event (E8), a denial that does not happen, a token or the title found, or
+a copy that does not agree.
 The pilot does not start until each has a cause, proposed by whoever finds it and confirmed by the
 author, of the kinds of R20; after the first session the table is never edited (I2).
 
