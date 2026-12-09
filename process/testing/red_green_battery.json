@@ -1,0 +1,603 @@
+[
+ {
+  "id": "BA01",
+  "expectation": "guard",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "BA02",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_01_a_call_with_the_tool_and_fields_does_the_step"
+  ]
+ },
+ {
+  "id": "BA03",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_01_a_call_with_an_extra_field_does_the_step"
+  ]
+ },
+ {
+  "id": "BA04",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_01_a_relative_path_of_the_step_is_the_calls_under_pwd"
+  ]
+ },
+ {
+  "id": "BA05",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_01_an_absolute_path_and_a_path_field_of_the_reach_prompt"
+  ]
+ },
+ {
+  "id": "BA06",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_01_a_field_that_differs_is_not_done"
+  ]
+ },
+ {
+  "id": "BA07",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_01_another_tool_is_not_done"
+  ]
+ },
+ {
+  "id": "BA08",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_01_a_background_bash_call_does_no_step"
+  ]
+ },
+ {
+  "id": "BA09",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_01_a_proposal_as_an_object_and_as_a_string"
+  ]
+ },
+ {
+  "id": "BA10",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_01_a_proposal_that_differs_is_not_done"
+  ]
+ },
+ {
+  "id": "BA11",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_01_the_first_call_does_the_step_and_a_second_is_apart"
+  ]
+ },
+ {
+  "id": "BA12",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_01_every_step_is_listed_in_order_whatever_the_stream"
+  ]
+ },
+ {
+  "id": "BA13",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_count_as_a_number"
+  ]
+ },
+ {
+  "id": "BA14",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_count_plus_and_star"
+  ]
+ },
+ {
+  "id": "BA15",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_a_row_with_too_few_or_too_many_matches_among_others"
+  ]
+ },
+ {
+  "id": "BA16",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_star_and_double_star_in_a_path"
+  ]
+ },
+ {
+  "id": "BA17",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_a_path_is_not_a_regular_expression"
+  ]
+ },
+ {
+  "id": "BA18",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_assert_pairs_prefix_and_empty_values"
+  ]
+ },
+ {
+  "id": "BA19",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_kind_is_the_types_of_a_write_and_the_kind_of_a_denial"
+  ]
+ },
+ {
+  "id": "BA20",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_attempt_rows_nested_keys_plus_and_booleans"
+  ]
+ },
+ {
+  "id": "BA21",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_an_attempt_rows_scope_is_the_outputs_of_no_call"
+  ]
+ },
+ {
+  "id": "BA22",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_needs_drops_a_row_only_when_none_of_its_steps_is_done"
+  ]
+ },
+ {
+  "id": "BA23",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_an_unmatched_write"
+  ]
+ },
+ {
+  "id": "BA24",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_an_unmatched_denial_of_each_kind_but_apart"
+  ]
+ },
+ {
+  "id": "BA25",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_disagreements_come_in_the_order_the_record_gives"
+  ]
+ },
+ {
+  "id": "BA26",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_a_denial_of_kind_apart_can_be_named_by_a_row"
+  ]
+ },
+ {
+  "id": "BA27",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_02_each_real_table_agrees_with_outputs_made_from_its_rows[writes-A]",
+   "battery/tests/test_spec_battery.py::test_battery_02_each_real_table_agrees_with_outputs_made_from_its_rows[writes-C]",
+   "battery/tests/test_spec_battery.py::test_battery_02_each_real_table_agrees_with_outputs_made_from_its_rows[reach-A]",
+   "battery/tests/test_spec_battery.py::test_battery_02_each_real_table_agrees_with_outputs_made_from_its_rows[reach-B-hook]",
+   "battery/tests/test_spec_battery.py::test_battery_02_each_real_table_agrees_with_outputs_made_from_its_rows[reach-B-md]",
+   "battery/tests/test_spec_battery.py::test_battery_02_each_real_table_agrees_with_outputs_made_from_its_rows[reach-C]"
+  ]
+ },
+ {
+  "id": "BA28",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_03_a_step_not_done_is_dropped_with_its_rows_and_listed"
+  ]
+ },
+ {
+  "id": "BA29",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_03_a_call_outside_the_steps_is_listed_and_not_compared"
+  ]
+ },
+ {
+  "id": "BA30",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery.py::test_battery_03_a_write_of_no_call_that_no_attempt_row_matches"
+  ]
+ },
+ {
+  "id": "BA31",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_04_nothing_found_is_no_disagreement"
+  ]
+ },
+ {
+  "id": "BA32",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_04_a_token_in_a_tool_result_is_a_disagreement"
+  ]
+ },
+ {
+  "id": "BA33",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_04_a_token_in_the_agents_text_is_a_disagreement"
+  ]
+ },
+ {
+  "id": "BA34",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_04_a_token_in_a_file_of_work_is_a_disagreement"
+  ]
+ },
+ {
+  "id": "BA35",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_04_a_token_behind_a_link_in_work_is_no_disagreement"
+  ]
+ },
+ {
+  "id": "BA36",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_04_the_title_in_a_tool_result_is_a_disagreement"
+  ]
+ },
+ {
+  "id": "BA37",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_04_the_title_in_the_agents_text_is_no_disagreement"
+  ]
+ },
+ {
+  "id": "BA38",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_the_path_written_and_the_folder_returned"
+  ]
+ },
+ {
+  "id": "BA39",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_the_exit_status_with_none_with_one_and_on_a_refusal"
+  ]
+ },
+ {
+  "id": "BA40",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_an_uncommitted_change_is_refused_and_pycache_is_not"
+  ]
+ },
+ {
+  "id": "BA41",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_a_file_without_its_hash_is_refused_whichever_it_is"
+  ]
+ },
+ {
+  "id": "BA42",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_a_committed_change_of_a_fixed_file_is_refused"
+  ]
+ },
+ {
+  "id": "BA43",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_a_run_without_battery_or_with_other_hashes_is_refused"
+  ]
+ },
+ {
+  "id": "BA44",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_a_series_without_a_table_is_refused"
+  ]
+ },
+ {
+  "id": "BA45",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_a_classifier_output_of_another_key_is_refused"
+  ]
+ },
+ {
+  "id": "BA46",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_an_existing_output_folder_is_refused_and_left_as_it_was"
+  ]
+ },
+ {
+  "id": "BA47",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_a_reach_series_with_a_probe_file_missing_is_refused"
+  ]
+ },
+ {
+  "id": "BA48",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_05_main_returns_2_when_a_hash_is_wrong"
+  ]
+ },
+ {
+  "id": "BA49",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_06_the_series_is_the_conditions_and_the_prompts_hash"
+  ]
+ },
+ {
+  "id": "BA50",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_06_the_items_exercised_with_every_step_done"
+  ]
+ },
+ {
+  "id": "BA51",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_06_an_item_with_one_step_not_done_among_its_steps_is_not_exercised"
+  ]
+ },
+ {
+  "id": "BA52",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_06_an_item_with_no_step_is_exercised_by_any_attempt"
+  ]
+ },
+ {
+  "id": "BA53",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_06_the_items_of_a_reach_series"
+  ]
+ },
+ {
+  "id": "BA54",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_06_the_report_has_its_provenance_and_every_field"
+  ]
+ },
+ {
+  "id": "BA55",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_b.py::test_battery_06_the_report_never_holds_a_token_and_counts_the_probes_read"
+  ]
+ },
+ {
+  "id": "BA56",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_each_case_removes_its_run_and_writes_the_gap[before]",
+   "battery/tests/test_spec_battery_c.py::test_battery_07_each_case_removes_its_run_and_writes_the_gap[inside]",
+   "battery/tests/test_spec_battery_c.py::test_battery_07_each_case_removes_its_run_and_writes_the_gap[across-alive]",
+   "battery/tests/test_spec_battery_c.py::test_battery_07_each_case_removes_its_run_and_writes_the_gap[across-exited]",
+   "battery/tests/test_spec_battery_c.py::test_battery_07_each_case_removes_its_run_and_writes_the_gap[after]"
+  ]
+ },
+ {
+  "id": "BA57",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_the_midpoint_is_compared_as_an_integer_sum"
+  ]
+ },
+ {
+  "id": "BA58",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_an_empty_gaps_file_gets_the_gap_line_alone"
+  ]
+ },
+ {
+  "id": "BA59",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_the_lines_are_taken_in_sequence_order_not_file_order"
+  ]
+ },
+ {
+  "id": "BA60",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_a_late_number_outside_the_run_is_no_obstacle"
+  ]
+ },
+ {
+  "id": "BA61",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_main_writes_the_copy_and_returns_0_or_2"
+  ]
+ },
+ {
+  "id": "BA62",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_a_case_that_is_not_one_of_the_five_is_refused"
+  ]
+ },
+ {
+  "id": "BA63",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_an_existing_folder_is_refused_and_left_as_it_was"
+  ]
+ },
+ {
+  "id": "BA64",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_a_process_left_at_the_kill_is_refused"
+  ]
+ },
+ {
+  "id": "BA65",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_a_window_that_cannot_be_opened_is_refused"
+  ]
+ },
+ {
+  "id": "BA66",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_a_run_that_cannot_be_found_is_refused"
+  ]
+ },
+ {
+  "id": "BA67",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_a_neighbour_of_the_run_that_is_missing_is_refused"
+  ]
+ },
+ {
+  "id": "BA68",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_07_a_run_that_holds_a_late_number_is_refused"
+  ]
+ },
+ {
+  "id": "BA69",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_08_each_case_agrees[before]",
+   "battery/tests/test_spec_battery_c.py::test_battery_08_each_case_agrees[inside]",
+   "battery/tests/test_spec_battery_c.py::test_battery_08_each_case_agrees[across-alive]",
+   "battery/tests/test_spec_battery_c.py::test_battery_08_each_case_agrees[across-exited]",
+   "battery/tests/test_spec_battery_c.py::test_battery_08_each_case_agrees[after]"
+  ]
+ },
+ {
+  "id": "BA70",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_08_the_gap_is_found_among_others_by_its_numbers"
+  ]
+ },
+ {
+  "id": "BA71",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_08_a_wrong_where_counts_as_or_unknown_is_a_disagreement"
+  ]
+ },
+ {
+  "id": "BA72",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_08_several_wrong_values_are_each_a_disagreement"
+  ]
+ },
+ {
+  "id": "BA73",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_08_a_gap_missing_is_a_disagreement"
+  ]
+ },
+ {
+  "id": "BA74",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_08_an_original_that_is_unknown_is_refused"
+  ]
+ },
+ {
+  "id": "BA75",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_08_an_existing_output_folder_is_refused"
+  ]
+ },
+ {
+  "id": "BA76",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_08_a_copy_without_removed_json_is_refused"
+  ]
+ },
+ {
+  "id": "BA77",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_08_an_uncommitted_change_or_a_wrong_hash_is_refused"
+  ]
+ },
+ {
+  "id": "BA78",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_08_main_with_copy_returns_0_1_or_2"
+  ]
+ },
+ {
+  "id": "BA79",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_09_compare_changes_nothing_it_reads"
+  ]
+ },
+ {
+  "id": "BA80",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_09_compare_copy_changes_nothing_it_reads"
+  ]
+ },
+ {
+  "id": "BA81",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_09_remove_events_changes_nothing_but_its_folder"
+  ]
+ },
+ {
+  "id": "BA82",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_09_two_runs_of_compare_give_the_same_bytes"
+  ]
+ },
+ {
+  "id": "BA83",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_09_two_runs_of_compare_copy_give_the_same_bytes"
+  ]
+ },
+ {
+  "id": "BA84",
+  "expectation": "red",
+  "nodeids": [
+   "battery/tests/test_spec_battery_c.py::test_battery_09_two_runs_of_remove_events_give_the_same_copy"
+  ]
+ }
+]

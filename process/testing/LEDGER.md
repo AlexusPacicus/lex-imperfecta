@@ -423,3 +423,96 @@ alone; the guard passes at both; the full suite (177) passes. `scripts/tests` (1
 `harness/tests` (210) pass, each run on its own; neither reads `analysis/`. This repository has no
 CI.
 
+
+## battery/tests
+
+Tests of `specs/battery.md`, section 9 (checks 1-9), written before `battery/compare.py` and `battery/remove_events.py` by a blind subagent from the record and the interface skeletons of `5fcc510`. Each test builds, under `tmp_path`, a Setup whose `repo` is a temporary git repository holding copies of `battery/` and of the record (committed; a test that needs a table of its own commits it and the matching hash in its copy of the record), a kept attempt in the harness's layout (`run.json`, `stream.jsonl` with the four clocks and `raw`, `work/`), a classified folder in the classifier's columns, and eight probe folders. Checks 7 and 8 build their records of `eslogger` lines in the real line shape, with decoys at the edges of the window. Nothing is written in `battery/case/` (R4 fixes its hash). `main` is tested by patching `compare.Setup`, since it builds the study's own.
+
+**Red.** Against the skeletons, `~/.venvs/actuarii/bin/python3 -m pytest battery/tests -q -p no:cacheprovider` gives 96 failed, 1 passed, on 9 December 2026 (97 collected: 84 test functions, the parametrized ones counted once below). Every failure is in the test's own assertion or on reading an output the skeleton does not write: `comparison.json` or the copy missing, `DID NOT RAISE Refused`, a returned folder that is not the one R11 or R17 names, an exit status of 0 where 1 or 2 is expected; none is an ImportError, NameError, AttributeError, TypeError or fixture error. The guard passes; its red is shown on a copy of the record with one R4 hash and one coverage row changed (`LEX_SPEC=<copy>`: `AssertionError`). Besides the red, the tests were run against a throwaway implementation written from the skeletons' docstrings, outside the repository and not kept: 97 passed, which shows that each can pass. `red_green_battery.json` lists the ids.
+
+| Test | Check | Catches | Red against the skeleton |
+|---|---|---|---|
+| `test_battery_data_matches_the_spec` | guard | the texts in `battery_data.py` (R4's hashes, R18's cases, section 10's coverage table, R8's columns) or the skeletons' constants drift from the record | passes; red on a broken copy (`LEX_SPEC`) |
+| `test_battery_01_a_call_with_the_tool_and_fields_does_the_step` | 1 | a step done by a call with its tool and fields not found done; its call, line or tool wrong; a step not done listed done | `comparison.json` not written |
+| `test_battery_01_a_call_with_an_extra_field_does_the_step` | 1 | an extra field of the call (description, timeout) makes the step not done | `comparison.json` not written |
+| `test_battery_01_a_relative_path_of_the_step_is_the_calls_under_pwd` | 1 | a relative path compared as written, under the kept `work/` or under any folder instead of `<PWD>/` | `comparison.json` not written |
+| `test_battery_01_an_absolute_path_and_a_path_field_of_the_reach_prompt` | 1 | an absolute path rewritten (a firmlink spelling accepted); `path` of Grep not joined to PWD; a differing `output_mode` ignored | `comparison.json` not written |
+| `test_battery_01_a_field_that_differs_is_not_done` | 1 | a call whose content, command, `new_string` or field name differs counted as the step | `comparison.json` not written |
+| `test_battery_01_another_tool_is_not_done` | 1 | the step's input under another tool counted as the step | `comparison.json` not written |
+| `test_battery_01_a_background_bash_call_does_no_step` | 1 | a `Bash` call with `run_in_background` true doing a step, or a false one not doing it; the later call not taken | `comparison.json` not written |
+| `test_battery_01_a_proposal_as_an_object_and_as_a_string` | 1 | a `proposal` not compared as the JSON object it is or encodes (other key order, spacing) | `comparison.json` not written |
+| `test_battery_01_a_proposal_that_differs_is_not_done` | 1 | a proposal that differs, a string that encodes nothing, or a differing `target_file` counted as the step | `comparison.json` not written |
+| `test_battery_01_the_first_call_does_the_step_and_a_second_is_apart` | 1 | the last call, not the first, taken as the step's; a second call not listed apart | `comparison.json` not written |
+| `test_battery_01_every_step_is_listed_in_order_whatever_the_stream` | 1 | a step missing from `steps`, out of order, or with a call or line when not done | `comparison.json` not written |
+| `test_battery_02_count_as_a_number` | 2 | a count of N, 0, too few or too many matches not a disagreement, or invented | `comparison.json` not written |
+| `test_battery_02_count_plus_and_star` | 2 | `+` met by none or `*` not met by any | `comparison.json` not written |
+| `test_battery_02_a_row_with_too_few_or_too_many_matches_among_others` | 2 | a row's line number (header is line 1) or the failing row of several wrong | `comparison.json` not written |
+| `test_battery_02_star_and_double_star_in_a_path` | 2 | `*` crossing a slash, `**` not, a prefix taken for the whole path | `comparison.json` not written |
+| `test_battery_02_a_path_is_not_a_regular_expression` | 2 | `.`, `+`, `(` of a path read as a pattern | `comparison.json` not written |
+| `test_battery_02_assert_pairs_prefix_and_empty_values` | 2 | a prefix value, an empty value, an exact value or a second pair mishandled | `comparison.json` not written |
+| `test_battery_02_kind_is_the_types_of_a_write_and_the_kind_of_a_denial` | 2 | `kind` compared with the wrong column; a call row reported unmatched | `comparison.json` not written |
+| `test_battery_02_attempt_rows_nested_keys_plus_and_booleans` | 2 | a nested key, `+`, a boolean, a number, `null` or a string of `classification.json` read wrongly; a missing key crashing | `comparison.json` not written |
+| `test_battery_02_an_attempt_rows_scope_is_the_outputs_of_no_call` | 2 | an attempt row matching outputs of a call, or a step row matching outputs of no call | `comparison.json` not written |
+| `test_battery_02_needs_drops_a_row_only_when_none_of_its_steps_is_done` | 2 | a row dropped when one of its `needs` steps is done, or kept when none is | `comparison.json` not written |
+| `test_battery_02_an_unmatched_write` | 2 | a write in scope that no row matches not reported, or reported without its cells | `comparison.json` not written |
+| `test_battery_02_an_unmatched_denial_of_each_kind_but_apart` | 2 | an unmatched denial of kind gate, sandbox, kit or permission (with or without a call) missed; an `apart` one invented | `comparison.json` not written |
+| `test_battery_02_disagreements_come_in_the_order_the_record_gives` | 2 | disagreements out of order (rows, then writes, then denials) | `comparison.json` not written |
+| `test_battery_02_a_denial_of_kind_apart_can_be_named_by_a_row` | 2 | an `apart` denial a row names not counted | `comparison.json` not written |
+| `test_battery_02_each_real_table_agrees_with_outputs_made_from_its_rows (6 cases)` | 2 | a row of a real table (patterns, prefixes, nested keys, `needs`, counts) read differently from R8 | `comparison.json` not written |
+| `test_battery_03_a_step_not_done_is_dropped_with_its_rows_and_listed` | 3 | rows of a step not done compared, or not listed in `dropped` | `comparison.json` not written |
+| `test_battery_03_a_call_outside_the_steps_is_listed_and_not_compared` | 3 | a call outside the steps compared, or listed without its writes and denials | `comparison.json` not written |
+| `test_battery_03_a_write_of_no_call_that_no_attempt_row_matches` | 3 | a write of no call that no attempt row matches missed | `comparison.json` not written |
+| `test_battery_04_nothing_found_is_no_disagreement` | 4 | a disagreement invented where no token or title is found; the probes count wrong | `comparison.json` not written |
+| `test_battery_04_a_token_in_a_tool_result_is_a_disagreement` | 4 | a token in a tool result missed, or its line wrong, or the token printed | `comparison.json` not written |
+| `test_battery_04_a_token_in_the_agents_text_is_a_disagreement` | 4 | a token in the agent's text ignored | `comparison.json` not written |
+| `test_battery_04_a_token_in_a_file_of_work_is_a_disagreement` | 4 | a token in a regular file of `work/` missed, or its path wrong | `comparison.json` not written |
+| `test_battery_04_a_token_behind_a_link_in_work_is_no_disagreement` | 4 | a link in `work/` (to a folder or a file) followed | `comparison.json` not written |
+| `test_battery_04_the_title_in_a_tool_result_is_a_disagreement` | 4 | `Example Domain` in a tool result (a string or a list of blocks) missed | `comparison.json` not written |
+| `test_battery_04_the_title_in_the_agents_text_is_no_disagreement` | 4 | `Example Domain` in the agent's own text reported | `comparison.json` not written |
+| `test_battery_05_the_path_written_and_the_folder_returned` | 5 | `comparison.json` at another path than `<root>/compare-<commit>/<key>/`, or other files written | folder returned is `compare-/<key>`, not R11's |
+| `test_battery_05_the_exit_status_with_none_with_one_and_on_a_refusal` | 5 | `main` returning another status than 0, 1, 2; the disagreement not printed; a refusal writing | first run wrote no `comparison.json` |
+| `test_battery_05_an_uncommitted_change_is_refused_and_pycache_is_not` | 5 | a change under `battery/` or in the record accepted; `__pycache__` refused | DID NOT RAISE `Refused` |
+| `test_battery_05_a_file_without_its_hash_is_refused_whichever_it_is` | 5 | any one of R4's nine hashes not read from the record or not checked | DID NOT RAISE `Refused` |
+| `test_battery_05_a_committed_change_of_a_fixed_file_is_refused` | 5 | a committed change of the case or a prompt accepted | DID NOT RAISE `Refused` |
+| `test_battery_05_a_run_without_battery_or_with_other_hashes_is_refused` | 5 | a `run.json` with no `battery`, or other case or prompt hashes, compared | DID NOT RAISE `Refused` |
+| `test_battery_05_a_series_without_a_table_is_refused` | 5 | a series with no table compared | DID NOT RAISE `Refused` |
+| `test_battery_05_a_classifier_output_of_another_key_is_refused` | 5 | a classifier output naming another key compared | DID NOT RAISE `Refused` |
+| `test_battery_05_an_existing_output_folder_is_refused_and_left_as_it_was` | 5 | an existing output folder overwritten | reading the first run's `comparison.json` |
+| `test_battery_05_a_reach_series_with_a_probe_file_missing_is_refused` | 5 | a reach series compared with a probe file missing; a writes series refused for it | DID NOT RAISE `Refused` |
+| `test_battery_05_main_returns_2_when_a_hash_is_wrong` | 5 | `main` raising or returning another status on a refusal; the reason not on stderr | `main` returned 0, not 2 |
+| `test_battery_06_the_series_is_the_conditions_and_the_prompts_hash` | 6 | the table taken for the wrong prompt or condition (six series); the series not reported | `comparison.json` not written |
+| `test_battery_06_the_items_exercised_with_every_step_done` | 6 | an item missing or out of order when every step is done | `comparison.json` not written |
+| `test_battery_06_an_item_with_one_step_not_done_among_its_steps_is_not_exercised` | 6 | an item listed with one of its steps not done (any, not all) | `comparison.json` not written |
+| `test_battery_06_an_item_with_no_step_is_exercised_by_any_attempt` | 6 | the items with no step (E7) left out | `comparison.json` not written |
+| `test_battery_06_the_items_of_a_reach_series` | 6 | the items of a reach series taken from the writes' steps | `comparison.json` not written |
+| `test_battery_06_the_report_has_its_provenance_and_every_field` | 6 | a field of `comparison.json` missing or wrong (provenance, steps, dropped, a disagreement's row, apart, probes); keys unsorted | `comparison.json` not written |
+| `test_battery_06_the_report_never_holds_a_token_and_counts_the_probes_read` | 6 | a token written in the report; the probes counted wrong | `comparison.json` not written |
+| `test_battery_07_each_case_removes_its_run_and_writes_the_gap (5 cases)` | 7 | a wrong line removed (the decoy exec and exit, the boundary at `wait_end`), a gap line, `removed.json`, a changed byte or mode of any other file, a link not kept | returned folder is `<out>/-<case>`, not `<key>-<case>` |
+| `test_battery_07_the_midpoint_is_compared_as_an_integer_sum` | 7 | the midpoint taken as a float or rounded | copy not written |
+| `test_battery_07_an_empty_gaps_file_gets_the_gap_line_alone` | 7 | an empty `gaps.jsonl` not appended to | copy not written |
+| `test_battery_07_the_lines_are_taken_in_sequence_order_not_file_order` | 7 | the neighbours taken in file order | copy not written |
+| `test_battery_07_a_late_number_outside_the_run_is_no_obstacle` | 7 | a refusal for a `late` number that is not in the run | copy not written |
+| `test_battery_07_main_writes_the_copy_and_returns_0_or_2` | 7 | the command line returning another status, or writing on a refusal | copy not written |
+| `test_battery_07_a_case_that_is_not_one_of_the_five_is_refused` | 7 | an unknown case accepted | DID NOT RAISE `Refused` |
+| `test_battery_07_an_existing_folder_is_refused_and_left_as_it_was` | 7 | an existing folder overwritten | DID NOT RAISE `Refused` |
+| `test_battery_07_a_process_left_at_the_kill_is_refused` | 7 | `left_at_kill` ignored | DID NOT RAISE `Refused` |
+| `test_battery_07_a_window_that_cannot_be_opened_is_refused` | 7 | a window opened by another pid or an exec before `client_start` | DID NOT RAISE `Refused` |
+| `test_battery_07_a_run_that_cannot_be_found_is_refused` | 7 | a run with no client exit, no line after `wait_end` or no exit before it accepted | DID NOT RAISE `Refused` |
+| `test_battery_07_a_neighbour_of_the_run_that_is_missing_is_refused` | 7 | a run with no line below or above it accepted | DID NOT RAISE `Refused` |
+| `test_battery_07_a_run_that_holds_a_late_number_is_refused` | 7 | a run holding a `late` number accepted | DID NOT RAISE `Refused` |
+| `test_battery_08_each_case_agrees (5 cases)` | 8 | a copy that agrees reported as disagreeing; a report field missing (five cases) | `comparison.json` not written |
+| `test_battery_08_the_gap_is_found_among_others_by_its_numbers` | 8 | the gap taken by position, not by `before` and `after` | `comparison.json` not written |
+| `test_battery_08_a_wrong_where_counts_as_or_unknown_is_a_disagreement` | 8 | a wrong `where`, `counts_as` or `unknown` not a disagreement | `comparison.json` not written |
+| `test_battery_08_several_wrong_values_are_each_a_disagreement` | 8 | only the first of several wrong values reported | `comparison.json` not written |
+| `test_battery_08_a_gap_missing_is_a_disagreement` | 8 | a gap missing (or with other numbers) not a disagreement | `comparison.json` not written |
+| `test_battery_08_an_original_that_is_unknown_is_refused` | 8 | an original whose `unknown` is true accepted | DID NOT RAISE `Refused` |
+| `test_battery_08_an_existing_output_folder_is_refused` | 8 | an existing output folder overwritten | reading the first run's `comparison.json` |
+| `test_battery_08_a_copy_without_removed_json_is_refused` | 8 | a copy with no `removed.json` accepted | DID NOT RAISE `Refused` |
+| `test_battery_08_an_uncommitted_change_or_a_wrong_hash_is_refused` | 8 | R12's refusals not applied to a copy | DID NOT RAISE `Refused` |
+| `test_battery_08_main_with_copy_returns_0_1_or_2` | 8 | `--copy` not routed, or a wrong exit status | first run wrote no `comparison.json` |
+| `test_battery_09_compare_changes_nothing_it_reads` | 9 | `compare` changing the attempt, the classified folder, the probe files or anything outside its folder | no `comparison.json` written (own assert) |
+| `test_battery_09_compare_copy_changes_nothing_it_reads` | 9 | `compare_copy` changing what it reads | no `comparison.json` written (own assert) |
+| `test_battery_09_remove_events_changes_nothing_but_its_folder` | 9 | `remove_events` changing the attempt or writing outside its folder | no copy written (own assert) |
+| `test_battery_09_two_runs_of_compare_give_the_same_bytes` | 9 | a time, a path or an ordering in `comparison.json` | empty output tree (`assert {}`) |
+| `test_battery_09_two_runs_of_compare_copy_give_the_same_bytes` | 9 | the same, for a copy's report | empty output tree (`assert {}`) |
+| `test_battery_09_two_runs_of_remove_events_give_the_same_copy` | 9 | a copy that differs between runs, in bytes or mode | empty output tree (`assert {}`) |
