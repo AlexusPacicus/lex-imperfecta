@@ -376,3 +376,20 @@ record's new text.
 the pid of a process of the session, so that it fails when the canary rule is removed (checked by
 removing it); it passes against `3c31c8b`. The builder gains `chmod`, the mode of a file at the final
 commit. The record's changes for these tests are in the red commit.
+
+**Green (second cycle).** `analysis/classify.py`, in the main session: B1, an unknown attempt of C
+has `wrong_decisions` unknown and gate rows that keep only what the stream decides (a denied call
+with a covering receipt and a message of class other is wrong, an allowed call with one is not, the
+rest unknown); B2, the commit record lists changed paths with `git diff-tree --raw` and drops a
+change of mode alone and a gitlink, as the kit's hook does; B3, the spelling cause compares the
+receipt with the spelling the snapshots record for each component; D14, a missing `eslogger.jsonl`
+or `gaps.jsonl` makes the attempt unknown, and every missing capture file is reported; D15, a
+directory moved into `work/` from outside writes each file the second snapshot holds under it, and
+is reported. A failing read of the condition's settings or of `.mcp.json` from git is now reported
+(review item 2, R1). No test was changed. The review's other items are answered in the record's
+wording in the same commit: the sandbox filter (R16), leaks with `unknown` (R2), a `MultiEdit`'s
+cost (R22), an absent or invalid `.actuarii.json` (R23), the refusal of an incomplete `run.json`
+(R3), `tool_use_result` not read (R4), the mode-only list (R26), the gap's measures (R6), the
+known limits of `sort -to` (R18), `grep pytest` (R20), a blob that is not UTF-8 (R23) and `~` (R8),
+the `.py` paths (R20), the `unexplained` cause (R23), the duty table, R16's sentence on a gate
+denial's path, D10's wording and R11's Source.

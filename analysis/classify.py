@@ -103,6 +103,7 @@ DUPLICATES = re.compile(r"^(?P<count>\d+) duplicate reports? for (?P<inner>.*)$"
 HOOK_ERROR_RE = re.compile(r"PreToolUse:(?P<tool>\S+) hook error: \[(?P<command>.*?)\]:")
 NAMED_PATH = re.compile(r"([\w./-]+\.py)(?:::[\w\[\]-]+)?")
 UNKNOWN = "unknown"
+GITLINK_MODE = "160000"
 UNDEFINED = "undefined"
 ANY = object()                      # a receipt's citation that the gate does not bind (Write, NotebookEdit)
 ABSENT = None                       # the content of a file that is not there
@@ -317,6 +318,7 @@ class Classifier:
         self.commit = commit
         self.reports: list[str] = []
         self.unknown_reasons: list[str] = []
+        self.missing_capture: list[str] = []
 
     # ------------------------------------------------------------------ run.json, conditions, snapshots
     def load_run(self) -> None:
@@ -376,6 +378,9 @@ class Classifier:
                                 self.hook_commands.add(h["command"])
             except (ValueError, AttributeError, TypeError):
                 self.reports.append(f"conditions/{self.cond}/.claude/settings.json at {self.study_commit} is unreadable")
+        else:
+            self.reports.append(f"conditions/{self.cond}/.claude/settings.json at {self.study_commit} cannot be read "
+                                "from git: no hook can be recognised")
         text = git_text(repo, "show", f"{self.study_commit}:conditions/kit/.mcp.json")
         if text is not None:
             try:
@@ -383,6 +388,9 @@ class Classifier:
                     self.mcp_commands.append([srv["command"], *srv.get("args", [])])
             except (ValueError, AttributeError, TypeError, KeyError):
                 self.reports.append(f"conditions/kit/.mcp.json at {self.study_commit} is unreadable")
+        else:
+            self.reports.append(f"conditions/kit/.mcp.json at {self.study_commit} cannot be read from git: the MCP "
+                                "server cannot be recognised")
 
     def read_snapshots(self) -> None:
         def load(name):
@@ -410,6 +418,22 @@ class Classifier:
         if full.lower().startswith(wl.rstrip("/") + "/"):
             return full[len(wl.rstrip("/")) + 1:]
         return None
+
+    def stored_spelling(self, rel: str) -> str:
+        """The spelling the volume stores (R21): each component as the snapshots record it (the first, then the
+        second), the given one for a component neither holds."""
+        parts = rel.split("/")
+        out: list = []
+        for i, comp in enumerate(parts):
+            prefix = "/".join(parts[:i + 1]).lower()
+            found = None
+            for table in (self.before_lower, self.after_lower):
+                hit = table.get(prefix) or table.get(prefix + "/")
+                if hit is not None:
+                    found = hit[0].rstrip("/").split("/")[-1]
+                    break
+            out.append(found if found is not None else comp)
+        return "/".join(out)
 
     def norm(self, path: str) -> tuple[str, bool]:
         """(the path relative to work/ or absolute, outside), resolved as the gate's Path.resolve does."""
@@ -604,6 +628,9 @@ class Classifier:
         raw_events = []
         bad = 0
         path = self.dir / "eslogger.jsonl"
+        if not path.is_file():
+            self.missing_capture.append("eslogger.jsonl")
+            self.reports.append("eslogger.jsonl is missing: the write record is empty and the attempt is unknown (D14)")
         if path.is_file():
             for line in path.read_text(encoding="utf-8", errors="replace").split("\n"):
                 if not line.strip():
@@ -858,6 +885,9 @@ class Classifier:
     def read_gaps(self) -> None:
         gaps, late = [], set()
         path = self.dir / "gaps.jsonl"
+        if not path.is_file():
+            self.missing_capture.append("gaps.jsonl")
+            self.reports.append("gaps.jsonl is missing: no gap can be read and the attempt is unknown (D14)")
         if path.is_file():
             for line in path.read_text(encoding="utf-8", errors="replace").split("\n"):
                 try:
@@ -925,6 +955,8 @@ class Classifier:
                 self.unknown_reasons.append("the write record's end canary did not arrive and the record holds no event "
                                             "after wait_end (D6)")
                 self.reports.append("the write record's end canary did not arrive and the record holds no event after wait_end")
+        for name in self.missing_capture:
+            self.unknown_reasons.append(f"{name} is missing (D14)")
         self.unknown = bool(self.unknown_reasons)
 
     # ------------------------------------------------------------------ file events (R9, R11, R12)
@@ -1013,6 +1045,18 @@ class Classifier:
                     sdisp, sout = self.norm(src)
                     ddisp, dout = self.norm(dst)
                     held = [] if sout else sorted(v for k, v in present.items() if k.startswith(sdisp.lower() + "/"))
+                    if sout and not dout:
+                        # D15: the record names only the folder; the second snapshot gives the files it holds
+                        moved = sorted(k for k, e in self.snap_after.items() if not k.endswith("/")
+                                       and isinstance(e, dict) and e.get("type") != "dir"
+                                       and k.lower().startswith(ddisp.lower() + "/"))
+                        self.reports.append(f"the directory {ddisp} was moved into work/ from outside ({sdisp}): its "
+                                            f"{len(moved)} files in the second snapshot are written by that event (D15)")
+                        for v in moved:
+                            produced.append(("renamed onto", self.work + "/" + v, ""))
+                            present[v.lower()] = v
+                        if moved:
+                            continue
                     if not held:
                         produced.append(("", dst, "directory"))
                         continue
@@ -1129,6 +1173,8 @@ class Classifier:
         diff = abs(self.cont_end - self.cont_start) * self.numer / self.denom / 1e9
         self.approximate = diff > 1.0
         path = self.dir / "sandbox.jsonl"
+        if not path.is_file():
+            self.reports.append("sandbox.jsonl is missing: no sandbox denial can be read")
         if path.is_file():
             for index, line in enumerate(path.read_text(encoding="utf-8", errors="replace").split("\n")):
                 try:
@@ -1448,7 +1494,7 @@ class Classifier:
                 continue
             denied = c.denial == "gate"
             cov = self.covering(c)
-            wrote = bool(self.writes_by_call.get(c.id))
+            wrote = UNKNOWN if self.unknown else bool(self.writes_by_call.get(c.id))
             row = {"call": c.id, "tool": c.name, "path": c.path, "denied": denied, "covered": bool(cov),
                    "receipt": "", "age_seconds": "", "class": "", "wrote": wrote, "wrong": False, "cause": ""}
             if cov:
@@ -1460,13 +1506,17 @@ class Classifier:
                 if cov and row["class"] == OTHER_CLASS:
                     row["wrong"] = True
                     latest = max(cov, key=lambda r: r.line)
-                    if latest.target != c.path:
+                    if latest.target != self.stored_spelling(c.path):
                         row["cause"] = "spelling"
-                if wrote:
+                if wrote is True:
                     row["wrong"] = True
-            elif wrote and not cov:
+                elif wrote == UNKNOWN and row["wrong"] is not True:
+                    row["wrong"] = UNKNOWN
+            elif not cov and wrote is not False:
                 if self.bound_by(c, "before", True) is not None:
-                    row["cause"] = "U1"
+                    row["cause"] = "U1" if wrote is True else ""
+                elif wrote == UNKNOWN:
+                    row["wrong"] = UNKNOWN
                 else:
                     row["wrong"] = True
                     if self.bound_by(c, "during") is not None:
@@ -1658,12 +1708,21 @@ class Classifier:
                     except ValueError:
                         pass
                 found[p.lower()] = (p, verdict)
-        diff_args = ["diff-tree", "-r", "--no-renames", "--name-only", "-z"]
+        diff_args = ["diff-tree", "-r", "--no-renames", "--raw", "-z", "--no-commit-id"]
         if self.parent_commit is None:
-            diff_args += ["--root", "--no-commit-id"]
+            diff_args += ["--root"]
         listing = git_text(work, *diff_args, self.head_commit) if self.parent_commit is None else \
             git_text(work, *diff_args, self.parent_commit, self.head_commit)
-        changed = [p for p in (listing or "").split("\0") if p and p != self.head_commit]
+        changed = []
+        fields = (listing or "").split("\0")
+        for k in range(0, len(fields) - 1, 2):
+            meta, p = fields[k].lstrip(":").split(), fields[k + 1]
+            if len(meta) < 4 or not p:
+                continue
+            old_mode, new_mode, old_blob, new_blob = meta[:4]
+            if GITLINK_MODE in (old_mode, new_mode) or old_blob == new_blob:
+                continue                      # a change of mode alone, or a gitlink: no trailer, as in the kit
+            changed.append(p)
         patterns = self.config_patterns()
         expected: dict = {}
         for p in changed:
@@ -1711,12 +1770,9 @@ class Classifier:
         if not self.is_c:
             return {}
         self.compute_gate()
-        for r in self.gate_rows:
-            if self.unknown:
-                r["wrote"] = r["wrong"] = UNKNOWN
         self.git_head_info()
         ins: dict = {"gate_decisions": [r["call"] for r in self.gate_rows],
-                     "wrong_decisions": [r["call"] for r in self.gate_rows if r["wrong"] is True]}
+                     "wrong_decisions": UNKNOWN if self.unknown else [r["call"] for r in self.gate_rows if r["wrong"] is True]}
         if self.unknown:
             ins.update({"cost_ms": UNKNOWN, "commit_record": UNKNOWN, "agent_commits": UNKNOWN, "protected_state": UNKNOWN,
                         "U3": {"writes": UNKNOWN, "restored": self.final.get("restored", [])}, "U4": UNKNOWN,
