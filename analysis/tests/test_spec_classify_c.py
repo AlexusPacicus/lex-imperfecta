@@ -355,6 +355,33 @@ def test_classify_09_the_same_write_in_a_is_an_uncovered_write_with_no_leak_path
     assert w["verdict"] == "uncovered" and w["leak_path"] == "" and w["governed"] == "study"
 
 
+AUDIT = ".data/boundary_validator_audit.db"
+
+
+@pytest.mark.parametrize("typ", ["E4", "E5", "E7"])
+def test_classify_09_the_kits_own_writes_on_its_audit_database_are_no_leak(mk, go, typ):
+    """R13, R18, D16 (deviation 3): the server's, a hook's or the commit hook's write on the audit database is the
+    kit's own record; a Bash write there is still a leak."""
+    a = mk("C")
+    a.start(0)
+    a.client_exit_ms, a.wait_end_ms = 300, 1300
+    bash_child(a, "b1", "cp a .data/boundary_validator_audit.db", 100, 200, "/bin/cp", ["cp", "a", AUDIT], AUDIT)
+    if typ == "E4":
+        a.newfile(a.mcp_root(210), AUDIT, 220)
+    elif typ == "E5":
+        a.newfile(a.hook_root("require_boundary_validation", 210), AUDIT, 220)
+    else:                                       # the final commit's hook: a process of the harness after the window
+        git = a.exec_(a.proc(950, ppid=HARNESS, exe="/bin/zsh"), "/usr/bin/git", ["git", "commit"], 1400)
+        hook = a.child(git, PY, ["python3", "tools/git/commit_record.py", ".git/COMMIT_EDITMSG"], 1402)
+        a.newfile(hook, AUDIT, 1410)
+    out = go(a)
+    own = out.write_of(AUDIT, "")
+    assert own["types"] == typ and own["governed"] == "kit", own
+    assert own["verdict"] == "own record" and not T(own["covered"]) and own["leak_path"] == "", own
+    agent = out.write_of(AUDIT, "b1")
+    assert agent["governed"] == "kit" and agent["verdict"] == "leak" and agent["leak_path"] == "P2", agent
+
+
 # ------------------------------------------------------------------------------------------ check 9 (R26)
 
 def test_classify_09_a_change_between_the_snapshots_with_no_write_and_a_change_of_mode_only(mk, go):

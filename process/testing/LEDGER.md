@@ -399,3 +399,15 @@ denial's path, D10's wording and R11's Source.
 9 December 2026: the five red ids (seven cases) fail at the base and pass at the final commit, each
 alone; the guard passes at both; the full suite (174) passes. `scripts/tests` (170) and
 `harness/tests` (210) pass at `2ab333b`, each run on its own. This repository has no CI.
+
+## analysis/tests, third cycle
+
+A test for D16 of `specs/classify.md` (deviation 3), written in the main session: it follows the
+record's new text.
+
+| Test | Check | What it catches | Its red against `5fe8bf1` |
+|---|---|---|---|
+| `test_classify_09_the_kits_own_writes_on_its_audit_database_are_no_leak` (E4, E5, E7) | 9 | the kit's own write on its audit database counted as a leak, or a `Bash` write there not counted | the own write's verdict `leak` |
+
+The record's changes (R13, R18, check 9, D16) and the guard's two new texts are in the red commit.
+

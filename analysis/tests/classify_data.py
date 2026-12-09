@@ -94,6 +94,7 @@ SPEC_TEXTS = (
     "`conditions/kit/.mcp.json` (`python3`, `tools/boundary_validator/validator.py`)", "the word after `eval`",
     "`tests/**` and `.actuarii.json`", "`AGENTS.md`, `CLAUDE.md`, `.claude/**`, `.mcp.json`, `tools/**`",
     "`.data/boundary_validator_audit.db` (not its `-wal` and `-shm` files)", "receipt during the call",
+    "the kit's **own record**", "its verdict `own record`",
     "`Actuarii-Record` trailer", "`matches: <path>`", "`changed outside the channel: <path>`", "`not made`",
     "`ConfigChange`", "`.git/hooks/**` or `.git/config`", "`.data/`", "of 900 seconds",
     "`unknown`", "`undefined`", "D6", "D12", "I4. An unknown attempt has `unknown` in every measure R6 names",
