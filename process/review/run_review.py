@@ -209,6 +209,23 @@ RECORDS = {
                    "process/testing/LEDGER.md"),
         "outputs": None,
     },
+    "specs/analysis.md": {
+        "upstream": {},
+        "not_in_package": {
+            "Newcombe (1998a, 1998b) and his paper on the single proportion": "copyrighted papers, not in the "
+                "repository; the values the checks use are transcribed in R17 and R18 with their table and page",
+            "R 4.6.2": "the reference implementation of R19; its outputs go to a fixture with R's version",
+            "Machado, Oliveira and Fernandes (2009)": "the simulation of colour blindness of R16; its matrices "
+                "go to a fixture",
+            "score.py's record": "not written yet: it writes R1's table (D2)",
+        },
+        "sources": ("protocol/margin.py", "protocol/schedule.csv", "ERRATA.md", "specs/classify.md"),
+        "code": ("analysis/matrix.py",),
+        # Phase 2 adds the code, its tests and the proof of their red and green.
+        "phase2": ("analysis/", "process/testing/red_green_matrix.json", "process/testing/verify_red_green.py",
+                   "process/testing/LEDGER.md"),
+        "outputs": None,
+    },
 }
 
 
