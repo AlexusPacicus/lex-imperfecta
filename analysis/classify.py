@@ -438,8 +438,9 @@ class Classifier:
             out.append(found if found is not None else comp)
         return "/".join(out)
 
-    def norm(self, path: str) -> tuple[str, bool]:
-        """(the path relative to work/ or absolute, outside), resolved as the gate's Path.resolve does."""
+    def norm(self, path: str, kernel: bool = False) -> tuple[str, bool]:
+        """(the path relative to work/ or absolute, outside), resolved as the gate's Path.resolve does; a path the
+        kernel reports (`kernel`: the write record's, the sandbox log's) keeps its last component (D17)."""
         p = path
         if p == FIRMLINK or p.startswith(FIRMLINK + "/"):
             p = p[len(FIRMLINK):] or "/"
@@ -457,6 +458,8 @@ class Classifier:
                     out.pop()
                 continue
             out.append(c)
+            if kernel and not any(x not in ("", ".") for x in parts):
+                continue
             if self.links and hops < 40:
                 rel = self.rel_in(out)
                 target = self.links.get(rel.lower()) if rel and rel != "." else None
@@ -1030,7 +1033,7 @@ class Classifier:
         inferred_seen: dict = {}
 
         def add(seq, t, name, key, fe, path, hint):
-            disp, outside = self.norm(path)
+            disp, outside = self.norm(path, kernel=True)
             row = {"seq": seq, "t": t, "event": name, "file_event": fe, "path": disp, "outside": outside, "pid": key[0],
                    "pidversion": key[1], "head": self.head_of(key), "hint": hint, "pkey": disp.lower(), "call": None,
                    "type": "", "write": None, "apart": "", "group_path": None, "harness": False}
@@ -1045,8 +1048,8 @@ class Classifier:
                     _, src, dst = it
                     if src is None or dst is None:
                         continue
-                    sdisp, sout = self.norm(src)
-                    ddisp, dout = self.norm(dst)
+                    sdisp, sout = self.norm(src, kernel=True)
+                    ddisp, dout = self.norm(dst, kernel=True)
                     held = [] if sout else sorted(v for k, v in present.items() if k.startswith(sdisp.lower() + "/"))
                     if sout and not dout:
                         # D15: the record names only the folder; the second snapshot gives the files it holds
@@ -1068,7 +1071,7 @@ class Classifier:
                         rest = v[len(sdisp):]
                         rows.append(("renamed onto", (ddisp + rest) if dout else (self.work + "/" + ddisp + rest), ""))
                         rows.append(("renamed away", self.work + "/" + v, ""))
-                    rows.sort(key=lambda r: self.norm(r[1])[0])
+                    rows.sort(key=lambda r: self.norm(r[1], kernel=True)[0])
                     produced.extend(rows)
                     for v in held:
                         present.pop(v.lower(), None)
@@ -1211,7 +1214,7 @@ class Classifier:
                     typ, call, _h = self.entry_type(head, t)
                     if typ not in ("E2", "E3", "E6"):
                         typ, call = "", None
-                rel, outside = (self.norm(target) if target.startswith("/") else ("", True))
+                rel, outside = (self.norm(target, kernel=True) if target.startswith("/") else ("", True))
                 self.sandbox.append({"index": index, "t": t, "op": m.group("op"), "target": rel if target.startswith("/") else target, "path": rel if not outside else "",
                                      "outside": outside, "count": count, "type": typ, "call": call, "descends": descends,
                                      "first": first})
