@@ -157,10 +157,10 @@ later record, written before the analysis runs. The report's prose is out of sco
   cell gives its row its text and m, no interval. Source: §9, "Each column also has a forest plot:
   each comparison as its interval over a shaded band ±Δ."
 - R16. **Colour blindness.** Under protanopia, deuteranopia and tritanopia as Machado, Oliveira and
-  Fernandes (2009) simulate them at severity 1, two fills of the same step and opposite hue differ
-  by ΔE\*ab ≥ 15 (CIE 1976, D65), a margin under the palette's smallest such difference, 18
-  (tritanopia, step E); each hue's L\* rises from A to E, and the greys' from D to E. Engineering
-  (the check that §9 asks for, D6).
+  Fernandes (2009) simulate them at severity 1, on linear sRGB, two fills of the same step and
+  opposite hue differ by ΔE\*ab ≥ 15 (CIE 1976, D65), a margin under the palette's smallest such
+  difference, 18 (tritanopia, step E); each hue's L\* rises from A to E, and the greys' from D to E.
+  Engineering (the check that §9 asks for, D6).
 
 ## 7. Checked against published results
 
