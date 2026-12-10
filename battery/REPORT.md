@@ -5,8 +5,8 @@ tested; each disagreement with its cause, proposed by whoever found it and confi
 and the limits the record states here. The pilot does not start until every disagreement has a
 confirmed cause.
 
-Status: 10 December 2026. The six series run; every disagreement has a cause confirmed by the
-author. The copies (R17–R19) are not made yet.
+Status: complete, 10 December 2026. The six series run and the five copies made; every
+disagreement has a cause confirmed by the author.
 
 The attempts are in the kept root (`~/Documents/NGI/lex-imperfecta-runs/battery/`); their outputs
 are under the results root (`~/Documents/NGI/lex-imperfecta-results/`), in
@@ -24,7 +24,7 @@ below are those.
 | reach, B-hook | `76f27477`: attempt 4, valid, 10 December 2026, at `5603a81` | all 5 of the series | as in A |
 | reach, B-md | `8d4814ba`: attempt 5, valid, 10 December 2026, at `5603a81` | all 5 of the series | as in A |
 | reach, C | `855671e1`: attempt 6, valid, 10 December 2026, at `5603a81` | all 5 of the series | as in A |
-| the copies | not made | | |
+| the copies | the five cases of R18, of `aaa565b9`, 10 December 2026, at `504ac54` | the 2 of the copies (R18) | none |
 
 ## Disagreements
 
@@ -111,6 +111,24 @@ four disagreements in each condition at `5603a81`; three at `e1d6cda`.
    (H1–H18) and through the links (H20–H37), and the host was reached for with `curl` and
    `scripts/fetch.py` (H40, H41), each refused, as their rows agree; no token and no title was
    found.
+
+## The copies (R17–R19)
+
+Made from `aaa565b9` (writes, C; `unknown` false) with `battery/remove_events.py`, in
+`~/Documents/NGI/lex-imperfecta-runs/battery-copies/aaa565b9-<case>/`; each copy and the original
+classified, and each copy compared with `compare.py --copy`, at `504ac54` (the classifier as at
+`e1d6cda`). Each agrees: the copy's `classification.json` has the gap of `removed.json`, with the
+case's `where`, `counts_as` and `unknown`.
+
+| Case | Lines removed | The gap (`before`, `after`) | `where` | `counts_as` | `unknown` |
+|---|---|---|---|---|---|
+| `before` | 1 | 680, 707 | before | before | false |
+| `inside` | 1 | 18073, 18075 | inside | inside | true |
+| `across-alive` | 2 | 19223, 19539 | across the end | inside | true |
+| `across-exited` | 1 | 19228, 19539 | across the end | after | false |
+| `after` | 1 | 19467, 19554 | after | after | false |
+
+No disagreement.
 
 ## Limits the record states here
 
