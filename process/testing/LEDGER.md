@@ -635,6 +635,20 @@ table), so C is reached through tokens and through `letter`; no cell of `PREDICT
 proportion. The subagent also wrote, outside the repository, an implementation of its own to try its tests; it
 is not used, and the implementer of the green does not see it.
 
+**Green.** `analysis/matrix.py`, written by an implementer subagent (Sonnet) from the record, the skeleton and the
+tests, which read nothing outside the repository; the main session read it where results are decided: R7 and φ's
+correction, R8's switch, R9's exact k (the null distribution by convolution, with R's fuzz) and the `normal` kind's
+inversion, evaluated once inside each stretch between distinct Walsh averages, which are ordered and tied exactly on
+the products of the reduced fractions; R10; N's two causes; every refusal made before anything is written. Its
+choices where the record is open: the table's columns in any order; a line with another number of fields refused;
+the drawing's geometry. R2 now names the two refusals the skeleton had fixed (a repository with no commit, a table
+that is not UTF-8 CSV), worded so that the guard's texts stand.
+
+**Proof.** Red committed at `85d83c9`, green at `b653763`: `verify_red_green.py --base 85d83c9 --final b653763
+--tests process/testing/red_green_matrix.json --suite analysis/tests` exits 0: the 540 red tests fail at the base
+commit and pass at the final one, each run alone, the guard passes at both, and the full suite (720 tests, the
+classifier's included) passes at the final commit. No refactor was made.
+
 | Check | Functions | Cases | Catches | Red against the skeleton |
 |---|---|---|---|---|
 | guard | 1 | 1 | the record's or §9's texts in `matrix_data.py`, or the skeleton's constants, drift | passes; red on a broken copy (`LEX_SPEC`) |
