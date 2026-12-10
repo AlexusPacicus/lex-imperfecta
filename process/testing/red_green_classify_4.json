@@ -1,0 +1,17 @@
+[
+ {
+  "id": "CO01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_classify.py::test_classify_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "CO02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_a_link_bash_creates_or_removes_is_written_at_its_own_path",
+   "analysis/tests/test_spec_classify_b.py::test_classify_08_a_sandbox_denial_on_a_link_is_at_the_links_path"
+  ]
+ }
+]

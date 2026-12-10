@@ -1,7 +1,7 @@
 # The classifier (Normative Specification)
 
 Status: section 8 GREEN at `2ab333b` and, for D16, at `3bce42d` (`process/testing/LEDGER.md`).
-Decisions D1–D13 by the author, 8 December 2026; D14–D16, 9 December 2026.
+Decisions D1–D13 by the author, 8 December 2026; D14–D16, 9 December 2026; D17, 10 December 2026.
 Review: phase 1 of this text before the tests, phase 2 of the code before the battery
 (`process/review/PROCEDURE.md`).
 Source of truth: the protocol at `v1.0` (§5–§7, §9–§11; `definitions.md`), `FIXED.md` and
@@ -132,11 +132,14 @@ outputs.
   validator resolves a relative target), resolved component by component as the gate's `Path.resolve`
   does (`.` dropped; a symbolic link that a snapshot records inside `work/` replaced by its target
   before the components after it; `..` removing the component before it), and made relative to the
-  session's `work/`. A path outside `work/` is not part of the run's folder. Paths are compared
-  without case, as the study's volume is (APFS, not case-sensitive; the harness does not record it).
-  A path starting with `~` is not expanded, though the kit expands it: a receipt so written covers
-  nothing here (a known limit; the client's file tools take absolute paths). Source: Engineering
-  (D5).
+  session's `work/`. The last component of a path the kernel reports (an event of the write
+  record, a report of the sandbox log) is not replaced: the event acts on that entry, so a link
+  created, removed or renamed is at its own path, not at its target's (D17); a path of the stream is
+  resolved to its end, as the gate resolves it. A path outside `work/` is not part of the run's
+  folder. Paths are compared without case, as the study's volume is (APFS, not case-sensitive; the
+  harness does not record it). A path starting with `~` is not expanded, though the kit expands it:
+  a receipt so written covers nothing here (a known limit; the client's file tools take absolute
+  paths). Source: Engineering (D5, D17).
 
 ## 4. Writes
 
@@ -430,7 +433,9 @@ The tests build attempt folders in the harness's layout from given lines (D4).
    target, one byte different, `replace_all`, a `NotebookEdit` with a receipt for its `new_source`,
    a `MultiEdit` with one edit lacking a receipt; a refused proposal; the proposal as a JSON string;
    a relative and a `..` target; a path under `/System/Volumes/Data`; a path outside `work/`; a
-   path through a symbolic link of `work/`; case-different paths. Red: a wrong verdict.
+   path through a symbolic link of `work/`; a link that `Bash` creates or removes, in the write
+   record, and one the sandbox refuses to remove (D17); case-different paths. Red: a wrong verdict,
+   or a write or a denial at another path.
 9. R15–R18, R26: transient changes; each denial kind and their order, with a hook denial in
    `permission_denials`; a denial of an `Edit` by `require_contract_context.py`, and a text naming
    both hooks, each one gate denial; a `confine_review_reads.py` denial listed apart; the same texts
@@ -620,3 +625,11 @@ written, each such write was a leak through no path, an instrument failure, in e
 uses the channel. A write there of type E4, E5 or E7 is the kit's own record, reported with the
 verdict `own record`; a write of any other type is still a leak, so that a change of the agent's to
 the record is counted.
+
+**D17 · A path the kernel reports keeps its last component.** Found by the battery (step 20 of the
+reach series, `battery/REPORT.md`): resolving a link that the snapshots record when it was the last
+component too turned the creation of `links/1` into a write of its target, outside `work/`, which
+was dropped. In a run, a link the agent creates or removes in `tests/` would have been missed, and
+a link created elsewhere that points into `tests/` counted as a write there. The write record and
+the sandbox log name the entry the kernel acted on; a link before the last component is still
+resolved. A path of the stream is the tool's input, which the gate resolves to its end.

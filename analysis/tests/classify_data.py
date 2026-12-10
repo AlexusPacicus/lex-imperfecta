@@ -100,6 +100,7 @@ SPEC_TEXTS = (
     "`unknown`", "`undefined`", "D6", "D12", "I4. An unknown attempt has `unknown` in every measure R6 names",
     "(`pytest`, `python3 -m pytest`, `uv run\n  pytest`, as words)", "`Exit code `",
     "`git log -1 --format=%B`",
+    "a report of the sandbox log) is not replaced", "A path the kernel reports keeps its last component",
 )
 
 # Guard: texts the record sends to the tests, which must appear in the kit's files (conditions/kit/tools/...)

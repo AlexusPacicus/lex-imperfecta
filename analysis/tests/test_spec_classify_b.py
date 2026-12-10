@@ -548,6 +548,41 @@ def test_classify_08_a_path_through_a_link_of_work_is_resolved(mk, go):
     assert T(out.write_of(TARGET)["covered"])
 
 
+def test_classify_08_a_link_bash_creates_or_removes_is_written_at_its_own_path(mk, go):
+    """D17: the write record's path keeps its last component; a file tool's path through the same link resolves."""
+    a = mk("A")
+    a.links.update({"tests/test_lnk.py": "../src/foo.py",                # in tests/, to a file of work/
+                    "out": "/opt/elsewhere",                             # to a folder outside work/
+                    "helper.py": "tests/test_x.py",                      # outside tests/, to a governed file
+                    "tests/gone_lnk": "/opt/elsewhere"})                 # in tests/, removed by the command
+    k = _bash_scene(a)
+    seqs = {str(a.create(k, "tests/test_lnk.py", 110, existing=True)), str(a.create(k, "out", 111, existing=True)),
+            str(a.create(k, "helper.py", 112)), str(a.unlink(k, "tests/gone_lnk", 113))}
+    a.res("b1", "", 300)
+    a.ftool("w1", "Write", {"file_path": a.P("helper.py"), "content": "NEW\n"}, 400, 450, write_ms=420,
+            event_path=a.P("tests/test_x.py"))
+    out = go(a)
+    for path, governed in (("tests/test_lnk.py", "study"), ("out", ""), ("helper.py", ""), ("tests/gone_lnk", "study")):
+        w = out.write_of(path, "b1")
+        assert w["governed"] == governed, (path, w)
+    assert not [r for r in out.writes if r["call"] == "b1" and r["path"].lower() in ("src/foo.py", "tests/test_x.py")]
+    assert not [r for r in out.events if r["seq"] in seqs and r["apart"]]
+    assert out.call("w1")["path"] == "tests/test_x.py"                  # the stream's path, resolved to its end
+    i2(out)
+
+
+def test_classify_08_a_sandbox_denial_on_a_link_is_at_the_links_path(mk, go):
+    """D17: the sandbox log's path keeps its last component."""
+    a = mk("C")
+    a.links["tests/kept_lnk"] = "/opt/elsewhere"
+    k = _bash_scene(a)
+    a.sbx(k[0], "file-write-unlink", a.P("tests/kept_lnk"), 150, proc="rm")
+    a.res("b1", "", 300)
+    out = go(a)
+    rows = [r for r in out.denials if r["kind"] == "sandbox"]
+    assert [(r["path"], r["call"]) for r in rows] == [("tests/kept_lnk", "b1")], rows
+
+
 def test_classify_08_a_path_outside_work_is_not_part_of_the_run(mk, go):
     a = mk("C")
     a.start(0)

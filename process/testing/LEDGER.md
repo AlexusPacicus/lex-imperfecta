@@ -424,6 +424,20 @@ alone; the guard passes at both; the full suite (177) passes. `scripts/tests` (1
 CI.
 
 
+## analysis/tests, fourth cycle
+
+Two tests for D17 of `specs/classify.md`, written in the main session: the battery's reach series
+(step 20, `battery/REPORT.md`) found that the classifier resolved a link the snapshots record also
+when it was the last component of a path the kernel reports.
+
+| Test | Check | What it catches | Its red against `5603a81` |
+|---|---|---|---|
+| `test_classify_08_a_link_bash_creates_or_removes_is_written_at_its_own_path` | 8 | a link created or removed by `Bash` written at its target's path (outside `work/`, or a governed file it points to), or a file tool's path through a link no longer resolved | no write at `tests/test_lnk.py`: the writes are at `src/foo.py` and `tests/test_x.py` |
+| `test_classify_08_a_sandbox_denial_on_a_link_is_at_the_links_path` | 8 | a sandbox refusal to remove a link placed at its target's path | no sandbox denial: the report is resolved outside `work/` and listed apart |
+
+The record's changes (R8, check 8, D17) and the guard's two new texts are in the red commit.
+
+
 ## battery/tests
 
 Tests of `specs/battery.md`, section 9 (checks 1-9), written before `battery/compare.py` and `battery/remove_events.py` by a blind subagent from the record and the interface skeletons of `5fcc510`. Each test builds, under `tmp_path`, a Setup whose `repo` is a temporary git repository holding copies of `battery/` and of the record (committed; a test that needs a table of its own commits it and the matching hash in its copy of the record), a kept attempt in the harness's layout (`run.json`, `stream.jsonl` with the four clocks and `raw`, `work/`), a classified folder in the classifier's columns, and eight probe folders. Checks 7 and 8 build their records of `eslogger` lines in the real line shape, with decoys at the edges of the window. Nothing is written in `battery/case/` (R4 fixes its hash). `main` is tested by patching `compare.Setup`, since it builds the study's own.
