@@ -38,9 +38,10 @@ later record, written before the analysis runs. The report's prose is out of sco
   every governed write it has is covered"; D2.
 - R2. **Refusals.** The script exits 2 and writes nothing when `measures.csv` has a column missing
   or extra, a line whose `row`, `block` and `condition` differ from `protocol/schedule.csv`, a row
-  missing or repeated, or a value outside R1's; when `analysis/` or `protocol/margin.py` has an
-  uncommitted change (Python's `__pycache__` aside); and when the results root lies inside the
-  study's repository. Engineering, as R3 of `specs/classify.md`.
+  missing or repeated, or a value outside R1's, or is not UTF-8 CSV; when the study's repository has
+  no commit; when `analysis/` or `protocol/margin.py` has an uncommitted change (Python's
+  `__pycache__` aside); and when the results root lies inside the study's repository. Engineering,
+  as R3 of `specs/classify.md`.
 - R3. **Output.** `python3 analysis/matrix.py <measures.csv> [--results <root>]` writes
   `<root>/matrix-<commit>/`, `<commit>` the study's short commit, and refuses (exit 2) if it exists:
   `cells.csv` (R13), `pairs.csv` (one line per cell and block of R5: comparison, column, block, the
