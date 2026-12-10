@@ -437,6 +437,17 @@ when it was the last component of a path the kernel reports.
 
 The record's changes (R8, check 8, D17) and the guard's two new texts are in the red commit.
 
+**Green (fourth cycle).** `analysis/classify.py`, in the main session: `norm` takes `kernel`, and a
+path the kernel reports (the write record's events, a directory's rename, the sandbox log's reports)
+keeps its last component; a link before it is still resolved, and the stream's paths (a file tool's
+input, a receipt's target) are resolved to their end as before. No test was changed.
+
+**Proof (fourth cycle).** Red at `97bba45`, green at `1d01d63`: `verify_red_green.py --base 97bba45
+--final 1d01d63 --tests process/testing/red_green_classify_4.json --suite analysis/tests` exits 0 on
+10 December 2026: the red id (two tests) fails at the base and passes at the final commit, each
+alone; the guard passes at both; the full suite (179) passes. `battery/tests` (106), `scripts/tests`
+(170) and `harness/tests` (210) pass, each run on its own. This repository has no CI.
+
 
 ## battery/tests
 

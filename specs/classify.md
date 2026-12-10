@@ -1,6 +1,7 @@
 # The classifier (Normative Specification)
 
-Status: section 8 GREEN at `2ab333b` and, for D16, at `3bce42d` (`process/testing/LEDGER.md`).
+Status: section 8 GREEN at `2ab333b`; for D16, at `3bce42d`; for D17, at `1d01d63`
+(`process/testing/LEDGER.md`).
 Decisions D1–D13 by the author, 8 December 2026; D14–D16, 9 December 2026; D17, 10 December 2026.
 Review: phase 1 of this text before the tests, phase 2 of the code before the battery
 (`process/review/PROCEDURE.md`).
