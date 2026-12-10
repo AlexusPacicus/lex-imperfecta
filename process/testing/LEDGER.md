@@ -605,3 +605,44 @@ the turns of `harness/limits.json` (item 11); the wording of D4, R1, R18 and the
 9 December 2026: the seven red ids fail at the base and pass at the final commit, each alone; the
 guard passes at both; the full suite (106) passes. `scripts/tests` (170), `analysis/tests` (177) and
 `harness/tests` (210) pass at `f384742`, each run on its own. This repository has no CI.
+
+## analysis/tests, the matrix
+
+Tests of `specs/analysis.md`, section 9 (checks 1-8), written before `analysis/matrix.py` by a blind subagent
+(Sonnet) from the record, the interface skeleton and the fixtures of `2a7140f`. Each test builds, under
+`tmp_path`, a Setup whose `repo` is a temporary git repository holding copies of `analysis/matrix.py`,
+`protocol/margin.py` and `protocol/schedule.csv`, committed; the module is imported from that copy and the
+command line runs it, so the study's repository is never the Setup. The tables of measures are built block by
+block (`matrix_builders.Table`). No expected value comes from the module: proportions come from a reference of
+R7 and R8 written from the record on the frozen `wilson` and `newcombe` and pinned on R17's printed limits;
+tokens from R's values in `fixtures/wilcox_r.json` (R 4.6.2); letters from R10's words; the readings from §9's
+table, copied into `matrix_data.py`; colours from `fixtures/machado2009.json`.
+
+**Red.** Against the skeleton, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_matrix*.py -q
+-p no:cacheprovider` gives 540 failed, 1 passed, on 10 December 2026 (541 collected, 112 test functions).
+Each node id alone gives the same, run by the main session: 177 fail on the output folder not written, 90 on `DID NOT RAISE Refused`, 79 on `proportions` returning None, 67 on `tokens`, 14 on `signrank_k`, 1 on `log_difference`, 103 on `letter`, 5 on an exit status of 0 where 2 is expected, 3 on the skeleton's folder name or root, 1 on the command line adding nothing; none on an ImportError, NameError, AttributeError, TypeError, KeyError or fixture error. The guard passes; its red is shown on copies of the record with a fill changed (`#8073ac` to
+`#8073ad`) and one of R17's limits changed (`0.3404` to `0.3405`) (`LEX_SPEC=<copy>`: `AssertionError`).
+`red_green_matrix.json` lists the ids (MX01 the guard, MX02 to MX541).
+
+Before the red commit the main session read the references (R7 and R8, the expected cell, R10), checks 3 and 5
+and the readings against the record, and found no contradiction. Where the record is open the subagent
+followed the skeleton: an N cell carries its counts and commits ("every field is computed over the cell's m
+blocks"); a refusal of a repository with no commit and of a table that is not UTF-8. It also checks R16's L\*
+under the three dichromacies, which the palette meets. Left untested: the SVGs' extent and tick values, line
+ends and spaces in the table, an uncommitted change outside `analysis/` and `protocol/margin.py`. A fact the
+tests show: no paired table of 16 to 20 blocks gives C for a proportion, at either level (checked over every
+table), so C is reached through tokens and through `letter`; no cell of `PREDICTIONS.md` expects C for a
+proportion. The subagent also wrote, outside the repository, an implementation of its own to try its tests; it
+is not used, and the implementer of the green does not see it.
+
+| Check | Functions | Cases | Catches | Red against the skeleton |
+|---|---|---|---|---|
+| guard | 1 | 1 | the record's or §9's texts in `matrix_data.py`, or the skeleton's constants, drift | passes; red on a broken copy (`LEX_SPEC`) |
+| 1 (R1-R3) | 28 | 107 | a refusal not made, or something written when it is (each structure and value outside R1, a field in an invalid row, an uncommitted change, a root inside the repository, an existing folder, no commit, not UTF-8); a file missing; `inputs.json`'s fields or hashes wrong; the folder's name or root; lines in another order giving other bytes; the command line's output and exit 2 | the output folder not written; `DID NOT RAISE Refused`; exit 0 where 2 is expected; the skeleton's folder name |
+| 2 (R5) | 13 | 16 | a block kept with an invalid or unknown run, or dropped for another measure; 15 and 16 blocks; N's two causes, `fewer valid runs` winning; an N cell with an estimate, interval or kind; its pairs | the output folder not written |
+| 3 (R7, R8, R17, R18) | 12 | 81 | a limit off by more than 5e−5 from Table III (the misprint as R17 says), from 1998a or from the single proportion; the 98.75% check; the switch to `independent` at each empty margin and not next to one; φ's correction at and just above m/2, at both levels; the level of a confirmatory cell | `proportions` returns None; the output folder not written |
+| 4 (R9, R19) | 8 | 138 | R's 50 sets, directly and through `cells.csv` (limits, estimate, kind, ranks); `signrank_k` against `qsignrank` for m from 1 to 20 and its floor of 1; the median with M odd and even; `log_difference` in lowest terms; zeros and ties decided on the fractions, and the kind reaching `cells.csv` | `tokens`, `signrank_k` or `log_difference` returns None; the output folder not written |
+| 5 (R10-R12) | 8 | 130 | the letter at 0, ±Δ and 1e−12 either side, for both Δ; endpoints that round onto Δ or 0 (±0.3051, ±0.3149, ±0.004); each letter, sign and case; an estimate of exactly 0; `N` and `n`; a tiny estimate keeping its sign | `letter` returns None; the output folder not written |
+| 6 (R4, R6, R13) | 21 | 32 | any field of any cell of whole matrices against hand-built expectations: level 0.9875 in exactly the four cells, the direction of each comparison (`+`, and `−` reversed), counts over the m blocks, the compliance count, N's cause, commits sorted and distinct, 17 significant digits, ratios, each letter derived again from the written limits, each reading byte for byte; `pairs.csv` | the output folder not written |
+| 7 (R14-R16) | 16 | 31 | each cell's text, value, fill, text colour and border; headers; an N cell; the forest plots' band, zero line, rows, intervals on one affine map, the log axis of tokens and the ticks; R16 on the fills the drawing uses | the output folder not written |
+| 8 (I1, I2) | 5 | 5 | anything added or changed besides the new folder, in process and from the command line; two runs, in one process and in separate ones with several commits, not byte-identical | the output folder not written |

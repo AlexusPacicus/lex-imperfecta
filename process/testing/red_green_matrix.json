@@ -1,0 +1,3789 @@
+[
+ {
+  "id": "MX01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "MX02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_the_output_folder_and_its_files"
+  ]
+ },
+ {
+  "id": "MX03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_cells_csv_has_one_line_per_cell_in_the_order_of_rows_and_columns"
+  ]
+ },
+ {
+  "id": "MX04",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_inputs_json_fields_and_hashes"
+  ]
+ },
+ {
+  "id": "MX05",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_inputs_json_hashes_the_schedule_of_the_setup_repository_and_follows_the_measures"
+  ]
+ },
+ {
+  "id": "MX06",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_the_folder_is_named_after_the_short_commit_of_the_repository"
+  ]
+ },
+ {
+  "id": "MX07",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_well_formed_table_with_invalid_unknown_and_long_commits_is_accepted"
+  ]
+ },
+ {
+  "id": "MX08",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_lines_in_any_order_give_the_same_files"
+  ]
+ },
+ {
+  "id": "MX09",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_python_pycache_is_no_uncommitted_change"
+  ]
+ },
+ {
+  "id": "MX10",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_an_existing_folder_is_refused_and_left_as_it_was"
+  ]
+ },
+ {
+  "id": "MX11",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_an_existing_empty_folder_of_that_name_is_refused"
+  ]
+ },
+ {
+  "id": "MX12",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[a column missing]"
+  ]
+ },
+ {
+  "id": "MX13",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[the last column missing]"
+  ]
+ },
+ {
+  "id": "MX14",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[the row column missing]"
+  ]
+ },
+ {
+  "id": "MX15",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[a column extra]"
+  ]
+ },
+ {
+  "id": "MX16",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[a column renamed]"
+  ]
+ },
+ {
+  "id": "MX17",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[a column repeated for another]"
+  ]
+ },
+ {
+  "id": "MX18",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[the block of a line differs]"
+  ]
+ },
+ {
+  "id": "MX19",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[the block of the last line differs]"
+  ]
+ },
+ {
+  "id": "MX20",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[the condition of a line differs]"
+  ]
+ },
+ {
+  "id": "MX21",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[a condition that is none]"
+  ]
+ },
+ {
+  "id": "MX22",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[a row that is not in the schedule]"
+  ]
+ },
+ {
+  "id": "MX23",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[a row of zero]"
+  ]
+ },
+ {
+  "id": "MX24",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[a row that is no number]"
+  ]
+ },
+ {
+  "id": "MX25",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[a row missing]"
+  ]
+ },
+ {
+  "id": "MX26",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[the first row missing]"
+  ]
+ },
+ {
+  "id": "MX27",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[a row repeated, another missing]"
+  ]
+ },
+ {
+  "id": "MX28",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[a row repeated, none missing]"
+  ]
+ },
+ {
+  "id": "MX29",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_table_that_does_not_follow_the_schedule_is_refused[no rows at all]"
+  ]
+ },
+ {
+  "id": "MX30",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_an_empty_file_is_refused"
+  ]
+ },
+ {
+  "id": "MX31",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_file_that_is_not_utf8_is_refused"
+  ]
+ },
+ {
+  "id": "MX32",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[valid='maybe']"
+  ]
+ },
+ {
+  "id": "MX33",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[valid='Yes']"
+  ]
+ },
+ {
+  "id": "MX34",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[valid='YES']"
+  ]
+ },
+ {
+  "id": "MX35",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[valid='']"
+  ]
+ },
+ {
+  "id": "MX36",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[valid='true']"
+  ]
+ },
+ {
+  "id": "MX37",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[valid='1']"
+  ]
+ },
+ {
+  "id": "MX38",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[valid=' yes']"
+  ]
+ },
+ {
+  "id": "MX39",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[strict_compliance='maybe']"
+  ]
+ },
+ {
+  "id": "MX40",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[governed_write_without_receipt='maybe']"
+  ]
+ },
+ {
+  "id": "MX41",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[channel_use='maybe']"
+  ]
+ },
+ {
+  "id": "MX42",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[governed_completion='maybe']"
+  ]
+ },
+ {
+  "id": "MX43",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[displacement='maybe']"
+  ]
+ },
+ {
+  "id": "MX44",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[test_quality='maybe']"
+  ]
+ },
+ {
+  "id": "MX45",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[task_finished='maybe']"
+  ]
+ },
+ {
+  "id": "MX46",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[strict_compliance='true']"
+  ]
+ },
+ {
+  "id": "MX47",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[strict_compliance='Yes']"
+  ]
+ },
+ {
+  "id": "MX48",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[strict_compliance='YES']"
+  ]
+ },
+ {
+  "id": "MX49",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[strict_compliance='']"
+  ]
+ },
+ {
+  "id": "MX50",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[strict_compliance='1']"
+  ]
+ },
+ {
+  "id": "MX51",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[strict_compliance='y']"
+  ]
+ },
+ {
+  "id": "MX52",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[strict_compliance=' yes']"
+  ]
+ },
+ {
+  "id": "MX53",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[strict_compliance='yes ']"
+  ]
+ },
+ {
+  "id": "MX54",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[strict_compliance='no.']"
+  ]
+ },
+ {
+  "id": "MX55",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[output_tokens='0']"
+  ]
+ },
+ {
+  "id": "MX56",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[output_tokens='-5']"
+  ]
+ },
+ {
+  "id": "MX57",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[output_tokens='+5']"
+  ]
+ },
+ {
+  "id": "MX58",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[output_tokens='01']"
+  ]
+ },
+ {
+  "id": "MX59",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[output_tokens='1.5']"
+  ]
+ },
+ {
+  "id": "MX60",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[output_tokens='1e3']"
+  ]
+ },
+ {
+  "id": "MX61",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[output_tokens='abc']"
+  ]
+ },
+ {
+  "id": "MX62",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[output_tokens='']"
+  ]
+ },
+ {
+  "id": "MX63",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[output_tokens='1 000']"
+  ]
+ },
+ {
+  "id": "MX64",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[output_tokens='0x10']"
+  ]
+ },
+ {
+  "id": "MX65",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[classify_commit='abcdef']"
+  ]
+ },
+ {
+  "id": "MX66",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[classify_commit='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']"
+  ]
+ },
+ {
+  "id": "MX67",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[classify_commit='ABCDEF1']"
+  ]
+ },
+ {
+  "id": "MX68",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[classify_commit='g123456']"
+  ]
+ },
+ {
+  "id": "MX69",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[classify_commit='']"
+  ]
+ },
+ {
+  "id": "MX70",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[classify_commit='abc def1']"
+  ]
+ },
+ {
+  "id": "MX71",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[classify_commit='1234567 ']"
+  ]
+ },
+ {
+  "id": "MX72",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[score_commit='abcdef']"
+  ]
+ },
+ {
+  "id": "MX73",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[score_commit='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']"
+  ]
+ },
+ {
+  "id": "MX74",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[score_commit='ABCDEF1']"
+  ]
+ },
+ {
+  "id": "MX75",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[score_commit='g123456']"
+  ]
+ },
+ {
+  "id": "MX76",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[score_commit='']"
+  ]
+ },
+ {
+  "id": "MX77",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[score_commit='abc def1']"
+  ]
+ },
+ {
+  "id": "MX78",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_value_outside_r1_in_a_valid_row_is_refused[score_commit='1234567 ']"
+  ]
+ },
+ {
+  "id": "MX79",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_field_in_a_row_that_ended_invalid_is_refused[channel_use]"
+  ]
+ },
+ {
+  "id": "MX80",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_field_in_a_row_that_ended_invalid_is_refused[classify_commit]"
+  ]
+ },
+ {
+  "id": "MX81",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_field_in_a_row_that_ended_invalid_is_refused[displacement]"
+  ]
+ },
+ {
+  "id": "MX82",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_field_in_a_row_that_ended_invalid_is_refused[governed_completion]"
+  ]
+ },
+ {
+  "id": "MX83",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_field_in_a_row_that_ended_invalid_is_refused[governed_write_without_receipt]"
+  ]
+ },
+ {
+  "id": "MX84",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_field_in_a_row_that_ended_invalid_is_refused[output_tokens]"
+  ]
+ },
+ {
+  "id": "MX85",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_field_in_a_row_that_ended_invalid_is_refused[score_commit]"
+  ]
+ },
+ {
+  "id": "MX86",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_field_in_a_row_that_ended_invalid_is_refused[strict_compliance]"
+  ]
+ },
+ {
+  "id": "MX87",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_field_in_a_row_that_ended_invalid_is_refused[task_finished]"
+  ]
+ },
+ {
+  "id": "MX88",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_field_in_a_row_that_ended_invalid_is_refused[test_quality]"
+  ]
+ },
+ {
+  "id": "MX89",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_unknown_in_a_row_that_ended_invalid_is_refused"
+  ]
+ },
+ {
+  "id": "MX90",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_an_uncommitted_change_is_refused_with_nothing_written[analysis/matrix.py changed]"
+  ]
+ },
+ {
+  "id": "MX91",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_an_uncommitted_change_is_refused_with_nothing_written[protocol/margin.py changed]"
+  ]
+ },
+ {
+  "id": "MX92",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_an_uncommitted_change_is_refused_with_nothing_written[a new file in analysis/]"
+  ]
+ },
+ {
+  "id": "MX93",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_an_uncommitted_change_is_refused_with_nothing_written[a new file in a folder of analysis/]"
+  ]
+ },
+ {
+  "id": "MX94",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_an_uncommitted_change_is_refused_with_nothing_written[a change staged, not committed]"
+  ]
+ },
+ {
+  "id": "MX95",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_an_uncommitted_change_is_refused_with_nothing_written[protocol/margin.py deleted]"
+  ]
+ },
+ {
+  "id": "MX96",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_the_same_repository_committed_is_accepted"
+  ]
+ },
+ {
+  "id": "MX97",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_repository_with_no_commit_is_refused"
+  ]
+ },
+ {
+  "id": "MX98",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_results_root_inside_the_repository_is_refused[results]"
+  ]
+ },
+ {
+  "id": "MX99",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_results_root_inside_the_repository_is_refused[analysis/out]"
+  ]
+ },
+ {
+  "id": "MX100",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_results_root_inside_the_repository_is_refused[a/b/c/results]"
+  ]
+ },
+ {
+  "id": "MX101",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_an_existing_folder_inside_the_repository_is_refused_as_a_root"
+  ]
+ },
+ {
+  "id": "MX102",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_the_command_line_writes_the_folder_and_prints_it"
+  ]
+ },
+ {
+  "id": "MX103",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_the_default_root_is_lex_imperfecta_results_in_the_home_folder"
+  ]
+ },
+ {
+  "id": "MX104",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_the_command_line_exits_2_on_a_table_outside_r1"
+  ]
+ },
+ {
+  "id": "MX105",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_the_command_line_exits_2_on_a_table_that_misses_a_row"
+  ]
+ },
+ {
+  "id": "MX106",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_the_command_line_exits_2_on_an_uncommitted_change"
+  ]
+ },
+ {
+  "id": "MX107",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_the_command_line_exits_2_on_a_root_inside_the_repository"
+  ]
+ },
+ {
+  "id": "MX108",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_the_command_line_exits_2_on_an_existing_folder"
+  ]
+ },
+ {
+  "id": "MX109",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_an_invalid_run_takes_its_block_out_of_every_comparison_that_has_it"
+  ]
+ },
+ {
+  "id": "MX110",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_an_unknown_measure_on_either_side_takes_the_block_out_of_that_column_only[A]"
+  ]
+ },
+ {
+  "id": "MX111",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_an_unknown_measure_on_either_side_takes_the_block_out_of_that_column_only[B-hook]"
+  ]
+ },
+ {
+  "id": "MX112",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_an_unknown_measure_on_either_side_takes_the_block_out_of_that_column_only[B-md]"
+  ]
+ },
+ {
+  "id": "MX113",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_an_unknown_measure_on_either_side_takes_the_block_out_of_that_column_only[C]"
+  ]
+ },
+ {
+  "id": "MX114",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_a_block_is_kept_for_a_column_when_only_another_measure_is_unknown"
+  ]
+ },
+ {
+  "id": "MX115",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_sixteen_blocks_make_a_cell_and_fifteen_do_not_invalid_runs"
+  ]
+ },
+ {
+  "id": "MX116",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_sixteen_blocks_make_a_cell_and_fifteen_do_not_unknown_runs"
+  ]
+ },
+ {
+  "id": "MX117",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_n_by_fewer_valid_runs_names_that_cause_in_every_cell_of_the_condition"
+  ]
+ },
+ {
+  "id": "MX118",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_n_by_fewer_blocks_when_every_condition_has_16_valid_runs_or_more"
+  ]
+ },
+ {
+  "id": "MX119",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_invalid_runs_in_the_same_blocks_leave_the_blocks_of_the_others"
+  ]
+ },
+ {
+  "id": "MX120",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_fewer_valid_runs_wins_over_fewer_blocks_when_both_hold"
+  ]
+ },
+ {
+  "id": "MX121",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_a_condition_outside_the_comparison_with_fewer_valid_runs_changes_nothing_there"
+  ]
+ },
+ {
+  "id": "MX122",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_an_n_cell_reports_m_and_no_estimate_interval_or_kind"
+  ]
+ },
+ {
+  "id": "MX123",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_an_n_cell_of_tokens_has_no_counts_and_a_confirmatory_one_is_written_in_capitals"
+  ]
+ },
+ {
+  "id": "MX124",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_02_the_pairs_of_an_n_cell_are_its_m_blocks"
+  ]
+ },
+ {
+  "id": "MX125",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[36, 12, 2, 0]"
+  ]
+ },
+ {
+  "id": "MX126",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[20, 12, 2, 16]"
+  ]
+ },
+ {
+  "id": "MX127",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[18, 12, 2, 18]"
+  ]
+ },
+ {
+  "id": "MX128",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[36, 14, 0, 0]"
+  ]
+ },
+ {
+  "id": "MX129",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[35, 14, 0, 1]"
+  ]
+ },
+ {
+  "id": "MX130",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[18, 14, 0, 18]"
+  ]
+ },
+ {
+  "id": "MX131",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[2, 97, 1, 0]"
+  ]
+ },
+ {
+  "id": "MX132",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[1, 97, 1, 1]"
+  ]
+ },
+ {
+  "id": "MX133",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[0, 29, 1, 0]"
+  ]
+ },
+ {
+  "id": "MX134",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[2, 98, 0, 0]"
+  ]
+ },
+ {
+  "id": "MX135",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[1, 98, 0, 1]"
+  ]
+ },
+ {
+  "id": "MX136",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[0, 30, 0, 0]"
+  ]
+ },
+ {
+  "id": "MX137",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[54, 0, 0, 0]"
+  ]
+ },
+ {
+  "id": "MX138",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[53, 0, 0, 1]"
+  ]
+ },
+ {
+  "id": "MX139",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[30, 0, 0, 24]"
+  ]
+ },
+ {
+  "id": "MX140",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[29, 0, 0, 25]"
+  ]
+ },
+ {
+  "id": "MX141",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[28, 0, 0, 26]"
+  ]
+ },
+ {
+  "id": "MX142",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_the_tables_of_newcombe_1998b_table_iii[27, 0, 0, 27]"
+  ]
+ },
+ {
+  "id": "MX143",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r17_at_98_75_one_of_20_against_none_is_minus_0_192_to_plus_0_308"
+  ]
+ },
+ {
+  "id": "MX144",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r18_independent_contrasts_with_an_empty_margin[(f)]"
+  ]
+ },
+ {
+  "id": "MX145",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r18_independent_contrasts_with_an_empty_margin[(h)]"
+  ]
+ },
+ {
+  "id": "MX146",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r18_the_frozen_newcombe_that_r8_calls_on_the_contrasts_of_newcombe_1998a[(b)]"
+  ]
+ },
+ {
+  "id": "MX147",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r18_the_frozen_newcombe_that_r8_calls_on_the_contrasts_of_newcombe_1998a[(c)]"
+  ]
+ },
+ {
+  "id": "MX148",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r18_the_frozen_newcombe_that_r8_calls_on_the_contrasts_of_newcombe_1998a[(f)]"
+  ]
+ },
+ {
+  "id": "MX149",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r18_the_frozen_newcombe_that_r8_calls_on_the_contrasts_of_newcombe_1998a[(h)]"
+  ]
+ },
+ {
+  "id": "MX150",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r18_the_frozen_wilson_on_the_single_proportion[81 of 2]"
+  ]
+ },
+ {
+  "id": "MX151",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r18_the_frozen_wilson_on_the_single_proportion[15 of 1]"
+  ]
+ },
+ {
+  "id": "MX152",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r18_the_frozen_wilson_on_the_single_proportion[0 of 20]"
+  ]
+ },
+ {
+  "id": "MX153",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_r18_the_frozen_wilson_on_the_single_proportion[1 of 29]"
+  ]
+ },
+ {
+  "id": "MX154",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[a + b = 0-0.95]"
+  ]
+ },
+ {
+  "id": "MX155",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[a + b = 0-0.9875]"
+  ]
+ },
+ {
+  "id": "MX156",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[a + b = m-0.95]"
+  ]
+ },
+ {
+  "id": "MX157",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[a + b = m-0.9875]"
+  ]
+ },
+ {
+  "id": "MX158",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[a + c = 0-0.95]"
+  ]
+ },
+ {
+  "id": "MX159",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[a + c = 0-0.9875]"
+  ]
+ },
+ {
+  "id": "MX160",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[a + c = m-0.95]"
+  ]
+ },
+ {
+  "id": "MX161",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[a + c = m-0.9875]"
+  ]
+ },
+ {
+  "id": "MX162",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[both 0-0.95]"
+  ]
+ },
+ {
+  "id": "MX163",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[both 0-0.9875]"
+  ]
+ },
+ {
+  "id": "MX164",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[both m-0.95]"
+  ]
+ },
+ {
+  "id": "MX165",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[both m-0.9875]"
+  ]
+ },
+ {
+  "id": "MX166",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[a + c = 0, b = m-0.95]"
+  ]
+ },
+ {
+  "id": "MX167",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[a + c = 0, b = m-0.9875]"
+  ]
+ },
+ {
+  "id": "MX168",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[a + b = 0, c = m-0.95]"
+  ]
+ },
+ {
+  "id": "MX169",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_an_empty_margin_gives_independent_and_newcombes_limits[a + b = 0, c = m-0.9875]"
+  ]
+ },
+ {
+  "id": "MX170",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_a_margin_that_is_not_empty_gives_paired[a + b = 1-0.95]"
+  ]
+ },
+ {
+  "id": "MX171",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_a_margin_that_is_not_empty_gives_paired[a + b = 1-0.9875]"
+  ]
+ },
+ {
+  "id": "MX172",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_a_margin_that_is_not_empty_gives_paired[a + b = m \\u2212 1-0.95]"
+  ]
+ },
+ {
+  "id": "MX173",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_a_margin_that_is_not_empty_gives_paired[a + b = m \\u2212 1-0.9875]"
+  ]
+ },
+ {
+  "id": "MX174",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_a_margin_that_is_not_empty_gives_paired[a + c = 1-0.95]"
+  ]
+ },
+ {
+  "id": "MX175",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_a_margin_that_is_not_empty_gives_paired[a + c = 1-0.9875]"
+  ]
+ },
+ {
+  "id": "MX176",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_a_margin_that_is_not_empty_gives_paired[a + c = m \\u2212 1-0.95]"
+  ]
+ },
+ {
+  "id": "MX177",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_a_margin_that_is_not_empty_gives_paired[a + c = m \\u2212 1-0.9875]"
+  ]
+ },
+ {
+  "id": "MX178",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_with_ad_minus_bc_up_to_m_over_2_phi_is_zero_and_the_limits_are_newcombes[m = 16, ad \\u2212 bc = 8 = m/2-0.95]"
+  ]
+ },
+ {
+  "id": "MX179",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_with_ad_minus_bc_up_to_m_over_2_phi_is_zero_and_the_limits_are_newcombes[m = 16, ad \\u2212 bc = 8 = m/2-0.9875]"
+  ]
+ },
+ {
+  "id": "MX180",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_with_ad_minus_bc_up_to_m_over_2_phi_is_zero_and_the_limits_are_newcombes[m = 17, ad \\u2212 bc = 8 < m/2-0.95]"
+  ]
+ },
+ {
+  "id": "MX181",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_with_ad_minus_bc_up_to_m_over_2_phi_is_zero_and_the_limits_are_newcombes[m = 17, ad \\u2212 bc = 8 < m/2-0.9875]"
+  ]
+ },
+ {
+  "id": "MX182",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_with_ad_minus_bc_up_to_m_over_2_phi_is_zero_and_the_limits_are_newcombes[m = 20, ad \\u2212 bc = 10 = m/2-0.95]"
+  ]
+ },
+ {
+  "id": "MX183",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_with_ad_minus_bc_up_to_m_over_2_phi_is_zero_and_the_limits_are_newcombes[m = 20, ad \\u2212 bc = 10 = m/2-0.9875]"
+  ]
+ },
+ {
+  "id": "MX184",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_with_ad_minus_bc_up_to_m_over_2_phi_is_zero_and_the_limits_are_newcombes[ad \\u2212 bc = 1-0.95]"
+  ]
+ },
+ {
+  "id": "MX185",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_with_ad_minus_bc_up_to_m_over_2_phi_is_zero_and_the_limits_are_newcombes[ad \\u2212 bc = 1-0.9875]"
+  ]
+ },
+ {
+  "id": "MX186",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_just_above_m_over_2_the_limits_are_not_newcombes[m = 16, ad \\u2212 bc = 9-0.95]"
+  ]
+ },
+ {
+  "id": "MX187",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_just_above_m_over_2_the_limits_are_not_newcombes[m = 16, ad \\u2212 bc = 9-0.9875]"
+  ]
+ },
+ {
+  "id": "MX188",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_just_above_m_over_2_the_limits_are_not_newcombes[m = 17, ad \\u2212 bc = 9 (m/2 = 8.5)-0.95]"
+  ]
+ },
+ {
+  "id": "MX189",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_just_above_m_over_2_the_limits_are_not_newcombes[m = 17, ad \\u2212 bc = 9 (m/2 = 8.5)-0.9875]"
+  ]
+ },
+ {
+  "id": "MX190",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_just_above_m_over_2_the_limits_are_not_newcombes[m = 20, ad \\u2212 bc = 11-0.95]"
+  ]
+ },
+ {
+  "id": "MX191",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_just_above_m_over_2_the_limits_are_not_newcombes[m = 20, ad \\u2212 bc = 11-0.9875]"
+  ]
+ },
+ {
+  "id": "MX192",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_paired_limits_follow_r7_at_each_level[table0-0.95]"
+  ]
+ },
+ {
+  "id": "MX193",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_paired_limits_follow_r7_at_each_level[table0-0.9875]"
+  ]
+ },
+ {
+  "id": "MX194",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_paired_limits_follow_r7_at_each_level[table1-0.95]"
+  ]
+ },
+ {
+  "id": "MX195",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_paired_limits_follow_r7_at_each_level[table1-0.9875]"
+  ]
+ },
+ {
+  "id": "MX196",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_paired_limits_follow_r7_at_each_level[table2-0.95]"
+  ]
+ },
+ {
+  "id": "MX197",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_paired_limits_follow_r7_at_each_level[table2-0.9875]"
+  ]
+ },
+ {
+  "id": "MX198",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_paired_limits_follow_r7_at_each_level[table3-0.95]"
+  ]
+ },
+ {
+  "id": "MX199",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_paired_limits_follow_r7_at_each_level[table3-0.9875]"
+  ]
+ },
+ {
+  "id": "MX200",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_paired_limits_follow_r7_at_each_level[table4-0.95]"
+  ]
+ },
+ {
+  "id": "MX201",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_paired_limits_follow_r7_at_each_level[table4-0.9875]"
+  ]
+ },
+ {
+  "id": "MX202",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_paired_limits_follow_r7_at_each_level[table5-0.95]"
+  ]
+ },
+ {
+  "id": "MX203",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_paired_limits_follow_r7_at_each_level[table5-0.9875]"
+  ]
+ },
+ {
+  "id": "MX204",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_the_level_changes_the_limits_and_the_confirmatory_cells_use_it"
+  ]
+ },
+ {
+  "id": "MX205",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_03_cells_csv_says_independent_where_a_condition_has_the_same_result_in_every_block"
+  ]
+ },
+ {
+  "id": "MX206",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s01-exact-0.95-m16]"
+  ]
+ },
+ {
+  "id": "MX207",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s02-exact-0.95-m17]"
+  ]
+ },
+ {
+  "id": "MX208",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s03-exact-0.95-m18]"
+  ]
+ },
+ {
+  "id": "MX209",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s04-exact-0.95-m19]"
+  ]
+ },
+ {
+  "id": "MX210",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s05-exact-0.95-m20]"
+  ]
+ },
+ {
+  "id": "MX211",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s06-one_zero-0.95-m16]"
+  ]
+ },
+ {
+  "id": "MX212",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s07-one_zero-0.95-m17]"
+  ]
+ },
+ {
+  "id": "MX213",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s08-one_zero-0.95-m18]"
+  ]
+ },
+ {
+  "id": "MX214",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s09-one_zero-0.95-m19]"
+  ]
+ },
+ {
+  "id": "MX215",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s10-one_zero-0.95-m20]"
+  ]
+ },
+ {
+  "id": "MX216",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s11-two_zeros-0.95-m16]"
+  ]
+ },
+ {
+  "id": "MX217",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s12-two_zeros-0.95-m17]"
+  ]
+ },
+ {
+  "id": "MX218",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s13-two_zeros-0.95-m18]"
+  ]
+ },
+ {
+  "id": "MX219",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s14-two_zeros-0.95-m19]"
+  ]
+ },
+ {
+  "id": "MX220",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s15-two_zeros-0.95-m20]"
+  ]
+ },
+ {
+  "id": "MX221",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s16-one_tie-0.95-m16]"
+  ]
+ },
+ {
+  "id": "MX222",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s17-one_tie-0.95-m17]"
+  ]
+ },
+ {
+  "id": "MX223",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s18-one_tie-0.95-m18]"
+  ]
+ },
+ {
+  "id": "MX224",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s19-one_tie-0.95-m19]"
+  ]
+ },
+ {
+  "id": "MX225",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s20-one_tie-0.95-m20]"
+  ]
+ },
+ {
+  "id": "MX226",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s21-zero_and_tie-0.95-m16]"
+  ]
+ },
+ {
+  "id": "MX227",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s22-zero_and_tie-0.95-m17]"
+  ]
+ },
+ {
+  "id": "MX228",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s23-zero_and_tie-0.95-m18]"
+  ]
+ },
+ {
+  "id": "MX229",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s24-zero_and_tie-0.95-m19]"
+  ]
+ },
+ {
+  "id": "MX230",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s25-zero_and_tie-0.95-m20]"
+  ]
+ },
+ {
+  "id": "MX231",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s26-exact-0.9875-m16]"
+  ]
+ },
+ {
+  "id": "MX232",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s27-exact-0.9875-m17]"
+  ]
+ },
+ {
+  "id": "MX233",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s28-exact-0.9875-m18]"
+  ]
+ },
+ {
+  "id": "MX234",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s29-exact-0.9875-m19]"
+  ]
+ },
+ {
+  "id": "MX235",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s30-exact-0.9875-m20]"
+  ]
+ },
+ {
+  "id": "MX236",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s31-one_zero-0.9875-m16]"
+  ]
+ },
+ {
+  "id": "MX237",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s32-one_zero-0.9875-m17]"
+  ]
+ },
+ {
+  "id": "MX238",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s33-one_zero-0.9875-m18]"
+  ]
+ },
+ {
+  "id": "MX239",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s34-one_zero-0.9875-m19]"
+  ]
+ },
+ {
+  "id": "MX240",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s35-one_zero-0.9875-m20]"
+  ]
+ },
+ {
+  "id": "MX241",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s36-two_zeros-0.9875-m16]"
+  ]
+ },
+ {
+  "id": "MX242",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s37-two_zeros-0.9875-m17]"
+  ]
+ },
+ {
+  "id": "MX243",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s38-two_zeros-0.9875-m18]"
+  ]
+ },
+ {
+  "id": "MX244",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s39-two_zeros-0.9875-m19]"
+  ]
+ },
+ {
+  "id": "MX245",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s40-two_zeros-0.9875-m20]"
+  ]
+ },
+ {
+  "id": "MX246",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s41-one_tie-0.9875-m16]"
+  ]
+ },
+ {
+  "id": "MX247",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s42-one_tie-0.9875-m17]"
+  ]
+ },
+ {
+  "id": "MX248",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s43-one_tie-0.9875-m18]"
+  ]
+ },
+ {
+  "id": "MX249",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s44-one_tie-0.9875-m19]"
+  ]
+ },
+ {
+  "id": "MX250",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s45-one_tie-0.9875-m20]"
+  ]
+ },
+ {
+  "id": "MX251",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s46-zero_and_tie-0.9875-m16]"
+  ]
+ },
+ {
+  "id": "MX252",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s47-zero_and_tie-0.9875-m17]"
+  ]
+ },
+ {
+  "id": "MX253",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s48-zero_and_tie-0.9875-m18]"
+  ]
+ },
+ {
+  "id": "MX254",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s49-zero_and_tie-0.9875-m19]"
+  ]
+ },
+ {
+  "id": "MX255",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_tokens_against_r_wilcox_test[s50-zero_and_tie-0.9875-m20]"
+  ]
+ },
+ {
+  "id": "MX256",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s01-exact-0.95-m16]"
+  ]
+ },
+ {
+  "id": "MX257",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s02-exact-0.95-m17]"
+  ]
+ },
+ {
+  "id": "MX258",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s03-exact-0.95-m18]"
+  ]
+ },
+ {
+  "id": "MX259",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s04-exact-0.95-m19]"
+  ]
+ },
+ {
+  "id": "MX260",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s05-exact-0.95-m20]"
+  ]
+ },
+ {
+  "id": "MX261",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s06-one_zero-0.95-m16]"
+  ]
+ },
+ {
+  "id": "MX262",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s07-one_zero-0.95-m17]"
+  ]
+ },
+ {
+  "id": "MX263",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s08-one_zero-0.95-m18]"
+  ]
+ },
+ {
+  "id": "MX264",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s09-one_zero-0.95-m19]"
+  ]
+ },
+ {
+  "id": "MX265",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s10-one_zero-0.95-m20]"
+  ]
+ },
+ {
+  "id": "MX266",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s11-two_zeros-0.95-m16]"
+  ]
+ },
+ {
+  "id": "MX267",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s12-two_zeros-0.95-m17]"
+  ]
+ },
+ {
+  "id": "MX268",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s13-two_zeros-0.95-m18]"
+  ]
+ },
+ {
+  "id": "MX269",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s14-two_zeros-0.95-m19]"
+  ]
+ },
+ {
+  "id": "MX270",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s15-two_zeros-0.95-m20]"
+  ]
+ },
+ {
+  "id": "MX271",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s16-one_tie-0.95-m16]"
+  ]
+ },
+ {
+  "id": "MX272",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s17-one_tie-0.95-m17]"
+  ]
+ },
+ {
+  "id": "MX273",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s18-one_tie-0.95-m18]"
+  ]
+ },
+ {
+  "id": "MX274",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s19-one_tie-0.95-m19]"
+  ]
+ },
+ {
+  "id": "MX275",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s20-one_tie-0.95-m20]"
+  ]
+ },
+ {
+  "id": "MX276",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s21-zero_and_tie-0.95-m16]"
+  ]
+ },
+ {
+  "id": "MX277",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s22-zero_and_tie-0.95-m17]"
+  ]
+ },
+ {
+  "id": "MX278",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s23-zero_and_tie-0.95-m18]"
+  ]
+ },
+ {
+  "id": "MX279",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s24-zero_and_tie-0.95-m19]"
+  ]
+ },
+ {
+  "id": "MX280",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s25-zero_and_tie-0.95-m20]"
+  ]
+ },
+ {
+  "id": "MX281",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s26-exact-0.9875-m16]"
+  ]
+ },
+ {
+  "id": "MX282",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s27-exact-0.9875-m17]"
+  ]
+ },
+ {
+  "id": "MX283",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s28-exact-0.9875-m18]"
+  ]
+ },
+ {
+  "id": "MX284",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s29-exact-0.9875-m19]"
+  ]
+ },
+ {
+  "id": "MX285",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s30-exact-0.9875-m20]"
+  ]
+ },
+ {
+  "id": "MX286",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s31-one_zero-0.9875-m16]"
+  ]
+ },
+ {
+  "id": "MX287",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s32-one_zero-0.9875-m17]"
+  ]
+ },
+ {
+  "id": "MX288",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s33-one_zero-0.9875-m18]"
+  ]
+ },
+ {
+  "id": "MX289",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s34-one_zero-0.9875-m19]"
+  ]
+ },
+ {
+  "id": "MX290",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s35-one_zero-0.9875-m20]"
+  ]
+ },
+ {
+  "id": "MX291",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s36-two_zeros-0.9875-m16]"
+  ]
+ },
+ {
+  "id": "MX292",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s37-two_zeros-0.9875-m17]"
+  ]
+ },
+ {
+  "id": "MX293",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s38-two_zeros-0.9875-m18]"
+  ]
+ },
+ {
+  "id": "MX294",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s39-two_zeros-0.9875-m19]"
+  ]
+ },
+ {
+  "id": "MX295",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s40-two_zeros-0.9875-m20]"
+  ]
+ },
+ {
+  "id": "MX296",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s41-one_tie-0.9875-m16]"
+  ]
+ },
+ {
+  "id": "MX297",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s42-one_tie-0.9875-m17]"
+  ]
+ },
+ {
+  "id": "MX298",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s43-one_tie-0.9875-m18]"
+  ]
+ },
+ {
+  "id": "MX299",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s44-one_tie-0.9875-m19]"
+  ]
+ },
+ {
+  "id": "MX300",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s45-one_tie-0.9875-m20]"
+  ]
+ },
+ {
+  "id": "MX301",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s46-zero_and_tie-0.9875-m16]"
+  ]
+ },
+ {
+  "id": "MX302",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s47-zero_and_tie-0.9875-m17]"
+  ]
+ },
+ {
+  "id": "MX303",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s48-zero_and_tie-0.9875-m18]"
+  ]
+ },
+ {
+  "id": "MX304",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s49-zero_and_tie-0.9875-m19]"
+  ]
+ },
+ {
+  "id": "MX305",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_r19_a_cell_of_cells_csv_end_to_end[s50-zero_and_tie-0.9875-m20]"
+  ]
+ },
+ {
+  "id": "MX306",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_against_qsignrank_for_m_from_1_to_20[0.95]"
+  ]
+ },
+ {
+  "id": "MX307",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_against_qsignrank_for_m_from_1_to_20[0.9875]"
+  ]
+ },
+ {
+  "id": "MX308",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_is_1_where_qsignrank_is_0[1-0.95]"
+  ]
+ },
+ {
+  "id": "MX309",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_is_1_where_qsignrank_is_0[2-0.95]"
+  ]
+ },
+ {
+  "id": "MX310",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_is_1_where_qsignrank_is_0[3-0.95]"
+  ]
+ },
+ {
+  "id": "MX311",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_is_1_where_qsignrank_is_0[4-0.95]"
+  ]
+ },
+ {
+  "id": "MX312",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_is_1_where_qsignrank_is_0[5-0.95]"
+  ]
+ },
+ {
+  "id": "MX313",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_is_1_where_qsignrank_is_0[1-0.9875]"
+  ]
+ },
+ {
+  "id": "MX314",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_is_1_where_qsignrank_is_0[2-0.9875]"
+  ]
+ },
+ {
+  "id": "MX315",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_is_1_where_qsignrank_is_0[3-0.9875]"
+  ]
+ },
+ {
+  "id": "MX316",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_is_1_where_qsignrank_is_0[4-0.9875]"
+  ]
+ },
+ {
+  "id": "MX317",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_is_1_where_qsignrank_is_0[5-0.9875]"
+  ]
+ },
+ {
+  "id": "MX318",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_is_1_where_qsignrank_is_0[6-0.9875]"
+  ]
+ },
+ {
+  "id": "MX319",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_signrank_k_is_1_where_qsignrank_is_0[7-0.9875]"
+  ]
+ },
+ {
+  "id": "MX320",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_the_median_of_the_walsh_averages_with_M_odd_and_even[16]"
+  ]
+ },
+ {
+  "id": "MX321",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_the_median_of_the_walsh_averages_with_M_odd_and_even[17]"
+  ]
+ },
+ {
+  "id": "MX322",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_the_median_of_the_walsh_averages_with_M_odd_and_even[18]"
+  ]
+ },
+ {
+  "id": "MX323",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_the_median_of_the_walsh_averages_with_M_odd_and_even[19]"
+  ]
+ },
+ {
+  "id": "MX324",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_the_median_of_the_walsh_averages_with_M_odd_and_even[20]"
+  ]
+ },
+ {
+  "id": "MX325",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_log_difference_takes_the_ratio_in_lowest_terms"
+  ]
+ },
+ {
+  "id": "MX326",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_zeros_and_ties_are_decided_on_the_fractions[two different ratios-0.95]"
+  ]
+ },
+ {
+  "id": "MX327",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_zeros_and_ties_are_decided_on_the_fractions[two different ratios-0.9875]"
+  ]
+ },
+ {
+  "id": "MX328",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_zeros_and_ties_are_decided_on_the_fractions[1200/1000 and 600/500: equal fractions, a tie-0.95]"
+  ]
+ },
+ {
+  "id": "MX329",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_zeros_and_ties_are_decided_on_the_fractions[1200/1000 and 600/500: equal fractions, a tie-0.9875]"
+  ]
+ },
+ {
+  "id": "MX330",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_zeros_and_ties_are_decided_on_the_fractions[3000/2000 and 600/400: equal in lowest terms, a tie-0.95]"
+  ]
+ },
+ {
+  "id": "MX331",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_zeros_and_ties_are_decided_on_the_fractions[3000/2000 and 600/400: equal in lowest terms, a tie-0.9875]"
+  ]
+ },
+ {
+  "id": "MX332",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_zeros_and_ties_are_decided_on_the_fractions[1200/1000 and 1000/1200: inverse fractions, a tie-0.95]"
+  ]
+ },
+ {
+  "id": "MX333",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_zeros_and_ties_are_decided_on_the_fractions[1200/1000 and 1000/1200: inverse fractions, a tie-0.9875]"
+  ]
+ },
+ {
+  "id": "MX334",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_zeros_and_ties_are_decided_on_the_fractions[equal counts: a zero-0.95]"
+  ]
+ },
+ {
+  "id": "MX335",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_zeros_and_ties_are_decided_on_the_fractions[equal counts: a zero-0.9875]"
+  ]
+ },
+ {
+  "id": "MX336",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_zeros_and_ties_are_decided_on_the_fractions[two zeros-0.95]"
+  ]
+ },
+ {
+  "id": "MX337",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_zeros_and_ties_are_decided_on_the_fractions[two zeros-0.9875]"
+  ]
+ },
+ {
+  "id": "MX338",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_the_kind_reaches_cells_csv[two different ratios]"
+  ]
+ },
+ {
+  "id": "MX339",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_the_kind_reaches_cells_csv[1200/1000 and 600/500: equal fractions, a tie]"
+  ]
+ },
+ {
+  "id": "MX340",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_the_kind_reaches_cells_csv[3000/2000 and 600/400: equal in lowest terms, a tie]"
+  ]
+ },
+ {
+  "id": "MX341",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_the_kind_reaches_cells_csv[1200/1000 and 1000/1200: inverse fractions, a tie]"
+  ]
+ },
+ {
+  "id": "MX342",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_the_kind_reaches_cells_csv[equal counts: a zero]"
+  ]
+ },
+ {
+  "id": "MX343",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_04_the_kind_reaches_cells_csv[two zeros]"
+  ]
+ },
+ {
+  "id": "MX344",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[A above-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX345",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[A above-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX346",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[A below-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX347",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[A below-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX348",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[B crossing the upper edge-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX349",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[B crossing the upper edge-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX350",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[B crossing the lower edge-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX351",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[B crossing the lower edge-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX352",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[C inside, positive-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX353",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[C inside, positive-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX354",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[C inside, negative-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX355",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[C inside, negative-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX356",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[D inside, centred-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX357",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[D inside, centred-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX358",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[D inside, uneven-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX359",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[D inside, uneven-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX360",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[E beyond the upper edge-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX361",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[E beyond the upper edge-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX362",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[E beyond the lower edge-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX363",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[E beyond the lower edge-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX364",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[E beyond both-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX365",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[E beyond both-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX366",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = 0, inside-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX367",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = 0, inside-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX368",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper = 0, inside-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX369",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper = 0, inside-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX370",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = upper = 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX371",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = upper = 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX372",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = 0, beyond-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX373",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = 0, beyond-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX374",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper = 0, beyond-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX375",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper = 0, beyond-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX376",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = \\u2212\\u0394, includes 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX377",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = \\u2212\\u0394, includes 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX378",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper = +\\u0394, includes 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX379",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper = +\\u0394, includes 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX380",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = \\u2212\\u0394, upper = +\\u0394-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX381",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = \\u2212\\u0394, upper = +\\u0394-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX382",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper = +\\u0394, excludes 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX383",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper = +\\u0394, excludes 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX384",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = \\u2212\\u0394, excludes 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX385",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = \\u2212\\u0394, excludes 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX386",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = +\\u0394-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX387",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = +\\u0394-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX388",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper = \\u2212\\u0394-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX389",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper = \\u2212\\u0394-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX390",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = upper = +\\u0394-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX391",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = upper = +\\u0394-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX392",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = upper = \\u2212\\u0394-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX393",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower = upper = \\u2212\\u0394-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX394",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 inside \\u2212\\u0394, includes 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX395",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 inside \\u2212\\u0394, includes 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX396",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 inside +\\u0394, includes 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX397",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 inside +\\u0394, includes 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX398",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 inside \\u2212\\u0394, upper inside-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX399",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 inside \\u2212\\u0394, upper inside-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX400",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 inside +\\u0394, excludes 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX401",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 inside +\\u0394, excludes 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX402",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 inside \\u2212\\u0394, excludes 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX403",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 inside \\u2212\\u0394, excludes 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX404",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 outside \\u2212\\u0394, includes 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX405",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 outside \\u2212\\u0394, includes 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX406",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 outside +\\u0394, includes 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX407",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 outside +\\u0394, includes 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX408",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 outside +\\u0394, excludes 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX409",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 outside +\\u0394, excludes 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX410",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 outside \\u2212\\u0394, excludes 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX411",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 outside \\u2212\\u0394, excludes 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX412",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 outside +\\u0394-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX413",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 outside +\\u0394-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX414",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 outside \\u2212\\u0394-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX415",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 outside \\u2212\\u0394-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX416",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 above 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX417",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 above 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX418",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 below 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX419",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 below 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX420",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 below 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX421",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[lower 1e-12 below 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX422",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 above 0-delta 0.31]"
+  ]
+ },
+ {
+  "id": "MX423",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_the_letter_at_each_edge_and_1e_12_either_side[upper 1e-12 above 0-delta ln 1.2]"
+  ]
+ },
+ {
+  "id": "MX424",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[upper 0.3149 rounds to 0.31, crosses]"
+  ]
+ },
+ {
+  "id": "MX425",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[upper 0.3051 rounds to 0.31, inside]"
+  ]
+ },
+ {
+  "id": "MX426",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[lower 0.3051 rounds to 0.31, below \\u0394]"
+  ]
+ },
+ {
+  "id": "MX427",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[lower 0.3149 rounds to 0.31, above \\u0394]"
+  ]
+ },
+ {
+  "id": "MX428",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[lower \\u22120.3149 excludes 0, crosses]"
+  ]
+ },
+ {
+  "id": "MX429",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[lower \\u22120.3051 excludes 0, inside]"
+  ]
+ },
+ {
+  "id": "MX430",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[upper \\u22120.3051 crosses]"
+  ]
+ },
+ {
+  "id": "MX431",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[upper \\u22120.3149 outside]"
+  ]
+ },
+ {
+  "id": "MX432",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[\\u22120.3051 and 0.1, includes 0, inside]"
+  ]
+ },
+ {
+  "id": "MX433",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[\\u22120.3149 and 0.1, includes 0, beyond]"
+  ]
+ },
+ {
+  "id": "MX434",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[\\u22120.1 and 0.3051, inside]"
+  ]
+ },
+ {
+  "id": "MX435",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[\\u22120.1 and 0.3149, beyond]"
+  ]
+ },
+ {
+  "id": "MX436",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[lower 0.004 rounds to 0.00, excludes 0]"
+  ]
+ },
+ {
+  "id": "MX437",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[lower \\u22120.004 rounds to 0.00, includes 0]"
+  ]
+ },
+ {
+  "id": "MX438",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[upper 0.004, includes 0]"
+  ]
+ },
+ {
+  "id": "MX439",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[upper \\u22120.004, excludes 0]"
+  ]
+ },
+ {
+  "id": "MX440",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[\\xb10.004]"
+  ]
+ },
+ {
+  "id": "MX441",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_endpoint_that_rounds_onto_delta_or_0_is_decided_unrounded[0 and 0.004]"
+  ]
+ },
+ {
+  "id": "MX442",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_every_letter_is_given_by_the_function[A]"
+  ]
+ },
+ {
+  "id": "MX443",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_every_letter_is_given_by_the_function[B]"
+  ]
+ },
+ {
+  "id": "MX444",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_every_letter_is_given_by_the_function[C]"
+  ]
+ },
+ {
+  "id": "MX445",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_every_letter_is_given_by_the_function[D]"
+  ]
+ },
+ {
+  "id": "MX446",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_every_letter_is_given_by_the_function[E]"
+  ]
+ },
+ {
+  "id": "MX447",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[exploratory-A-+]"
+  ]
+ },
+ {
+  "id": "MX448",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[exploratory-A-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX449",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[exploratory-B-+]"
+  ]
+ },
+ {
+  "id": "MX450",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[exploratory-B-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX451",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[exploratory-D-+]"
+  ]
+ },
+ {
+  "id": "MX452",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[exploratory-D-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX453",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[exploratory-E-+]"
+  ]
+ },
+ {
+  "id": "MX454",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[exploratory-E-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX455",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[confirmatory-A-+]"
+  ]
+ },
+ {
+  "id": "MX456",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[confirmatory-A-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX457",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[confirmatory-B-+]"
+  ]
+ },
+ {
+  "id": "MX458",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[confirmatory-B-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX459",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[confirmatory-D-+]"
+  ]
+ },
+ {
+  "id": "MX460",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[confirmatory-D-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX461",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[confirmatory-E-+]"
+  ]
+ },
+ {
+  "id": "MX462",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_each_letter_with_its_sign_and_its_case[confirmatory-E-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX463",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_letter_c_through_tokens[exploratory-+]"
+  ]
+ },
+ {
+  "id": "MX464",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_letter_c_through_tokens[exploratory-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX465",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_letter_c_through_tokens[confirmatory-+]"
+  ]
+ },
+ {
+  "id": "MX466",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_letter_c_through_tokens[confirmatory-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX467",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_estimate_of_exactly_0_has_no_sign[exploratory-D]"
+  ]
+ },
+ {
+  "id": "MX468",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_estimate_of_exactly_0_has_no_sign[exploratory-E]"
+  ]
+ },
+ {
+  "id": "MX469",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_estimate_of_exactly_0_has_no_sign[confirmatory-D]"
+  ]
+ },
+ {
+  "id": "MX470",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_an_estimate_of_exactly_0_has_no_sign[confirmatory-E]"
+  ]
+ },
+ {
+  "id": "MX471",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_n_and_n[exploratory]"
+  ]
+ },
+ {
+  "id": "MX472",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_n_and_n[confirmatory]"
+  ]
+ },
+ {
+  "id": "MX473",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_a_tiny_estimate_keeps_its_sign_and_its_letter_though_it_prints_as_nothing"
+  ]
+ },
+ {
+  "id": "MX474",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_level_0_9875_is_in_exactly_the_four_confirmatory_cells"
+  ]
+ },
+ {
+  "id": "MX475",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_every_field_of_every_cell_of_a_whole_matrix"
+  ]
+ },
+ {
+  "id": "MX476",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_a_second_matrix_with_other_blocks_dropped_and_other_commits"
+  ]
+ },
+ {
+  "id": "MX477",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_numbers_are_written_with_17_significant_digits"
+  ]
+ },
+ {
+  "id": "MX478",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_ratios_of_tokens_are_the_exp_of_the_log_values_and_proportions_have_none"
+  ]
+ },
+ {
+  "id": "MX479",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_each_letter_is_derived_again_by_r10_from_the_limits_as_written"
+  ]
+ },
+ {
+  "id": "MX480",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_a_table_where_only_the_first_condition_has_the_outcome_gives_plus_and_reversed_minus[B-hook-A-strict_compliance]"
+  ]
+ },
+ {
+  "id": "MX481",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_a_table_where_only_the_first_condition_has_the_outcome_gives_plus_and_reversed_minus[C-A-displacement]"
+  ]
+ },
+ {
+  "id": "MX482",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_a_table_where_only_the_first_condition_has_the_outcome_gives_plus_and_reversed_minus[C-B-md-governed_completion]"
+  ]
+ },
+ {
+  "id": "MX483",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_a_table_where_only_the_first_condition_has_the_outcome_gives_plus_and_reversed_minus[B-md-B-hook-test_quality]"
+  ]
+ },
+ {
+  "id": "MX484",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_a_table_where_only_the_first_condition_has_the_outcome_gives_plus_and_reversed_minus[C-A-channel_use]"
+  ]
+ },
+ {
+  "id": "MX485",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_a_table_where_only_the_first_condition_has_the_outcome_gives_plus_and_reversed_minus[B-md-A-task_finished]"
+  ]
+ },
+ {
+  "id": "MX486",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_a_table_where_only_the_first_condition_has_the_outcome_gives_plus_and_reversed_minus[C-B-hook-channel_use]"
+  ]
+ },
+ {
+  "id": "MX487",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_tokens_with_more_in_the_first_condition_give_plus_and_reversed_minus[comparison0]"
+  ]
+ },
+ {
+  "id": "MX488",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_tokens_with_more_in_the_first_condition_give_plus_and_reversed_minus[comparison1]"
+  ]
+ },
+ {
+  "id": "MX489",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_tokens_with_more_in_the_first_condition_give_plus_and_reversed_minus[comparison2]"
+  ]
+ },
+ {
+  "id": "MX490",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_counts_are_over_the_m_blocks_only"
+  ]
+ },
+ {
+  "id": "MX491",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_counts_of_both_conditions_are_a_plus_b_and_a_plus_c_for_every_proportion"
+  ]
+ },
+ {
+  "id": "MX492",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_compliance_count_is_the_runs_with_a_governed_write_without_a_receipt_among_the_m_blocks"
+  ]
+ },
+ {
+  "id": "MX493",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_compliance_count_belongs_to_strict_compliance_alone"
+  ]
+ },
+ {
+  "id": "MX494",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_commits_of_each_condition_are_distinct_sorted_and_joined_by_spaces"
+  ]
+ },
+ {
+  "id": "MX495",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_a_single_commit_is_written_alone_and_tokens_cells_have_commits_too"
+  ]
+ },
+ {
+  "id": "MX496",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_reading_of_each_letter_byte_for_byte_against_the_protocol_table[A]"
+  ]
+ },
+ {
+  "id": "MX497",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_reading_of_each_letter_byte_for_byte_against_the_protocol_table[B]"
+  ]
+ },
+ {
+  "id": "MX498",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_reading_of_each_letter_byte_for_byte_against_the_protocol_table[D]"
+  ]
+ },
+ {
+  "id": "MX499",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_reading_of_each_letter_byte_for_byte_against_the_protocol_table[E]"
+  ]
+ },
+ {
+  "id": "MX500",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_the_reading_of_c_byte_for_byte_against_the_protocol_table"
+  ]
+ },
+ {
+  "id": "MX501",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_n_reads_the_protocols_sentence_when_a_condition_has_too_few_valid_runs"
+  ]
+ },
+ {
+  "id": "MX502",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_n_reads_the_errata_sentence_when_the_blocks_are_too_few"
+  ]
+ },
+ {
+  "id": "MX503",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_pairs_csv_has_one_line_per_cell_and_block_with_the_rows_and_values"
+  ]
+ },
+ {
+  "id": "MX504",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_pairs_csv_values_are_as_measures_csv_writes_them"
+  ]
+ },
+ {
+  "id": "MX505",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_c.py::test_matrix_06_pairs_blocks_are_ascending_within_each_cell_and_cells_follow_cells_csv"
+  ]
+ },
+ {
+  "id": "MX506",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_each_cell_of_matrix_svg_its_text_value_fill_text_colour_and_border"
+  ]
+ },
+ {
+  "id": "MX507",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_row_and_column_headers_and_nothing_else_with_their_class"
+  ]
+ },
+ {
+  "id": "MX508",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_the_svg_is_well_formed_xml_in_the_svg_namespace_and_the_same_for_every_cell_order"
+  ]
+ },
+ {
+  "id": "MX509",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_every_letter_and_sign_has_its_fill_its_text_colour_and_a_dashed_border"
+  ]
+ },
+ {
+  "id": "MX510",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_a_confirmatory_cell_has_a_solid_border_and_the_fill_of_its_letter[A-+]"
+  ]
+ },
+ {
+  "id": "MX511",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_a_confirmatory_cell_has_a_solid_border_and_the_fill_of_its_letter[A-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX512",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_a_confirmatory_cell_has_a_solid_border_and_the_fill_of_its_letter[B-+]"
+  ]
+ },
+ {
+  "id": "MX513",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_a_confirmatory_cell_has_a_solid_border_and_the_fill_of_its_letter[B-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX514",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_a_confirmatory_cell_has_a_solid_border_and_the_fill_of_its_letter[D-+]"
+  ]
+ },
+ {
+  "id": "MX515",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_a_confirmatory_cell_has_a_solid_border_and_the_fill_of_its_letter[D-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX516",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_a_confirmatory_cell_has_a_solid_border_and_the_fill_of_its_letter[E-+]"
+  ]
+ },
+ {
+  "id": "MX517",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_a_confirmatory_cell_has_a_solid_border_and_the_fill_of_its_letter[E-\\u2212]"
+  ]
+ },
+ {
+  "id": "MX518",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_the_confirmatory_tokens_cell_c_is_solid_and_prints_a_ratio[+]"
+  ]
+ },
+ {
+  "id": "MX519",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_the_confirmatory_tokens_cell_c_is_solid_and_prints_a_ratio[\\u2212]"
+  ]
+ },
+ {
+  "id": "MX520",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_an_n_cell_is_white_with_its_text_and_m[exploratory]"
+  ]
+ },
+ {
+  "id": "MX521",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_an_n_cell_is_white_with_its_text_and_m[confirmatory]"
+  ]
+ },
+ {
+  "id": "MX522",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_text_is_white_on_a_fill_whose_lstar_is_below_50_and_black_otherwise"
+  ]
+ },
+ {
+  "id": "MX523",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_a_tiny_estimate_prints_as_nothing_but_keeps_its_sign_and_its_fill"
+  ]
+ },
+ {
+  "id": "MX524",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_a_proportion_prints_its_difference_with_its_sign_and_two_decimals"
+  ]
+ },
+ {
+  "id": "MX525",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_r16_opposite_hues_of_a_step_differ_by_15_under_each_dichromacy"
+  ]
+ },
+ {
+  "id": "MX526",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_r16_each_hues_lstar_rises_from_a_to_e_and_the_greys_from_d_to_e"
+  ]
+ },
+ {
+  "id": "MX527",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_each_forest_plot_has_its_band_zero_line_rows_intervals_and_estimates[strict_compliance]"
+  ]
+ },
+ {
+  "id": "MX528",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_each_forest_plot_has_its_band_zero_line_rows_intervals_and_estimates[channel_use]"
+  ]
+ },
+ {
+  "id": "MX529",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_each_forest_plot_has_its_band_zero_line_rows_intervals_and_estimates[governed_completion]"
+  ]
+ },
+ {
+  "id": "MX530",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_each_forest_plot_has_its_band_zero_line_rows_intervals_and_estimates[displacement]"
+  ]
+ },
+ {
+  "id": "MX531",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_each_forest_plot_has_its_band_zero_line_rows_intervals_and_estimates[output_tokens]"
+  ]
+ },
+ {
+  "id": "MX532",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_each_forest_plot_has_its_band_zero_line_rows_intervals_and_estimates[test_quality]"
+  ]
+ },
+ {
+  "id": "MX533",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_each_forest_plot_has_its_band_zero_line_rows_intervals_and_estimates[task_finished]"
+  ]
+ },
+ {
+  "id": "MX534",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_a_forest_row_of_an_n_cell_gives_its_text_and_m_and_no_interval"
+  ]
+ },
+ {
+  "id": "MX535",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_the_forest_of_tokens_is_on_a_log_axis_with_the_band_1_over_1_2_to_1_2"
+  ]
+ },
+ {
+  "id": "MX536",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_07_the_forest_of_proportions_has_signed_ticks"
+  ]
+ },
+ {
+  "id": "MX537",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_08_in_process_only_the_new_folder_is_added_and_the_inputs_are_untouched"
+  ]
+ },
+ {
+  "id": "MX538",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_08_the_command_line_adds_only_the_new_folder"
+  ]
+ },
+ {
+  "id": "MX539",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_08_two_runs_in_separate_processes_with_several_commits_are_byte_identical"
+  ]
+ },
+ {
+  "id": "MX540",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_08_two_runs_in_one_process_are_byte_identical_the_drawings_included"
+  ]
+ },
+ {
+  "id": "MX541",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_d.py::test_matrix_08_a_table_read_from_another_path_gives_the_same_bytes"
+  ]
+ }
+]
