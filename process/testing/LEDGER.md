@@ -631,9 +631,9 @@ blocks"); a refusal of a repository with no commit and of a table that is not UT
 under the three dichromacies, which the palette meets. Left untested: the SVGs' extent and tick values, line
 ends and spaces in the table, an uncommitted change outside `analysis/` and `protocol/margin.py`. A fact the
 tests show: no paired table of 16 to 20 blocks gives C for a proportion, at either level (checked over every
-table), so C is reached through tokens and through `letter`; no cell of `PREDICTIONS.md` expects C for a
-proportion. The subagent also wrote, outside the repository, an implementation of its own to try its tests; it
-is not used, and the implementer of the green does not see it.
+table), so C is reached through tokens and through `letter`. The subagent also wrote, outside the
+repository, an implementation of its own to try its tests; it is not used, and the implementer of the green
+does not see it.
 
 **Green.** `analysis/matrix.py`, written by an implementer subagent (Sonnet) from the record, the skeleton and the
 tests, which read nothing outside the repository; the main session read it where results are decided: R7 and φ's
