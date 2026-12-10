@@ -1,6 +1,6 @@
 # The analysis: the verdict matrix (Normative Specification)
 
-Status: draft for phase 1, 10 December 2026. Decisions D1–D3 by the author, 10 December 2026.
+Status: draft for phase 1, 10 December 2026. Decisions D1–D6 by the author, 10 December 2026.
 Review: phase 1 of this text before the tests, phase 2 of the code before the first row of
 `protocol/schedule.csv` (`process/review/PROCEDURE.md`).
 Source of truth: the protocol at `v1.0` (§5, §6, §9, §13; `definitions.md`), `FIXED.md`,
@@ -198,7 +198,7 @@ Tests in `analysis/tests/`, on synthetic `measures.csv` files and the fixtures o
 | §5, each result row records their commit | R1, R13 |
 | §13, moment 3 | section 7 |
 
-## Decisions (by the author, 10 December 2026, but D4–D6, proposed)
+## Decisions (by the author, 10 December 2026)
 
 **D1 · The matrix only.** The governance events, the exploratory measures, the bytes and the
 instrument table have no letter and decide nothing; they get a later, lighter record, written
@@ -224,4 +224,6 @@ the frozen code is the code checked.
 fixtures with one zero or one tie the two agree within R's tolerance. With many ties they can
 differ by one Walsh average; log token counts almost never tie.
 
-**D6 · ColorBrewer's PuOr,** checked by R16.
+**D6 · ColorBrewer's PuOr, purple and orange,** checked by R16. Neutral, since what a sign means
+changes by column (more compliance is good, more tokens is not): red against blue would read as worse
+against better.
