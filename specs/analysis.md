@@ -146,8 +146,8 @@ and the code is fixed." Each fixture keeps its source, table and page.
   contrasts of Newcombe (1998a), Table II, p. 877, method 10, that have n₁ = n₂, at 95%, equal at
   four decimals: (b) 9/10 against 3/10, +0.1705 to +0.8090; (c) 6/7 against 2/7, +0.0582 to
   +0.8062; (f) 0/10 against 0/10, −0.2775 to +0.2775; (h) 10/10 against 0/10, +0.6075 to +1.0000.
-  The other four have n₁ ≠ n₂, which R8 never needs. A value its erratum (18, 1293, 1999) corrects
-  replaces the printed one (D4). Besides, `margin.py`'s `wilson`, which
+  The other four have n₁ ≠ n₂, which R8 never needs. Its erratum (18, 1293, 1999) changes no value
+  of method 10 (D4). Besides, `margin.py`'s `wilson`, which
   R7 and R8 use, on Newcombe's paper on the single proportion (Statist. Med. 17, 857–872, 1998),
   Table I, method 3, at 95%: 81 of 263, 15 of 148, 0 of 20 and 1 of 29, at four decimals.
   Engineering (a check §9 does not ask for).
@@ -213,8 +213,10 @@ read the drawing.
 **D4 · The published fixtures.** Newcombe (1998b) was found and its Table III reproduces R7 (one
 printed digit excepted, R17). Newcombe (1998a), from the author's copy: its Table II's method 10
 is reproduced in all eight contrasts by the hybrid Wilson interval built on `margin.py`'s `wilson`,
-and the four with n₁ = n₂ by its `newcombe` (R18). Its erratum (18, 1293, 1999) is not in that
-copy and not found freely online; the author obtains it before R18's red tests. His paper on the
+and the four with n₁ = n₂ by its `newcombe` (R18). Its erratum (18, 1293, 1999), from the author,
+only removes an ambiguity in method 11: of the two expressions given for each of δ and ε, the first
+holds; for method 10 the two are equivalent, and the paired paper's methods 8 to 10 give one each,
+the form R7 uses. So the printed values stand. His paper on the
 single proportion (17, 857–872), Table I, checks `wilson` (R18). R8 uses `margin.py`'s function, so
 the frozen code is the code checked.
 
