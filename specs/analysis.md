@@ -142,9 +142,15 @@ and the code is fixed." Each fixture keeps its source, table and page.
   and 10 coincide, and the same table prints 0.8737 for method 8, which R7 gives (0.87367). The
   fixture expects 0.8737 and says why. Eleven of the tables separate method 10 from method 8. The
   level enters as §9 states: 1 of 20 against 0, at 98.75%, gives −0.192 to +0.308.
-- R18. **Independent proportions:** `protocol/margin.py`'s `newcombe` on the examples of Newcombe
-  (1998a), Table II, with its erratum, that have n₁ = n₂, at four decimals; R8 calls that function.
-  The fixture waits for the author's copy of the paper (D4).
+- R18. **Independent proportions:** `protocol/margin.py`'s `newcombe`, which R8 calls, on the
+  contrasts of Newcombe (1998a), Table II, p. 877, method 10, that have n₁ = n₂, at 95%, equal at
+  four decimals: (b) 9/10 against 3/10, +0.1705 to +0.8090; (c) 6/7 against 2/7, +0.0582 to
+  +0.8062; (f) 0/10 against 0/10, −0.2775 to +0.2775; (h) 10/10 against 0/10, +0.6075 to +1.0000.
+  The other four have n₁ ≠ n₂, which R8 never needs. A value its erratum (18, 1293, 1999) corrects
+  replaces the printed one (D4). Besides, `margin.py`'s `wilson`, which
+  R7 and R8 use, on Newcombe's paper on the single proportion (Statist. Med. 17, 857–872, 1998),
+  Table I, method 3, at 95%: 81 of 263, 15 of 148, 0 of 20 and 1 of 29, at four decimals.
+  Engineering (a check §9 does not ask for).
 - R19. **Tokens:** R9 against R's `wilcox.test(x, y, paired = TRUE, conf.int = TRUE, conf.level =
   level)`, R 4.6.2, on fixtures of 16 to 20 pairs at 95% and 98.75%: in the `exact` kind, equal to
   1e−9; in the `normal` kind, with one zero or one tie, within 2e−4, since R finds those limits and
@@ -205,8 +211,12 @@ matrix then needs no trace and can be fixed and tested before `score.py` exists.
 read the drawing.
 
 **D4 · The published fixtures.** Newcombe (1998b) was found and its Table III reproduces R7 (one
-printed digit excepted, R17). Newcombe (1998a) is not freely available: the author obtains it, and
-R18's red tests wait for it. R8 uses `margin.py`'s function, so the frozen code is the code checked.
+printed digit excepted, R17). Newcombe (1998a), from the author's copy: its Table II's method 10
+is reproduced in all eight contrasts by the hybrid Wilson interval built on `margin.py`'s `wilson`,
+and the four with n₁ = n₂ by its `newcombe` (R18). Its erratum (18, 1293, 1999) is not in that
+copy and not found freely online; the author obtains it before R18's red tests. His paper on the
+single proportion (17, 857–872), Table I, checks `wilson` (R18). R8 uses `margin.py`'s function, so
+the frozen code is the code checked.
 
 **D5 · The `normal` kind as k-th Walsh averages,** as §9 writes it, not R's root search; on
 fixtures with one zero or one tie the two agree within R's tolerance. With many ties they can
