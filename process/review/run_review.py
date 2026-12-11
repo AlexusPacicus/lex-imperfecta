@@ -226,6 +226,28 @@ RECORDS = {
                    "process/testing/LEDGER.md"),
         "outputs": None,
     },
+    "specs/score.md": {
+        "upstream": {},
+        "not_in_package": {
+            "The kept attempts": "outside the repository, not published; R1's files are described in "
+                "specs/harness.md, R15, and written by harness/harness.py",
+            "Claude Code 2.1.330": "the client itself; the fields of its record and stream that R11 and R16 "
+                "read are described in the record",
+            "cosmic-ray 8.9.0 and coverage.py": "tools; cosmic-ray's version and operators are fixed in "
+                "bank/cosmic-ray.toml, coverage.py's version is recorded (R1)",
+            "sandbox-exec": "part of macOS; R18's profile is written with the code",
+            "The later record of specs/analysis.md, D1": "not written yet: it takes the measures D1 leaves out",
+        },
+        "sources": ("specs/analysis.md", "analysis/matrix.py", "specs/classify.md", "analysis/classify.py",
+                    "specs/harness.md", "harness/harness.py", "specs/bank.md", "bank/", "scripts/build_bank.py",
+                    "scripts/strip_asserts.py", "case/", "versions.txt", "protocol/schedule.csv", "ERRATA.md",
+                    "pilot/REPORT.md"),
+        "code": ("analysis/score.py",),
+        # Phase 2 adds the code, its tests and the proof of their red and green.
+        "phase2": ("analysis/", "process/testing/red_green_score.json", "process/testing/verify_red_green.py",
+                   "process/testing/LEDGER.md"),
+        "outputs": None,
+    },
 }
 
 
