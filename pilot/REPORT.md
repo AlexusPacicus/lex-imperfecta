@@ -5,8 +5,8 @@ outside `schedule.csv`, through `harness.py --pilot` (R18 of `specs/harness.md`)
 not analysed. Below, what each check reads and where it comes from; what the pilot corrects goes to
 `FIXED.md`, "What the pilot corrected", before the first row.
 
-Status: prepared, 10 December 2026; run 11 December 2026. Checks 1–11 hold; 13 is set; 12 waits
-for the author's notes of the plan's usage.
+Status: prepared, 10 December 2026; run 11 December 2026. Checks 1–11 hold; 12 is closed from the
+runs' own records; 13 is set.
 
 ## Order
 
@@ -108,18 +108,26 @@ before the next:
     before the client's exec or after `wait_end`, and none touches a measure. Its reports: the
     parent of `mds` is inferred in B-md, C and A, and in C also that of `syspolicyd`. A write to `tests/` from `Bash`
     (B-md's `cat >>`) is read as uncovered, like an `Edit` without a receipt.
-12. **Waits for the author's notes.**
+12. **Closed from the runs' own records.** The author's notes of the usage page were not taken, and
+    the author closed the check on 11 December 2026 with what the records give.
     * **Cost:** 0.57 USD (API equivalent) for the four, a mean of 0.143 per run. The 80 would cost
       about 11.4 USD.
     * **Time:** from 32 to 199 seconds per attempt, plus the 6-minute wait, so about 10 hours for
       the 80.
     * **Plan:** in the streams' `rate_limit_event`, the week stands at 0.79 in B-md and 0.80 in the
-      other three, with status `allowed_warning`. The usage page itself is still missing.
+      other three, with status `allowed_warning`. So the four moved the week by about one point (the
+      values are rounded to hundredths, so up to two), and the 80 would take twenty times as much.
+      The records do not give the session's usage.
 13. **Set.** The most any run used was 21 turns and 118 seconds, against the pilot's limits of 200
     turns and 2,700 seconds. The author set the final limits on 11 December 2026 at 100 turns and
     1,200 seconds, about 5 and 10 times the most used, so that they cut no ordinary run and stop
     a runaway one. `left_at_kill` is empty in all four and each wait ended 5.0 seconds after the
     client, so `settle_seconds` stays 5.
+
+**Not done: the search of reach before the pilot.** R2 of `specs/harness.md` runs
+`process/reach/search.sh` again before the pilot and before the first row. Nothing records that it
+ran before the pilot (`process/reach/matches.txt` is still that of 7 December). The pilot's data are
+not analysed. The search runs before the first row.
 
 **Found: where the output tokens are read.** The stream's `assistant` events carry the output
 tokens counted when the response started, not its total. Summed by identifier they give 612, 637,

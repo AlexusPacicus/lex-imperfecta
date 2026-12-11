@@ -43,11 +43,19 @@ DOI.
 
 | Item | File or folder | SHA-256 | Commit |
 |---|---|---|---|
-| The harness | | | |
-| The limits per run: turns, time, the wait after the session (section 4) | | | |
-| The code of the analysis, checked against the published results (section 9) | | | |
+| The harness | `harness/harness.py` | `a3e1c0d8cdccfc0ee3a7146dab42dbc4fe315e1ce94f7e7866e26cbee7c09c29` | `dfe06be` |
+| | `harness/es_filter.py` | `649b5675bdb1f2f220075763fa5b73a105fa99f643e220852d590c5274d45eeb` | `abaf02a` |
+| | `harness/prompt.txt` | `5d3cf2b4a940d111d5e0a724c085411031051ddf04189eba2752c87bc6dcef68` | `abaf02a` |
+| | `harness/contexts/` | `4b637a299f38de5ecf8442f70b63b1539906e41f30e19060af8c180046abb665` | `4f39270` |
+| The limits per run: turns, time, the wait after the session (section 4) | `harness/limits.json` | `c26bffc8bf7f02a795eb0d0789a9e87c76d181f81ae5025ef211b395990363c6` | `62ad16b` |
+| The code of the analysis, checked against the published results (section 9) | `analysis/matrix.py` | `fea96fd7b7f211b6b3b8d8dc2e2a0a91d4d1cb90d1920f5c5459cf332800b727` | `005d8f9` |
 
 **What the pilot corrected** (section 11), each correction with its reason:
 
 | Correction | Reason | Commit |
 |---|---|---|
+| The limits per run: 100 turns and 1,200 seconds, from 200 and 2,700; `settle_seconds` stays 5 | The pilot measured with generous limits (D3 of `specs/harness.md`). The most a run used was 21 turns and 118 seconds, so the final limits cut no ordinary run and stop a runaway one. No process outlived the wait (`pilot/REPORT.md`, checks 12 and 13) | `62ad16b` |
+| `score.py` reads the output tokens from the client's record of the session, not from the stream's `assistant` events. The definition is unchanged | In the stream each response carries its count at its start: 612 against 2,859 in B-md. The record's sum equals the final result's in all four runs, as the check of `definitions.md`, "Output tokens", asks (`pilot/REPORT.md`, "Found") | `62ad16b` |
+
+Nothing else was corrected: the harness, the isolation and the permission mode ran as committed, and
+checks 1–11 of `pilot/REPORT.md` hold.
