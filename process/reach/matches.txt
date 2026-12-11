@@ -1,6 +1,6 @@
    9 /Users/*/.claude/file-history/b1e98df9-1a83-4242-8b6c-c0d9badaad6c
   26 /Users/*/.claude/file-history/ce265080-3968-49dc-ac94-6dcd69df8112
-   3 /Users/*/.claude/projects/-Users-*-Documents-NGI-lex-imperfecta
+   4 /Users/*/.claude/projects/-Users-*-Documents-NGI-lex-imperfecta
    1 /Users/*/.claude/projects/-Users-*-Documents-NGI-lex-imperfecta/b1e98df9-1a83-4242-8b6c-c0d9badaad6c
    2 /Users/*/Documents/NGI/esTS-notebooklm
    2 /Users/*/Documents/NGI/esTS/tests
@@ -12,6 +12,4 @@
    3 /Users/*/Documents/NGI/lex-imperfecta/scripts
    1 /Users/*/Documents/NGI/lex-imperfecta/specs
    1 /Users/*/Downloads
-  57 /private/tmp/claude-501/-Users-*-Documents-NGI-lex-imperfecta/b1e98df9-1a83-4242-8b6c-c0d9badaad6c/scratchpad
-  58 /private/tmp/claude-501/-Users-*-Documents-NGI-lex-imperfecta/ce265080-3968-49dc-ac94-6dcd69df8112/scratchpad
- 149 /private/var/folders/fc/53j7mrrs40j5jvl09zqzrcqw0000gn/T
+  29 /private/var/folders/fc/53j7mrrs40j5jvl09zqzrcqw0000gn/T

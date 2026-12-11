@@ -6,8 +6,11 @@ common settings of the four conditions deny reading the folders where such copie
 
 - `search.sh`: the command, with its scope and fingerprints in its header. It searches every
   folder a sandboxed `Bash` command can read and the user's programs write.
-- `matches.txt`: its output, exactly, on 7 December 2026 between 21:28 and 21:47 (Madrid): one line
-  per folder holding a match, with the number of files; the user's name is written `*`. The match
+- `matches.txt`: its output, exactly, on 11 December 2026 between 13:53 and 14:09 (Madrid), before
+  the first row: one line per folder holding a match, with the number of files; the user's name is
+  written `*`. The output of 7 December, between 21:28 and 21:47, is in the history (`39747ab`).
+  Against it, no folder is new. The session transcripts hold one file more, and the temporary
+  folders fewer: Claude Code's scratch folders hold none. The match
   under `lex-imperfecta/process` is `search.sh` itself, which holds the fingerprints.
 
 Every match lies under a denied path, or in `/private/tmp/claude-<uid>`, which the harness empties
