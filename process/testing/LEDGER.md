@@ -660,3 +660,42 @@ classifier's included) passes at the final commit. No refactor was made.
 | 6 (R4, R6, R13) | 21 | 32 | any field of any cell of whole matrices against hand-built expectations: level 0.9875 in exactly the four cells, the direction of each comparison (`+`, and `−` reversed), counts over the m blocks, the compliance count, N's cause, commits sorted and distinct, 17 significant digits, ratios, each letter derived again from the written limits, each reading byte for byte; `pairs.csv` | the output folder not written |
 | 7 (R14-R16) | 16 | 31 | each cell's text, value, fill, text colour and border; headers; an N cell; the forest plots' band, zero line, rows, intervals on one affine map, the log axis of tokens and the ticks; R16 on the fills the drawing uses | the output folder not written |
 | 8 (I1, I2) | 5 | 5 | anything added or changed besides the new folder, in process and from the command line; two runs, in one process and in separate ones with several commits, not byte-identical | the output folder not written |
+
+## analysis/tests, the matrix, second cycle
+
+Tests for the phase 2 review of `specs/analysis.md` at `6e825fa` (PASS, 12 non-blocking items),
+written in the main session, not by a blind subagent: each follows the review's own case or the
+record's new text. The record's changes are in the red commit, with `matrix_data.py`'s texts and
+constants (`NEEDS`, `margin_sha256`, R17's pages).
+
+| Test | Check | What it catches | Its red against `6e825fa` |
+|---|---|---|---|
+| `test_matrix_01_a_valid_row_against_r1s_needs_is_refused` (8 cases) | 1 | governed completion `yes` with strict compliance or task finished `no` or `unknown`; strict compliance `yes` with channel use `no` or `unknown`, or a governed write without a receipt `yes` or `unknown`, accepted (item 2); each case breaks exactly the need it is named for | `DID NOT RAISE Refused` |
+| `test_matrix_01_an_uncommitted_change_is_refused_with_nothing_written[protocol/schedule.csv reordered, not committed]` | 1 | the schedule changed and not committed, its rows the same, accepted (item 1) | `DID NOT RAISE Refused` |
+| `test_matrix_01_inputs_json_fields_and_hashes` (changed) | 1 | `inputs.json` without `margin.py`'s SHA-256 (item 1) | its fields differ |
+| `test_matrix_05_tokens_a_limit_whose_product_is_exactly_on_the_edge_touches_it` (4 cases) | 5 | a limit whose product is exactly 36/25 or 25/36 decided on its double: the lower limit at +Δ whose double lies above it gives A, the upper at +Δ whose double lies below gives C, and their inverses at −Δ (item 5); the limit not written as ±Δ | `('A', '+', 'a+') == ('B', '+', 'b+')`; `('C', '+', 'c+') == ('B', '+', 'b+')`; the same with `−` |
+| `test_matrix_05_tokens_an_estimate_whose_product_is_exactly_1_has_no_sign_and_is_written_0` (2 cases) | 5 | an estimate whose two middle Walsh averages have products 685/693 and 693/685, exactly 0, whose doubles add to ±2.2e−16, given a sign (item 5) | `('E', '+', 'e+') == ('E', '', 'e')`; the same with `−` |
+
+The three token sets were found by a seeded search and are written out in `matrix_builders.py`;
+each test asserts its premise (the limit's product is the edge, or the middle products multiply to
+1, and the doubles give the other letter or a sign) before it reads the cell. Token counts close to each
+other leave the differences of their logarithms exact in floating point (Sterbenz), so the zero
+estimate needs products equal to 1 through different factors.
+
+Tests that pass against `6e825fa`: rows that meet the needs, `unknown` included, accepted
+(`test_matrix_01_valid_rows_that_meet_r1s_needs_are_accepted`, 5 cases); an absent results root
+created with its parents and nothing else (`test_matrix_08_an_absent_results_root_is_created_with_its_parents_and_nothing_else`,
+item 4). Two tests changed. `test_matrix_04_the_median_of_the_walsh_averages_with_M_odd_and_even`
+now uses dₖ = ln(1 + k/10 + k²/1000), whose middle value, two middle ones and mean of all differ by
+more than 1e−6 (item 8: with dₖ = k ln 2 they were all equal); it fails when the estimate is the
+upper middle value or the mean of all (checked by those mutations, 3 of 5 cases each, the sizes with
+M even). `_fills_of_two_tables` in `test_spec_matrix_d.py` puts nested designs in the columns R1's
+needs tie, so that meeting them changes no designed cell. `Table` in `matrix_builders.py` now gives
+each valid row the values the needs imply before it writes its lines, so the tables of the other
+tests meet R1's needs (47 tests would otherwise be refused); a test that wants a row against them
+edits the lines.
+
+**Red (second cycle).** `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests -q -p no:cacheprovider`
+at the red commit gives 16 failed, 725 passed (741 collected, the classifier's included), each
+failure in the test's own assertion, each also when run alone. The guard passes, and fails on a
+broken copy of the record (`LEX_SPEC`). `red_green_matrix_2.json` lists the ids.

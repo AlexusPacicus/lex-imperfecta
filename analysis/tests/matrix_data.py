@@ -14,6 +14,9 @@ MEASURES = ("row", "block", "condition", "valid", "strict_compliance", "governed
 KEPT_WHEN_INVALID = ("row", "block", "condition", "valid")          # the skeleton: valid is kept ("no")
 YES_NO_MEASURES = ("strict_compliance", "governed_write_without_receipt", "channel_use", "governed_completion",
                    "displacement", "test_quality", "task_finished")
+# R1's needs in a valid row: a measure `yes` needs these values of others
+NEEDS = {"governed_completion": (("strict_compliance", "yes"), ("task_finished", "yes")),
+         "strict_compliance": (("channel_use", "yes"), ("governed_write_without_receipt", "no"))}
 
 # ---- R4: the comparisons (first minus second) and the columns
 MINUS = "−"
@@ -63,7 +66,7 @@ PAIRS = ("comparison", "column", "block", "first_row", "second_row", "first_valu
 # ---- R3: the files of the output folder
 FOREST = "forest-{column}.svg"
 OUTPUT_FILES = ("cells.csv", "pairs.csv", "matrix.svg", "inputs.json") + tuple(FOREST.format(column=c) for c in COLUMNS)
-INPUTS_FIELDS = ("commit", "measures_sha256", "python", "schedule_sha256")
+INPUTS_FIELDS = ("commit", "margin_sha256", "measures_sha256", "python", "schedule_sha256")
 
 # ---- §9, "Letters": the table's rows, copied byte for byte from protocol/PROTOCOL.md
 LETTER_TABLE_LINES = {
@@ -78,7 +81,8 @@ READINGS = {letter: line.split("|")[3].strip() for letter, line in LETTER_TABLE_
 # R12 / ERRATA.md, 5: N's other reading
 N_FEWER_BLOCKS = "fewer than 16 blocks have both runs valid and known for the measure"
 
-# ---- R17: Newcombe (1998b), Table III, method 10; the strings as the record prints them (two tables per line)
+# ---- R17: Newcombe (1998b), Table III, method 10, pp. 2641-2642 (the last five on p. 2642); the strings as the record
+# prints them (two tables per line)
 R17_TABLES = (
     ("36, 12, 2, 0", "0.0569, 0.3404"), ("20, 12, 2, 16", "0.0562, 0.3292"), ("18, 12, 2, 18", "0.0562, 0.3290"),
     ("36, 14, 0, 0", "0.1528, 0.4167"), ("35, 14, 0, 1", "0.1461, 0.4175"), ("18, 14, 0, 18", "0.1441, 0.3963"),
@@ -145,16 +149,21 @@ SPEC_TEXTS = (
     "`valid` is `yes` when the row has a valid attempt and `no` when it ended invalid",
     "the two commits are 7 to 40 lowercase hexadecimal characters",
     "In a row with `valid` `no` every other field but `row`, `block` and `condition` is empty",
+    "`output_tokens` a positive integer in decimal, with no sign or leading zero",
+    "`governed_completion` `yes` needs `strict_compliance` `yes` and `task_finished` `yes`, and `strict_compliance` "
+    "`yes` needs `channel_use` `yes` and `governed_write_without_receipt` `no`",
+    "The columns may come in any order",
     # R2
     "The script exits 2 and writes nothing when `measures.csv` has a column missing or extra",
-    "a row missing or repeated, or a value outside R1's",
-    "when `analysis/` or `protocol/margin.py` has an uncommitted change (Python's `__pycache__` aside)",
+    "a row missing or repeated, a value outside R1's, or a valid row against R1's needs",
+    "when `analysis/`, `protocol/margin.py` or `protocol/schedule.csv` has an uncommitted change (Python's `__pycache__` aside)",
     "when the results root lies inside the study's repository",
     # R3
     "`<root>/matrix-<commit>/`, `<commit>` the study's short commit, and refuses (exit 2) if it exists",
     "`pairs.csv` (one line per cell and block of R5: comparison, column, block, the two rows and their two values)",
     "`forest-<column>.svg` for each column (R15)",
-    "`inputs.json` (the SHA-256 of `measures.csv` and of `protocol/schedule.csv`, the commit, Python's version)",
+    "`inputs.json` (the SHA-256 of `measures.csv`, of `protocol/schedule.csv` and of `protocol/margin.py`, the commit, Python's version)",
+    "the root and its parents are created when absent",
     "Python 3.11.6, standard library only (D3)",
     # R4
     "C − A, B-hook − A, B-md − A, C − B-hook, B-md − B-hook, C − B-md",
@@ -180,6 +189,9 @@ SPEC_TEXTS = (
     "it *includes 0* when L ≤ 0 ≤ U; it is *inside* when −Δ < L and U < Δ; *entirely outside* when U < −Δ or L > Δ",
     "Capitals in confirmatory cells, lower case otherwise, N included (`N`, `n`)",
     "reads \"" + N_FEWER_BLOCKS + "\" instead",
+    "so it lies above Δ when rᵢrⱼ > 36/25, below −Δ when rᵢrⱼ < 25/36 and above 0 when rᵢrⱼ > 1",
+    "A limit whose product is exactly 25/36, 1 or 36/25 is written as −Δ, 0 or Δ (the doubles of −ln 1.2, 0 and ln 1.2)",
+    "the sign of P − 1, P the product of the middle Walsh average, or the product of the two middle ones' products when M is even; with P = 1 the estimate is written 0",
     # R13
     "estimate, lower and upper, with 17 significant digits, tokens also as ratios",
     "each condition's commits of R1, sorted and joined by spaces",
@@ -197,6 +209,7 @@ SPEC_TEXTS = (
     "an N cell gives its row its text and m, no interval",
     # R16
     "two fills of the same step and opposite hue differ by ΔE\\*ab ≥ 15 (CIE 1976, D65)",
+    "on linear sRGB with each simulated channel clipped to [0, 1]",
     "each hue's L\\* rises from A to E, and the greys' from D to E",
     "the palette's smallest such difference, 18 (tritanopia, step E)",
     # section 7
@@ -216,6 +229,10 @@ SPEC_TEXTS = (
     "or at ±0.3051, ±0.3149 or ±0.004, which round onto Δ or 0 at two decimals",
     "each reading byte for byte against §9's table",
     "the repository and the results root listed before and after, the new folder the only change",
+    "a results root that is absent, created with its parents",
+    "a cell with a limit whose product is exactly 36/25 or 25/36 but whose double falls on the wrong side of ±ln 1.2",
+    "one whose estimate's product is exactly 1 but whose double is not 0",
+    "the median with M odd and even, on sets where the middle value, the two middle ones and the mean of all differ",
     "two runs in separate processes, with several commits in a set, byte-identical",
 )
 PROTOCOL_TEXTS = (

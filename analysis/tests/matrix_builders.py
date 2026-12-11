@@ -162,7 +162,11 @@ def default_tokens(block: int, cond: str) -> int:
 
 
 class Table:
-    """The rows of one measures.csv: 80 rows of the schedule, valid, every measure `no`, tokens default_tokens."""
+    """The rows of one measures.csv: 80 rows of the schedule, valid, every measure `no`, tokens default_tokens. Before its
+    lines are given, each valid row is given the values R1's needs imply (D.NEEDS: governed completion `yes` sets strict
+    compliance and task finished to `yes`, strict compliance `yes` sets channel use to `yes` and a governed write without
+    a receipt to `no`), in place, so that the expectations built from the rows afterwards see them. A test that wants a
+    row against R1's needs edits the lines."""
 
     def __init__(self) -> None:
         self.rows: dict[tuple[int, str], dict] = {}
@@ -225,7 +229,18 @@ class Table:
     def valid_blocks(self, cond: str) -> list[int]:
         return [b for b in BLOCKS if self.rows[(b, cond)]["valid"] == "yes"]
 
+    def meet_needs(self) -> "Table":
+        for row in self.rows.values():
+            if row["valid"] != "yes":
+                continue
+            for measure in ("governed_completion", "strict_compliance"):        # in this order: the first implies the second
+                if row[measure] == "yes":
+                    for other, value in D.NEEDS[measure]:
+                        row[other] = value
+        return self
+
     def lines(self, order: list | None = None, header: list | None = None) -> list[list[str]]:
+        self.meet_needs()
         keys = order or [(int(r["block"]), r["condition"]) for r in SCHEDULE]
         return [list(header or D.MEASURES)] + [[self.rows[k][c] for c in D.MEASURES] for k in keys]
 
@@ -709,6 +724,31 @@ TOKENS_C = {"+": drawn_pairs(0.03, 0.02, 1), "−": drawn_pairs(-0.03, 0.02, 1)}
 # an estimate of +0.0008 on the log scale: it prints as ×1.00 and keeps its sign
 TOKENS_TINY = [(100000 + 1000 * i + 10 * (i + 1), 100000 + 1000 * i) for i in range(16)]
 FILLER_PAIRS = [(5000 + 101 * i, 4000 + 37 * i) for i in range(14)]       # 14 distinct ratios, none 6/5, none a zero
+
+# Tokens on the edge (R10, R11), found by a seeded search, m = 16, exact kind, 95% (k = 30). The tests check what they claim.
+# The lower limit is the Walsh average of 12000/10000 with itself, product exactly 36/25, whose double ln 6 − ln 5 lies above
+# ln 1.2 in floating point; the upper limit lies beyond the band: the letter is B (touching +Δ), the doubles would give A.
+TOKENS_LOWER_ON_EDGE = [
+    (12000, 10000), (24401, 24577), (23681, 20844), (9874, 10407), (13206, 13947), (27684, 28416), (27223, 27046),
+    (41285, 23532), (36300, 23969), (22425, 11433), (52938, 26938), (46096, 22171), (47128, 27077), (20360, 10426),
+    (28670, 14399), (52422, 24198)]
+# The upper limit is the Walsh average of 11346/9307 and 55842/47275, product exactly 36/25, whose double lies below ln 1.2;
+# the lower limit is above 0: the letter is B (touching +Δ), the doubles would give C.
+TOKENS_UPPER_ON_EDGE = [
+    (11346, 9307), (55842, 47275), (36775, 29224), (24977, 17483), (17363, 12863), (15729, 13594), (25835, 24666),
+    (31637, 29865), (25186, 22698), (25674, 24660), (10124, 9707), (21597, 20328), (21952, 19679), (10557, 9446),
+    (11278, 10895), (13913, 13047)]
+# M = 136 is even; the two middle Walsh averages have the products 685/693 and 693/685, so the estimate is exactly 0, yet their
+# doubles add up to 2.2e-16: the cell has no sign (an interval holding 0 and beyond the band, e), the doubles would give +.
+TOKENS_ZERO_ESTIMATE = [
+    (1644, 1701), (2310, 3000), (5400, 4110), (13500, 13200), (21011, 9991), (4286, 8310), (45956, 28425), (5440, 9246),
+    (15375, 10375), (7718, 10832), (33429, 15692), (12969, 28680), (42836, 19603), (7223, 14902), (20665, 12370),
+    (5923, 10436)]
+
+
+def inverted(pairs):
+    """The same blocks with the two runs swapped: every dᵢ changes sign exactly, every product is inverted."""
+    return [(second, first) for first, second in pairs]
 
 
 def mirrored(table: tuple[int, int, int, int], sign: str) -> tuple[int, int, int, int]:

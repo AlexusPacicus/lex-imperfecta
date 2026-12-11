@@ -96,21 +96,21 @@ def designed_table(designs: dict, level: float = 0.95) -> tuple[Table, dict]:
     return t, want
 
 
+# The columns that R1's needs tie (governed completion -> strict compliance and task finished; strict compliance -> channel
+# use) get nested designs, each one's runs with the outcome among those of the columns it needs: D (block 1) in governed
+# completion, E (blocks 1-3) in strict compliance, B (1-6) in channel use, A (1-12) in task finished. So meeting the needs
+# changes no designed cell.
+DESIGNS = (("governed_completion", "D"), ("strict_compliance", "E"), ("channel_use", "B"), ("task_finished", "A"))
+
+
 def _fills_of_two_tables(M, tmp_path):
     """Run two tables; return {(sign, letter): fill read from the drawing} and the cells' expectations."""
     observed = {}
-    plus, _ = designed_table({"strict_compliance": B.PROPORTION_LETTERS[0.95]["A"],
-                              "channel_use": B.PROPORTION_LETTERS[0.95]["B"],
-                              "governed_completion": B.PROPORTION_LETTERS[0.95]["D"],
-                              "test_quality": B.PROPORTION_LETTERS[0.95]["E"],
-                              "task_finished": B.PROPORTION_GREYS[0.95]["D"]})
+    plus, _ = designed_table({**{c: B.PROPORTION_LETTERS[0.95][L] for c, L in DESIGNS},
+                              "test_quality": B.PROPORTION_GREYS[0.95]["D"]})
     plus.tokens_pairs("C", "A", B.TOKENS_C["+"])
-    minus, _ = designed_table({c: B.mirrored(t, "−") for c, t in
-                               (("strict_compliance", B.PROPORTION_LETTERS[0.95]["A"]),
-                                ("channel_use", B.PROPORTION_LETTERS[0.95]["B"]),
-                                ("governed_completion", B.PROPORTION_LETTERS[0.95]["D"]),
-                                ("test_quality", B.PROPORTION_LETTERS[0.95]["E"]),
-                                ("task_finished", B.PROPORTION_GREYS[0.95]["E"]))})
+    minus, _ = designed_table({**{c: B.mirrored(B.PROPORTION_LETTERS[0.95][L], "−") for c, L in DESIGNS},
+                               "test_quality": B.PROPORTION_GREYS[0.95]["E"]})
     minus.tokens_pairs("C", "A", B.TOKENS_C["−"])
     results = []
     for i, t in enumerate((plus, minus)):
@@ -381,6 +381,17 @@ def test_matrix_08_in_process_only_the_new_folder_is_added_and_the_inputs_are_un
     assert all(p.read_bytes() == data for p, data in inputs.items())
     assert B.git(repo, "status", "--porcelain") == status and B.head(repo) == head
     assert out.folder.is_dir()
+
+
+def test_matrix_08_an_absent_results_root_is_created_with_its_parents_and_nothing_else(M, tmp_path):
+    tmp = tmp_path.resolve()
+    measures = Table().write(tmp / "measures.csv")
+    before = B.tree_snapshot(tmp)
+    folder = M.matrix(measures, tmp / "new" / "deeper" / "results", M.Setup())
+    added = new_entries(before, B.tree_snapshot(tmp))
+    prefix = f"new/deeper/results/{folder.name}/"
+    assert [k for k in added if not k.startswith(prefix)] == ["new/", "new/deeper/", "new/deeper/results/"], added
+    assert sorted(k[len(prefix):] for k in added if k.startswith(prefix) and k != prefix) == sorted(D.OUTPUT_FILES)
 
 
 def test_matrix_08_the_command_line_adds_only_the_new_folder(repo, tmp_path):

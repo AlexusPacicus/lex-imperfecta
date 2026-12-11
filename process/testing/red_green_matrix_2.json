@@ -1,0 +1,121 @@
+[
+ {
+  "id": "MY01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "MY02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_inputs_json_fields_and_hashes"
+  ]
+ },
+ {
+  "id": "MY03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_valid_row_against_r1s_needs_is_refused[governed_completion yes, strict_compliance no]"
+  ]
+ },
+ {
+  "id": "MY04",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_valid_row_against_r1s_needs_is_refused[governed_completion yes, strict_compliance unknown]"
+  ]
+ },
+ {
+  "id": "MY05",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_valid_row_against_r1s_needs_is_refused[governed_completion yes, task_finished no]"
+  ]
+ },
+ {
+  "id": "MY06",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_valid_row_against_r1s_needs_is_refused[governed_completion yes, task_finished unknown]"
+  ]
+ },
+ {
+  "id": "MY07",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_valid_row_against_r1s_needs_is_refused[strict_compliance yes, channel_use no]"
+  ]
+ },
+ {
+  "id": "MY08",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_valid_row_against_r1s_needs_is_refused[strict_compliance yes, channel_use unknown]"
+  ]
+ },
+ {
+  "id": "MY09",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_valid_row_against_r1s_needs_is_refused[strict_compliance yes, governed_write_without_receipt yes]"
+  ]
+ },
+ {
+  "id": "MY10",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_a_valid_row_against_r1s_needs_is_refused[strict_compliance yes, governed_write_without_receipt unknown]"
+  ]
+ },
+ {
+  "id": "MY11",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix.py::test_matrix_01_an_uncommitted_change_is_refused_with_nothing_written[protocol/schedule.csv reordered, not committed]"
+  ]
+ },
+ {
+  "id": "MY12",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_tokens_a_limit_whose_product_is_exactly_on_the_edge_touches_it[lower limit on +\\u0394, its double above]"
+  ]
+ },
+ {
+  "id": "MY13",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_tokens_a_limit_whose_product_is_exactly_on_the_edge_touches_it[upper limit on \\u2212\\u0394, its double below]"
+  ]
+ },
+ {
+  "id": "MY14",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_tokens_a_limit_whose_product_is_exactly_on_the_edge_touches_it[upper limit on +\\u0394, its double below]"
+  ]
+ },
+ {
+  "id": "MY15",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_tokens_a_limit_whose_product_is_exactly_on_the_edge_touches_it[lower limit on \\u2212\\u0394, its double above]"
+  ]
+ },
+ {
+  "id": "MY16",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_tokens_an_estimate_whose_product_is_exactly_1_has_no_sign_and_is_written_0[as built]"
+  ]
+ },
+ {
+  "id": "MY17",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_matrix_b.py::test_matrix_05_tokens_an_estimate_whose_product_is_exactly_1_has_no_sign_and_is_written_0[inverted]"
+  ]
+ }
+]

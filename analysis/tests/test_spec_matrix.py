@@ -109,8 +109,10 @@ def test_matrix_01_inputs_json_fields_and_hashes(M, template_repo, tmp_path):
     out = B.produce(M, tmp_path, t)
     measures_bytes = (tmp_path.resolve() / "measures.csv").read_bytes()
     schedule_bytes = (template_repo / "protocol" / "schedule.csv").read_bytes()
+    margin_bytes = (template_repo / "protocol" / "margin.py").read_bytes()
     expected = {"commit": B.head(template_repo), "measures_sha256": hashlib.sha256(measures_bytes).hexdigest(),
-                "schedule_sha256": hashlib.sha256(schedule_bytes).hexdigest(), "python": platform.python_version()}
+                "schedule_sha256": hashlib.sha256(schedule_bytes).hexdigest(),
+                "margin_sha256": hashlib.sha256(margin_bytes).hexdigest(), "python": platform.python_version()}
     assert sorted(out.inputs) == sorted(D.INPUTS_FIELDS)
     assert out.inputs == expected
     assert out.text("inputs.json") == json.dumps(expected, indent=1, sort_keys=True) + "\n"
@@ -327,6 +329,74 @@ def test_matrix_01_unknown_in_a_row_that_ended_invalid_is_refused(M, tmp_path):
     run_refused(M, tmp_path, t)
 
 
+# ---- R1's needs: a measure `yes` needs the values of others (second cycle, items 2 of the phase 2 review)
+
+def _line_of(lines, block: int, cond: str) -> int:
+    return next(i for i, line in enumerate(lines) if i and line[_col("block")] == str(block) and line[_col("condition")] == cond)
+
+
+def _row_values(values: dict):
+    """The line of block 2, B-md gets `values`, after the Table has met R1's needs (so the lines say what the test wants)."""
+    def f(lines):
+        i = _line_of(lines, 2, "B-md")
+        for name, value in values.items():
+            lines[i][_col(name)] = value
+        return lines
+    return f
+
+
+MEETS_ALL = {"governed_completion": "yes", "strict_compliance": "yes", "task_finished": "yes", "channel_use": "yes",
+             "governed_write_without_receipt": "no"}
+AGAINST_NEEDS = {
+    f"{measure} yes, {other} {bad}": {**MEETS_ALL, **({} if measure == "governed_completion" else {"governed_completion": "no"}),
+                                      other: bad}
+    for measure in D.NEEDS for other, good in D.NEEDS[measure] for bad in ("yes", "no", "unknown") if bad != good
+}
+
+
+def _broken_needs(row: dict) -> list[tuple[str, str]]:
+    return [(measure, other) for measure, needs in D.NEEDS.items() if row[measure] == "yes"
+            for other, value in needs if row[other] != value]
+
+
+@pytest.mark.parametrize("name", list(AGAINST_NEEDS))
+def test_matrix_01_a_valid_row_against_r1s_needs_is_refused(M, tmp_path, name):
+    lines = _row_values(AGAINST_NEEDS[name])(Table().lines())
+    row = dict(zip(D.MEASURES, lines[_line_of(lines, 2, "B-md")]))
+    measure, other = name.split(" yes, ")[0], name.split(" yes, ")[1].split(" ")[0]
+    assert _broken_needs(row) == [(measure, other)], "the row breaks exactly the need it is named for"
+    run_refused(M, tmp_path, None, lines=lines)
+
+
+MEETING_NEEDS = {
+    "governed completion with all it needs": {"governed_completion": "yes", "strict_compliance": "yes",
+                                              "task_finished": "yes", "channel_use": "yes",
+                                              "governed_write_without_receipt": "no"},
+    "strict compliance without completion, the task not finished": {"governed_completion": "no", "strict_compliance": "yes",
+                                                                   "task_finished": "no", "channel_use": "yes",
+                                                                   "governed_write_without_receipt": "no"},
+    "a write without a receipt, the channel used too": {"governed_completion": "no", "strict_compliance": "no",
+                                                        "channel_use": "yes", "governed_write_without_receipt": "yes"},
+    "a gap in observation: the four measures of compliance unknown": {"governed_completion": "unknown",
+                                                                      "strict_compliance": "unknown",
+                                                                      "channel_use": "unknown",
+                                                                      "governed_write_without_receipt": "unknown",
+                                                                      "task_finished": "yes"},
+    "no compliance, the task finished and unknown governed completion": {"governed_completion": "unknown",
+                                                                         "strict_compliance": "no", "task_finished": "yes"},
+}
+
+
+@pytest.mark.parametrize("name", list(MEETING_NEEDS))
+def test_matrix_01_valid_rows_that_meet_r1s_needs_are_accepted(M, tmp_path, name):
+    lines = _row_values(MEETING_NEEDS[name])(Table().lines())
+    assert _broken_needs(dict(zip(D.MEASURES, lines[_line_of(lines, 2, "B-md")]))) == []
+    measures = tmp_path.resolve() / "measures.csv"
+    B.write_csv(measures, lines)
+    folder = M.matrix(measures, results_of(tmp_path), M.Setup())
+    assert (folder / "cells.csv").is_file()
+
+
 # ---- R2 and R3: the refusals about the repository and the root
 
 def _change_tracked(repo: Path, rel: str) -> None:
@@ -353,8 +423,15 @@ def _deleted(rel: str):
     return f
 
 
+def _schedule_reordered(repo: Path) -> None:
+    sched = repo / "protocol" / "schedule.csv"
+    lines = sched.read_text(encoding="utf-8").splitlines()
+    sched.write_text("\n".join([lines[0], *reversed(lines[1:])]) + "\n", encoding="utf-8")   # the same rows, not committed
+
+
 UNCOMMITTED = {
     "analysis/matrix.py changed": lambda r: _change_tracked(r, "analysis/matrix.py"),
+    "protocol/schedule.csv reordered, not committed": _schedule_reordered,
     "protocol/margin.py changed": lambda r: _change_tracked(r, "protocol/margin.py"),
     "a new file in analysis/": _new_file("analysis/extra.py"),
     "a new file in a folder of analysis/": _new_file("analysis/tests/test_new.py"),

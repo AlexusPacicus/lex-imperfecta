@@ -3,6 +3,7 @@ outputs (analysis/tests/fixtures/wilcox_r.json); the expected values of the hand
 record (matrix_builders.py), never from the module."""
 from __future__ import annotations
 
+from fractions import Fraction
 from math import exp, log
 
 import pytest
@@ -99,12 +100,22 @@ def test_matrix_04_signrank_k_is_1_where_qsignrank_is_0(M, m, level):
 
 @pytest.mark.parametrize("m", [16, 17, 18, 19, 20])
 def test_matrix_04_the_median_of_the_walsh_averages_with_M_odd_and_even(M, m):
-    # d_k = k ln 2 for k = 1..m, no zero and no tie: the Walsh averages are symmetric about (m + 1)/2 ln 2, so their median
-    # is that value whether M = m(m + 1)/2 is odd (m = 17, 18) or even (m = 16, 19, 20)
-    pairs = [(1000 * 2 ** k, 1000) for k in range(1, m + 1)]
+    # d_k = ln(1 + k/10 + k²/1000) for k = 1..m, no zero and no tie, and Walsh averages that are not symmetric: the middle value
+    # (M = m(m + 1)/2 odd, m = 17, 18), or the two middle ones and their mean (M even, m = 16, 19, 20), differ from each other
+    # and from the mean of all the averages by more than 1e-6, so another statistic fails the 1e-12 below
+    pairs = [(10000 + 1000 * k + 10 * k * k, 10000) for k in range(1, m + 1)]
+    w = B.walsh(B.ref_d(f, s) for f, s in pairs)
+    big_m, mid = len(w), len(w) // 2
+    mean_all = sum(w) / big_m
+    if big_m % 2:
+        want = w[mid]
+    else:
+        want = (w[mid - 1] + w[mid]) / 2
+        assert w[mid] - w[mid - 1] > 1e-6
+    assert abs(want - mean_all) > 1e-6
     iv = as_interval(M, pairs, 0.95)
     assert iv.kind == "exact"
-    assert iv.estimate == pytest.approx((m + 1) / 2 * log(2), abs=1e-12)
+    assert iv.estimate == pytest.approx(want, abs=1e-12)
     ref = B.ref_tokens_exact(pairs, 0.95)
     assert (iv.lower, iv.upper) == pytest.approx((ref["lower"], ref["upper"]), abs=1e-12)
     assert (iv.lower_rank, iv.upper_rank) == (ref["lower_rank"], ref["upper_rank"])
@@ -299,3 +310,47 @@ def test_matrix_05_a_tiny_estimate_keeps_its_sign_and_its_letter_though_it_print
     assert (c["letter"], c["sign"], c["text"]) == ("C", "+", "c+")
     assert 0 < float(c["estimate"]) < 0.005
     assert float(c["lower"]) > 0          # the interval excludes 0 by a margin that two decimals would round away
+
+
+# ---- tokens on the edge, decided on the products of R9's fractions (R10, R11; second cycle, item 5 of the phase 2 review)
+
+def walsh_products(pairs) -> list[Fraction]:
+    r = [Fraction(f, s) for f, s in pairs]                    # p/q in lowest terms, as R9
+    return sorted(r[i] * r[j] for i in range(len(r)) for j in range(i, len(r)))
+
+
+ON_EDGE = {
+    "lower limit on +Δ, its double above": (B.TOKENS_LOWER_ON_EDGE, "lower", "+", "A"),
+    "upper limit on −Δ, its double below": (B.inverted(B.TOKENS_LOWER_ON_EDGE), "upper", D.MINUS, "A"),
+    "upper limit on +Δ, its double below": (B.TOKENS_UPPER_ON_EDGE, "upper", "+", "C"),
+    "lower limit on −Δ, its double above": (B.inverted(B.TOKENS_UPPER_ON_EDGE), "lower", D.MINUS, "C"),
+}
+
+
+@pytest.mark.parametrize("name", list(ON_EDGE))
+def test_matrix_05_tokens_a_limit_whose_product_is_exactly_on_the_edge_touches_it(M, tmp_path, name):
+    pairs, which, sign, by_doubles = ON_EDGE[name]
+    products = walsh_products(pairs)
+    k = B.k_ref(len(pairs), 0.95)
+    rank = k if which == "lower" else len(products) - k + 1
+    assert products[rank - 1] == (Fraction(36, 25) if sign == "+" else Fraction(25, 36)), "the limit's product is the edge"
+    ref = B.ref_tokens_exact(pairs, 0.95)
+    assert B.ref_letter(ref["lower"], ref["upper"], B.LOG_DELTA_TOKENS) == by_doubles, "the doubles give another letter"
+    c = B.produce(M, tmp_path, Table().tokens_pairs("C", "A", pairs)).cell(("C", "A"), D.TOKENS)
+    assert (c["letter"], c["sign"], c["text"]) == ("B", sign, "b" + sign)
+    assert c["reading"] == D.READINGS["B"]
+    assert c[which] == format((1 if sign == "+" else -1) * B.LOG_DELTA_TOKENS, ".17g"), "written as ±Δ"
+
+
+@pytest.mark.parametrize("inverted", [False, True], ids=["as built", "inverted"])
+def test_matrix_05_tokens_an_estimate_whose_product_is_exactly_1_has_no_sign_and_is_written_0(M, tmp_path, inverted):
+    pairs = B.inverted(B.TOKENS_ZERO_ESTIMATE) if inverted else B.TOKENS_ZERO_ESTIMATE
+    products = walsh_products(pairs)
+    mid = len(products) // 2
+    assert len(products) % 2 == 0 and products[mid - 1] * products[mid] == 1 and products[mid] != 1
+    ref = B.ref_tokens_exact(pairs, 0.95)
+    assert ref["estimate"] != 0, "the doubles leave a sign"
+    assert B.ref_letter(ref["lower"], ref["upper"], B.LOG_DELTA_TOKENS) == "E"
+    c = B.produce(M, tmp_path, Table().tokens_pairs("C", "A", pairs)).cell(("C", "A"), D.TOKENS)
+    assert (c["letter"], c["sign"], c["text"]) == ("E", "", "e")
+    assert (c["estimate"], c["estimate_ratio"]) == ("0", "1")
