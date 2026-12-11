@@ -12,8 +12,9 @@ Input (R1): `measures.csv`, UTF-8, a header row with the columns of MEASURES, th
 `protocol/schedule.csv` (its `row`, `block` and `condition`, in any order). `valid` is `yes` or
 `no`. In a valid row `output_tokens` is a positive integer written without a sign or leading zero,
 the other measures `yes` or `no`, any measure may be `unknown`, and `classify_commit` and
-`score_commit` are 7 to 40 lowercase hexadecimal characters. In a row with `valid` `no` every field
-but `row`, `block`, `condition` and `valid` is empty.
+`score_commit` are 7 to 40 lowercase hexadecimal characters; a measure `yes` in NEEDS needs the
+values it lists. In a row with `valid` `no` every field but `row`, `block`, `condition` and `valid`
+is empty.
 
 Outputs (R3), in `<results>/matrix-<commit>/`, `<commit>` as `git rev-parse --short=7 HEAD` gives
 it in Setup.repo. Text files are UTF-8 with LF line ends.
@@ -63,8 +64,9 @@ it in Setup.repo. Text files are UTF-8 with LF line ends.
     affine in the value (in the log value for tokens), the same map for every element of one plot,
     larger to the right, written with three decimals; the axis covers the band and every interval.
   * `inputs.json`: {"commit": the full HEAD of Setup.repo, "measures_sha256", "schedule_sha256":
-    the SHA-256 of the two files' bytes, "python": platform.python_version()}, written as
-    json.dumps(..., indent=1, sort_keys=True) and a final newline.
+    the SHA-256 of the two files' bytes, "margin_sha256": that of the `protocol/margin.py` this
+    module loaded (D4), "python": platform.python_version()}, written as json.dumps(..., indent=1,
+    sort_keys=True) and a final newline.
 """
 from __future__ import annotations
 
@@ -93,7 +95,7 @@ REPO = ANALYSIS.parent
 RESULTS = Path.home() / "Documents" / "NGI" / "lex-imperfecta-results"      # R3's default <root>
 GIT_ENV = {"GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"}
 SCHEDULE = Path("protocol") / "schedule.csv"                                 # R2, read in Setup.repo
-COMMITTED = ("analysis", "protocol/margin.py")                               # R2: no uncommitted change
+COMMITTED = ("analysis", "protocol/margin.py", "protocol/schedule.csv")      # R2: no uncommitted change
 
 MEASURES = ("row", "block", "condition", "valid", "strict_compliance", "governed_write_without_receipt",
             "channel_use", "governed_completion", "displacement", "output_tokens", "test_quality",
@@ -117,6 +119,9 @@ MIN_BLOCKS = 16                                                              # R
 MIN_VALID = 16                                                               # R5, §6
 DELTA_PROPORTION = 0.31                                                      # R10
 DELTA_TOKENS = log(1.2)                                                      # R10, on the log scale
+EDGE = Fraction(36, 25)              # R10: the product rᵢrⱼ of a Walsh average ln(rᵢrⱼ)/2 that lies on +Δ
+NEEDS = {"governed_completion": (("strict_compliance", "yes"), ("task_finished", "yes")),
+         "strict_compliance": (("channel_use", "yes"), ("governed_write_without_receipt", "no"))}   # R1
 KINDS = ("paired", "independent", "exact", "normal")
 FEWER_VALID = "fewer valid runs"                                             # R5
 FEWER_BLOCKS = "fewer blocks"                                                # R5
@@ -174,13 +179,18 @@ class Setup:
 @dataclass(frozen=True)
 class Interval:
     """An estimate and its interval. kind is one of KINDS; for tokens the values are on the log
-    scale and the ranks those of `cells.csv`'s lower_rank and upper_rank."""
+    scale, the ranks those of `cells.csv`'s lower_rank and upper_rank, and the products those on
+    which R10 and R11 decide: rᵢrⱼ of each limit's Walsh average, and for the estimate that of the
+    middle one, or the product of the two middle ones' products when M is even."""
     kind: str
     estimate: float
     lower: float
     upper: float
     lower_rank: int | None = None
     upper_rank: int | None = None
+    estimate_product: Fraction | None = None
+    lower_product: Fraction | None = None
+    upper_product: Fraction | None = None
 
 
 def z_of(level: float) -> float:
@@ -257,10 +267,21 @@ def tokens(pairs: Sequence[tuple[int, int]], level: float) -> Interval:
     values = [v for _, v in walsh]
     big_m = len(values)
     mid = big_m // 2
-    estimate = values[mid] if big_m % 2 else (values[mid - 1] + values[mid]) / 2
+    if big_m % 2:
+        estimate, estimate_product = values[mid], keys[mid]
+    else:
+        estimate, estimate_product = (values[mid - 1] + values[mid]) / 2, keys[mid - 1] * keys[mid]
+    if estimate_product == 1:
+        estimate = 0.0                                                     # R11: exactly 0, written 0
+
+    def interval(lower_index: int, upper_index: int) -> Interval:
+        return Interval(kind, estimate, _on_edge(keys[lower_index], values[lower_index]),
+                        _on_edge(keys[upper_index], values[upper_index]), lower_index + 1, upper_index + 1,
+                        estimate_product, keys[lower_index], keys[upper_index])
+
     if kind == "exact":
         k = signrank_k(m, level)
-        return Interval(kind, estimate, values[k - 1], values[big_m - k], k, big_m - k + 1)
+        return interval(k - 1, big_m - k)
     distinct: list[Fraction] = []
     first_at: list[int] = []
     last_at: list[int] = []
@@ -286,9 +307,13 @@ def tokens(pairs: Sequence[tuple[int, int]], level: float) -> Interval:
     lower_stretch = min(lower_stretch, len(distinct) - 1)
     upper_stretch = min((s for s, v in enumerate(statistics) if v <= -z), default=len(distinct))
     upper_stretch = max(upper_stretch, 1)
-    lower_index = first_at[lower_stretch]
-    upper_index = last_at[upper_stretch - 1]
-    return Interval(kind, estimate, values[lower_index], values[upper_index], lower_index + 1, upper_index + 1)
+    return interval(first_at[lower_stretch], last_at[upper_stretch - 1])
+
+
+def _on_edge(product: Fraction, value: float) -> float:
+    """R10: a limit whose product is exactly 25/36, 1 or 36/25 is −Δ, 0 or Δ, and is written as
+    those doubles, so that the limits as written give the letter decided on the products."""
+    return {EDGE: DELTA_TOKENS, 1 / EDGE: -DELTA_TOKENS, 1: 0.0}.get(product, value)
 
 
 def _signed_rank_statistic(ratios: Sequence[Fraction], point: Fraction) -> float:
@@ -331,13 +356,26 @@ def letter(lower: float, upper: float, delta: float) -> str:
     return "C" if inside else "B"
 
 
+def letter_of_products(lower: Fraction, upper: Fraction) -> str:
+    """R10 for tokens, decided on the exact products rᵢrⱼ of the two limits' Walsh averages: since
+    x − 1/x increases, is 0 at 1 and ±(EDGE − 1/EDGE) at EDGE and 1/EDGE, `letter` on it compares
+    each limit with 0 and ±Δ as ln(x)/2 does, without rounding."""
+    return letter(lower - 1 / lower, upper - 1 / upper, EDGE - 1 / EDGE)
+
+
+def sign_of_product(product: Fraction) -> str:
+    """R11 for tokens: the sign of the estimate, decided on its product (Interval.estimate_product)."""
+    return "+" if product > 1 else (MINUS if product < 1 else "")
+
+
 def matrix(measures: Path, results: Path = RESULTS, setup: Setup | None = None) -> Path:
     """Read `measures` (R1) and write `<results>/matrix-<commit>/` (R3) with the files of the
     module's docstring; return that folder.
 
     Refusals: raise Refused, writing nothing, when `measures` is not UTF-8 CSV, has a column
     missing or extra, a line whose `row`, `block` and `condition` differ
-    from the schedule's, a row missing or repeated, or a value outside R1's (R2); when Setup.repo
+    from the schedule's, a row missing or repeated, a value outside R1's, or a valid row against
+    R1's needs (NEEDS) (R2); when Setup.repo
     has no commit, has an uncommitted change under COMMITTED, or holds `results` (R2); and when the
     output folder exists (R3)."""
     setup = setup or Setup()
@@ -376,7 +414,9 @@ def matrix(measures: Path, results: Path = RESULTS, setup: Setup | None = None) 
 
     cells = [_cell(rows, first, second, column) for first, second in COMPARISONS for column in COLUMNS]
     inputs = {"commit": head, "measures_sha256": hashlib.sha256(measures_bytes).hexdigest(),
-              "schedule_sha256": hashlib.sha256(schedule_bytes).hexdigest(), "python": platform.python_version()}
+              "schedule_sha256": hashlib.sha256(schedule_bytes).hexdigest(),
+              "margin_sha256": hashlib.sha256(Path(margin.__file__).read_bytes()).hexdigest(),
+              "python": platform.python_version()}
     files = {
         "cells.csv": _csv_text(CELLS, [[cell["fields"][name] for name in CELLS] for cell in cells]),
         "pairs.csv": _csv_text(PAIRS, [[cell["fields"]["comparison"], cell["fields"]["column"], str(block), str(r1),
@@ -462,6 +502,10 @@ def _check_values(rec: dict, number: int) -> None:
             raise Refused(f"line {number}: {name} is {rec[name]!r}, not yes, no or unknown")
     if rec[TOKENS] != "unknown" and not re.fullmatch(r"[1-9][0-9]*", rec[TOKENS]):
         raise Refused(f"line {number}: {TOKENS} is {rec[TOKENS]!r}, not a positive integer")
+    for name, needs in NEEDS.items():
+        for other, value in needs:
+            if rec[name] == "yes" and rec[other] != value:
+                raise Refused(f"line {number}: {name} is yes and {other} is {rec[other]!r}, not {value} (R1)")
     for name in ("classify_commit", "score_commit"):
         if not re.fullmatch(r"[0-9a-f]{7,40}", rec[name]):
             raise Refused(f"line {number}: {name} is {rec[name]!r}, not 7 to 40 lowercase hexadecimal characters")
@@ -509,11 +553,13 @@ def _cell(rows: dict, first: str, second: str, column: str) -> dict:
         if column == TOKENS:
             interval = tokens([(int(p[3]), int(p[4])) for p in pairs], level)
             delta = DELTA_TOKENS
+            letter_ = letter_of_products(interval.lower_product, interval.upper_product)
+            sign = sign_of_product(interval.estimate_product)
         else:
             interval = proportions(a, bb, c, d, level)
             delta = DELTA_PROPORTION
-        letter_ = letter(interval.lower, interval.upper, delta)
-        sign = "+" if interval.estimate > 0 else (MINUS if interval.estimate < 0 else "")
+            letter_ = letter(interval.lower, interval.upper, delta)
+            sign = "+" if interval.estimate > 0 else (MINUS if interval.estimate < 0 else "")
         fields.update(kind=interval.kind, estimate=format(interval.estimate, ".17g"),
                       lower=format(interval.lower, ".17g"), upper=format(interval.upper, ".17g"),
                       reading=READINGS[letter_])
