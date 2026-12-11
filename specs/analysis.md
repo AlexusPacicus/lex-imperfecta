@@ -1,7 +1,8 @@
 # The analysis: the verdict matrix (Normative Specification)
 
-Status: section 9 GREEN at `b653763` (`process/testing/LEDGER.md`); phase 1 closed by the author,
-10 December 2026. Decisions D1–D6 by the author, 10 December 2026.
+Status: section 9 GREEN at `005d8f9`, the second cycle (`process/testing/LEDGER.md`); `analysis/`
+has not changed since. Phase 1 closed by the author, 10 December 2026; phase 2 closed by the
+author, 11 December 2026, its items applied. Decisions D1–D6 by the author, 10 December 2026.
 Review: phase 1 of this text before the tests, phase 2 of the code before the first row of
 `protocol/schedule.csv` (`process/review/PROCEDURE.md`).
 Source of truth: the protocol at `v1.0` (§5, §6, §9, §13; `definitions.md`), `FIXED.md`,

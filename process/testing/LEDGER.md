@@ -699,3 +699,19 @@ edits the lines.
 at the red commit gives 16 failed, 725 passed (741 collected, the classifier's included), each
 failure in the test's own assertion, each also when run alone. The guard passes, and fails on a
 broken copy of the record (`LEX_SPEC`). `red_green_matrix_2.json` lists the ids.
+
+**Green (second cycle).** `analysis/matrix.py`, in the main session: `NEEDS` refused in a valid row,
+with the measure, the other and its value named; `protocol/schedule.csv` added to `COMMITTED`;
+`margin_sha256` in `inputs.json`, the SHA-256 of the `margin.py` the module loaded. `tokens` keeps
+each limit's product rᵢrⱼ, and the estimate's (the middle one's, or the product of the two middle
+ones' when M is even), in three new fields of `Interval`; a limit whose product is 25/36, 1 or 36/25
+is returned as −Δ, 0 or Δ, and an estimate whose product is 1 as 0. For tokens, `_cell` takes the
+letter from `letter_of_products`, which calls `letter` on x − 1/x of the two products against
+36/25 − 25/36 (an increasing map that sends 1 to 0 and 36/25 and 25/36 to ±that value), and the sign
+from `sign_of_product`; proportions keep `letter` on their limits. No test was changed in the green
+commit.
+
+**Proof (second cycle).** Red at `4107d84`, green at `005d8f9`: `verify_red_green.py --base 4107d84
+--final 005d8f9 --tests process/testing/red_green_matrix_2.json --suite analysis/tests` exits 0:
+the 16 red tests fail at the base commit and pass at the final one, each run alone, the guard passes
+at both, and the full suite (741 tests, the classifier's included) passes at the final commit.
