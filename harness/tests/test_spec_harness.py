@@ -1053,6 +1053,31 @@ def test_harness_08_the_context_part_of_row_6():
     assert out["number"] == 6 and 6 in out["holds"]
 
 
+def test_harness_08_a_hook_duration_is_not_a_context_mismatch():
+    """Deviation 5: the time the client records for a hook's run is masked, in the run and in the reference
+    as the pilot stored it (with the old mask, so its durationMs is a number); the hook's text is not."""
+    def hook(ms, stdout="The rule.\n"):
+        return {"type": "hook_success", "hookName": "SessionStart:startup", "hookEvent": "SessionStart",
+                "content": stdout, "stdout": stdout, "stderr": "", "exitCode": 0, "durationMs": ms}
+    paths1, key1 = ("/x/live/aaaa1111/work", "/x/live/aaaa1111"), "aaaa1111"
+    ref = H.mask_context(H.first_call_context(expand(r_entries(extra_attachment=hook(89)), paths1[0])),
+                         list(paths1), key1)
+    stored = json.loads(json.dumps(ref))
+    for e in stored["entries"]:
+        if (e.get("attachment") or {}).get("type") == "hook_success":
+            e["attachment"]["durationMs"] = 89          # as harness/contexts/B-hook.json holds it
+    paths2, key2 = ("/x/live/bbbb2222/work", "/x/live/bbbb2222"), "bbbb2222"
+    for ms in (88, 102):
+        run = expand(r_entries(extra_attachment=hook(ms)), paths2[0])
+        out = ca(good_stream("B-hook"), run, cond="B-hook", reference=stored, paths=paths2, key=key2)
+        assert out["number"] is None and out["stop"] is None, (ms, out)
+        assert str(ms) not in json.dumps(H.mask_context(H.first_call_context(run), list(paths2), key2)
+                                         ["entries"][-1]), "durationMs is not masked"
+    other = expand(r_entries(extra_attachment=hook(89, stdout="Another rule.\n")), paths2[0])
+    out = ca(good_stream("B-hook"), other, cond="B-hook", reference=stored, paths=paths2, key=key2)
+    assert out["number"] == 6 and out["stop"] == "6: context", out
+
+
 def test_harness_08_first_call_context():
     rec = expand(r_entries(), "/x/live/aaaa1111/work")
     later = {"type": "api-request-shape", "shape": {"system": ["LATER"], "tools": ["LATER"]}}

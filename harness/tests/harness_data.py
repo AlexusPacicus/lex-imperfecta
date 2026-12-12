@@ -106,4 +106,7 @@ SPEC_TEXTS = (
     "the captures' start among them", "an attempt cut short counts among the three",
     "`--record-context` and `--battery`", "the whole text of the `date` attachment",
     "a failure 1 from R6.4", "gives no `6: context` stop", "a `date` attachment in another format is masked",
+    # deviation 5
+    "the time the client records for a hook's run (`durationMs`)", "The reference is masked the same way",
+    "a hook's `durationMs` other than the reference's gives no failure 6, and its text does",
 )

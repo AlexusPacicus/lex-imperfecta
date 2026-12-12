@@ -1,0 +1,16 @@
+[
+ {
+  "id": "J01",
+  "expectation": "guard",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "J02",
+  "expectation": "red",
+  "nodeids": [
+   "harness/tests/test_spec_harness.py::test_harness_08_a_hook_duration_is_not_a_context_mismatch"
+  ]
+ }
+]

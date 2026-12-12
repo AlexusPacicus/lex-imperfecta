@@ -225,7 +225,9 @@ outside the repository and outside every path R2 denies, called by its full path
   format; the run's paths in every spelling (the four folders of `<key>/`, the slug that writes them
   with `-`, `/private/tmp/claude-<uid>/...`) and the key; identifiers: every UUID, every value that
   starts `msg_`, `req_` or `toolu_`, and the digests the client computes over the request
-  (`shapeHash`, `requestDigest`). The first commit is the same in every attempt of a condition (R5),
+  (`shapeHash`, `requestDigest`); and the time the client records for a hook's run (`durationMs`), a
+  clock reading, not text the model reads. The reference is masked the same way before the
+  comparison (deviation 5). The first commit is the same in every attempt of a condition (R5),
   so it is not masked. Source: §4, "From the client's record of the session it checks the context of
   the first model call"; "With the date and the run's paths and identifiers masked".
 - R15. **Record and kept files.** When the attempt ends, `<key>/run.json` holds: key, row, block,
@@ -366,6 +368,7 @@ The tests use the fake client and captures of R20 (D4), except check 9.
    `python gate:` line gives 5, and so does a `SessionStart` hook that answers with another exit
    code, with or without an `init` line; an `api_retry` line alone gives nothing; a record with no
    `api-request-shape` gives no `6: context` stop; a `date` attachment in another format is masked;
+   a hook's `durationMs` other than the reference's gives no failure 6, and its text does;
    the five-minute write recorded and not a failure. Red: a wrong or missing number or stop.
 9. R12 and R14 on the proof of concept's real traces, read in place and checked against its
    manifest (D4), whose own SHA-256 is the one `INSTRUMENT-POC.md` gives: B3 gives 6, and so does its
