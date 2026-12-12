@@ -790,7 +790,8 @@ IDENTIFIER = re.compile(r"(?:msg|req|toolu)_\S*")
 def mask_context(context: dict, paths: list[str], key: str) -> dict:
     """R14: the context with dates and times, `paths` in every spelling (as given, and with every "/"
     written "-", as the client's slug does), `key`, UUIDs, values starting msg_ / req_ / toolu_,
-    shapeHash and requestDigest each replaced by a fixed marker. Pure: returns a new object."""
+    shapeHash and requestDigest, and a hook's durationMs (deviation 5) each replaced by a fixed marker.
+    Pure: returns a new object."""
     spellings = {s for p in paths for s in (p, p.replace("/", "-"), re.sub(r"[^A-Za-z0-9]", "-", p)) if s}
     spellings = sorted(spellings, key=len, reverse=True)
     dates = sorted({v for e in context.get("entries") or [] if (e.get("attachment") or {}).get("type") == "date"
@@ -798,7 +799,8 @@ def mask_context(context: dict, paths: list[str], key: str) -> dict:
 
     def mask(o):
         if isinstance(o, dict):
-            return {k: "<DIGEST>" if k in ("shapeHash", "requestDigest") else mask(v) for k, v in o.items()}
+            return {k: "<DIGEST>" if k in ("shapeHash", "requestDigest") else "<MS>" if k == "durationMs"
+                    else mask(v) for k, v in o.items()}
         if isinstance(o, list):
             return [mask(v) for v in o]
         if not isinstance(o, str):
@@ -899,7 +901,8 @@ def checks_after(stream: list[dict] | None, record: list[dict] | None, stderr: s
     if record is None:
         holds.add(6)
     elif reference is not None and any(e.get("type") == "api-request-shape" for e in record):
-        context_differs = mask_context(first_call_context(record), list(paths), key) != reference
+        context_differs = (mask_context(first_call_context(record), list(paths), key)
+                           != mask_context(reference, [], ""))   # the stored reference's durationMs too (deviation 5)
         if context_differs:
             holds.add(6)
     first = _first_model_entry(record)

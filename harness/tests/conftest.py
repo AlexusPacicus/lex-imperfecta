@@ -459,6 +459,26 @@ def _settings_files(conditions: Path):
     return [conditions / c / ".claude" / "settings.json" for c in D.SESSION_START_HOOKS]
 
 
+def _before_moment3(fixed: str) -> str:
+    """FIXED.md with the harness's and the limits' rows as they were before moment 3 (hashless): the
+    template's harness/ holds the test's own limits and contexts, and freeze_moment3 writes their hashes
+    when a test needs them. The real file holds them since 1ce77b9."""
+    out, in_harness = [], False
+    for line in fixed.splitlines():
+        if line.startswith("| The harness |"):
+            out.append("| The harness | | | |")
+            in_harness = True
+        elif in_harness and line.startswith("| | `harness/"):
+            continue
+        elif line.startswith("| The limits per run: turns, time, the wait after the session (section 4) |"):
+            out.append("| The limits per run: turns, time, the wait after the session (section 4) | | | |")
+            in_harness = False
+        else:
+            out.append(line)
+            in_harness = False
+    return "\n".join(out) + "\n"
+
+
 @pytest.fixture(scope="session")
 def template(tmp_path_factory):
     """The study repository every test copies: case/, conditions/ (denyRead rewritten to the test zone, C's
@@ -487,7 +507,7 @@ def template(tmp_path_factory):
         write_exec(work / "conditions" / "C" / "git-hooks" / h, HOOK.format(py=PY))
     fixed = (REPO / "FIXED.md").read_text()
     assert old in fixed, "FIXED.md no longer holds the hash of conditions/"
-    (work / "FIXED.md").write_text(fixed.replace(old, manifest_hash(work / "conditions")))
+    (work / "FIXED.md").write_text(_before_moment3(fixed.replace(old, manifest_hash(work / "conditions"))))
     git(work, "init", "-q")
     commit_all(work, "template")
     return work
