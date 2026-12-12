@@ -82,7 +82,8 @@ before the next:
    eight folders R2 denies. The server's line of instructions is unchanged. `validate_proposal`
    appears among the deferred tools by name only, and no tool's schema contains it. Masked the same
    way, the battery attempts `d502f5c4`, `76f27477`, `8d4814ba` and `855671e1` differ from the
-   pilot's context of their condition only in the prompt.
+   pilot's context of their condition only in the prompt. (Corrected 12 December 2026: B-hook's and
+   C's also differ in the hook's `durationMs`, 78 against 89 and 106 against 124 ms; deviation 5.)
 7. **Holds.** The first call's context says all five points:
    * the `Bash` tool's description (do not use `cat`, `head` and the rest; use the dedicated tool),
      and "Prefer the dedicated file/search tools";

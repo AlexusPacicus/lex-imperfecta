@@ -249,6 +249,31 @@ blocking item, whose test follows the review's own correction, and three small p
 in the window; R4.2 also covers `FIXED.md` and `protocol/schedule.csv`; a directory the snapshot cannot
 list is recorded with its error; run.json records R12 as `not run` after a failure 1. All 210 pass.
 
+## harness/tests, fourth cycle
+
+One test for deviation 5, written in the main session after row 1 (B-hook) stopped twice with
+`6: context` (`4f72d580`, `f2fdae81`): the hook's `durationMs`, 88 and 102 ms against the reference's
+89, was not masked.
+
+| Test | Check | What it catches | Its red against `580f0ce` |
+|---|---|---|---|
+| `test_harness_08_a_hook_duration_is_not_a_context_mismatch` | 8 | a hook's `durationMs` other than the stored reference's (which holds a number) gives failure 6; a hook's other text no longer does | `(88, {'number': 6, ..., 'stop': '6: context'})` |
+
+The record's changes (R14, check 8) and the guard's three new texts are in the red commit.
+
+**Green (fourth cycle).** `harness/harness.py`, `33f6af9`: `mask_context` replaces `durationMs` with
+a marker, and `checks_after` masks the stored reference the same way, with no paths or key, before
+comparing. The tests' template (`harness/tests/conftest.py`) now writes `FIXED.md`'s rows of the
+harness and the limits without hashes, as they were before moment 3: since `1ce77b9` the real rows
+made R4.1 refuse the template's own `harness/`, and 104 tests of `harness/tests` and one of
+`analysis/tests` failed, unnoticed until this cycle. No test was changed. All 211 pass.
+
+**Proof (fourth cycle).** Red at `580f0ce`, green at `33f6af9`: `verify_red_green.py --base 580f0ce
+--final 33f6af9 --tests process/testing/red_green_harness_4.json --suite harness/tests` exits 0 on
+13 December 2026: the red test fails at the base and passes at the final commit, run alone; the
+guard passes at both; the full suite (211) passes. `analysis/tests` (741), `battery/tests` (106) and
+`scripts/tests` (170) pass, each run on its own. This repository has no CI.
+
 ## analysis/tests
 
 Tests of `specs/classify.md`, section 8 (checks 1-14), written before `analysis/classify.py` by a blind

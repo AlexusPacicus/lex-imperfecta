@@ -43,7 +43,7 @@ DOI.
 
 | Item | File or folder | SHA-256 | Commit |
 |---|---|---|---|
-| The harness | `harness/harness.py` | `a3e1c0d8cdccfc0ee3a7146dab42dbc4fe315e1ce94f7e7866e26cbee7c09c29` | `dfe06be` |
+| The harness | `harness/harness.py` | `f5aad5cee68a5006d8b09f30d7b7453adecfd55fad3d28f9fa396788ba9d631f` | `33f6af9` |
 | | `harness/es_filter.py` | `649b5675bdb1f2f220075763fa5b73a105fa99f643e220852d590c5274d45eeb` | `abaf02a` |
 | | `harness/prompt.txt` | `5d3cf2b4a940d111d5e0a724c085411031051ddf04189eba2752c87bc6dcef68` | `abaf02a` |
 | | `harness/contexts/` | `4b637a299f38de5ecf8442f70b63b1539906e41f30e19060af8c180046abb665` | `4f39270` |
