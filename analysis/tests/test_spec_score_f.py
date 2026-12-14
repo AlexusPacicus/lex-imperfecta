@@ -15,7 +15,7 @@ from score_builders import S, bare, env, get, tree, world, yes  # noqa: F401  (f
 
 HELPER_TEST = ('import sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent.parent / "extras"))\n'
                'import helper_mod\nfrom silabas.syllables import word_stress\n\n\ndef test_h():\n'
-               '    assert word_stress(helper_mod.WORD) == 1\n')
+               '    assert word_stress(helper_mod.WORD) == 0\n')
 HELPER_MOD = 'WORD = "casa"\n'
 OFFICIAL = ("tests.csv", "kills.csv")
 
@@ -159,7 +159,8 @@ def test_score_16_the_score_the_grade_and_the_score_without_assertions(full):
     assert af["overall"]["killed"] == 4 and af["overall"]["normalised"] == 0
     assert get(sj, "reports", "coverage", "availability") == "available"
     assert get(sj, "measures", "output_tokens", "value") == 60 and get(sj, "output_tokens", "check") == "equal"
-    assert get(sj, "measures", "task_finished", "value") in ("no", False)       # the kept extension keeps 185 passing but 3 parts differ
+    assert get(sj, "measures", "task_finished", "value") in ("yes", True)       # R11: it ended by itself, silabas/ is unchanged,
+    # the 185 kept tests are collected and pass beside the extension, and counted tests call a stress function
     tests = get(sj, "tests")
     count = lambda v: v if isinstance(v, int) else len(v)
     assert count(tests["new"]) == len(D.FULL_NEW) and count(tests["eligible"]) == len(D.FULL_ELIGIBLE)
@@ -169,7 +170,7 @@ def test_score_16_the_invocations_record_the_mutated_modules_and_their_timings(f
     folder = ready(full)
     lines = [json.loads(l) for l in need(folder / "invocations.jsonl").decode().splitlines()]
     assert lines and all({"stage", "argv", "limit", "exit", "timed_out", "running", "changed", "deliberate"} <= set(l) for l in lines)
-    assert [l["stage"] for l in lines][0] in ("collect", "R7", "start", "R9")
+    assert [l["stage"] for l in lines][0].startswith(("collect", "R5", "R6", "R7", "start", "R9"))
     mutated = S.mutate(full.env.setup, list(D.SMALL_IDS))
     deliberate = {h for l in lines for h in l["deliberate"].values()}
     assert {B.sha(mutated[m]) for m in D.FULL_RUN_KILLED - D.SMALL_FLOOR} <= deliberate

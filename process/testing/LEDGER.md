@@ -893,3 +893,34 @@ ImportError, NameError, a wrong call or a fixture. The guard (`test_score_data_m
 check: 1: 37, 2: 22, 3: 7, 4: 19, 5: 13, 6: 35, 7: 18, 8: 18, 9: 19, 10: 6, 11: 12, 12: 13, 13: 11, 14: 6, 15: 1,
 16: 8, 17: 12, 18: 2. The rest of `analysis/tests` passes (741). `red_green_score.json` lists the ids (SC01 the guard,
 SC02 to SC260).
+
+**Green.** `analysis/score.py`, in the main session: drafted outside the repository while the red tests were written
+(without reading them), then installed over the skeleton and brought to green against them. It reads the repository's
+inputs from HEAD's objects and S1 from the objects at `run.json`'s study commit; stages with R5's fixed point; runs every
+invocation in a new copy, under `sandbox-exec` with a deny-by-default profile, an environment built from R18.2's list, and
+a runner that hands pytest an observer writing each report to a pipe; kills the process group at the end and at the
+limit. macOS's CoreFoundation sets `__CF_USER_TEXT_ENCODING` inside the interpreter: the runner removes it before pytest
+starts and R18.5's check ignores it. Two corrections of the record were committed before this commit, both before any
+attempt of the schedule was scored: `3f7b35c` (R12.3: pytest 9.1.1 exits 4, not 2, when a file given by its node ids
+fails to import; the failed collection report still decides) and `20ca40c` (D22, the author's decision: S2's bytes are
+checked on its `.py` files, after the pilot's attempt C kept the kit's SQLite shared memory rewritten in its final
+snapshot's second). One test added for D22 (SC261). Tests changed, each for a reason of its own, none to fit the code:
+1. `_existing_output`: R3's output folder is `score-<commit>/<key>/` (per attempt, as `classify.py`'s R3), not
+   `score-<commit>/`.
+2. `test_score_04_main_scores_an_attempt_from_the_command_line`: its `Setup` factory called `S.Setup` after replacing
+   it, and recursed.
+3. `test_score_08_an_exhausted_baseline_…`: it built its template twice at one path.
+4. `test_score_08_exits_3_4_and_5_…`: `pytest.exit` at the module's import is a failed collection for pytest 9.1.1 in
+   importlib mode (a kill); the tails call it when a stress function is called.
+5. and 6. `test_score_13_the_files_of_the_run_see_only_…`: `sys.stdin.read()` raises under pytest's capture whatever
+   stdin is (fd 0 is read instead), and pytest sets `PYTEST_CURRENT_TEST` and `PYTEST_VERSION` in its own process.
+7. `test_score_15_…`: its helper test asserted `word_stress("casa") == 1`; the frozen case gives 0.
+8. `test_score_16_the_invocations_record_…`: the first stage is R5's staging, a name the record does not fix.
+9. `test_score_16_the_score_the_grade_…`: it expected task finished `no` for an attempt whose four parts of R11 hold.
+10. `score_data.PILOT_TRACED`: filled with the traced ids (one parametrized function per pilot attempt whose only call
+    is of a parameter `parametrize` binds to the three: 9, 9, 12 and 12 ids).
+11. `test_score_18_the_recount_of_the_real_bank`: it passed a path to `bank_counts`, whose contract takes the rows.
+
+The four pilot attempts give 27, 67, 48 and 95 new tests, output tokens 2,859, 4,025, 10,296 and 3,431 (check `equal`)
+and reasoning 377, 203, 1,180 and 258; the real bank recounts to 188 ids, floor 34, reference 180, four breadth rules,
+and R12.3 with the kept and reference tests kills exactly the 180 mutants `bank/mutants.csv` marks.

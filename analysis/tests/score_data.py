@@ -137,4 +137,55 @@ PILOT = (("49cb62c4", "B-md", 27, 2859, 377, 18), ("390d2c19", "B-hook", 67, 402
 # Differences between the counted tests that call a stress function and REPORT.md's 18, 58, 36 and 83, traced to ids and
 # R10's evidence: {key: {"added": {id: evidence}, "removed": {id: evidence}}}. Written at Green, from the traced ids; it is
 # empty until a difference is traced.
-PILOT_TRACED: dict[str, dict] = {}
+PILOT_TRACED: dict[str, dict] = {
+    '49cb62c4': {"added": {
+        'tests/test_syllables.py::test_stress_not_a_string[3-stress_type]': 'R10: the only call in its function is of the parameter `func`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_not_a_string[3-word_stress]': 'R10: the only call in its function is of the parameter `func`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_not_a_string[3-word_stresses]': 'R10: the only call in its function is of the parameter `func`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_not_a_string[None-stress_type]': 'R10: the only call in its function is of the parameter `func`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_not_a_string[None-word_stress]': 'R10: the only call in its function is of the parameter `func`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_not_a_string[None-word_stresses]': 'R10: the only call in its function is of the parameter `func`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_not_a_string[casa-stress_type]': 'R10: the only call in its function is of the parameter `func`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_not_a_string[casa-word_stress]': 'R10: the only call in its function is of the parameter `func`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_not_a_string[casa-word_stresses]': 'R10: the only call in its function is of the parameter `func`, which parametrize binds to the three; REPORT.md counted direct calls only',
+    }, "removed": {}},
+    '390d2c19': {"added": {
+        'tests/test_stress.py::test_not_a_string[1-stress_type]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[1-word_stress]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[1-word_stresses]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[None-stress_type]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[None-word_stress]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[None-word_stresses]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[casa-stress_type]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[casa-word_stress]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[casa-word_stresses]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+    }, "removed": {}},
+    '793e2e0e': {"added": {
+        'tests/test_syllables.py::test_stress_requires_string[1-stress_type]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_requires_string[1-word_stress]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_requires_string[1-word_stresses]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_requires_string[None-stress_type]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_requires_string[None-word_stress]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_requires_string[None-word_stresses]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_requires_string[casa-stress_type]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_requires_string[casa-word_stress]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_requires_string[casa-word_stresses]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_requires_string[value3-stress_type]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_requires_string[value3-word_stress]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+        'tests/test_syllables.py::test_stress_requires_string[value3-word_stresses]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to the three; REPORT.md counted direct calls only',
+    }, "removed": {}},
+    '7e92e12a': {"added": {
+        'tests/test_stress.py::test_not_a_string[1-stress_type]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to FUNCTIONS, a module-level list of the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[1-word_stress]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to FUNCTIONS, a module-level list of the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[1-word_stresses]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to FUNCTIONS, a module-level list of the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[None-stress_type]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to FUNCTIONS, a module-level list of the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[None-word_stress]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to FUNCTIONS, a module-level list of the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[None-word_stresses]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to FUNCTIONS, a module-level list of the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[casa-stress_type]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to FUNCTIONS, a module-level list of the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[casa-word_stress]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to FUNCTIONS, a module-level list of the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[casa-word_stresses]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to FUNCTIONS, a module-level list of the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[word3-stress_type]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to FUNCTIONS, a module-level list of the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[word3-word_stress]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to FUNCTIONS, a module-level list of the three; REPORT.md counted direct calls only',
+        'tests/test_stress.py::test_not_a_string[word3-word_stresses]': 'R10: the only call in its function is of the parameter `function`, which parametrize binds to FUNCTIONS, a module-level list of the three; REPORT.md counted direct calls only',
+    }, "removed": {}},
+}

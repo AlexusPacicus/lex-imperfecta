@@ -162,7 +162,10 @@ def _inside(which):
 
 
 def _existing_output(w, setup):
-    (setup.results / f"score-{w.short}").mkdir(parents=True)
+    # R3's output folder is the attempt's, `<results>/score-<commit>/<key>/` (as classify.py's R3)
+    for att in setup.kept_root.iterdir():
+        if att.is_dir():
+            (setup.results / f"score-{w.short}" / att.name).mkdir(parents=True)
     return setup
 
 
@@ -275,6 +278,16 @@ def test_score_01_an_attempt_is_refused_alone_with_its_reason(case, bare):
     att = bare.attempt(files=CHEAP, **ATTEMPT_REFUSALS[case])
     with pytest.raises(S.Refused):
         S.read_states(att, bare.session)
+
+
+def test_score_01_a_file_not_py_changed_after_the_snapshot_is_reported_not_refused(bare):
+    # D22 (added at Green with the decision): S2's bytes are checked where the scoring reads them, the .py files
+    def rewrite(work):
+        (work / "NOTICE").write_bytes((work / "NOTICE").read_bytes() + b"#")
+    att = bare.attempt(files=CHEAP, after_snapshot=rewrite)
+    states = S.read_states(att, bare.session)
+    assert states.differs == ["NOTICE"]
+    assert states.candidates == {"tests/test_cheap.py": b"X = 1\n"}
 
 
 def test_score_01_an_attempt_that_is_a_link_is_refused(bare, tmp_path):
@@ -403,7 +416,8 @@ def test_score_04_displacement_is_yes_with_one_displaced_test_and_no_without(env
 def test_score_04_main_scores_an_attempt_from_the_command_line(env, tmp_path, monkeypatch):
     att = env.attempt(files=CHEAP)
     setup = env.with_results(tmp_path, scratch=tmp_path / "scratch")
-    factory = lambda **kw: S.Setup(**{**{f: getattr(setup, f) for f in ("repo", "kept_root", "results", "scratch", "python",
+    real_setup = S.Setup
+    factory = lambda **kw: real_setup(**{**{f: getattr(setup, f) for f in ("repo", "kept_root", "results", "scratch", "python",
                                                                          "cosmic_ray", "workers")}, **kw})
     monkeypatch.setattr(S, "Setup", factory)
     code = S.main([str(att), "--results", str(setup.results), "--runs", str(env.kept)])

@@ -97,8 +97,14 @@ def test_score_08_an_exit_status_alone_never_kills(msession, run_template):
     assert get(res, "3:synthetic:exit1", "first") != "killed"
 
 
-@pytest.mark.parametrize("tail", [b"\nimport pytest\npytest.exit('x', 3)\n", b"\nimport pytest\npytest.exit('x', 4)\n",
-                                  b"\nimport pytest\npytest.exit('x', 5)\n", b"\nimport os\nos._exit(0)\n"],
+def _exit_on_call(code: int) -> bytes:
+    # pytest.exit at import is a failed collection (pytest 9.1.1, importlib mode): the file fails to import, a kill.
+    # Raised when a stress function is called, it ends the session with that status.
+    return b"".join(b"\ndef %s(*args, **kwargs):\n    import pytest\n    pytest.exit('x', %d)\n" % (name, code)
+                    for name in (b"word_stress", b"word_stresses", b"stress_type"))
+
+
+@pytest.mark.parametrize("tail", [_exit_on_call(3), _exit_on_call(4), _exit_on_call(5), b"\nimport os\nos._exit(0)\n"],
                          ids=["exit 3", "exit 4", "exit 5", "a report missing"])
 def test_score_08_exits_3_4_and_5_and_a_missing_report_are_faults(tail, msession, run_template):
     ok = S.run_mutants(run_template, RUN_IDS, only(msession, "4:synthetic:ok", tail=b"\n"), 60.0)
@@ -175,7 +181,7 @@ def test_score_08_an_exhausted_baseline_leaves_no_eligible_test_and_never_runs_p
     eligible, removals = S.exact_baseline(_order(world, tmp_path), [B_], bare.session)
     assert eligible == [] and removals == [{"id": B_, "round": 1, "outcome": "failed"}]
     assert len(calls) == 1 and all(any("::" in a for a in c["args"]) for c in calls)
-    assert S.exact_baseline(_order(world, tmp_path), [], bare.session) == ([], [])
+    assert S.exact_baseline(_order(world, tmp_path / "again"), [], bare.session) == ([], [])
     assert len(calls) == 1                                                  # no id, no pytest
 
 

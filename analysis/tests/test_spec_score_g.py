@@ -100,7 +100,8 @@ def test_score_17_the_counted_tests_that_call_a_stress_function_match_or_every_d
 
 # ------------------------------------------------------------------------------------------------ check 18
 def test_score_18_the_recount_of_the_real_bank():
-    got = S.bank_counts(B.REPO / "bank" / "mutants.csv")
+    with open(B.REPO / "bank" / "mutants.csv", encoding="utf-8", newline="") as handle:
+        got = S.bank_counts(list(csv.DictReader(handle)))             # the rows, as bank_counts's contract says
     overall = get(got, "counts", "overall") if "counts" in got else get(got, "overall")
     assert (overall["mutants"], overall["floor"], overall["reference"]) == (D.FREEZE["ids"], D.FREEZE["floor"], D.FREEZE["reference"])
     rules = got["counts"]["rules"] if "counts" in got else got["rules"]

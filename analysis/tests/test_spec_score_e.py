@@ -420,7 +420,7 @@ def test_everything():
     seen["socket"] = attempt(lambda: socket.create_connection(("127.0.0.1", 9), timeout=1))
     seen["environment"] = dict(os.environ)
     seen["cwd"] = os.getcwd()
-    seen["stdin"] = sys.stdin.read()
+    seen["stdin"] = os.read(0, 100).decode()   # pytest's capture refuses sys.stdin.read(); fd 0 is the process's
     Path("seen.json").write_text(json.dumps(seen))
 '''
     tpl = _template(world, tmp_path, "tpl", src)
@@ -432,7 +432,8 @@ def test_everything():
         assert not outside.exists()
         assert os.path.realpath(seen["cwd"]) == os.path.realpath(copy) and seen["stdin"] == ""
         env_seen = seen["environment"]
-        assert set(env_seen) - {"__CF_USER_TEXT_ENCODING"} == set(D.ENVIRONMENT)
+        # pytest sets PYTEST_CURRENT_TEST and PYTEST_VERSION in its own process; macOS sets __CF_USER_TEXT_ENCODING
+        assert set(env_seen) - {"__CF_USER_TEXT_ENCODING", "PYTEST_CURRENT_TEST", "PYTEST_VERSION"} == set(D.ENVIRONMENT)
         assert env_seen["LANG"] == "en_US.UTF-8" and env_seen["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] == "1"
         assert env_seen["PYTHONDONTWRITEBYTECODE"] == "1" and env_seen["PYTHONHASHSEED"] == "0"
         assert os.path.realpath(env_seen["HOME"]).startswith(os.path.realpath(copy))

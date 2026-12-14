@@ -1818,5 +1818,12 @@
   "nodeids": [
    "analysis/tests/test_spec_score_g.py::test_score_18_the_run_over_a_copy_laid_out_as_the_bank_kills_what_the_bank_marks_killed"
   ]
+ },
+ {
+  "id": "SC261",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_a_file_not_py_changed_after_the_snapshot_is_reported_not_refused"
+  ]
  }
 ]
