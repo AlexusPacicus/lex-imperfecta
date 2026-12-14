@@ -213,10 +213,11 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
   3. *Runs.* For each mutant, a disposable copy of S4 has `silabas/syllables.py` replaced by the
      mutated bytes, and the eligible tests run in one pytest call given their ids, in the official
      order, within D5's limit. The mutant is `killed` when an eligible id fails or errors in its
-     setup, call or teardown, or a file of theirs fails to import (exit 1 or 2); `survived` on exit
-     0 with every id an ordinary pass; `timeout` over the limit: not killed, reported apart. Any
-     other result (exit 3, 4 or 5, a report missing) is a fault (R22). An exit status alone never
-     kills.
+     setup, call or teardown (exit 1 or 2), or a file of theirs fails to import (its collection
+     report failed: exit 2, or 4 when pytest is given its node ids); `survived` on exit 0 with
+     every id an ordinary pass; `timeout` over the limit: not killed, reported apart. Any other
+     result (exit 3 or 5, exit 4 without that report, a report missing) is a fault (R22). An exit
+     status alone never kills.
   4. *Repeat.* Each killed mutant runs once more as in 3, in a new copy. Both verdicts are kept and
      the first is the official one; a repeat that does not kill is a **discrepancy**, reported and
      reviewed before the table is published (R17), never reclassified by the script.
@@ -606,5 +607,9 @@ and a general defect it reveals needs a rule applied to every attempt.
   check "`not possible`". Now the client's `cost-state` and `unavailable` (D17).
 - R18: an environment inherited from the caller, and a profile denying only the network and writes.
   Now R18.2 to R18.5 (D18).
+- R12.3, corrected on 14 December 2026 during the implementation, before any attempt of the schedule
+  was scored: "a file of theirs fails to import (exit 1 or 2)" and "exit 3, 4 or 5". pytest 9.1.1
+  exits 4, not 2, when a file given by its node ids fails to import; the kill rests on its failed
+  collection report, as before, and exit 4 without one stays a fault.
 - I2: "The same inputs give the same bytes (no times in the outputs)". I4: "Only `output_tokens` can
   be `unknown` here (D6); a gap never makes a measure of this record unknown."
