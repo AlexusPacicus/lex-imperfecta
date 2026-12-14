@@ -924,3 +924,10 @@ snapshot's second). One test added for D22 (SC261). Tests changed, each for a re
 The four pilot attempts give 27, 67, 48 and 95 new tests, output tokens 2,859, 4,025, 10,296 and 3,431 (check `equal`)
 and reasoning 377, 203, 1,180 and 258; the real bank recounts to 188 ids, floor 34, reference 180, four breadth rules,
 and R12.3 with the kept and reference tests kills exactly the 180 mutants `bank/mutants.csv` marks.
+
+**Proof.** Red at `d704f2e`, green at `856ea96`: `verify_red_green.py --base d704f2e --final 856ea96
+--tests process/testing/red_green_score.json --suite analysis/tests` exits 0 on 14 December 2026: the
+260 red ids (SC02 to SC261; SC261, D22's case, written at Green) fail at the base and pass at the
+final commit, each alone; the guard passes at both; the full suite (1002 tests, the classifier's and
+the matrix's included) passes at the final commit. Not yet done: the phase 2 review of
+`process/review/PROCEDURE.md`, prepared (its package built at `856ea96` in a dry run), not run.
