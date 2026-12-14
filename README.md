@@ -42,6 +42,12 @@ of esTS on 3 December 2026, and checked with `git diff a17b139 0.12.0` on those 
 files listed are unchanged, and the changes to `ests/constants.py` and `tests/test_parameters.py`
 do not touch the constants or the checks above.
 
+**Software citation** (version used in this study)
+
+Shkarin, S. (2026). *esTS, a library for statistics extraction from texts in Spanish*
+(version 0.10.1). [https://doi.org/10.5281/zenodo.22924655](https://doi.org/10.5281/zenodo.22924655)
+(concept DOI for all versions).
+
 ## Map
 
 **The study.** What the runs use, and the record of every change to it.
