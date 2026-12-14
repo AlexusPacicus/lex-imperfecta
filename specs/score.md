@@ -1,8 +1,9 @@
 # The scoring (Normative Specification)
 
 Status: draft for phase 1, 11 December 2026, written before the first row of
-`protocol/schedule.csv` ran; revised 14 December 2026, before `score.py` exists and before any
-attempt of the schedule is scored. Decisions D1–D8 by the author, 11 December 2026; D9–D22 by the
+`protocol/schedule.csv` ran; revised 14 December 2026, before `score.py` existed and before any
+attempt of the schedule was scored; section 10 GREEN at `856ea96` (`process/testing/LEDGER.md`), no
+attempt of the schedule scored. Decisions D1–D8 by the author, 11 December 2026; D9–D22 by the
 author, 13 and 14 December 2026. Wording that the revision replaced is listed at the end.
 Review: phase 1 of this text before the tests, phase 2 of the code before its first use on a row of
 `protocol/schedule.csv` (`process/review/PROCEDURE.md`).
