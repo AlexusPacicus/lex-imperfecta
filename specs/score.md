@@ -2,7 +2,7 @@
 
 Status: draft for phase 1, 11 December 2026, written before the first row of
 `protocol/schedule.csv` ran; revised 14 December 2026, before `score.py` exists and before any
-attempt of the schedule is scored. Decisions D1–D8 by the author, 11 December 2026; D9–D21 by the
+attempt of the schedule is scored. Decisions D1–D8 by the author, 11 December 2026; D9–D22 by the
 author, 13 and 14 December 2026. Wording that the revision replaced is listed at the end.
 Review: phase 1 of this text before the tests, phase 2 of the code before its first use on a row of
 `protocol/schedule.csv` (`process/review/PROCEDURE.md`).
@@ -87,10 +87,11 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
   - S1, the start state: R5 of `specs/harness.md`'s assembly (`case/`, `conditions/kit/` and the
     condition's template but its `git-hooks/`) at the study commit of `run.json`. Outside `.git/`
     its paths and each file's SHA-256 equal `snapshot_before.json`'s.
-  - S2, the final state: `<key>/work/`, read without following links. Outside `.git/` its paths, each
-    entry's type and each file's SHA-256 equal `snapshot_after.json`'s, but for a file that R13 of
-    `specs/harness.md` rewrote (`run.json`, `token_files`), which keeps the snapshot's hash, is read
-    as kept and is reported.
+  - S2, the final state: `<key>/work/`, read without following links. Outside `.git/` its paths and
+    each entry's type equal `snapshot_after.json`'s, and so does the SHA-256 of each file whose path
+    ends `.py`, but for a file that R13 of `specs/harness.md` rewrote (`run.json`, `token_files`),
+    which keeps the snapshot's hash, is read as kept and is reported. Another file whose bytes differ
+    from the snapshot is reported and never read (D22).
   - S3, the difference: each path outside `.git/` whose entry differs between the two snapshots,
     once, as `created`, `modified`, `deleted` or `type` (a file became a link, a folder or another
     entry, or the reverse), with both types, both SHA-256 and any link's target.
@@ -394,9 +395,10 @@ where a check needs one (a helper module in S0), and the real bank in check 18. 
 what makes it red.
 
 1. R2, R4: each refusal of the session, with nothing written; an attempt refused alone: index
-   outcome, `work/` a link, a path with `..`, S1 or S2 one byte off, a type changed, an extra or a
-   missing entry, an input changed during scoring; the token file read as kept. Red: accepted, or
-   anything written.
+   outcome, `work/` a link, a path with `..`, S1 or a `.py` file of S2 one byte off, a type changed,
+   an extra or a missing entry, an input changed during scoring; the token file read as kept; a
+   file of S2 that is not `.py` one byte off, reported and accepted (D22). Red: accepted, or
+   anything written, or the last refused.
 2. R4–R7: created, changed, unchanged and deleted `.py` files; `.PY`; a link; a file in `.git/`; a
    test file not named `test_*.py`; two files of the same name in two folders; tests imported or
    inherited from another admitted file, and parametrized; a file failing to collect inside and
@@ -585,6 +587,13 @@ provenance and availability, and every reported value its inputs and the rule ap
 copy loses because a file was not admitted, for a human diagnosis; it never feeds an official value,
 and a general defect it reveals needs a rule applied to every attempt.
 
+**D22 · S2's bytes, where the scoring reads them** (14 December 2026, during the implementation,
+before any attempt of the schedule was scored). The pilot's attempt C (`793e2e0e`) keeps
+`.data/boundary_validator_audit.db-shm`, the shared memory of the kit's SQLite record, with other
+bytes than its final snapshot: it was rewritten in the snapshot's second. S2 matches the snapshot in
+its paths, its types and the bytes of its `.py` files, the only ones the scoring reads; another
+difference of bytes is reported and refuses nothing.
+
 ## Wording replaced on 14 December 2026
 
 - R2: the floor and the reference only; now also the ids and the breadth rules, the roots, R18.5,
@@ -611,5 +620,7 @@ and a general defect it reveals needs a rule applied to every attempt.
   was scored: "a file of theirs fails to import (exit 1 or 2)" and "exit 3, 4 or 5". pytest 9.1.1
   exits 4, not 2, when a file given by its node ids fails to import; the kill rests on its failed
   collection report, as before, and exit 4 without one stays a fault.
+- R4, on 14 December 2026 during the implementation, by D22: S2's "each file's SHA-256 equal
+  `snapshot_after.json`'s"; now the `.py` files' only, the others reported.
 - I2: "The same inputs give the same bytes (no times in the outputs)". I4: "Only `output_tokens` can
   be `unknown` here (D6); a gap never makes a measure of this record unknown."
