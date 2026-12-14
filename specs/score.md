@@ -231,8 +231,8 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
 - R12. **Mutants** (D2, D5, D14).
   1. *Mutated modules.* Once per evaluator session, each mutant of `bank/bank.json` (`bank`) is
      applied to the frozen `silabas/syllables.py` with `cosmic-ray apply`, as
-     `scripts/build_bank.py` does, each in its own copy, within R21's limit; one that fails or
-     leaves the module unchanged stops the session. The mutated bytes and their SHA-256 are kept.
+     `scripts/build_bank.py` does, each in its own copy, within R21's limit; one that fails, leaves
+     the module unchanged or changes another line than its id's stops the session. The mutated bytes and their SHA-256 are kept.
   2. *Exact baseline.* The counted tests run once in a disposable copy of S4 on the original code,
      in the official order and with R12.3's invocation, within R21's limit. It holds when pytest
      exits 0 and every id has an ordinary pass. Otherwise each id without one is removed, with the
@@ -804,6 +804,8 @@ failure of its own collection or run makes it `unavailable` and never reaches an
   a file of theirs fails to import"; "`survived` on exit 0 with every id an ordinary pass"; "Any
   other result (exit 3 or 5, exit 4 without that report, a report missing) is a fault". Now D25 and
   D26.
+- R12.1: "one that fails or leaves the module unchanged stops the session". Now also one that
+  changes another line than its id's.
 - R14: a file its encoding cannot decode not named. Now omitted alone, like `StripError`.
 - R15: an assert count of zero for a function not found. Now `unavailable` (D25).
 - R16: a result line without a count not named. Now `unknown`.
