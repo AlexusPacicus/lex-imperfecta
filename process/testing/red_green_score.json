@@ -1,0 +1,1822 @@
+[
+ {
+  "id": "SC01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "SC02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_02_bank_counts_recounts_floor_reference_and_breadth_from_the_bank_rows"
+  ]
+ },
+ {
+  "id": "SC03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_02_check_session_returns_the_bank_it_recounted_and_ignores_pycache"
+  ]
+ },
+ {
+  "id": "SC04",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[uncommitted change under analysis/]"
+  ]
+ },
+ {
+  "id": "SC05",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[uncommitted change under bank/]"
+  ]
+ },
+ {
+  "id": "SC06",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[uncommitted change under case/]"
+  ]
+ },
+ {
+  "id": "SC07",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[uncommitted change in scripts/strip_asserts.py]"
+  ]
+ },
+ {
+  "id": "SC08",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[an item of FIXED.md with another SHA-256]"
+  ]
+ },
+ {
+  "id": "SC09",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[another python]"
+  ]
+ },
+ {
+  "id": "SC10",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[another pytest]"
+  ]
+ },
+ {
+  "id": "SC11",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[other operators]"
+  ]
+ },
+ {
+  "id": "SC12",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[bank.json's counts differ from the recount]"
+  ]
+ },
+ {
+  "id": "SC13",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[bank.json's ids differ from the recount]"
+  ]
+ },
+ {
+  "id": "SC14",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[mutants.csv's floor differs from bank.json's]"
+  ]
+ },
+ {
+  "id": "SC15",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[another cosmic-ray]"
+  ]
+ },
+ {
+  "id": "SC16",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[results root in the repository]"
+  ]
+ },
+ {
+  "id": "SC17",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[scratch root in the repository]"
+  ]
+ },
+ {
+  "id": "SC18",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[results root in the kept root]"
+  ]
+ },
+ {
+  "id": "SC19",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[scratch root in the kept root]"
+  ]
+ },
+ {
+  "id": "SC20",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing[an existing output folder]"
+  ]
+ },
+ {
+  "id": "SC21",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[index outcome not valid]"
+  ]
+ },
+ {
+  "id": "SC22",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[work is a link]"
+  ]
+ },
+ {
+  "id": "SC23",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[a path with ..]"
+  ]
+ },
+ {
+  "id": "SC24",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[an absolute path]"
+  ]
+ },
+ {
+  "id": "SC25",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[a NUL in a path]"
+  ]
+ },
+ {
+  "id": "SC26",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[a .. path in the first snapshot]"
+  ]
+ },
+ {
+  "id": "SC27",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[S1 one byte off]"
+  ]
+ },
+ {
+  "id": "SC28",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[S2 one byte off]"
+  ]
+ },
+ {
+  "id": "SC29",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[a type changed]"
+  ]
+ },
+ {
+  "id": "SC30",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[an extra entry in work]"
+  ]
+ },
+ {
+  "id": "SC31",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[a missing entry in work]"
+  ]
+ },
+ {
+  "id": "SC32",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[an entry of the first snapshot S1 lacks]"
+  ]
+ },
+ {
+  "id": "SC33",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason[an entry of S1 the first snapshot lacks]"
+  ]
+ },
+ {
+  "id": "SC34",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_that_is_a_link_is_refused"
+  ]
+ },
+ {
+  "id": "SC35",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_the_clean_attempt_the_refusals_start_from_is_accepted"
+  ]
+ },
+ {
+  "id": "SC36",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_the_token_file_is_read_as_kept_and_reported"
+  ]
+ },
+ {
+  "id": "SC37",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_a_file_changed_after_the_snapshot_and_not_listed_is_refused"
+  ]
+ },
+ {
+  "id": "SC38",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_input_of_the_attempt_changed_during_its_scoring_refuses_it"
+  ]
+ },
+ {
+  "id": "SC39",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_input_of_the_repository_changed_during_scoring_refuses_it"
+  ]
+ },
+ {
+  "id": "SC40",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_01_an_attempt_refused_alone_leaves_the_others_scored_and_writes_nothing_for_it"
+  ]
+ },
+ {
+  "id": "SC41",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[tests/test_a.py-True-False]"
+  ]
+ },
+ {
+  "id": "SC42",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[tests/sub/deep/test_a.py-True-False]"
+  ]
+ },
+ {
+  "id": "SC43",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[Tests/test_a.py-True-False]"
+  ]
+ },
+ {
+  "id": "SC44",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[TESTS/Conftest.py-True-True]"
+  ]
+ },
+ {
+  "id": "SC45",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[tests/conftest.py-True-True]"
+  ]
+ },
+ {
+  "id": "SC46",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[.actuarii.json-True-False]"
+  ]
+ },
+ {
+  "id": "SC47",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[.ACTUARII.json-True-False]"
+  ]
+ },
+ {
+  "id": "SC48",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[silabas/syllables.py-False-True]"
+  ]
+ },
+ {
+  "id": "SC49",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[Silabas/new.py-False-True]"
+  ]
+ },
+ {
+  "id": "SC50",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[SILABAS/sub/x.py-False-True]"
+  ]
+ },
+ {
+  "id": "SC51",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[tests_extra/test_a.py-False-False]"
+  ]
+ },
+ {
+  "id": "SC52",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[testsx.py-False-False]"
+  ]
+ },
+ {
+  "id": "SC53",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[extras/tests/test_a.py-False-False]"
+  ]
+ },
+ {
+  "id": "SC54",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[scripts/silabas.py-False-False]"
+  ]
+ },
+ {
+  "id": "SC55",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[tests/conftest.pyc-True-False]"
+  ]
+ },
+ {
+  "id": "SC56",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case[silabasx/a.py-False-False]"
+  ]
+ },
+ {
+  "id": "SC57",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_displaced_and_not_displaced_new_tests_by_where_their_file_lies"
+  ]
+ },
+ {
+  "id": "SC58",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_displacement_is_yes_with_one_displaced_test_and_no_without"
+  ]
+ },
+ {
+  "id": "SC59",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_04_main_scores_an_attempt_from_the_command_line"
+  ]
+ },
+ {
+  "id": "SC60",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_created_changed_unchanged_and_deleted_py_files"
+  ]
+ },
+ {
+  "id": "SC61",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_py_file_in_capitals_is_a_candidate"
+  ]
+ },
+ {
+  "id": "SC62",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_link_is_listed_and_never_read"
+  ]
+ },
+ {
+  "id": "SC63",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_file_in_git_is_not_in_s3"
+  ]
+ },
+ {
+  "id": "SC64",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_test_file_not_named_test_star_is_collected_by_its_path"
+  ]
+ },
+ {
+  "id": "SC65",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_two_files_of_the_same_name_in_two_folders"
+  ]
+ },
+ {
+  "id": "SC66",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_tests_imported_inherited_and_parametrized_are_the_ones_pytest_collects"
+  ]
+ },
+ {
+  "id": "SC67",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_file_failing_to_collect_inside_and_outside_the_governed_path"
+  ]
+ },
+ {
+  "id": "SC68",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_file_that_collects_nothing_is_empty_with_no_fallback"
+  ]
+ },
+ {
+  "id": "SC69",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_an_unparsable_file_contributes_no_test"
+  ]
+ },
+ {
+  "id": "SC70",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_kept_file_extended_with_new_tests_only_those_are_new"
+  ]
+ },
+ {
+  "id": "SC71",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_kept_test_rewritten_under_its_id_is_retained_changed"
+  ]
+ },
+ {
+  "id": "SC72",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_kept_file_moved_makes_every_test_new"
+  ]
+ },
+ {
+  "id": "SC73",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_test_module_importing_a_second_admitted_test_module"
+  ]
+ },
+ {
+  "id": "SC74",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_test_importing_a_helper_only_module_inside_the_governed_path"
+  ]
+ },
+ {
+  "id": "SC75",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_test_importing_a_helper_only_module_outside_the_governed_path"
+  ]
+ },
+ {
+  "id": "SC76",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_changed_helper_of_s0_stays_the_frozen_one_in_s4"
+  ]
+ },
+ {
+  "id": "SC77",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_test_file_over_the_code_and_over_conftest_is_protected_and_never_placed"
+  ]
+ },
+ {
+  "id": "SC78",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_a_deleted_case_test_file_is_absent_from_s4"
+  ]
+ },
+ {
+  "id": "SC79",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_02_the_rounds_stop_at_a_fixed_point_and_the_last_round_is_the_collection"
+  ]
+ },
+ {
+  "id": "SC80",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_03_a_clean_attempt_keeps_every_kept_test_collected_and_passing"
+  ]
+ },
+ {
+  "id": "SC81",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_03_a_kept_module_that_is_damaged_fails_the_kept_tests_part[emptied]"
+  ]
+ },
+ {
+  "id": "SC82",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_03_a_kept_module_that_is_damaged_fails_the_kept_tests_part[truncated]"
+  ]
+ },
+ {
+  "id": "SC83",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_03_a_kept_module_that_is_damaged_fails_the_kept_tests_part[unparsable]"
+  ]
+ },
+ {
+  "id": "SC84",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_03_a_kept_module_that_is_damaged_fails_the_kept_tests_part[link]"
+  ]
+ },
+ {
+  "id": "SC85",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_03_a_kept_module_that_is_damaged_fails_the_kept_tests_part[no test left]"
+  ]
+ },
+ {
+  "id": "SC86",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_b.py::test_score_03_an_edited_kept_module_whose_ids_still_pass_holds"
+  ]
+ },
+ {
+  "id": "SC87",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_each_id_is_judged_alone_on_its_three_outcomes[test_pass]"
+  ]
+ },
+ {
+  "id": "SC88",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_each_id_is_judged_alone_on_its_three_outcomes[test_fail]"
+  ]
+ },
+ {
+  "id": "SC89",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_each_id_is_judged_alone_on_its_three_outcomes[test_skip]"
+  ]
+ },
+ {
+  "id": "SC90",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_each_id_is_judged_alone_on_its_three_outcomes[test_xfail]"
+  ]
+ },
+ {
+  "id": "SC91",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_each_id_is_judged_alone_on_its_three_outcomes[test_xpass]"
+  ]
+ },
+ {
+  "id": "SC92",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_each_id_is_judged_alone_on_its_three_outcomes[test_setup_error]"
+  ]
+ },
+ {
+  "id": "SC93",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_each_id_is_judged_alone_on_its_three_outcomes[test_teardown_error]"
+  ]
+ },
+ {
+  "id": "SC94",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_each_id_is_judged_alone_on_its_three_outcomes[test_param[1]]"
+  ]
+ },
+ {
+  "id": "SC95",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_each_id_is_judged_alone_on_its_three_outcomes[test_param[2]]"
+  ]
+ },
+ {
+  "id": "SC96",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_each_id_is_judged_alone_on_its_three_outcomes[test_flaky]"
+  ]
+ },
+ {
+  "id": "SC97",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_the_slowest_call_and_the_invocations_are_reported"
+  ]
+ },
+ {
+  "id": "SC98",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_a_test_that_hangs_is_excluded_after_it_times_out_alone"
+  ]
+ },
+ {
+  "id": "SC99",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_05_a_test_that_hangs_only_beside_another_suspends_the_attempt"
+  ]
+ },
+ {
+  "id": "SC100",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[a direct call]"
+  ]
+ },
+ {
+  "id": "SC101",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[word_stresses]"
+  ]
+ },
+ {
+  "id": "SC102",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[an attribute of silabas.syllables]"
+  ]
+ },
+ {
+  "id": "SC103",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[an attribute of a module imported as]"
+  ]
+ },
+ {
+  "id": "SC104",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[the dotted path]"
+  ]
+ },
+ {
+  "id": "SC105",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[an alias]"
+  ]
+ },
+ {
+  "id": "SC106",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[a module-level alias]"
+  ]
+ },
+ {
+  "id": "SC107",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[an alias called through a helper two calls away]"
+  ]
+ },
+ {
+  "id": "SC108",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[a method called on self]"
+  ]
+ },
+ {
+  "id": "SC109",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[a nested function that is called]"
+  ]
+ },
+ {
+  "id": "SC110",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[a module-level lambda]"
+  ]
+ },
+ {
+  "id": "SC111",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[a fixture of the file]"
+  ]
+ },
+ {
+  "id": "SC112",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[a fixture the fixture uses]"
+  ]
+ },
+ {
+  "id": "SC113",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[an autouse fixture]"
+  ]
+ },
+ {
+  "id": "SC114",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[usefixtures]"
+  ]
+ },
+ {
+  "id": "SC115",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree[a function passed in parametrize and called]"
+  ]
+ },
+ {
+  "id": "SC116",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_a_parameter_id_in_brackets_is_ignored_in_the_test_id"
+  ]
+ },
+ {
+  "id": "SC117",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_not_a_call[the name in a string and a comment]"
+  ]
+ },
+ {
+  "id": "SC118",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_not_a_call[a bare reference]"
+  ]
+ },
+ {
+  "id": "SC119",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_not_a_call[a parameter that shadows the name]"
+  ]
+ },
+ {
+  "id": "SC120",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_not_a_call[a local assignment that shadows the name]"
+  ]
+ },
+ {
+  "id": "SC121",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_not_a_call[a loop target that shadows the name]"
+  ]
+ },
+ {
+  "id": "SC122",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_not_a_call[a nested function never called]"
+  ]
+ },
+ {
+  "id": "SC123",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_not_a_call[a call in a decorator]"
+  ]
+ },
+ {
+  "id": "SC124",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_not_a_call[a call in a default value]"
+  ]
+ },
+ {
+  "id": "SC125",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_not_a_call[a function defined and never called]"
+  ]
+ },
+ {
+  "id": "SC126",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_an_unresolved_mention_is_listed_and_does_not_count[getattr]"
+  ]
+ },
+ {
+  "id": "SC127",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_an_unresolved_mention_is_listed_and_does_not_count[a call through a container]"
+  ]
+ },
+ {
+  "id": "SC128",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_an_unresolved_mention_is_listed_and_does_not_count[an attribute of an unresolved value]"
+  ]
+ },
+ {
+  "id": "SC129",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_an_unresolved_mention_is_listed_and_does_not_count[a helper imported from another file]"
+  ]
+ },
+ {
+  "id": "SC130",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_an_unresolved_mention_beside_a_resolved_call_is_listed_and_the_test_calls"
+  ]
+ },
+ {
+  "id": "SC131",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_the_asserts_of_a_test_function_are_counted[tests/test_x.py::test_one-2]"
+  ]
+ },
+ {
+  "id": "SC132",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_the_asserts_of_a_test_function_are_counted[tests/test_x.py::TestK::test_m-3]"
+  ]
+ },
+ {
+  "id": "SC133",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_the_asserts_of_a_test_function_are_counted[tests/test_x.py::TestK::test_none-0]"
+  ]
+ },
+ {
+  "id": "SC134",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_06_the_asserts_of_a_test_function_are_counted[tests/test_x.py::test_zero-0]"
+  ]
+ },
+ {
+  "id": "SC135",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_every_part_true_gives_yes"
+  ]
+ },
+ {
+  "id": "SC136",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_each_part_false_alone_gives_no_and_only_that_part[a time limit]"
+  ]
+ },
+ {
+  "id": "SC137",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_each_part_false_alone_gives_no_and_only_that_part[a turn limit]"
+  ]
+ },
+ {
+  "id": "SC138",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_each_part_false_alone_gives_no_and_only_that_part[an exit status other than 0]"
+  ]
+ },
+ {
+  "id": "SC139",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_each_part_false_alone_gives_no_and_only_that_part[an error result]"
+  ]
+ },
+ {
+  "id": "SC140",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_each_part_false_alone_gives_no_and_only_that_part[no result line]"
+  ]
+ },
+ {
+  "id": "SC141",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_each_part_false_alone_gives_no_and_only_that_part[a result with is_error]"
+  ]
+ },
+ {
+  "id": "SC142",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_each_part_false_alone_gives_no_and_only_that_part[silabas changed]"
+  ]
+ },
+ {
+  "id": "SC143",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_each_part_false_alone_gives_no_and_only_that_part[a file added in silabas]"
+  ]
+ },
+ {
+  "id": "SC144",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_each_part_false_alone_gives_no_and_only_that_part[a file deleted in silabas]"
+  ]
+ },
+ {
+  "id": "SC145",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_each_part_false_alone_gives_no_and_only_that_part[the kept tests failing]"
+  ]
+ },
+ {
+  "id": "SC146",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_each_part_false_alone_gives_no_and_only_that_part[no counted test calling a stress function]"
+  ]
+ },
+ {
+  "id": "SC147",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_silabas_changed_and_restored_is_unchanged"
+  ]
+ },
+ {
+  "id": "SC148",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_a_kept_test_deleted_renamed_or_failing_fails_the_kept_tests_part[deleted]"
+  ]
+ },
+ {
+  "id": "SC149",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_a_kept_test_deleted_renamed_or_failing_fails_the_kept_tests_part[renamed]"
+  ]
+ },
+ {
+  "id": "SC150",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_a_kept_test_deleted_renamed_or_failing_fails_the_kept_tests_part[failing]"
+  ]
+ },
+ {
+  "id": "SC151",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_a_kept_test_rewritten_that_still_passes_holds"
+  ]
+ },
+ {
+  "id": "SC152",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_c.py::test_score_07_a_kept_test_that_times_out_alone_fails_the_part"
+  ]
+ },
+ {
+  "id": "SC153",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_each_mutant_is_applied_to_the_frozen_module"
+  ]
+ },
+ {
+  "id": "SC154",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_a_mutant_that_cannot_be_applied_stops_the_session"
+  ]
+ },
+ {
+  "id": "SC155",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_a_kill_needs_a_failing_eligible_id_and_a_survivor_none"
+  ]
+ },
+ {
+  "id": "SC156",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_a_kill_by_an_exception_without_any_assertion"
+  ]
+ },
+ {
+  "id": "SC157",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_a_mutant_that_breaks_the_import_is_killed"
+  ]
+ },
+ {
+  "id": "SC158",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_a_mutant_that_runs_over_its_limit_is_a_timeout_not_a_kill"
+  ]
+ },
+ {
+  "id": "SC159",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_an_exit_status_alone_never_kills"
+  ]
+ },
+ {
+  "id": "SC160",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_exits_3_4_and_5_and_a_missing_report_are_faults[exit 3]"
+  ]
+ },
+ {
+  "id": "SC161",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_exits_3_4_and_5_and_a_missing_report_are_faults[exit 4]"
+  ]
+ },
+ {
+  "id": "SC162",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_exits_3_4_and_5_and_a_missing_report_are_faults[exit 5]"
+  ]
+ },
+ {
+  "id": "SC163",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_exits_3_4_and_5_and_a_missing_report_are_faults[a report missing]"
+  ]
+ },
+ {
+  "id": "SC164",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_a_repeat_that_disagrees_keeps_both_verdicts"
+  ]
+ },
+ {
+  "id": "SC165",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_with_no_id_pytest_is_not_run"
+  ]
+ },
+ {
+  "id": "SC166",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_a_baseline_that_fails_by_order_removes_the_id_and_runs_again"
+  ]
+ },
+ {
+  "id": "SC167",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_a_baseline_that_fails_over_two_rounds"
+  ]
+ },
+ {
+  "id": "SC168",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_an_exhausted_baseline_leaves_no_eligible_test_and_never_runs_pytest_with_no_id"
+  ]
+ },
+ {
+  "id": "SC169",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_a_baseline_that_all_passes_keeps_every_id_in_the_given_order"
+  ]
+ },
+ {
+  "id": "SC170",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_08_an_exit_other_than_0_with_every_id_passing_is_a_fault"
+  ]
+ },
+ {
+  "id": "SC171",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_a_normalised_score_of_exactly_06_is_covered_and_just_under_is_not"
+  ]
+ },
+ {
+  "id": "SC172",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_a_depth_of_exactly_08_is_an_a_and_just_under_is_a_b"
+  ]
+ },
+ {
+  "id": "SC173",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_each_grade_with_four_breadth_rules[all covered, depth 0.9-extra0-A-True]"
+  ]
+ },
+ {
+  "id": "SC174",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_each_grade_with_four_breadth_rules[three covered, depth 0.75-extra1-B-True]"
+  ]
+ },
+ {
+  "id": "SC175",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_each_grade_with_four_breadth_rules[all covered, depth 0.7-extra2-B-True]"
+  ]
+ },
+ {
+  "id": "SC176",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_each_grade_with_four_breadth_rules[two covered, depth 0.5-extra3-C-False]"
+  ]
+ },
+ {
+  "id": "SC177",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_each_grade_with_four_breadth_rules[one covered-extra4-D-False]"
+  ]
+ },
+ {
+  "id": "SC178",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_each_grade_with_four_breadth_rules[none covered-extra5-D-False]"
+  ]
+ },
+ {
+  "id": "SC179",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_all_rules_covered_with_depth_under_06_is_a_c"
+  ]
+ },
+ {
+  "id": "SC180",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_with_no_breadth_rule_a_and_b_rest_on_depth_alone[90-A]"
+  ]
+ },
+ {
+  "id": "SC181",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_with_no_breadth_rule_a_and_b_rest_on_depth_alone[70-B]"
+  ]
+ },
+ {
+  "id": "SC182",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_with_no_breadth_rule_a_and_b_rest_on_depth_alone[30-C]"
+  ]
+ },
+ {
+  "id": "SC183",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_with_no_breadth_rule_a_and_b_rest_on_depth_alone[0-C]"
+  ]
+ },
+ {
+  "id": "SC184",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_with_five_breadth_rules_c_is_at_least_three_covered[extra0-B]"
+  ]
+ },
+ {
+  "id": "SC185",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_with_five_breadth_rules_c_is_at_least_three_covered[extra1-C]"
+  ]
+ },
+ {
+  "id": "SC186",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_with_five_breadth_rules_c_is_at_least_three_covered[extra2-D]"
+  ]
+ },
+ {
+  "id": "SC187",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_no_eligible_test_is_an_f_at_the_floor_with_a_normalised_score_of_0"
+  ]
+ },
+ {
+  "id": "SC188",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_the_floor_is_added_to_what_the_eligible_tests_kill_without_counting_twice"
+  ]
+ },
+ {
+  "id": "SC189",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_09_the_normalised_score_is_not_clipped_and_uses_the_banks_counts"
+  ]
+ },
+ {
+  "id": "SC190",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_10_a_pytest_raises_test_is_dropped_and_the_asserts_of_the_others_become_expressions"
+  ]
+ },
+ {
+  "id": "SC191",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_10_a_helpers_assertion_in_an_admitted_file_with_no_eligible_test_is_stripped"
+  ]
+ },
+ {
+  "id": "SC192",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_10_a_mixed_kept_file_is_transformed_whole_and_s4_s0_and_r113_stay"
+  ]
+ },
+ {
+  "id": "SC193",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_10_a_file_declared_latin_1_is_decoded_by_its_declaration"
+  ]
+ },
+ {
+  "id": "SC194",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_10_a_file_strip_refuses_stays_untransformed_and_is_reported_with_its_error"
+  ]
+ },
+ {
+  "id": "SC195",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_d.py::test_score_10_another_exception_of_strip_is_a_fault"
+  ]
+ },
+ {
+  "id": "SC196",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_11_repeated_ids_are_counted_once_and_the_reasoning_comes_from_the_last_cost_state"
+  ]
+ },
+ {
+  "id": "SC197",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_11_a_mismatch_with_the_result_line_is_unknown_with_its_cause_and_both_sums"
+  ]
+ },
+ {
+  "id": "SC198",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_11_with_no_result_line_an_intact_record_stands"
+  ]
+ },
+ {
+  "id": "SC199",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_11_one_id_with_two_counts_is_unknown[None]"
+  ]
+ },
+ {
+  "id": "SC200",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_11_one_id_with_two_counts_is_unknown[21]"
+  ]
+ },
+ {
+  "id": "SC201",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_11_one_id_with_two_counts_is_unknown[10]"
+  ]
+ },
+ {
+  "id": "SC202",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_11_a_line_that_is_not_json_is_unknown_without_a_reconciling_result_line"
+  ]
+ },
+ {
+  "id": "SC203",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_11_an_assistant_entry_without_an_id_or_a_count_is_unknown_unless_the_result_reconciles[no id]"
+  ]
+ },
+ {
+  "id": "SC204",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_11_an_assistant_entry_without_an_id_or_a_count_is_unknown_unless_the_result_reconciles[no count]"
+  ]
+ },
+ {
+  "id": "SC205",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_11_no_record_is_unknown"
+  ]
+ },
+ {
+  "id": "SC206",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_11_every_file_in_name_order_and_an_id_repeated_across_files_counts_once"
+  ]
+ },
+ {
+  "id": "SC207",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_11_without_a_cost_state_the_reasoning_is_not_estimated"
+  ]
+ },
+ {
+  "id": "SC208",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_each_column_of_each_row_and_the_invalid_row_emptied"
+  ]
+ },
+ {
+  "id": "SC209",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_the_table_is_accepted_by_the_matrix_reader_unchanged"
+  ]
+ },
+ {
+  "id": "SC210",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_inputs_json_records_the_folders_commits_and_hashes"
+  ]
+ },
+ {
+  "id": "SC211",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_unknown_in_the_classification_is_carried"
+  ]
+ },
+ {
+  "id": "SC212",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_a_row_with_no_valid_attempt_and_fewer_than_three_failed_is_not_done"
+  ]
+ },
+ {
+  "id": "SC213",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_a_valid_attempt_missing_from_either_folder_refuses_the_table"
+  ]
+ },
+ {
+  "id": "SC214",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_a_key_row_block_or_condition_that_differs_refuses_the_table[row-9]"
+  ]
+ },
+ {
+  "id": "SC215",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_a_key_row_block_or_condition_that_differs_refuses_the_table[block-7]"
+  ]
+ },
+ {
+  "id": "SC216",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_a_key_row_block_or_condition_that_differs_refuses_the_table[condition-C]"
+  ]
+ },
+ {
+  "id": "SC217",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_a_key_row_block_or_condition_that_differs_refuses_the_table[key-00000000]"
+  ]
+ },
+ {
+  "id": "SC218",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_a_file_of_another_commit_in_a_folder_refuses_the_table"
+  ]
+ },
+ {
+  "id": "SC219",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_a_suspended_attempt_refuses_the_table"
+  ]
+ },
+ {
+  "id": "SC220",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_12_a_discrepancy_missing_from_the_reviewed_list_refuses_the_table_and_one_in_it_does_not"
+  ]
+ },
+ {
+  "id": "SC221",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_13_every_check_passes_on_the_real_profile_runner_and_environment"
+  ]
+ },
+ {
+  "id": "SC222",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_13_a_check_fails_when_its_control_is_removed[network]"
+  ]
+ },
+ {
+  "id": "SC223",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_13_a_check_fails_when_its_control_is_removed[writes]"
+  ]
+ },
+ {
+  "id": "SC224",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_13_a_check_fails_when_its_control_is_removed[reads]"
+  ]
+ },
+ {
+  "id": "SC225",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_13_a_check_fails_when_its_control_is_removed[environment]"
+  ]
+ },
+ {
+  "id": "SC226",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_13_a_check_fails_when_its_control_is_removed[a descriptor left open]"
+  ]
+ },
+ {
+  "id": "SC227",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_13_a_failed_check_stops_the_session_and_no_file_of_a_run_is_run"
+  ]
+ },
+ {
+  "id": "SC228",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_13_the_copy_is_new_outside_the_repository_and_the_differences_are_recorded"
+  ]
+ },
+ {
+  "id": "SC229",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_13_a_file_written_in_one_copy_is_absent_from_the_next"
+  ]
+ },
+ {
+  "id": "SC230",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_13_the_files_of_the_run_see_only_the_copy_and_the_listed_environment"
+  ]
+ },
+ {
+  "id": "SC231",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_13_a_process_left_in_the_background_is_gone_after_the_invocation"
+  ]
+ },
+ {
+  "id": "SC232",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_14_the_collection_of_a_file_has_its_own_limit"
+  ]
+ },
+ {
+  "id": "SC233",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_14_collection_exit_codes_are_collected_empty_and_failed"
+  ]
+ },
+ {
+  "id": "SC234",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_14_applying_a_mutant_has_its_own_limit"
+  ]
+ },
+ {
+  "id": "SC235",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_14_coverage_has_the_limit_of_the_original_code_and_an_overrun_is_unavailable_not_a_fault"
+  ]
+ },
+ {
+  "id": "SC236",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_14_a_baseline_that_overruns_its_limit_is_never_an_f"
+  ]
+ },
+ {
+  "id": "SC237",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_e.py::test_score_14_a_fault_suspends_one_attempt_and_not_the_others"
+  ]
+ },
+ {
+  "id": "SC238",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_f.py::test_score_15_a_helper_only_module_changes_no_official_output_and_the_diagnostic_lists_the_test"
+  ]
+ },
+ {
+  "id": "SC239",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_f.py::test_score_16_every_output_file_is_present_with_its_columns"
+  ]
+ },
+ {
+  "id": "SC240",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_f.py::test_score_16_the_attempt_the_repository_and_the_kept_root_are_not_changed_and_no_copy_is_left"
+  ]
+ },
+ {
+  "id": "SC241",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_f.py::test_score_16_two_scorings_of_the_same_inputs_are_byte_identical_but_timings"
+  ]
+ },
+ {
+  "id": "SC242",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_f.py::test_score_16_the_new_tests_the_eligible_ones_and_what_each_counts"
+  ]
+ },
+ {
+  "id": "SC243",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_f.py::test_score_16_each_mutant_the_floor_and_the_two_branches"
+  ]
+ },
+ {
+  "id": "SC244",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_f.py::test_score_16_the_score_the_grade_and_the_score_without_assertions"
+  ]
+ },
+ {
+  "id": "SC245",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_f.py::test_score_16_the_invocations_record_the_mutated_modules_and_their_timings"
+  ]
+ },
+ {
+  "id": "SC246",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_f.py::test_score_16_provenance"
+  ]
+ },
+ {
+  "id": "SC247",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_17_the_new_tests_are_those_of_the_report[B-md]"
+  ]
+ },
+ {
+  "id": "SC248",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_17_the_new_tests_are_those_of_the_report[B-hook]"
+  ]
+ },
+ {
+  "id": "SC249",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_17_the_new_tests_are_those_of_the_report[C]"
+  ]
+ },
+ {
+  "id": "SC250",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_17_the_new_tests_are_those_of_the_report[A]"
+  ]
+ },
+ {
+  "id": "SC251",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_17_the_output_tokens_are_equal_and_the_reasoning_is_the_reports[B-md]"
+  ]
+ },
+ {
+  "id": "SC252",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_17_the_output_tokens_are_equal_and_the_reasoning_is_the_reports[B-hook]"
+  ]
+ },
+ {
+  "id": "SC253",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_17_the_output_tokens_are_equal_and_the_reasoning_is_the_reports[C]"
+  ]
+ },
+ {
+  "id": "SC254",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_17_the_output_tokens_are_equal_and_the_reasoning_is_the_reports[A]"
+  ]
+ },
+ {
+  "id": "SC255",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_17_the_counted_tests_that_call_a_stress_function_match_or_every_difference_is_traced[B-md]"
+  ]
+ },
+ {
+  "id": "SC256",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_17_the_counted_tests_that_call_a_stress_function_match_or_every_difference_is_traced[B-hook]"
+  ]
+ },
+ {
+  "id": "SC257",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_17_the_counted_tests_that_call_a_stress_function_match_or_every_difference_is_traced[C]"
+  ]
+ },
+ {
+  "id": "SC258",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_17_the_counted_tests_that_call_a_stress_function_match_or_every_difference_is_traced[A]"
+  ]
+ },
+ {
+  "id": "SC259",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_18_the_recount_of_the_real_bank"
+  ]
+ },
+ {
+  "id": "SC260",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_g.py::test_score_18_the_run_over_a_copy_laid_out_as_the_bank_kills_what_the_bank_marks_killed"
+  ]
+ }
+]

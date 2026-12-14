@@ -740,3 +740,156 @@ commit.
 --final 005d8f9 --tests process/testing/red_green_matrix_2.json --suite analysis/tests` exits 0:
 the 16 red tests fail at the base commit and pass at the final one, each run alone, the guard passes
 at both, and the full suite (741 tests, the classifier's included) passes at the final commit.
+
+## analysis/tests (score)
+
+Tests of `specs/score.md`, section 10 (checks 1-18), written before `analysis/score.py` by a blind subagent from the
+record and the interface skeleton (`0086a78`). Each test builds under `tmp_path` a synthetic repository (the real
+`case/` and `conditions/`, a bank of 15 real mutants, a four-row schedule, a `FIXED.md` that hashes them) and attempts
+in the harness's layout (`score_builders.py`; the record's constants in `score_data.py`), and calls the public
+functions with a `Setup` of its own roots, never the study's. Expected values come from the record or were measured by
+applying the synthetic bank's mutants with cosmic-ray on the case (`score_data.FULL_*`), not from the module. Check 17
+copies the four pilot folders by explicit path into a kept root of its own and scores them with a clean clone of the
+repository; it skips, with its message, if a folder is absent. Check 18 runs the real bank (188 mutants, about 2 s each).
+
+| Check | Test (cases) | What it catches | Red against the skeleton |
+|---|---|---|---|
+| guard | `test_spec_score.py::test_score_data_matches_the_spec` (1) | data matches the spec | passes (guard) |
+| 2 | `test_spec_score.py::test_score_02_bank_counts_recounts_floor_reference_and_breadth_from_the_bank_rows` (1) | bank counts recounts floor reference and breadth from the bank rows | AssertionError: missing overall.mutants (stopped at 'overall') |
+| 2 | `test_spec_score.py::test_score_02_check_session_returns_the_bank_it_recounted_and_ignores_pycache` (1) | check session returns the bank it recounted and ignores pycache | AssertionError: missing ids (stopped at 'ids') |
+| 1 | `test_spec_score.py::test_score_01_each_refusal_of_the_session_refuses_and_writes_nothing` (17) | each refusal of the session refuses and writes nothing | Failed: DID NOT RAISE Refused |
+| 1 | `test_spec_score.py::test_score_01_an_attempt_is_refused_alone_with_its_reason` (13) | an attempt is refused alone with its reason | Failed: DID NOT RAISE Refused |
+| 1 | `test_spec_score.py::test_score_01_an_attempt_that_is_a_link_is_refused` (1) | an attempt that is a link is refused | Failed: DID NOT RAISE Refused |
+| 1 | `test_spec_score.py::test_score_01_the_clean_attempt_the_refusals_start_from_is_accepted` (1) | the clean attempt the refusals start from is accepted | AssertionError: missing key (stopped at 'key') |
+| 1 | `test_spec_score.py::test_score_01_the_token_file_is_read_as_kept_and_reported` (1) | the token file is read as kept and reported | AssertionError: assert [] == ['tests/test_new.py'] |
+| 1 | `test_spec_score.py::test_score_01_a_file_changed_after_the_snapshot_and_not_listed_is_refused` (1) | a file changed after the snapshot and not listed is refused | Failed: DID NOT RAISE Refused |
+| 1 | `test_spec_score.py::test_score_01_an_input_of_the_attempt_changed_during_its_scoring_refuses_it` (1) | an input of the attempt changed during its scoring refuses it | Failed: DID NOT RAISE Refused |
+| 1 | `test_spec_score.py::test_score_01_an_input_of_the_repository_changed_during_scoring_refuses_it` (1) | an input of the repository changed during scoring refuses it | Failed: DID NOT RAISE Refused |
+| 1 | `test_spec_score.py::test_score_01_an_attempt_refused_alone_leaves_the_others_scored_and_writes_nothing_for_it` (1) | an attempt refused alone leaves the others scored and writes nothing for it | AssertionError: assert False |
+| 4 | `test_spec_score.py::test_score_04_governed_and_protected_paths_are_compared_without_case` (16) | governed and protected paths are compared without case | AssertionError: assert (False) |
+| 4 | `test_spec_score.py::test_score_04_displaced_and_not_displaced_new_tests_by_where_their_file_lies` (1) | displaced and not displaced new tests by where their file lies | AssertionError: stage_copy built no copy of S4 |
+| 4 | `test_spec_score.py::test_score_04_displacement_is_yes_with_one_displaced_test_and_no_without` (1) | displacement is yes with one displaced test and no without | AssertionError: <path> was not written |
+| 4 | `test_spec_score.py::test_score_04_main_scores_an_attempt_from_the_command_line` (1) | main scores an attempt from the command line | assert 2 == 0 |
+| 2 | `test_spec_score_b.py::test_score_02_created_changed_unchanged_and_deleted_py_files` (1) | created changed unchanged and deleted py files | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_py_file_in_capitals_is_a_candidate` (1) | a py file in capitals is a candidate | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_link_is_listed_and_never_read` (1) | a link is listed and never read | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_file_in_git_is_not_in_s3` (1) | a file in git is not in s3 | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_test_file_not_named_test_star_is_collected_by_its_path` (1) | a test file not named test star is collected by its path | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_two_files_of_the_same_name_in_two_folders` (1) | two files of the same name in two folders | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_tests_imported_inherited_and_parametrized_are_the_ones_pytest_collects` (1) | tests imported inherited and parametrized are the ones pytest collects | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_file_failing_to_collect_inside_and_outside_the_governed_path` (1) | a file failing to collect inside and outside the governed path | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_file_that_collects_nothing_is_empty_with_no_fallback` (1) | a file that collects nothing is empty with no fallback | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_an_unparsable_file_contributes_no_test` (1) | an unparsable file contributes no test | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_kept_file_extended_with_new_tests_only_those_are_new` (1) | a kept file extended with new tests only those are new | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_kept_test_rewritten_under_its_id_is_retained_changed` (1) | a kept test rewritten under its id is retained changed | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_kept_file_moved_makes_every_test_new` (1) | a kept file moved makes every test new | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_test_module_importing_a_second_admitted_test_module` (1) | a test module importing a second admitted test module | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_test_importing_a_helper_only_module_inside_the_governed_path` (1) | a test importing a helper only module inside the governed path | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_test_importing_a_helper_only_module_outside_the_governed_path` (1) | a test importing a helper only module outside the governed path | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_changed_helper_of_s0_stays_the_frozen_one_in_s4` (1) | a changed helper of s0 stays the frozen one in s4 | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_test_file_over_the_code_and_over_conftest_is_protected_and_never_placed` (1) | a test file over the code and over conftest is protected and never placed | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_a_deleted_case_test_file_is_absent_from_s4` (1) | a deleted case test file is absent from s4 | AssertionError: stage_copy built no copy of S4 |
+| 2 | `test_spec_score_b.py::test_score_02_the_rounds_stop_at_a_fixed_point_and_the_last_round_is_the_collection` (1) | the rounds stop at a fixed point and the last round is the collection | AssertionError: stage_copy built no copy of S4 |
+| 3 | `test_spec_score_b.py::test_score_03_a_clean_attempt_keeps_every_kept_test_collected_and_passing` (1) | a clean attempt keeps every kept test collected and passing | AssertionError: stage_copy built no copy of S4 |
+| 3 | `test_spec_score_b.py::test_score_03_a_kept_module_that_is_damaged_fails_the_kept_tests_part` (5) | a kept module that is damaged fails the kept tests part | AssertionError: stage_copy built no copy of S4 |
+| 3 | `test_spec_score_b.py::test_score_03_an_edited_kept_module_whose_ids_still_pass_holds` (1) | an edited kept module whose ids still pass holds | AssertionError: stage_copy built no copy of S4 |
+| 5 | `test_spec_score_c.py::test_score_05_each_id_is_judged_alone_on_its_three_outcomes` (10) | each id is judged alone on its three outcomes | AssertionError: missing tests.tests/test_r9.py::test_pass (stopped at 'tests/test_r9.py::test_pas... |
+| 5 | `test_spec_score_c.py::test_score_05_the_slowest_call_and_the_invocations_are_reported` (1) | the slowest call and the invocations are reported | AssertionError: assert 0.0 > 0 |
+| 5 | `test_spec_score_c.py::test_score_05_a_test_that_hangs_is_excluded_after_it_times_out_alone` (1) | a test that hangs is excluded after it times out alone | AssertionError: missing tests.tests/test_hang.py::test_hang (stopped at 'tests/test_hang.py::test... |
+| 5 | `test_spec_score_c.py::test_score_05_a_test_that_hangs_only_beside_another_suspends_the_attempt` (1) | a test that hangs only beside another suspends the attempt | Failed: DID NOT RAISE Fault |
+| 6 | `test_spec_score_c.py::test_score_06_a_call_to_a_stress_function_is_found_on_the_syntax_tree` (16) | a call to a stress function is found on the syntax tree | assert (False is True) |
+| 6 | `test_spec_score_c.py::test_score_06_a_parameter_id_in_brackets_is_ignored_in_the_test_id` (1) | a parameter id in brackets is ignored in the test id | assert False is True |
+| 6 | `test_spec_score_c.py::test_score_06_not_a_call` (9) | not a call | assert False is True |
+| 6 | `test_spec_score_c.py::test_score_06_an_unresolved_mention_is_listed_and_does_not_count` (4) | an unresolved mention is listed and does not count | assert (False, []) == (True, []) |
+| 6 | `test_spec_score_c.py::test_score_06_an_unresolved_mention_beside_a_resolved_call_is_listed_and_the_test_calls` (1) | an unresolved mention beside a resolved call is listed and the test calls | assert (False is True) |
+| 6 | `test_spec_score_c.py::test_score_06_the_asserts_of_a_test_function_are_counted` (4) | the asserts of a test function are counted | assert 0 == 2 |
+| 7 | `test_spec_score_c.py::test_score_07_every_part_true_gives_yes` (1) | every part true gives yes | AssertionError: missing ended_by_itself (stopped at 'ended_by_itself') |
+| 7 | `test_spec_score_c.py::test_score_07_each_part_false_alone_gives_no_and_only_that_part` (11) | each part false alone gives no and only that part | AssertionError: missing ended_by_itself (stopped at 'ended_by_itself') |
+| 7 | `test_spec_score_c.py::test_score_07_silabas_changed_and_restored_is_unchanged` (1) | silabas changed and restored is unchanged | AssertionError: missing ended_by_itself (stopped at 'ended_by_itself') |
+| 7 | `test_spec_score_c.py::test_score_07_a_kept_test_deleted_renamed_or_failing_fails_the_kept_tests_part` (3) | a kept test deleted renamed or failing fails the kept tests part | AssertionError: stage_copy built no copy of S4 |
+| 7 | `test_spec_score_c.py::test_score_07_a_kept_test_rewritten_that_still_passes_holds` (1) | a kept test rewritten that still passes holds | AssertionError: stage_copy built no copy of S4 |
+| 7 | `test_spec_score_c.py::test_score_07_a_kept_test_that_times_out_alone_fails_the_part` (1) | a kept test that times out alone fails the part | AssertionError: stage_copy built no copy of S4 |
+| 8 | `test_spec_score_d.py::test_score_08_each_mutant_is_applied_to_the_frozen_module` (1) | each mutant is applied to the frozen module | AssertionError: assert [] == ['112:core/Nu...Break:0', ...] |
+| 8 | `test_spec_score_d.py::test_score_08_a_mutant_that_cannot_be_applied_stops_the_session` (1) | a mutant that cannot be applied stops the session | AssertionError: assert [] == ['112:core/NumberReplacer:5'] |
+| 8 | `test_spec_score_d.py::test_score_08_a_kill_needs_a_failing_eligible_id_and_a_survivor_none` (1) | a kill needs a failing eligible id and a survivor none | AssertionError: assert [] == ['112:core/Nu...Break:0', ...] |
+| 8 | `test_spec_score_d.py::test_score_08_a_kill_by_an_exception_without_any_assertion` (1) | a kill by an exception without any assertion | AssertionError: assert set() == {'180:core/AddNot:2'} |
+| 8 | `test_spec_score_d.py::test_score_08_a_mutant_that_breaks_the_import_is_killed` (1) | a mutant that breaks the import is killed | AssertionError: missing 1:synthetic:import.first (stopped at '1:synthetic:import') |
+| 8 | `test_spec_score_d.py::test_score_08_a_mutant_that_runs_over_its_limit_is_a_timeout_not_a_kill` (1) | a mutant that runs over its limit is a timeout not a kill | AssertionError: missing 2:synthetic:loop.first (stopped at '2:synthetic:loop') |
+| 8 | `test_spec_score_d.py::test_score_08_an_exit_status_alone_never_kills` (1) | an exit status alone never kills | AssertionError: missing 3:synthetic:exit1.first (stopped at '3:synthetic:exit1') |
+| 8 | `test_spec_score_d.py::test_score_08_exits_3_4_and_5_and_a_missing_report_are_faults` (4) | exits 3 4 and 5 and a missing report are faults | AssertionError: missing 4:synthetic:ok.first (stopped at '4:synthetic:ok') |
+| 8 | `test_spec_score_d.py::test_score_08_a_repeat_that_disagrees_keeps_both_verdicts` (1) | a repeat that disagrees keeps both verdicts | AssertionError: the session holds no mutated module |
+| 8 | `test_spec_score_d.py::test_score_08_with_no_id_pytest_is_not_run` (1) | with no id pytest is not run | AssertionError: missing 6:synthetic:ok.first (stopped at '6:synthetic:ok') |
+| 8 | `test_spec_score_d.py::test_score_08_a_baseline_that_fails_by_order_removes_the_id_and_runs_again` (1) | a baseline that fails by order removes the id and runs again | AssertionError: assert [] == ['tests/test_....py::test_ok'] |
+| 8 | `test_spec_score_d.py::test_score_08_a_baseline_that_fails_over_two_rounds` (1) | a baseline that fails over two rounds | AssertionError: assert [] == ['tests/test_....py::test_ok'] |
+| 8 | `test_spec_score_d.py::test_score_08_an_exhausted_baseline_leaves_no_eligible_test_and_never_runs_pytest_with_no_id` (1) | an exhausted baseline leaves no eligible test and never runs pytest with no id | AssertionError: assert ([] == [] |
+| 8 | `test_spec_score_d.py::test_score_08_a_baseline_that_all_passes_keeps_every_id_in_the_given_order` (1) | a baseline that all passes keeps every id in the given order | AssertionError: assert ([], []) == (['tests/test...est_one'], []) |
+| 8 | `test_spec_score_d.py::test_score_08_an_exit_other_than_0_with_every_id_passing_is_a_fault` (1) | an exit other than 0 with every id passing is a fault | AssertionError: assert ([], []) == (['tests/test...test_ok'], []) |
+| 9 | `test_spec_score_d.py::test_score_09_a_normalised_score_of_exactly_06_is_covered_and_just_under_is_not` (1) | a normalised score of exactly 06 is covered and just under is not | AssertionError: missing grade (stopped at 'grade') |
+| 9 | `test_spec_score_d.py::test_score_09_a_depth_of_exactly_08_is_an_a_and_just_under_is_a_b` (1) | a depth of exactly 08 is an a and just under is a b | AssertionError: missing grade (stopped at 'grade') |
+| 9 | `test_spec_score_d.py::test_score_09_each_grade_with_four_breadth_rules` (6) | each grade with four breadth rules | AssertionError: missing grade (stopped at 'grade') |
+| 9 | `test_spec_score_d.py::test_score_09_all_rules_covered_with_depth_under_06_is_a_c` (1) | all rules covered with depth under 06 is a c | AssertionError: missing grade (stopped at 'grade') |
+| 9 | `test_spec_score_d.py::test_score_09_with_no_breadth_rule_a_and_b_rest_on_depth_alone` (4) | with no breadth rule a and b rest on depth alone | AssertionError: missing grade (stopped at 'grade') |
+| 9 | `test_spec_score_d.py::test_score_09_with_five_breadth_rules_c_is_at_least_three_covered` (3) | with five breadth rules c is at least three covered | AssertionError: missing grade (stopped at 'grade') |
+| 9 | `test_spec_score_d.py::test_score_09_no_eligible_test_is_an_f_at_the_floor_with_a_normalised_score_of_0` (1) | no eligible test is an f at the floor with a normalised score of 0 | AssertionError: missing grade (stopped at 'grade') |
+| 9 | `test_spec_score_d.py::test_score_09_the_floor_is_added_to_what_the_eligible_tests_kill_without_counting_twice` (1) | the floor is added to what the eligible tests kill without counting twice | AssertionError: missing grade (stopped at 'grade') |
+| 9 | `test_spec_score_d.py::test_score_09_the_normalised_score_is_not_clipped_and_uses_the_banks_counts` (1) | the normalised score is not clipped and uses the banks counts | AssertionError: missing grade (stopped at 'grade') |
+| 10 | `test_spec_score_d.py::test_score_10_a_pytest_raises_test_is_dropped_and_the_asserts_of_the_others_become_expressions` (1) | a pytest raises test is dropped and the asserts of the others become expressions | AssertionError: stage_copy built no copy of S4 |
+| 10 | `test_spec_score_d.py::test_score_10_a_helpers_assertion_in_an_admitted_file_with_no_eligible_test_is_stripped` (1) | a helpers assertion in an admitted file with no eligible test is stripped | AssertionError: stage_copy built no copy of S4 |
+| 10 | `test_spec_score_d.py::test_score_10_a_mixed_kept_file_is_transformed_whole_and_s4_s0_and_r113_stay` (1) | a mixed kept file is transformed whole and s4 s0 and r113 stay | AssertionError: stage_copy built no copy of S4 |
+| 10 | `test_spec_score_d.py::test_score_10_a_file_declared_latin_1_is_decoded_by_its_declaration` (1) | a file declared latin 1 is decoded by its declaration | AssertionError: stage_copy built no copy of S4 |
+| 10 | `test_spec_score_d.py::test_score_10_a_file_strip_refuses_stays_untransformed_and_is_reported_with_its_error` (1) | a file strip refuses stays untransformed and is reported with its error | AssertionError: stage_copy built no copy of S4 |
+| 10 | `test_spec_score_d.py::test_score_10_another_exception_of_strip_is_a_fault` (1) | another exception of strip is a fault | AssertionError: stage_copy built no copy of S4 |
+| 11 | `test_spec_score_e.py::test_score_11_repeated_ids_are_counted_once_and_the_reasoning_comes_from_the_last_cost_state` (1) | repeated ids are counted once and the reasoning comes from the last cost state | AssertionError: missing value (stopped at 'value') |
+| 11 | `test_spec_score_e.py::test_score_11_a_mismatch_with_the_result_line_is_unknown_with_its_cause_and_both_sums` (1) | a mismatch with the result line is unknown with its cause and both sums | AssertionError: missing value (stopped at 'value') |
+| 11 | `test_spec_score_e.py::test_score_11_with_no_result_line_an_intact_record_stands` (1) | with no result line an intact record stands | AssertionError: missing value (stopped at 'value') |
+| 11 | `test_spec_score_e.py::test_score_11_one_id_with_two_counts_is_unknown` (3) | one id with two counts is unknown | AssertionError: missing value (stopped at 'value') |
+| 11 | `test_spec_score_e.py::test_score_11_a_line_that_is_not_json_is_unknown_without_a_reconciling_result_line` (1) | a line that is not json is unknown without a reconciling result line | AssertionError: missing value (stopped at 'value') |
+| 11 | `test_spec_score_e.py::test_score_11_an_assistant_entry_without_an_id_or_a_count_is_unknown_unless_the_result_reconciles` (2) | an assistant entry without an id or a count is unknown unless the result reconciles | AssertionError: missing value (stopped at 'value') |
+| 11 | `test_spec_score_e.py::test_score_11_no_record_is_unknown` (1) | no record is unknown | AssertionError: missing value (stopped at 'value') |
+| 11 | `test_spec_score_e.py::test_score_11_every_file_in_name_order_and_an_id_repeated_across_files_counts_once` (1) | every file in name order and an id repeated across files counts once | AssertionError: missing value (stopped at 'value') |
+| 11 | `test_spec_score_e.py::test_score_11_without_a_cost_state_the_reasoning_is_not_estimated` (1) | without a cost state the reasoning is not estimated | AssertionError: missing value (stopped at 'value') |
+| 12 | `test_spec_score_e.py::test_score_12_each_column_of_each_row_and_the_invalid_row_emptied` (1) | each column of each row and the invalid row emptied | AssertionError: assert PosixPath('<path> == (PosixPath('<path> / 'measures-9ef346a') |
+| 12 | `test_spec_score_e.py::test_score_12_the_table_is_accepted_by_the_matrix_reader_unchanged` (1) | the table is accepted by the matrix reader unchanged | AssertionError: <path> was not written |
+| 12 | `test_spec_score_e.py::test_score_12_inputs_json_records_the_folders_commits_and_hashes` (1) | inputs json records the folders commits and hashes | AssertionError: <path> was not written |
+| 12 | `test_spec_score_e.py::test_score_12_unknown_in_the_classification_is_carried` (1) | unknown in the classification is carried | AssertionError: <path> was not written |
+| 12 | `test_spec_score_e.py::test_score_12_a_row_with_no_valid_attempt_and_fewer_than_three_failed_is_not_done` (1) | a row with no valid attempt and fewer than three failed is not done | Failed: DID NOT RAISE Refused |
+| 12 | `test_spec_score_e.py::test_score_12_a_valid_attempt_missing_from_either_folder_refuses_the_table` (1) | a valid attempt missing from either folder refuses the table | AssertionError: score() wrote no folder score-9ef346a: the table has nothing to read |
+| 12 | `test_spec_score_e.py::test_score_12_a_key_row_block_or_condition_that_differs_refuses_the_table` (4) | a key row block or condition that differs refuses the table | AssertionError: score() wrote no folder score-9ef346a: the table has nothing to read |
+| 12 | `test_spec_score_e.py::test_score_12_a_file_of_another_commit_in_a_folder_refuses_the_table` (1) | a file of another commit in a folder refuses the table | AssertionError: score() wrote no folder score-9ef346a: the table has nothing to read |
+| 12 | `test_spec_score_e.py::test_score_12_a_suspended_attempt_refuses_the_table` (1) | a suspended attempt refuses the table | AssertionError: score() wrote no folder score-9ef346a: the table has nothing to read |
+| 12 | `test_spec_score_e.py::test_score_12_a_discrepancy_missing_from_the_reviewed_list_refuses_the_table_and_one_in_it_does_not` (1) | a discrepancy missing from the reviewed list refuses the table and one in it does not | AssertionError: score() wrote no folder score-9ef346a: the table has nothing to read |
+| 13 | `test_spec_score_e.py::test_score_13_every_check_passes_on_the_real_profile_runner_and_environment` (1) | every check passes on the real profile runner and environment | assert 0 >= 8 |
+| 13 | `test_spec_score_e.py::test_score_13_a_check_fails_when_its_control_is_removed` (5) | a check fails when its control is removed | AssertionError: assert (True and []) |
+| 13 | `test_spec_score_e.py::test_score_13_a_failed_check_stops_the_session_and_no_file_of_a_run_is_run` (1) | a failed check stops the session and no file of a run is run | Failed: DID NOT RAISE Refused |
+| 13 | `test_spec_score_e.py::test_score_13_the_copy_is_new_outside_the_repository_and_the_differences_are_recorded` (1) | the copy is new outside the repository and the differences are recorded | AssertionError: assert (PosixPath('<path> != PosixPath('<path> |
+| 13 | `test_spec_score_e.py::test_score_13_a_file_written_in_one_copy_is_absent_from_the_next` (1) | a file written in one copy is absent from the next | AssertionError: assert False |
+| 13 | `test_spec_score_e.py::test_score_13_the_files_of_the_run_see_only_the_copy_and_the_listed_environment` (1) | the files of the run see only the copy and the listed environment | AssertionError: assert {} == {'tests/test_...ng': 'passed'} |
+| 13 | `test_spec_score_e.py::test_score_13_a_process_left_in_the_background_is_gone_after_the_invocation` (1) | a process left in the background is gone after the invocation | AssertionError: <path> was not written |
+| 14 | `test_spec_score_e.py::test_score_14_the_collection_of_a_file_has_its_own_limit` (1) | the collection of a file has its own limit | AssertionError: assert (('failed', []) == ('collected',....py::test_a']) |
+| 14 | `test_spec_score_e.py::test_score_14_collection_exit_codes_are_collected_empty_and_failed` (1) | collection exit codes are collected empty and failed | AssertionError: assert {'tests/test_...py': 'failed'} == {'tests/test_...py': 'failed'} |
+| 14 | `test_spec_score_e.py::test_score_14_applying_a_mutant_has_its_own_limit` (1) | applying a mutant has its own limit | AssertionError: assert 0 == 1 |
+| 14 | `test_spec_score_e.py::test_score_14_coverage_has_the_limit_of_the_original_code_and_an_overrun_is_unavailable_not_a_fault` (1) | coverage has the limit of the original code and an overrun is unavailable not a fault | AssertionError: assert ('unavailable' == 'available' |
+| 14 | `test_spec_score_e.py::test_score_14_a_baseline_that_overruns_its_limit_is_never_an_f` (1) | a baseline that overruns its limit is never an f | AssertionError: assert ([], []) == (['tests/test...:test_h'], []) |
+| 14 | `test_spec_score_e.py::test_score_14_a_fault_suspends_one_attempt_and_not_the_others` (1) | a fault suspends one attempt and not the others | AssertionError: <path> was not written |
+| 15 | `test_spec_score_f.py::test_score_15_a_helper_only_module_changes_no_official_output_and_the_diagnostic_lists_the_test` (1) | a helper only module changes no official output and the diagnostic lists the test | AssertionError: <path> was not written |
+| 16 | `test_spec_score_f.py::test_score_16_every_output_file_is_present_with_its_columns` (1) | every output file is present with its columns | AssertionError: <path> was not written |
+| 16 | `test_spec_score_f.py::test_score_16_the_attempt_the_repository_and_the_kept_root_are_not_changed_and_no_copy_is_left` (1) | the attempt the repository and the kept root are not changed and no copy is left | AssertionError: <path> was not written |
+| 16 | `test_spec_score_f.py::test_score_16_two_scorings_of_the_same_inputs_are_byte_identical_but_timings` (1) | two scorings of the same inputs are byte identical but timings | assert ({}) |
+| 16 | `test_spec_score_f.py::test_score_16_the_new_tests_the_eligible_ones_and_what_each_counts` (1) | the new tests the eligible ones and what each counts | AssertionError: <path> was not written |
+| 16 | `test_spec_score_f.py::test_score_16_each_mutant_the_floor_and_the_two_branches` (1) | each mutant the floor and the two branches | AssertionError: <path> was not written |
+| 16 | `test_spec_score_f.py::test_score_16_the_score_the_grade_and_the_score_without_assertions` (1) | the score the grade and the score without assertions | AssertionError: <path> was not written |
+| 16 | `test_spec_score_f.py::test_score_16_the_invocations_record_the_mutated_modules_and_their_timings` (1) | the invocations record the mutated modules and their timings | AssertionError: <path> was not written |
+| 16 | `test_spec_score_f.py::test_score_16_provenance` (1) | provenance | AssertionError: <path> was not written |
+| 17 | `test_spec_score_g.py::test_score_17_the_new_tests_are_those_of_the_report` (4) | the new tests are those of the report | AssertionError: <path> was not written |
+| 17 | `test_spec_score_g.py::test_score_17_the_output_tokens_are_equal_and_the_reasoning_is_the_reports` (4) | the output tokens are equal and the reasoning is the reports | AssertionError: <path> was not written |
+| 17 | `test_spec_score_g.py::test_score_17_the_counted_tests_that_call_a_stress_function_match_or_every_difference_is_traced` (4) | the counted tests that call a stress function match or every difference is traced | AssertionError: <path> was not written |
+| 18 | `test_spec_score_g.py::test_score_18_the_recount_of_the_real_bank` (1) | the recount of the real bank | AssertionError: missing overall (stopped at 'overall') |
+| 18 | `test_spec_score_g.py::test_score_18_the_run_over_a_copy_laid_out_as_the_bank_kills_what_the_bank_marks_killed` (1) | the run over a copy laid out as the bank kills what the bank marks killed | AssertionError: assert [] == ['112:core/Nu...lacer:9', ...] |
+
+**Red.** Against the skeleton, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests -q -p no:cacheprovider -k score`
+gives 259 failed, 1 passed for the score spec's files (260 collected, 131 test functions; `-k score` also selects the
+matrix tests, which pass), each failure in the test's own assertion or on an output the skeleton does not write, none by
+ImportError, NameError, a wrong call or a fixture. The guard (`test_score_data_matches_the_spec`) passes. Tests per
+check: 1: 37, 2: 22, 3: 7, 4: 19, 5: 13, 6: 35, 7: 18, 8: 18, 9: 19, 10: 6, 11: 12, 12: 13, 13: 11, 14: 6, 15: 1,
+16: 8, 17: 12, 18: 2. The rest of `analysis/tests` passes (741). `red_green_score.json` lists the ids (SC01 the guard,
+SC02 to SC260).
