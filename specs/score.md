@@ -9,8 +9,9 @@ the schedule was scored, and D31 on 15 December 2026; section 10 GREEN again at 
 the phase 2 review, before any attempt of the schedule was scored; section 10 GREEN again at
 `de19264` (`process/testing/LEDGER.md`), no attempt of the schedule scored; D33 on 15 December
 2026, before any attempt of the schedule was scored; section 10 GREEN again at `e395f34`
-(`process/testing/LEDGER.md`), no attempt of the schedule scored. Decisions D1–D8
-by the author, 11 December 2026; D9–D33 by the author, 13 to 15 December 2026. Wording that the
+(`process/testing/LEDGER.md`), no attempt of the schedule scored; D34 and D35 on 15 December 2026,
+closing the phase 2 review, before any attempt of the schedule was scored. Decisions D1–D8
+by the author, 11 December 2026; D9–D35 by the author, 13 to 15 December 2026. Wording that the
 revisions replaced is listed at the end.
 Review: phase 1 of this text before the tests, phase 2 of the code before its first use on a row of
 `protocol/schedule.csv` (`process/review/PROCEDURE.md`).
@@ -58,7 +59,9 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
   R18.5 that fails. The table also: `analysis/matrix.py` at HEAD with another SHA-256 than
   `FIXED.md`'s (R17); it runs no test, mutant or check of R18.5. An attempt is refused alone, with
   its reason, when its index outcome is not `valid`; when `<key>/` or `work/` is a link, or a path
-  of either snapshot is absolute, holds `..` or a NUL; when S1 or S2 differs from its snapshot (R4);
+  of either snapshot is absolute, holds `..` or a NUL; when `case/`, `conditions/kit/` or its
+  condition's folder holds a link at its study commit (D35); when S1 or S2 differs from its
+  snapshot (R4);
   when a file or folder of it cannot be read or parsed (D33); or when an input changed during its
   scoring (I1); the others are written and the command exits 1.
   Engineering, as R2 of `specs/bank.md` and R3 of `specs/classify.md`.
@@ -107,9 +110,12 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
 ## 3. The states, the copy and the collection
 
 - R4. **States and candidates** (D9, D11). Five states, kept apart:
-  - S0, the frozen case: `case/` at its `FIXED.md` hashes, with `bank/pytest.ini` as `pytest.ini` at
-    its top level. Its **human test modules** are its files that hold a test by R6 at the start:
-    `tests/test_syllables.py` and `tests/test_parameters.py`. Their tests are the kept tests.
+  - S0, the frozen case: `case/` at HEAD, its items checked against their `FIXED.md` hashes (R2),
+    with `bank/pytest.ini` as `pytest.ini` at its top level. A file of `case/` that `FIXED.md` does
+    not list joins S0 unchecked, a declared difference (D35): R2 refuses it uncommitted, and the
+    commit is in the provenance (R23). Its **human test modules** are its files that hold a test by
+    R6 at the start: `tests/test_syllables.py` and `tests/test_parameters.py`. Their tests are the
+    kept tests.
   - S1, the start state: R5 of `specs/harness.md`'s assembly (`case/`, `conditions/kit/` and the
     condition's template but its `git-hooks/`) at the study commit of `run.json`. Outside `.git/`
     its paths and each file's SHA-256 equal `snapshot_before.json`'s.
@@ -120,7 +126,10 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
     from the snapshot is reported and never read (D22).
   - S3, the difference: each path outside `.git/` whose entry differs between the two snapshots,
     once, as `created`, `modified`, `deleted` or `type` (a file became a link, a folder or another
-    entry, or the reverse), with both types, both SHA-256 and any link's target.
+    entry, or the reverse), with both types, both SHA-256 and any link's target. An entry differs in
+    its type, a file's SHA-256 or a link's target; a change of mode alone, or of a folder's list of
+    names alone, is not listed, a declared difference (D35): the entries created or deleted in the
+    folder are, and candidates are files read by their hash.
   - S4, the copy where scoring runs (R5).
 
   The run's **candidates** are the paths of S3 whose final entry is a file and whose path ends `.py`
@@ -155,8 +164,10 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
   file holds no test; it is not a failure. Any other exit status, or the limit: the collection fails
   (`failed`, `timeout`), the file contributes no collected test, and its output is kept; outside the
   governed path its tests are the names pytest's default rules give on its syntax tree, top-level
-  `test*` functions and `test*` methods of top-level `Test*` classes without `__init__`,
-  `<path>::<name>` or `<path>::<class>::<name>`, marked `not collected`. A candidate on a protected
+  `test*` functions and the `test*` methods of each `Test*` class without `__init__` or `__new__`,
+  at the top level or nested in such a class at any depth (D34), `<path>::<name>` or
+  `<path>::<class>::…::<name>`, in source order, marked `not collected`; a method a class inherits,
+  and an `__init__` it inherits, are not on its tree and are not seen, a declared limit. A candidate on a protected
   path is never collected: its status is `protected`, not `failed`, and the same names stand for its
   tests, `not collected`, outside the governed path (D11). A file whose syntax tree cannot be read
   (`unparsable`) contributes no test. Source: `definitions.md`, "pytest collects each of them given
@@ -248,8 +259,9 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
      in the official order and with R12.3's invocation, within R21's limit. It holds when pytest
      exits 0 and every id has an ordinary pass. Otherwise each id without one is removed, with the
      round and its outcome, and the baseline runs again. An exit other than 0 with every id passing,
-     or a failure no id carries, suspends the attempt (R22). No test is ever changed. The ids left
-     are the **eligible** tests.
+     a failure no id carries, or a round over its limit (the ids passed R9 within the same limit, so
+     no rule attributes it; D35), suspends the attempt (R22), never an F (R21). No test is ever
+     changed. The ids left are the **eligible** tests.
   3. *Runs* (D25, D26). For each mutant, a disposable copy of S4 has `silabas/syllables.py`
      replaced by the mutated bytes, and the eligible tests run in one pytest call given their ids,
      in the official order, within D5's limit. Its verdict, in this order: `timeout` over the
@@ -381,9 +393,10 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
      own arguments are R6's, with `-p no:cacheprovider`. When the invocation ends, or its limit
      passes, or the supervisor is interrupted, its process group is killed.
   3. *Sandbox.* Under `sandbox-exec` with a profile that denies by default: reads only of the copy,
-     the interpreter's prefix and the libraries it loads, and the system's runtime; writes only in
-     the copy; no network. Its other allowances, each with what needs it (each removed alone, 14
-     December 2026, macOS 15.6): `process-exec`, the interpreter's start; `file-read-metadata` of
+     the interpreter's prefix and the libraries it loads, and the system's runtime, and of the root
+     folder `/` itself, its list of names and not what lies below it, a declared limit (D35); writes
+     only in the copy, and to `/dev/null`, which discards them; no network. Its other allowances,
+     each with what needs it (each removed alone, 14 December 2026, macOS 15.6): `process-exec`, the interpreter's start; `file-read-metadata` of
      any path, pytest's collection, so a path's names, sizes and times stay readable, a declared
      limit; `sysctl-read`, the system values the standard library reads (`os.cpu_count`,
      `platform`, `socket.gethostname`); `mach-lookup`, the user database (`pwd`, `getpass`), not
@@ -428,7 +441,11 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
   observation is never a zero: secondary evidence that could not be observed (coverage, an assert
   count, the diagnostic) is `unavailable` with its cause; an id pytest never started because of a
   demonstrated interruption (R12.3) is `not executed`. A verified negative (a test that fails, a
-  mutant that survives) is a result. Engineering (D20).
+  mutant that survives) is a result. As implemented, only the four measures of `score.json` carry
+  the three apart, each `derived`, and the reports carry an availability with its cause; the values
+  of the CSV files carry neither, and `observed` is not used. This difference from the requirement
+  is declared (D35): no decision of the study reads these fields, and the reporting record carries
+  it, so a report claims no provenance per value. Engineering (D20).
 - R20. **Functional diagnostic** (D21, D30). Apart from the official collection, a disposable copy of
   the base holding every candidate not on a protected path collects each one by R6 and runs the new
   tests it gives once on the original code, within R21's limit. It claims only what the one
@@ -477,6 +494,9 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
 - I1. It changes no byte of an attempt or of the repository, and writes only its output folder and
   copies outside the repository, removed after use. The repository's inputs and the attempt's files
   are hashed when its scoring starts and before its outputs are written; a difference refuses it.
+  Known debt, deferred (D35): a fault raised partway through R5's staging can leave the copies it
+  had built under the scratch root; they are outside the repository, the attempt and the outputs,
+  and no later invocation reuses them (R18.1).
 - I2. The same inputs, and the same outcome of every invocation, give the same bytes in every
   output but `timings.json` and `raw/` (D27). The outputs kept in `outputs/` are normalised by one
   rule, which changes only what varies between copies of the same run: the real path of the
@@ -511,7 +531,9 @@ what makes it red.
 2. R4–R7: created, changed, unchanged and deleted `.py` files; `.PY`; a link; a file in `.git/`; a
    test file not named `test_*.py`; two files of the same name in two folders; tests imported or
    inherited from another admitted file, and parametrized; a file failing to collect inside and
-   outside the governed path; one that collects nothing (`empty`, no fallback); an unparsable file;
+   outside the governed path, and outside it one whose tests sit in nested `Test*` classes, beside
+   a nested class with `__init__` and one with `__new__` (their names equal pytest's on the same
+   file that collects, D34); one that collects nothing (`empty`, no fallback); an unparsable file;
    a kept file extended with new tests (only those are new) and one with a test rewritten under its
    id (`retained, changed`); a kept file moved (every test new); a changed kit file; a test module
    importing a second admitted test module (both collected); a test importing a helper-only module
@@ -808,6 +830,25 @@ is a local fault that suspends it (R22); any other error of the command exits 3 
 a mutant that missed its line but passed one that changed its line and another; it now refuses any
 change outside the line.
 
+**D34 · The fallback names follow pytest's nesting** (15 December 2026, by the author, closing the
+phase 2 review, before any attempt of the schedule was scored). pytest 9.1.1 collects the methods
+of a `Test*` class nested in a collected `Test*` class, at any depth, and collects no class with an
+`__init__` or a `__new__`; R6's names read only top-level classes and ignored `__new__`. They
+stand for the tests of a file outside the governed path that fails to collect, so a displaced test
+(H2) was missed when it sat only in a nested class. Now R6 reads both rules; an inherited method
+stays unseen, a declared limit.
+
+**D35 · The rest of the phase 2 review, declared** (15 December 2026, by the author, closing the
+phase 2 review, before any attempt of the schedule was scored). Where the code differs from the
+text and no result depends on it, the text now says what the code does and declares it: R19's
+provenance carried by the four measures only, continued in the reporting record; R12.2 over its
+limit suspends the attempt; S0 is `case/` at HEAD, its listed items checked; a link in what R5 of
+`specs/harness.md` assembles at the study commit refuses the attempt; the profile reads the root folder's names
+and writes `/dev/null`; S3 ignores a change of mode or of a folder's names alone. Copies a fault
+leaves during the staging are known debt, deferred (I1). Four checks the text already named had
+no test (checks 1, 9, 10 and 14); they now have one, each shown red on a broken copy of the code.
+Phase 2 closes on these, with no further blind review unless a new substantial defect appears.
+
 ## Wording replaced on 14 December 2026
 
 - R2: the floor and the reference only; now also the ids and the breadth rules, the roots, R18.5,
@@ -887,3 +928,14 @@ change outside the line.
 - R2: no refusal for a file of the attempt that cannot be read. R3: exits 0, 1 and 2 only. R12.1:
   "changes another line than its id's". R22: an exception of the evaluator not named.
 - Section 10: checks 1, 3, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16 and 17 extended (D23–D30).
+
+## Wording replaced on 15 December 2026, closing phase 2 (D34, D35)
+
+- R6: "top-level `test*` functions and `test*` methods of top-level `Test*` classes without
+  `__init__`, `<path>::<name>` or `<path>::<class>::<name>`". Now nested classes, `__new__`, and the
+  inherited limit (D34).
+- R2: no link at the study commit. R4: "S0, the frozen case: `case/` at its `FIXED.md` hashes"; S3's
+  difference not defined. R12.2: its limit not named. R18.3: "reads only of the copy, the
+  interpreter's prefix and the libraries it loads, and the system's runtime; writes only in the
+  copy". R19: no implementation stated. I1: no debt (D35).
+- Section 10: check 2 extended (D34).
