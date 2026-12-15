@@ -168,7 +168,7 @@ def fixed_text(repo: Path, items: list[str]) -> str:
 FIXED_ITEMS = ["case/silabas/", "case/LICENSE", "case/NOTICE", "case/pyproject.toml", "case/tests/test_syllables.py",
                "case/tests/test_parameters.py", "case/tests/data/", "case/tests/conftest.py", "case/tests/helpers.py",
                "scripts/strip_asserts.py", "bank/cosmic-ray.toml", "bank/mutants.csv", "bank/rules.csv", "bank/bank.json",
-               "bank/pytest.ini", "versions.txt"]
+               "bank/pytest.ini", "versions.txt", "analysis/matrix.py"]
 
 
 def write_bank(repo: Path, ids=D.SMALL_IDS, counts=None) -> None:

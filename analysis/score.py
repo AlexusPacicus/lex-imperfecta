@@ -50,6 +50,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import contextlib
 import csv
 import glob
 import hashlib
@@ -257,6 +258,10 @@ class Invocation:
     changed: list = field(default_factory=list)
     deliberate: dict = field(default_factory=dict)
     seconds: float = 0.0
+    id: str = ""                                       # R18.6
+    status: str = ""                                   # R18.6: started, completed, timeout, failed, interrupted
+    failure: str = ""
+    evidence: dict = field(default_factory=dict)       # R12.3's evidence of a verdict
 
 
 @dataclass
@@ -296,6 +301,7 @@ class Staging:
     base: Path | None = None
     s4: Path | None = None
     invocations: list = field(default_factory=list)
+    bindings: dict = field(default_factory=dict)      # R10: {node id: {parameter: [positions] or None}}
 
 
 # ---------------------------------------------------------------------------------------------- helpers
@@ -1200,6 +1206,17 @@ def invoke(copy: Path, pytest_args: list[str], limit: float, session: Session, s
     return inv
 
 
+@contextlib.contextmanager
+def recording(ledger: list):
+    """R18.6: every invocation started inside the block is recorded in `ledger`."""
+    yield ledger
+
+
+def d5_limit(slowest: float) -> float:
+    """D5: the limit of a mutant's run, in seconds, from the slowest of the branch's three R9 calls."""
+    return max(LIMITS["d5_floor"], LIMITS["d5_factor"] * slowest)
+
+
 def _killpg(pid: int) -> None:
     try:
         os.killpg(pid, signal.SIGKILL)
@@ -1826,7 +1843,7 @@ class _Calls:
 STDLIB = set(getattr(sys, "stdlib_module_names", ())) | {"pytest", "_pytest", "unittest"}
 
 
-def calls(source: bytes, test_id: str) -> tuple[bool, list[str]]:
+def calls(source: bytes, test_id: str, binding: dict | None = None) -> tuple[bool, list[str]]:
     """R10: whether the test `test_id` (`<path>::<name>`, `<path>::<class>::<name>`, a parameter id
     in brackets ignored) of `source` calls a stress function, and the `unresolved` notes. Pure."""
     tree = _parse(source)
@@ -2302,7 +2319,7 @@ def score_attempt(attempt: Path, session: Session) -> dict:
             rows[r["id"]]["baseline_round"] = r["round"]
         for i in counted:
             rows[i]["eligible"] = i in eligible
-        d5["primary"] = max(LIMITS["d5_floor"], LIMITS["d5_factor"] * slowest)
+        d5["primary"] = d5_limit(slowest)
         mutants = run_mutants(staging.s4, eligible, session, d5["primary"], "R12.3", invocations) \
             if eligible else {}
         killed = {m for m, v in mutants.items() if v["first"] == "killed"}
@@ -2352,7 +2369,7 @@ def score_attempt(attempt: Path, session: Session) -> dict:
                 rows[r["id"]]["af_baseline_round"] = r["round"]
             for i in af_counted:
                 rows[i]["af_eligible"] = i in af_eligible
-            d5["without_assertions"] = max(LIMITS["d5_floor"], LIMITS["d5_factor"] * af_slowest)
+            d5["without_assertions"] = d5_limit(af_slowest)
             af_mutants = run_mutants(af_folder, af_eligible, session, d5["without_assertions"], "R14 R12.3",
                                      invocations) if af_eligible else {}
             provenance["without_assertions"] = {p: sha256((af_folder / p).read_bytes()) for p in staging.admitted

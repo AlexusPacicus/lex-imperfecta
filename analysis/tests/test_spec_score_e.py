@@ -448,7 +448,12 @@ def test_score_13_a_process_left_in_the_background_is_gone_after_the_invocation(
            '    p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"])\n'
            '    Path("pid.txt").write_text(str(p.pid))\n')
     tpl = _template(world, tmp_path, "tpl", src)
-    copy, inv = _run(bare, tpl, ["tests/test_x.py::test_bg"])
+    # D31: no process starts under R18's profile; R18.2's group kill is checked under a profile that allows one
+    forking = S.PROFILE.replace("(allow process-exec)\n", "(allow process-fork)\n(allow process-exec)\n") \
+        if "(allow process-fork)" not in S.PROFILE else S.PROFILE
+    session = dataclasses.replace(bare.session, profile=forking)
+    copy = S.make_copy(tpl, session)
+    inv = S.invoke(copy, ["tests/test_x.py::test_bg"], 60.0, session, "R9")
     try:
         pid = int(B.read_file(copy / "pid.txt").decode())
         for _ in range(40):

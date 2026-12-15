@@ -167,8 +167,7 @@ CALLS = {
     "an autouse fixture": HEAD + '@pytest.fixture(autouse=True)\ndef warm():\n    word_stress("x")\n\n\ndef test_a():\n    assert True\n',
     "usefixtures": HEAD + ('@pytest.fixture\ndef warm():\n    word_stress("x")\n\n\n@pytest.mark.usefixtures("warm")\n'
                            'def test_a():\n    assert True\n'),
-    "a function passed in parametrize and called": HEAD + '@pytest.mark.parametrize("fn", [word_stress, stress_type])\ndef test_a(fn):\n    assert fn("casa") is not None\n',
-}
+}  # a function passed in parametrize: per node id, from its binding (D23), in test_spec_score_h.py
 
 
 @pytest.mark.parametrize("case", list(CALLS))

@@ -2,8 +2,10 @@
 analysed) and 18 (the real bank: R2's recount, and R12.3 on a copy laid out as the bank's)."""
 from __future__ import annotations
 
+import ast
 import csv
 import dataclasses
+import itertools
 import json
 import os
 import shutil
@@ -32,7 +34,7 @@ def pilot(real_clone, tmp_path_factory):
     their four lines, and scored once with the real repository (a clean clone). Nothing but what R16 and R10 compare is read."""
     missing = [k for k, *_ in D.PILOT if not (PILOT_ROOT / k / "run.json").is_file()]
     if missing:
-        pytest.skip(f"the pilot's attempt folders {missing} are not in {PILOT_ROOT}: check 17 needs the four")
+        pytest.skip(f"check 17 NOT VERIFIED: the pilot's attempt folders {missing} are not in {PILOT_ROOT}")
     root = tmp_path_factory.mktemp("pilot").resolve()
     kept = root / "kept"
     kept.mkdir()
@@ -96,6 +98,66 @@ def test_score_17_the_counted_tests_that_call_a_stress_function_match_or_every_d
         f"the difference is not traced to named ids and R10's evidence (PILOT_TRACED[{key!r}]); ids: {got}")
     assert all(i in got for i in added) and not any(i in got for i in removed)
     assert all(str(e).strip() for e in [*added.values(), *removed.values()])
+
+
+# The four functions whose node ids the pilot's REPORT.md did not count (D29): derived here from their source, apart from
+# analysis/score.py, by pytest's rules of ids (the bottom decorator's id first; a string or a number as written, a function
+# by its name, bytes as ASCII, anything else the argument's name and its position), and kept when the parameter the test calls is bound to
+# one of the three.
+PILOT_FUNCTIONS = {"49cb62c4": ("tests/test_syllables.py", "test_stress_not_a_string", 9),
+                   "390d2c19": ("tests/test_stress.py", "test_not_a_string", 9),
+                   "793e2e0e": ("tests/test_syllables.py", "test_stress_requires_string", 12),
+                   "7e92e12a": ("tests/test_stress.py", "test_not_a_string", 12)}
+TARGETS = ("word_stress", "word_stresses", "stress_type")
+
+
+def derive(source: str, path: str, name: str) -> list[str]:
+    tree = ast.parse(source)
+    lists, targets = {}, {}
+    for node in tree.body:
+        if isinstance(node, ast.ImportFrom) and node.module in ("silabas", "silabas.syllables"):
+            for alias in node.names:
+                if alias.name in TARGETS:
+                    targets[alias.asname or alias.name] = alias.name
+        if isinstance(node, ast.Assign) and isinstance(node.value, (ast.List, ast.Tuple)):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    lists[target.id] = node.value
+    func = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name)
+    called = {n.func.id for n in ast.walk(func) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
+    axes = []
+    for dec in reversed(func.decorator_list):                      # the bottom decorator first
+        if not (isinstance(dec, ast.Call) and getattr(dec.func, "attr", "") == "parametrize"):
+            continue
+        argname = dec.args[0].value
+        values = dec.args[1]
+        values = lists.get(values.id, values) if isinstance(values, ast.Name) else values
+        axis = []
+        for index, element in enumerate(values.elts):
+            if isinstance(element, ast.Constant) and isinstance(element.value, bytes):
+                ident = element.value.decode("ascii", "backslashreplace")
+            elif isinstance(element, ast.Constant) and isinstance(element.value, (str, int, float, bool, type(None))):
+                ident = str(element.value)
+            elif isinstance(element, ast.Name):                   # a function: its __name__
+                ident = targets.get(element.id, element.id)
+            else:
+                ident = f"{argname}{index}"
+            bound = isinstance(element, ast.Name) and element.id in targets and argname in called
+            axis.append((ident, bound))
+        axes.append(axis)
+    return [f"{path}::{name}[{'-'.join(i for i, _ in combo)}]" for combo in itertools.product(*axes)
+            if any(b for _, b in combo)]
+
+
+@pytest.mark.parametrize("key", list(PILOT_FUNCTIONS))
+def test_score_17_the_traced_ids_equal_a_derivation_from_the_pilots_source(pilot, key):
+    path, name, count = PILOT_FUNCTIONS[key]
+    source = (pilot.setup.kept_root / key / "work" / path).read_text(encoding="utf-8")
+    derived = derive(source, path, name)
+    assert len(derived) == count
+    assert sorted(derived) == sorted(D.PILOT_TRACED[key]["added"])
+    rows = {r["id"]: r for r in _tests(pilot, key)}
+    assert all(i in rows and yes(rows[i]["counted"]) and rows[i]["calls"] == "yes" for i in derived)
 
 
 # ------------------------------------------------------------------------------------------------ check 18

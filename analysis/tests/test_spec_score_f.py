@@ -58,7 +58,8 @@ def hashes(env, attempt: Path) -> dict:
 
 
 def listing(folder: Path) -> dict:
-    return {k: v for k, v in tree(folder).items() if k.split("/")[-1] != "timings.json"}
+    """I2's projection: every output but timings.json and the raw outputs (raw/)."""
+    return {k: v for k, v in tree(folder).items() if k.split("/")[-1] != "timings.json" and "raw" not in k.split("/")[1:2]}
 
 
 @pytest.fixture(scope="module")
