@@ -5,8 +5,9 @@ Status: draft for phase 1, 11 December 2026, written before the first row of
 attempt of the schedule was scored; section 10 GREEN at `856ea96` (`process/testing/LEDGER.md`), no
 attempt of the schedule scored; revised again on 14 December 2026 (D23–D30), before any attempt of
 the schedule was scored, and D31 on 15 December 2026; section 10 GREEN again at `d137b94`
-(`process/testing/LEDGER.md`), no attempt of the schedule scored. Decisions D1–D8
-by the author, 11 December 2026; D9–D31 by the author, 13 to 15 December 2026. Wording that the
+(`process/testing/LEDGER.md`), no attempt of the schedule scored; D32 on 15 December 2026, after
+the phase 2 review, before any attempt of the schedule was scored. Decisions D1–D8
+by the author, 11 December 2026; D9–D32 by the author, 13 to 15 December 2026. Wording that the
 revisions replaced is listed at the end.
 Review: phase 1 of this text before the tests, phase 2 of the code before its first use on a row of
 `protocol/schedule.csv` (`process/review/PROCEDURE.md`).
@@ -203,13 +204,16 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
   `parametrize` of the test or its class names) gives no call and is listed `unresolved`; the
   node id's other calls still count. The label in brackets is never read. A name resolves when an
   import from `silabas` or
-  `silabas.syllables` binds it to the function (with or without `as`), or a module-level assignment
-  of the file binds it to such a name; an attribute resolves when its value is a module of `silabas`
+  `silabas.syllables` binds it to the function (with or without `as`; `from silabas.syllables
+  import *` binds the three), or a module-level assignment of the file binds it to such a name; the
+  module level includes the blocks of an `if`, `try` (every branch), `with`, loop or `match`
+  statement there, read in the order of the source (D32); an attribute resolves when its value is a module of `silabas`
   imported in the file. A local binding (a parameter, an assignment, a loop, `with` or `except`
   target, a nested definition, an import) shadows the module's in its function. Not a call: a bare
   reference, a name in a string, a decorator, a default value, a function defined and never called.
   A mention of one of the three names that no rule resolves (`getattr`, a call through a container,
-  an attribute of an unresolved value, a helper imported from another file) is listed `unresolved`
+  an attribute of an unresolved value, a helper imported from another file, a name that nothing in
+  the file binds, a star import from another module included) is listed `unresolved`
   and does not count. Nothing outside the file is followed. Source: `definitions.md`, "calls
   `word_stress`, `word_stresses` or `stress_type`, checked on the syntax tree"; D3, D12.
 - R11. **Task finished,** each part reported on its own:
@@ -390,7 +394,9 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
      phase, outcome, xfail), and at the end of the collection each node id with its binding (R10),
      to R18.4's descriptor. The exit status and those reports decide R6 to
      R14, never the printed lines. Code of the run shares that process and could alter its reports,
-     a declared limit; a selected id with no report is a fault (R22).
+     a declared limit; a selected id with no report, or whose reports stop before its teardown (a
+     setup that fails or skips ends them), is a fault unless its invocation timed out or its file
+     failed to collect (R22, D32).
   5. *Checks* (D18). At the start of each evaluator session, and after any change of the profile,
      the list or the runner, before any file of a run is run: a plain test passes; a test that reads
      `bank/`, `reference/`, another copy, or a synthetic credential canary outside the copy is
@@ -519,7 +525,9 @@ what makes it red.
    helper two calls away, a fixture of the file and one it uses, an `autouse` fixture, a function
    passed in `parametrize` and called; and none: the name in a string, a bare reference, a
    parameter that shadows the name, a nested function never called, a call in a decorator, a call
-   through `getattr` (`unresolved`). Per node id, from the binding its collection gives (D23): a
+   through `getattr` (`unresolved`); a call imported inside a module-level `try`, `if` or `with`,
+   and through `from silabas.syllables import *` (calls); a name nothing binds, a star import from
+   another module (`unresolved`, no call). Per node id, from the binding its collection gives (D23): a
    `parametrize` list mixing a stress function and another (only the stress function's case
    calls), through an alias, a module-level list, `pytest.param`, stacked decorators and ids that
    name the other function; a value not written as a list, `indirect`, and no position
@@ -536,7 +544,8 @@ what makes it red.
    (discrepancy, the first verdict kept). Two eligible files, one broken by the mutant (killed,
    its failed report kept, the other's ids `not executed`), and the same with that report removed
    (a fault); a skip, an xfail and a non-strict xpass under a mutant, each alone (survived, kept as
-   an incidence) and beside an id that fails (killed); a strict xpass (killed). Red: a wrong
+   an incidence) and beside an id that fails (killed); a strict xpass (killed); an id whose process ends after its setup report, under a mutant and on
+   the original code (a fault, not an error). Red: a wrong
    verdict, a kill from an exit status, a skip, an xfail or an xpass alone, or pytest run with no
    id.
 9. R13: a normalised score of exactly 0.6 and 0.8 and just under; each grade, F included, and all
@@ -772,6 +781,15 @@ that needs a process of its own failing on the original code, is a declared limi
 deviation: the protocol fixes where scoring runs and what reaches the copy (§8), not the
 evaluator's sandbox, which D7 already restricts. The other allowances are unchanged.
 
+**D32 · Every binding the module makes, and every report an id owes** (15 December 2026, by the
+author, after the phase 2 review, before any attempt of the schedule was scored). An import inside
+a module-level `try`, `if` or `with`, or a star import from `silabas.syllables`, binds the stress
+function as a top-level import does; read only at the top level, the call was neither counted nor
+listed, and could turn R11.4, so governed completion, to `no` unseen. A name the file never binds
+is listed, so what the trace misses shows. An id whose reports stop after its setup ended its
+process: like an id with no report, it is a fault, not an error that R9 would exclude or R12.3
+count as a kill.
+
 ## Wording replaced on 14 December 2026
 
 - R2: the floor and the reference only; now also the ids and the breadth rules, the roots, R18.5,
@@ -838,4 +856,11 @@ evaluator's sandbox, which D7 already restricts. The other allowances are unchan
   (D25).
 - R23: no index SHA-256, S1 hashes or session invocations. I2: the same bytes with outputs that carry
   copy paths, durations and addresses. Now normalised, raw outside I2 (D27).
+
+## Wording replaced on 15 December 2026, after the phase 2 review (D32)
+
+- R10: the module level not defined; star imports and names nothing binds not named. Now every
+  module-level block, `from silabas.syllables import *`, and those names listed.
+- R18.4: "a selected id with no report is a fault (R22)". Now also an id whose reports stop before
+  its teardown.
 - Section 10: checks 1, 3, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16 and 17 extended (D23–D30).
