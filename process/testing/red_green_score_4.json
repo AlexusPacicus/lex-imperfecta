@@ -1,0 +1,51 @@
+[
+ {
+  "id": "SD01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "SD02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_j.py::test_score_01_an_attempt_whose_files_cannot_be_read_is_refused_alone[a folder]"
+  ]
+ },
+ {
+  "id": "SD03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_j.py::test_score_01_an_attempt_whose_files_cannot_be_read_is_refused_alone[a file]"
+  ]
+ },
+ {
+  "id": "SD04",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_j.py::test_score_01_an_error_of_the_command_itself_exits_3"
+  ]
+ },
+ {
+  "id": "SD05",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_j.py::test_score_08_a_mutant_that_changes_its_line_and_another_stops_the_session"
+  ]
+ },
+ {
+  "id": "SD06",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_j.py::test_score_14_an_exception_of_the_evaluator_suspends_the_attempt[new_tests]"
+  ]
+ },
+ {
+  "id": "SD07",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_j.py::test_score_14_an_exception_of_the_evaluator_suspends_the_attempt[tokens]"
+  ]
+ }
+]
