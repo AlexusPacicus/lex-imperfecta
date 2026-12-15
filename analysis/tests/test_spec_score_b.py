@@ -217,7 +217,8 @@ def test_score_02_a_test_file_over_the_code_and_over_conftest_is_protected_and_n
     assert staging.admitted == []
     assert (Path(staging.s4) / "silabas" / "syllables.py").read_bytes() == FROZEN_SYLLABLES
     assert (Path(staging.s4) / "tests" / "conftest.py").read_bytes() == FROZEN_CONFTEST
-    assert not [r for r in staging.rounds if r["path"] in ("silabas/syllables.py", "tests/conftest.py")]    # never collected
+    mine = [r for r in staging.rounds if r["path"] in ("silabas/syllables.py", "tests/conftest.py")]
+    assert [(r["round"], r["status"], r["exit"]) for r in mine] == [(0, "protected", "")] * 2     # never collected (D11)
     assert get(staging.not_collected, "silabas/syllables.py") == ["silabas/syllables.py::test_inside"]
     assert not staging.not_collected.get("tests/conftest.py")                  # inside the governed path: no names
     nt = S.new_tests(states, staging, bare.session)
