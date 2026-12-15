@@ -998,3 +998,31 @@ final commit when run alone (change 7). After `d137b94`, `--final d137b94` exits
 and pass at the final commit, each alone; the guard passes at both; the full suite (1108 tests, the classifier's and
 the matrix's included) passes at the final commit. Both logs are kept outside the repository. This repository has
 no CI.
+
+## analysis/tests (score), third cycle
+
+Tests for D32 of `specs/score.md` (`eae9e87`), written in the main session from the record's new text, in a new file,
+`test_spec_score_i.py` (27 tests). Check 6's cases call `calls()` on synthetic sources; check 8's call `outcomes()` on
+synthetic reports and run `run_mutants` and `stability` on a synthetic template (`score_builders.py`). Nothing of the
+kept root is read.
+
+| Check | Tests (cases) | What they catch |
+|---|---|---|
+| 6 | `test_score_06_a_binding_in_a_module_level_block_or_a_star_import_calls` (9), `…_a_star_import_binds_every_stress_function` (1), `…_a_helper_defined_in_a_module_level_block_is_followed` (1), `…_a_module_level_block_that_rebinds_the_name_shadows_it` (3), `…_a_name_nothing_binds_is_no_call_and_is_listed` (3), `…_a_shadowing_parameter_is_still_no_note` (1) | R10 (D32): an import in a module-level `try` (each branch), `if`, `else` or `with`, and `from silabas.syllables import *`, unseen; a helper defined in such a block not followed; a rebinding in such a block, a loop target or a `with` target not shadowing; a name nothing binds, a star import from another module or from `silabas` not listed; a resolved shadowing listed |
+| 8 | `test_score_08_an_id_whose_reports_stop_before_its_teardown_is_a_fault` (3), `…_the_controls_keep_their_outcome` (4), `…_an_id_ending_its_process_under_a_mutant_is_a_fault_not_a_kill` (1), `…_on_the_original_code_is_a_fault_not_an_excluded_error` (1) | R18.4 (D32): an id with no call or no teardown report after a setup that passed, in an invocation that did not time out, taken as `error`, so excluded on the original code (R9) or counted as a kill under a mutant (R12.3) |
+
+**Red (third cycle).** At `6c6c808`, `test_spec_score_i.py` gives 22 failed, 5 passed. The 22 tests of
+`red_green_score_3.json` (SD02 to SD23) fail in their own assertion or in `pytest.raises`. The five that pass are
+controls: the shadowing parameter, and four outcomes that D32 does not change (a timeout, a failed setup, a skipped
+setup, a complete report). The guard (SD01) passes.
+
+**Green (third cycle).** `analysis/score.py`, at `de19264`: `_Calls` reads the statements of every module-level
+block in source order, a header's targets and an `except` name rebinding the name; `from silabas.syllables import *`
+binds the three, a star import from elsewhere binds none; a load of one of the three names that no binding, helper
+or foreign import accounts for is listed. `outcomes` raises a fault for an id whose reports stop after a setup that
+passed, unless the invocation timed out; a timed-out id keeps its earlier outcome. No test changed.
+
+**Proof (third cycle).** `verify_red_green.py --base 6c6c808 --final de19264 --tests
+process/testing/red_green_score_3.json --suite analysis/tests` exits 0 on 15 December 2026: the 22 red ids fail at
+the base and pass at the final commit, each alone; the guard passes at both; the full suite (1135 tests) passes at
+the final commit. The log is kept outside the repository. This repository has no CI.
