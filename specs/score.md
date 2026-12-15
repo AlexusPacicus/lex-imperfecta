@@ -4,7 +4,8 @@ Status: draft for phase 1, 11 December 2026, written before the first row of
 `protocol/schedule.csv` ran; revised 14 December 2026, before `score.py` existed and before any
 attempt of the schedule was scored; section 10 GREEN at `856ea96` (`process/testing/LEDGER.md`), no
 attempt of the schedule scored; revised again on 14 December 2026 (D23–D30), before any attempt of
-the schedule was scored, its section 10 not yet green; D31 on 15 December 2026. Decisions D1–D8
+the schedule was scored, and D31 on 15 December 2026; section 10 GREEN again at `d137b94`
+(`process/testing/LEDGER.md`), no attempt of the schedule scored. Decisions D1–D8
 by the author, 11 December 2026; D9–D31 by the author, 13 to 15 December 2026. Wording that the
 revisions replaced is listed at the end.
 Review: phase 1 of this text before the tests, phase 2 of the code before its first use on a row of
