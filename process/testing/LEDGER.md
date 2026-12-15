@@ -1084,3 +1084,41 @@ test changed.
 process/testing/red_green_score_5.json --suite analysis/tests` exits 0 on 15 December 2026: the 2 red ids fail at the
 base and pass at the final commit, each alone; the five guards pass at both; the full suite (1147 tests) passes at the
 final commit. The log is kept outside the repository. This repository has no CI.
+
+## analysis/tests, the review packages (draw)
+
+Tests of `specs/review_packages.md` for the `draw` command only (R1, R2 as they apply to `draw`, R3, I1, I3's first
+clause: verification check 1 and the parts of check 7 that concern `draw`), written before the implementation by a blind
+subagent (Sonnet) from the record, the skeleton `analysis/review_packages.py` (`fdb49d5`) and `protocol/schedule.csv`.
+Each test builds, under `tmp_path`, a temporary git repository holding copies of `analysis/review_packages.py` and
+`protocol/schedule.csv` (committed), its own key, review, kept and results roots, and a temporary home folder: the module
+is imported from the copy and the command line runs it with `HOME` moved there, so no root under the real home is touched.
+Expected permutations are computed in the test from the record's words (`packages_builders.expected_permutations`), and the
+test first checks that seven wrong draws (ids sorted as strings, reseeded per condition, conditions reversed, B-md before
+B-hook, conditions in order of appearance, a sample of 4, shuffle instead of sample) differ from it.
+
+**Red.** Against the skeleton, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_packages.py -q
+-p no:cacheprovider` gives 154 failed, 1 passed on 15 December 2026 (155 collected, 39 test functions). By reason: 71
+`DID NOT RAISE Refused` (schedules, uncommitted changes, roots, existing output, `permutations`, `read_schedule`,
+`check_roots`); 49 exit status 0 where 2 is expected (the command line's refusals); 16 `draw.json was not written` (accepted
+cases, bytes, fields, reproducibility, terminal output of the command line); 5 the returned path is not `<key
+root>/draw.json`; 3 `main` returns 0 where 2 is expected; 2 nothing written (I1); 2 `draw.json` not written with unreadable
+index and results; 1 each: `read_schedule` returns no rows, `permutations` returns no condition, `main` wrote no
+`draw.json`, `check_committed` returns "" instead of HEAD; 2 `permutations` return {} against the reference. None on an
+ImportError, NameError, AttributeError, TypeError or fixture error. Sampled node ids run alone give the same. The guard
+passes; its red is shown on a copy of the record with `random.Random(20261206)` changed to `20261207` (`LEX_SPEC=<copy>`:
+`AssertionError`). `red_green_packages.json` lists the ids (PK01 the guard, PK02 to PK155).
+
+Left untested: `select`, `build`, `lock`, `join`, `verify`; that the review root is created or untouched by `draw` (the
+record names only the key root); the wording of messages; the terminal's content on a refusal beyond an empty stdout, a
+message on stderr and no seed; a key root that is a file; that a hard-to-hit read of other files (the kept root's other
+content) is absent beyond an unreadable `index.csv` and results file; a schedule with a blank line or `block`/`position`
+values that are not integers (R3 names only the row id); `.git` internals after a draw (only the status and HEAD).
+
+| Check | Functions | Cases | Catches | Red against the skeleton |
+|---|---|---|---|---|
+| guard | 1 | 1 | the record's texts, the skeleton's constants and default roots, or the real schedule's shape drift | passes; red on a broken copy (`LEX_SPEC`) |
+| 1 (R3, I3) | 17 | 64 | `read_schedule`'s rows and refusals; the permutations against the independent reference (string-sorted ids, reseeding, another order of conditions, a sample under 20, file order); `draw.json`'s exact bytes, fields and format for the real, reordered, shifted-id, CRLF and two-commit schedules; the SHA-256 returned and printed; byte-identical draws across key roots, in process and from the command line, and across clones; stdout exactly the hash and stderr empty; default roots under home; refusals of 15 schedules (missing or extra condition, 19 or 21 rows, repeated or non-integer id, non-UTF-8), in process and from the command line | `DID NOT RAISE Refused`; `draw.json` not written; exit 0 where 2; returned path wrong; `permutations` empty |
+| 1 (I1) | 4 | 6 | anything changed in the repository, kept root, results root or outside the key root; the key root holding more than `draw.json`; an unreadable `index.csv` or results file stopping the draw; roots not created | nothing written; `draw.json` not written |
+| 7 (R2, draw) | 10 | 28 | an uncommitted change (staged, unstaged, untracked, nested, beside a `__pycache__`) to `analysis/` or the schedule not refused, and one in `__pycache__` or outside those paths refused; no commit, not a repository; an existing `draw.json`; `main`'s exit 2 and stderr | `DID NOT RAISE Refused`; exit 0 where 2 |
+| 7 (R1, draw) | 7 | 56 | a key or review root inside or equal to the repository, kept root or results root, or to each other, by path, `..`, links (roots, kept, results, repository as links), a missing root; lookalike prefixes accepted; roots not yet existing accepted and created | `DID NOT RAISE Refused`; exit 0 where 2; `draw.json` not written |

@@ -1,0 +1,1087 @@
+[
+ {
+  "id": "PK01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "PK02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_read_schedule_gives_the_rows_as_written"
+  ]
+ },
+ {
+  "id": "PK03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_read_schedule_refuses_a_file_that_is_not_utf8_csv"
+  ]
+ },
+ {
+  "id": "PK04",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_read_schedule_refuses_a_file_without_the_columns"
+  ]
+ },
+ {
+  "id": "PK05",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_equal_the_independent_reference"
+  ]
+ },
+ {
+  "id": "PK06",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_follow_the_ids_not_the_file[rows in another order in the file]"
+  ]
+ },
+ {
+  "id": "PK07",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_follow_the_ids_not_the_file[ids shifted past 99]"
+  ]
+ },
+ {
+  "id": "PK08",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[no C]"
+  ]
+ },
+ {
+  "id": "PK09",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[C renamed D]"
+  ]
+ },
+ {
+  "id": "PK10",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[fifth condition of 20 rows]"
+  ]
+ },
+ {
+  "id": "PK11",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[fifth condition of one row]"
+  ]
+ },
+ {
+  "id": "PK12",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[B-hook in lower case]"
+  ]
+ },
+ {
+  "id": "PK13",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[A with 19 rows]"
+  ]
+ },
+ {
+  "id": "PK14",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[C with 19 rows]"
+  ]
+ },
+ {
+  "id": "PK15",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[A with 21 rows]"
+  ]
+ },
+ {
+  "id": "PK16",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[B-md with 21 rows]"
+  ]
+ },
+ {
+  "id": "PK17",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[an id repeated in a condition]"
+  ]
+ },
+ {
+  "id": "PK18",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[an id repeated across conditions]"
+  ]
+ },
+ {
+  "id": "PK19",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[non-integer id x]"
+  ]
+ },
+ {
+  "id": "PK20",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[non-integer id 1.5]"
+  ]
+ },
+ {
+  "id": "PK21",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[non-integer id abc]"
+  ]
+ },
+ {
+  "id": "PK22",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_permutations_refuse_a_schedule_outside_the_record[non-integer id ]"
+  ]
+ },
+ {
+  "id": "PK23",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_json_has_exactly_the_recorded_bytes[the real schedule]"
+  ]
+ },
+ {
+  "id": "PK24",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_json_has_exactly_the_recorded_bytes[rows in another order]"
+  ]
+ },
+ {
+  "id": "PK25",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_json_has_exactly_the_recorded_bytes[ids shifted past 99]"
+  ]
+ },
+ {
+  "id": "PK26",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_json_has_exactly_the_recorded_bytes[crlf line ends]"
+  ]
+ },
+ {
+  "id": "PK27",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_json_has_exactly_the_recorded_bytes[a second commit]"
+  ]
+ },
+ {
+  "id": "PK28",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_json_fields_and_format"
+  ]
+ },
+ {
+  "id": "PK29",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_commit_is_the_heads_and_the_permutations_do_not_depend_on_it"
+  ]
+ },
+ {
+  "id": "PK30",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_check_committed_returns_the_full_head"
+  ]
+ },
+ {
+  "id": "PK31",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_two_draws_in_separate_key_roots_are_byte_identical"
+  ]
+ },
+ {
+  "id": "PK32",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_prints_only_the_hash"
+  ]
+ },
+ {
+  "id": "PK33",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_main_in_process_prints_only_the_hash_and_returns_0"
+  ]
+ },
+ {
+  "id": "PK34",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_default_roots_are_under_the_home_folder"
+  ]
+ },
+ {
+  "id": "PK35",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[no C]"
+  ]
+ },
+ {
+  "id": "PK36",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[C renamed D]"
+  ]
+ },
+ {
+  "id": "PK37",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[fifth condition of 20 rows]"
+  ]
+ },
+ {
+  "id": "PK38",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[fifth condition of one row]"
+  ]
+ },
+ {
+  "id": "PK39",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[B-hook in lower case]"
+  ]
+ },
+ {
+  "id": "PK40",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[A with 19 rows]"
+  ]
+ },
+ {
+  "id": "PK41",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[C with 19 rows]"
+  ]
+ },
+ {
+  "id": "PK42",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[A with 21 rows]"
+  ]
+ },
+ {
+  "id": "PK43",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[B-md with 21 rows]"
+  ]
+ },
+ {
+  "id": "PK44",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[an id repeated in a condition]"
+  ]
+ },
+ {
+  "id": "PK45",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[an id repeated across conditions]"
+  ]
+ },
+ {
+  "id": "PK46",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[non-integer id x]"
+  ]
+ },
+ {
+  "id": "PK47",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[non-integer id 1.5]"
+  ]
+ },
+ {
+  "id": "PK48",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[non-integer id abc]"
+  ]
+ },
+ {
+  "id": "PK49",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_outside_the_record[non-integer id ]"
+  ]
+ },
+ {
+  "id": "PK50",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[no C]"
+  ]
+ },
+ {
+  "id": "PK51",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[C renamed D]"
+  ]
+ },
+ {
+  "id": "PK52",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[fifth condition of 20 rows]"
+  ]
+ },
+ {
+  "id": "PK53",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[fifth condition of one row]"
+  ]
+ },
+ {
+  "id": "PK54",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[B-hook in lower case]"
+  ]
+ },
+ {
+  "id": "PK55",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[A with 19 rows]"
+  ]
+ },
+ {
+  "id": "PK56",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[C with 19 rows]"
+  ]
+ },
+ {
+  "id": "PK57",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[A with 21 rows]"
+  ]
+ },
+ {
+  "id": "PK58",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[B-md with 21 rows]"
+  ]
+ },
+ {
+  "id": "PK59",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[an id repeated in a condition]"
+  ]
+ },
+ {
+  "id": "PK60",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[an id repeated across conditions]"
+  ]
+ },
+ {
+  "id": "PK61",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[non-integer id x]"
+  ]
+ },
+ {
+  "id": "PK62",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[non-integer id 1.5]"
+  ]
+ },
+ {
+  "id": "PK63",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[non-integer id abc]"
+  ]
+ },
+ {
+  "id": "PK64",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_command_line_refuses_a_schedule_outside_the_record[non-integer id ]"
+  ]
+ },
+ {
+  "id": "PK65",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_draw_refuses_a_schedule_that_is_not_utf8"
+  ]
+ },
+ {
+  "id": "PK66",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_nothing_outside_the_key_root_changes[in process]"
+  ]
+ },
+ {
+  "id": "PK67",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_nothing_outside_the_key_root_changes[command line]"
+  ]
+ },
+ {
+  "id": "PK68",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_an_unreadable_index_does_not_stop_the_draw[in process]"
+  ]
+ },
+ {
+  "id": "PK69",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_an_unreadable_index_does_not_stop_the_draw[command line]"
+  ]
+ },
+ {
+  "id": "PK70",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_the_key_root_and_its_parents_are_created"
+  ]
+ },
+ {
+  "id": "PK71",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_01_an_existing_empty_key_root_is_accepted"
+  ]
+ },
+ {
+  "id": "PK72",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_an_uncommitted_change[analysis file modified, unstaged]"
+  ]
+ },
+ {
+  "id": "PK73",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_an_uncommitted_change[analysis file modified, staged]"
+  ]
+ },
+ {
+  "id": "PK74",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_an_uncommitted_change[analysis file added, untracked]"
+  ]
+ },
+ {
+  "id": "PK75",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_an_uncommitted_change[analysis file added, staged]"
+  ]
+ },
+ {
+  "id": "PK76",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_an_uncommitted_change[analysis directory untracked, nested]"
+  ]
+ },
+ {
+  "id": "PK77",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_an_uncommitted_change[a pycache next to a real new file]"
+  ]
+ },
+ {
+  "id": "PK78",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_an_uncommitted_change[schedule modified, unstaged]"
+  ]
+ },
+ {
+  "id": "PK79",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_an_uncommitted_change[schedule modified, staged]"
+  ]
+ },
+ {
+  "id": "PK80",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_an_uncommitted_change[analysis file modified, unstaged]"
+  ]
+ },
+ {
+  "id": "PK81",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_an_uncommitted_change[analysis file modified, staged]"
+  ]
+ },
+ {
+  "id": "PK82",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_an_uncommitted_change[analysis file added, untracked]"
+  ]
+ },
+ {
+  "id": "PK83",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_an_uncommitted_change[analysis file added, staged]"
+  ]
+ },
+ {
+  "id": "PK84",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_an_uncommitted_change[analysis directory untracked, nested]"
+  ]
+ },
+ {
+  "id": "PK85",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_an_uncommitted_change[a pycache next to a real new file]"
+  ]
+ },
+ {
+  "id": "PK86",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_an_uncommitted_change[schedule modified, unstaged]"
+  ]
+ },
+ {
+  "id": "PK87",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_an_uncommitted_change[schedule modified, staged]"
+  ]
+ },
+ {
+  "id": "PK88",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_accepts_a_change_that_is_not_under_the_committed_paths[an untracked __pycache__ under analysis/]"
+  ]
+ },
+ {
+  "id": "PK89",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_accepts_a_change_that_is_not_under_the_committed_paths[a nested untracked __pycache__]"
+  ]
+ },
+ {
+  "id": "PK90",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_accepts_a_change_that_is_not_under_the_committed_paths[changes outside analysis/ and the schedule]"
+  ]
+ },
+ {
+  "id": "PK91",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_repository_with_no_commit"
+  ]
+ },
+ {
+  "id": "PK92",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_repository_with_no_commit"
+  ]
+ },
+ {
+  "id": "PK93",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_folder_that_is_not_a_repository"
+  ]
+ },
+ {
+  "id": "PK94",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_an_existing_draw_json"
+  ]
+ },
+ {
+  "id": "PK95",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_an_existing_draw_json"
+  ]
+ },
+ {
+  "id": "PK96",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_a_second_draw_into_the_same_key_root_is_refused"
+  ]
+ },
+ {
+  "id": "PK97",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_main_in_process_refuses_with_exit_2_and_a_message_on_stderr[an existing draw.json]"
+  ]
+ },
+ {
+  "id": "PK98",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_main_in_process_refuses_with_exit_2_and_a_message_on_stderr[an uncommitted change]"
+  ]
+ },
+ {
+  "id": "PK99",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_main_in_process_refuses_with_exit_2_and_a_message_on_stderr[a root inside the repository]"
+  ]
+ },
+ {
+  "id": "PK100",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[key in repo]"
+  ]
+ },
+ {
+  "id": "PK101",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[key is repo]"
+  ]
+ },
+ {
+  "id": "PK102",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[review in repo]"
+  ]
+ },
+ {
+  "id": "PK103",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[review is repo]"
+  ]
+ },
+ {
+  "id": "PK104",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[key in kept]"
+  ]
+ },
+ {
+  "id": "PK105",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[key in missing kept]"
+  ]
+ },
+ {
+  "id": "PK106",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[key is kept]"
+  ]
+ },
+ {
+  "id": "PK107",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[review in kept]"
+  ]
+ },
+ {
+  "id": "PK108",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[review is kept]"
+  ]
+ },
+ {
+  "id": "PK109",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[key in results]"
+  ]
+ },
+ {
+  "id": "PK110",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[key is results]"
+  ]
+ },
+ {
+  "id": "PK111",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[review in results]"
+  ]
+ },
+ {
+  "id": "PK112",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[review is results]"
+  ]
+ },
+ {
+  "id": "PK113",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[key in review]"
+  ]
+ },
+ {
+  "id": "PK114",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[review in key]"
+  ]
+ },
+ {
+  "id": "PK115",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[key is review]"
+  ]
+ },
+ {
+  "id": "PK116",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[dotdot]"
+  ]
+ },
+ {
+  "id": "PK117",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[link to repo]"
+  ]
+ },
+ {
+  "id": "PK118",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[link to repo subdir]"
+  ]
+ },
+ {
+  "id": "PK119",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[new child of link to kept]"
+  ]
+ },
+ {
+  "id": "PK120",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[review link to results subdir]"
+  ]
+ },
+ {
+  "id": "PK121",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[review link into key]"
+  ]
+ },
+ {
+  "id": "PK122",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[key link into review]"
+  ]
+ },
+ {
+  "id": "PK123",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[kept is a link]"
+  ]
+ },
+ {
+  "id": "PK124",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[repo is a link]"
+  ]
+ },
+ {
+  "id": "PK125",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_refuses_a_root_out_of_place[results is a link]"
+  ]
+ },
+ {
+  "id": "PK126",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[key in repo]"
+  ]
+ },
+ {
+  "id": "PK127",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[key is repo]"
+  ]
+ },
+ {
+  "id": "PK128",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[review in repo]"
+  ]
+ },
+ {
+  "id": "PK129",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[review is repo]"
+  ]
+ },
+ {
+  "id": "PK130",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[key in kept]"
+  ]
+ },
+ {
+  "id": "PK131",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[key in missing kept]"
+  ]
+ },
+ {
+  "id": "PK132",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[key is kept]"
+  ]
+ },
+ {
+  "id": "PK133",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[review in kept]"
+  ]
+ },
+ {
+  "id": "PK134",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[review is kept]"
+  ]
+ },
+ {
+  "id": "PK135",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[key in results]"
+  ]
+ },
+ {
+  "id": "PK136",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[key is results]"
+  ]
+ },
+ {
+  "id": "PK137",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[review in results]"
+  ]
+ },
+ {
+  "id": "PK138",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[review is results]"
+  ]
+ },
+ {
+  "id": "PK139",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[key in review]"
+  ]
+ },
+ {
+  "id": "PK140",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[review in key]"
+  ]
+ },
+ {
+  "id": "PK141",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[key is review]"
+  ]
+ },
+ {
+  "id": "PK142",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[dotdot]"
+  ]
+ },
+ {
+  "id": "PK143",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[link to repo]"
+  ]
+ },
+ {
+  "id": "PK144",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[link to repo subdir]"
+  ]
+ },
+ {
+  "id": "PK145",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[new child of link to kept]"
+  ]
+ },
+ {
+  "id": "PK146",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[review link to results subdir]"
+  ]
+ },
+ {
+  "id": "PK147",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[review link into key]"
+  ]
+ },
+ {
+  "id": "PK148",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_refuses_a_root_out_of_place[key link into review]"
+  ]
+ },
+ {
+  "id": "PK149",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_default_roots_of_the_kept_and_results_folders_are_checked"
+  ]
+ },
+ {
+  "id": "PK150",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_check_roots_refuses_directly"
+  ]
+ },
+ {
+  "id": "PK151",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_accepts_roots_that_only_share_a_prefix[lookalike names of the kept and results roots]"
+  ]
+ },
+ {
+  "id": "PK152",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_accepts_roots_that_only_share_a_prefix[lookalike names of the repository]"
+  ]
+ },
+ {
+  "id": "PK153",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_accepts_roots_that_only_share_a_prefix[lookalike names of the two roots]"
+  ]
+ },
+ {
+  "id": "PK154",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_draw_accepts_roots_that_do_not_exist_yet_and_creates_the_key_root"
+  ]
+ },
+ {
+  "id": "PK155",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_packages.py::test_packages_07_the_command_line_accepts_roots_that_do_not_exist_yet"
+  ]
+ }
+]
