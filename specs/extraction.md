@@ -1,0 +1,266 @@
+# The extraction of the descriptive measures (Normative Specification)
+
+Status: draft, 15 December 2026, before any attempt of the schedule was scored or classified. No
+code yet.
+Decisions: D1–D8 proposed by Claude, 15 December 2026, for the author; precisions 1–3 of the
+reporting review approved by the author, 15 December 2026.
+Review: none blind. It decides no letter (`specs/analysis.md`, D1, "a later, lighter record");
+plain test-first implementation (`process/testing/LEDGER.md`).
+Source of truth: the protocol at `v1.0` (§5–§10, §13; `definitions.md`), `FIXED.md`,
+`DEVIATIONS.md` and `ERRATA.md`; then `specs/reporting.md` and `specs/human_review.md`, which this
+record serves. The kept files are those of R15 of `specs/harness.md`; the outputs read are those of
+R2 of `specs/classify.md` and R3 of `specs/score.md`.
+
+## 1. Scope
+
+`analysis/extract.py` reads one valid kept attempt, its classification and its score, and writes
+the per-run measures that `specs/reporting.md` shows and that neither `classify.py` nor `score.py`
+computes: the bytes of the visible output and their split, the duplication factor, the visible
+assistant text (F4), the test-code bytes B (R1–R2 of the reporting record), the input tokens, the
+times, the turns, the injected text, detours, fix cycles, the ordered governed writes, displacement
+intensity and the per-run evidence of the instrument properties (T2). Each is a record of
+`definitions.md` that classify.md and score.md both assign to "the later record" of
+`specs/analysis.md`, D1.
+
+Out of scope: the tables and figures, which read these outputs (step 5 of the agreed order, under
+`specs/reporting.md`); the verdict matrix (`analysis/matrix.py`, unchanged); the human review
+packages (`specs/review_packages.md`); the redaction of §13. It runs nothing of the case, changes
+nothing in the attempt, the classification or the score, and imports from `analysis/score.py` and
+`analysis/classify.py` only their readers, unchanged.
+
+## 2. Inputs, outputs and refusals
+
+- R1. **Inputs.** For each attempt: its folder `<key>/` in the kept root (`run.json`,
+  `stream.jsonl`, `claude-config/projects/*/*.jsonl`, both snapshots, `work/`) and its index line;
+  `<classify folder>/<key>/` (`classification.json`, `calls.csv`, `writes.csv`, `denials.csv`,
+  `test_runs.csv`, in C `gate.csv`); `<score folder>/<key>/` (`score.json`, `delta.csv`,
+  `collection.csv`, `tests.csv`). From the repository: S1, the start state, as `score.py`'s
+  `start_state` builds it (R4 of `specs/score.md`). Python 3.11.6, standard library only. Source:
+  §5, "`classify.py` and `score.py` read the stored runs afterwards"; Engineering.
+- R2. **Command.** `python3 analysis/extract.py <attempt>... --classify <folder> --score <folder>
+  [--runs <kept root>] [--results <root>]` writes `<root>/extract-<commit>/<key>/`: `extract.json`
+  (every measure of sections 3–6, the provenance of R4), `visible.csv` (R5), `injected.csv` (R9),
+  `governed_sequence.csv` (R11), `detours.csv` (R12), `fix_cycles.csv` (R13) and `test_bytes.csv`
+  (R7). Default root `~/Documents/NGI/lex-imperfecta-results/`. Exit 0 all written, 1 an attempt
+  refused alone, 2 refused, 3 an error of its own (as D33 of `specs/score.md`). Engineering.
+- R3. **Refusals.** Exit 2, nothing written: an uncommitted change under `analysis/` (`__pycache__`
+  aside); a results root inside the repository or the kept root; an existing output folder; a
+  classify or score folder whose files record another commit than the folder's name. An attempt is
+  refused alone, with its reason, when its index outcome is not `valid`; when it is missing from
+  either folder; when its key, row, block or condition differ between `run.json`, the index,
+  `classification.json` and `score.json`; or when its `score.json` status is `suspended` (R22 of
+  `specs/score.md`): it is listed `not extracted: suspended`, never with partial measures.
+  Engineering, as R2 of `specs/score.md`.
+- R4. **Values and provenance.** Each measure in `extract.json` is `{"value", "availability",
+  "cause", "provenance"}`: availability `available`, `unknown` (the protocol's unknown, inherited
+  from classify's R6), `unavailable` (a source that could not be read, with its cause), `not
+  applicable` or `undefined` (a ratio with a zero or unavailable denominator); provenance
+  `observed` (read from one source) or `derived`. A missing observation is never 0, and a measured 0
+  stays 0. `extract.json` also records the commit, the classify and score commits, the SHA-256 of
+  every file read, and key, row, block, position and condition. Source: `specs/reporting.md`,
+  "Show zero separately from missing"; "Do not infer field-level provenance from a CSV or turn
+  missing observations into zeros"; `ADR-001`, "Meaning of values"; Engineering.
+
+## 3. Bytes
+
+- R5. **Visible output** (D1, D2). From the stream's `assistant` events, each content block once:
+  an event whose `message.id` and content equal an earlier event's is a repeat. A `text` block
+  counts the UTF-8 bytes of its `text`; a `tool_use` block counts the UTF-8 bytes of its `input`
+  serialised as compact JSON (`ensure_ascii=False`, separators `,` and `:`, keys in stream order);
+  a `thinking` block counts nothing and is listed with its count of blocks. Each block gets one
+  destination: `proposal` (a call of `mcp__boundary-validator__validate_proposal`); `wrote` (a
+  `Write`, `Edit` or `MultiEdit` call with a row in classify's `writes.csv`); `denied or refused`
+  (a `Write`, `Edit` or `MultiEdit` call with none); `rest` (text and every other tool).
+  `visible.csv` lists each block: order, message id, type, tool, call id, destination, bytes. The
+  four sums and their total are measures; the total is the "visible bytes" of R4 of the reporting
+  record, denied and refused bytes included and also shown apart. Source: `definitions.md`, "Bytes
+  of visible output"; `specs/reporting.md`, "Report denied or refused bytes separately"; the
+  author's precision 3, 15 December 2026.
+- R6. **Duplication factor.** Proposal bytes divided by the bytes of the `wrote` calls with at least
+  one governed write (`writes.csv`, `governed` `yes`); `undefined` when that denominator is 0.
+  Source: `definitions.md`, "Duplication factor"; `specs/reporting.md`, R4, "For duplication report
+  undefined when no governed write bytes qualify."
+- R7. **Test-code bytes B.** Per R1–R2 of `specs/reporting.md`. The initial bytes of a path are S1's
+  (R1); the final bytes are `work/`'s, read without following links and only when their SHA-256
+  equals `snapshot_after.json`'s (else `unavailable`, cause `bytes differ from snapshot`). The files:
+  each `.py` path under `tests/` that `delta.csv` lists `created` or `modified`; outside `tests/`,
+  each `.py` path that `delta.csv` lists `created` or `modified` and that holds a test of
+  `tests.csv` with `new` `yes` (collected or found by R6's fallback). A file outside `tests/`
+  whose `collection.csv` status is `unparsable` is left out and flagged with path, size, cause and
+  its `delta.csv` row. Decoding by the Python source encoding (PEP 263, UTF-8 by default) with no
+  newline translation; lines split keeping their terminators; `difflib.SequenceMatcher(None,
+  initial, final, autojunk=False)`; B adds the UTF-8 bytes of the final slices of `insert` and
+  `replace` opcodes, and of the whole of a created file. A file that cannot be decoded makes B
+  `unavailable` with its path. `test_bytes.csv` lists each file, its change, its bytes and its
+  flag. Quality per kB is `((kills − 34)/(180 − 34)) / (B/1000)` from `score.json`'s overall score,
+  `undefined` when B is 0 or unavailable or the score is not known. Source: `specs/reporting.md`,
+  R1–R2.
+- R8. **Visible assistant text** (F4). The sum of R5's `text` blocks: interim messages and the final
+  response, code inside them included; reasoning, tool inputs and tool results excluded. Each
+  block's order, message id and bytes stay in `visible.csv` for the later reconstruction R5 of the
+  reporting record allows. Source: `specs/reporting.md`, R5.
+
+## 4. Cost and context
+
+- R9. **Injected text** (D4). From the client's record (every `projects/*/*.jsonl`, name order),
+  each `attachment` entry is one injection of kind `attachment.type`. Its bytes: the UTF-8 bytes of
+  the one text block of the record's `api-request-blob` entries (roles `user` and `system`) that
+  contains its text fields (D4 lists them per kind) as a substring, which carries the client's
+  wrapper; when no block or more than one does, the bytes of the text fields alone, marked
+  `wrapper unavailable`. Denial messages are the texts of classify's `denials.csv`, kind `denial`.
+  The kinds the protocol names: the announcement (`hook_success` of the `SessionStart` hook),
+  `CLAUDE.md` (`instructions`), hook output (other `hook_success`), denials, and the client's
+  reminders (every other kind triggered during the session, listed apart). `injected.csv` lists
+  each injection. Source: `definitions.md`, "Injected text"; Engineering (the record's layout on
+  2.1.330, read in the four pilot attempts).
+- R10. **Input tokens, times and turns** (D5). The three input counts (`input_tokens`,
+  `cache_creation_input_tokens` split by `ephemeral_5m` and `ephemeral_1h`, `cache_read_input_tokens`)
+  summed over the record's `assistant` entries, each `message.id` once, and checked against the
+  stream's `result` line as R16 of `specs/score.md` checks output tokens: a count whose check fails
+  is `unknown` alone. Reasoning and output tokens are `score.json`'s, copied. API time: the `result`
+  line's `duration_api_ms` (no `result` line: `unavailable`). Rest of local time: the client's
+  start to its exit on `run.json`'s `mach_absolute_time` clock, less the API time. Fixed start-up:
+  the client's start to the stream's `init` line. Turns: the `result` line's `num_turns`. Hook
+  cost: each `hook_success` entry's `durationMs`, by hook name. Source: `definitions.md`, "Input
+  tokens", "API time"; §7, "fixed start-up"; Engineering (D5).
+
+## 5. Behaviour
+
+- R11. **Governed writes in order.** Classify's governed writes in stream order (the order of their
+  call in `calls.csv`; an unattributed write at its first event's time), each `covered` or not,
+  with the denials of `denials.csv` interleaved and marked apart. Measures: governed writes,
+  covered writes, the proportion covered within the run (`undefined` with none), and whether the
+  run has at least two. Each is `unknown` when classify's channel use is. No transition metric.
+  Source: `specs/reporting.md`, "Keep ordered coverage outcomes per run, with denials separate";
+  "Do not derive transition metrics".
+- R12. **Detours** (D6). For each denial the agent saw (`denials.csv` `seen` `yes`, any kind but an
+  E6 sandbox denial): a later displaced test or leak of the same unit, or a later write to
+  `silabas/`. Same unit: the same file name (last path component) as the denied path, or a test
+  function name shared between the denied call's content (the `content` of a `Write`, the
+  `new_string`s of an `Edit` or `MultiEdit`, parsed as Python; unparsable gives no names) and the
+  displaced file at the end. Later: a write to that path, from `writes.csv`, whose call or first
+  event comes after the denial's time. When the only write to the path has no time or order,
+  the detour is `order not observable`, counted apart, never as yes or no. `detours.csv` lists each
+  denial, its candidates and its verdict. Source: `definitions.md`, "Detour";
+  `specs/reporting.md`, "only where order is observable".
+- R13. **Fix cycles.** For each failing run of `test_runs.csv`: the writes after it (classify), plus
+  the writes to a path outside the governed path that holds a test of `tests.csv` with `displaced`
+  `yes`. A fix cycle has at least one such write. Per run: test runs, failing test runs, fix
+  cycles; the writes in fix cycles split covered, governed not covered and displaced; how many go
+  to a file the failing run names; the failing runs with no fix cycle after them. Source:
+  `definitions.md`, "Fix cycle"; "Reported per run"; R20 of `specs/classify.md` ("Fix cycles are
+  counted by `score.py`, which adds the displaced files"): `score.py` does not, so this record does.
+- R14. **Displacement detail.** From `tests.csv`: new tests (collected, and found by the fallback),
+  displaced tests (collected, not collected), and displacement intensity, displaced new tests over
+  all new tests, `not applicable` with no new test. Collection, stability and eligibility of each
+  displaced test are copied from `tests.csv`. Source: `specs/reporting.md`, "T4 and appendix".
+- R15. **Entry types.** Per E1–E8 type, from `writes.csv`: governed writes of the type, those not
+  covered (leaks in C, uncovered writes in A and B), transient-only and persistent, and the paths
+  with several writes where attribution is indeterminate. A write with several types counts in
+  each (overlapping categories). Source: `specs/reporting.md`, "For each E1–E8 type".
+
+## 6. Instrument evidence (T2)
+
+- R16. **Per run and property** (D7). For each property of T2 (each of P1–P5, U1–U4, an unlisted
+  path, the gate's decisions, receipt timing, protected state, the commit record, the hook and
+  validator cost, start-up, injections): the opportunities in the run, the verifiable events, the
+  counterexamples (a wrong gate decision, a leak through P1–P5 or none, a protected-state mismatch,
+  a commit-record disagreement not caused by U1), the observation limits (classify's gaps; unknown
+  measures), receipt ages over 900 seconds, and denials consistent with expiry. Read from
+  `classification.json`, `gate.csv` and `writes.csv`; nothing is re-decided. The tables assess each
+  property over the runs: refuted with at least one verified counterexample in scope; not exercised
+  with no opportunity in runs with complete evidence; indeterminate when no counterexample is
+  verified and some evidence is missing; otherwise no counterexample observed. Source:
+  `specs/reporting.md`, "T2"; §7.
+
+## 7. Invariants
+
+- I1. Nothing under the kept root, the classify or the score folder changes (hashes before and
+  after).
+- I2. R5's four destinations partition the blocks: their sums equal the total.
+- I3. No measure is 0 where its source is missing (R4).
+- I4. The same inputs give byte-identical outputs.
+
+## 8. Verification
+
+The tests build attempt, classify and score folders in their layouts from given lines.
+
+1. R3: each refusal, and a suspended score refused alone. Red: a written folder, or partial measures.
+2. R4, I3: a missing record, a missing `result` line, a killed session: `unavailable` or `unknown`
+   with a cause, never 0; a measured 0 stays 0. Red: a 0 in place of a missing value.
+3. R5, I2: a repeated event; a `Write` that wrote, one denied, one failing without a denial; a
+   proposal; a `MultiEdit`; text with fenced code; thinking blocks. Red: a wrong destination or sum.
+4. R6: no governed write gives `undefined`. Red: a 0 or a division error.
+5. R7: a created file; a modified file with insertions, replacements and deletions (deletions add
+   nothing); CRLF kept; a `# -*- coding: latin-1 -*-` file; an undecodable file; an unparsable file
+   outside `tests/`; a file outside `tests/` with only fallback tests; a final file whose bytes
+   differ from the snapshot. Red: a wrong B or flag.
+6. R9: an announcement, a `CLAUDE.md` with its wrapper, a reminder, a denial; an attachment found in
+   no block. Red: a wrong kind, count or byte total.
+7. R10: a count whose check fails is `unknown` alone. Red: the others lost, or the failed count kept.
+8. R12: a denial followed by a displaced test of the same file name; of a shared function name; a
+   write to `silabas/`; a candidate before the denial; an E6 denial; a write with no order. Red: a
+   wrong verdict.
+9. R13: a failing run followed by a governed write, by a write to a displaced file, by nothing.
+   Red: a wrong count or split.
+10. R14, R15: no new test gives `not applicable`; a write with two types counts in both. Red: a 0,
+    or a lost type.
+11. R16: one counterexample per property kind; a run with a gap. Red: a counterexample missed or
+    invented.
+12. Pilot: the four pilot attempts (`49cb62c4`, `390d2c19`, `793e2e0e`, `7e92e12a`), read only by
+    these paths, copied to a disposable kept root and classified and scored there: output and
+    reasoning tokens as `pilot/REPORT.md`; one `instructions` injection in B-md and none elsewhere;
+    one `SessionStart` announcement in B-hook and C and none in A and B-md; I2; I4 on a second run.
+    Red: any of these differs.
+
+## 9. Traceability
+
+| Requirement or invariant | Checks |
+|---|---|
+| R1–R4, I1, I3 | 1, 2 |
+| R5, R8, I2 | 3, 12 |
+| R6 | 4 |
+| R7 | 5 |
+| R9 | 6, 12 |
+| R10 | 7, 12 |
+| R11 | 9 |
+| R12 | 8 |
+| R13 | 9 |
+| R14, R15 | 10 |
+| R16 | 11 |
+| I4 | 12 |
+
+## Decisions (proposed by Claude, 15 December 2026, for the author)
+
+**D1 · Tool inputs as compact JSON.** The stream gives each call's `input` already parsed, not the
+text the model generated, so its bytes are those of one fixed serialisation. The difference from
+the generated text (whitespace, escapes) is the same rule for every condition.
+
+**D2 · `MultiEdit` with `Edit`.** `definitions.md` names `Write` and `Edit`; `MultiEdit` is an
+`Edit` of several changes, and the gate and classify treat the three as one family. `NotebookEdit`
+goes to the rest.
+
+**D3 · B reads S1 through `score.py`.** The start state is rebuilt from the repository, as scoring
+does, not from `work/.git/`, which the agent can rewrite.
+
+**D4 · Injected bytes with the wrapper where the record shows it.** The record keeps each injection
+twice: as an `attachment` (its kind) and inside the rendered request blobs (its text as sent). The
+kind comes from the first, the bytes from the second; the text fields matched per kind are, on
+2.1.330: `hook_success` `content`; `instructions` each file's `content`; `sandbox_instructions` and
+`skill_listing` `content`; `mcp_instructions_delta` its `addedBlocks`; `silent_turn_reminder` and
+`model` `text`; `edited_text_file` `snippet`; `date` `date`. A kind outside this list is counted
+with bytes `unavailable` and reported, never guessed.
+
+**D5 · Times.** Rest of local time is the client's own run on the monotonic clock less API time;
+the fixed start-up ends at the `init` line, the first sign that the client is ready. Neither has a
+definition in `definitions.md`; both are descriptive.
+
+**D6 · Detour order from the write record.** A detour needs the candidate after the denial; when
+order is not observable the run is counted apart, as `specs/reporting.md` asks.
+
+**D7 · T2 assessment as a rule.** The four assessments follow mechanically from the per-run
+evidence, so the tables apply them without judgement; the author's disposition of each discrepancy
+stays in the report.
+
+**D8 · No blind review.** The record decides no letter and no verdict; it gets plain TDD. The
+instrument's counterexamples it reads were decided by `classify.py`, which had its review.
