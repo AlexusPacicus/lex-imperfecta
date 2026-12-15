@@ -1115,6 +1115,18 @@ message on stderr and no seed; a key root that is a file; that a hard-to-hit rea
 content) is absent beyond an unreadable `index.csv` and results file; a schedule with a blank line or `block`/`position`
 values that are not integers (R3 names only the row id); `.git` internals after a draw (only the status and HEAD).
 
+**Green.** `analysis/review_packages.py`, written by the main session from the record and the skeleton, at `6bf7295`;
+no test was changed. Behaviour the skeleton had fixed and the record did not name is now in R2 and R3: a repository with
+no commit or in which git fails; an uncommitted change staged, unstaged or untracked, `__pycache__` aside; a schedule that
+is not UTF-8 CSV with its four columns, or whose row ids are not written as integers. `6bf7295` reworded two sentences the
+guard copies, which turned the guard red; `d40fc11` puts them back as they were and adds the refusals beside them, so the
+final commit is `d40fc11`. No refactor was made.
+
+**Proof.** `verify_red_green.py --base 9b3bced --final d40fc11 --tests process/testing/red_green_packages.json --suite
+analysis/tests` exits 0 on 15 December 2026: the 154 red ids fail at the base and pass at the final commit, each alone;
+the guard passes at both; the full suite (1302 tests) passes at the final commit. The log is kept outside the repository.
+This repository has no CI. The draw has not been run on the study's key root.
+
 | Check | Functions | Cases | Catches | Red against the skeleton |
 |---|---|---|---|---|
 | guard | 1 | 1 | the record's texts, the skeleton's constants and default roots, or the real schedule's shape drift | passes; red on a broken copy (`LEX_SPEC`) |
