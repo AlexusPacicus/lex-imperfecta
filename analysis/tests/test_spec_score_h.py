@@ -935,9 +935,10 @@ def test_score_16_an_interruption_is_recorded_and_kills_the_group(bare, world, t
     real_popen = subprocess.Popen
 
     class Keep(real_popen):
-        def __init__(self, *a, **k):
-            super().__init__(*a, **k)
-            started.append(self)
+        def __init__(self, args, *a, **k):
+            super().__init__(args, *a, **k)
+            if args and str(args[0]) == S.SANDBOX_EXEC:      # the invocation's, not the session's own reads
+                started.append(self)
     calls = {"n": 0}
     real_select = S.select.select
 
