@@ -1380,8 +1380,9 @@ def _killpg(pid: int) -> None:
 def outcomes(inv: Invocation, ids: list[str]) -> dict[str, str]:
     """R9, R18.4: each id's outcome from the observer's reports: "passed" (setup, call and teardown
     passed, no xpass), "failed" (the call failed), "error" (setup or teardown failed), "skipped",
-    "xfailed", "xpassed", or "timeout" (the invocation timed out before its report). An id with no
-    report in an invocation that did not time out raises Fault."""
+    "xfailed", "xpassed", or "timeout" (the invocation timed out before its report). In an invocation
+    that did not time out, an id with no report, or whose reports stop after a setup that passed
+    (no call or no teardown report, D32), raises Fault; a file that failed to collect gives "error"."""
     phases: dict[str, dict] = {}
     for r in inv.reports:
         if r.get("kind") == "report":
@@ -1403,8 +1404,10 @@ def outcomes(inv: Invocation, ids: list[str]) -> dict[str, str]:
             out[i] = "error"
         elif setup["outcome"] == "skipped":
             out[i] = "xfailed" if setup.get("wasxfail") else "skipped"
+        elif (call is None or teardown is None) and not inv.timed_out:   # D32: reports stop after a setup that passed
+            raise Fault(inv.stage, "R18.4", f"no {'call' if call is None else 'teardown'} report for {i}")
         elif call is None:
-            out[i] = "timeout" if inv.timed_out else "error"
+            out[i] = "timeout"
         elif call["outcome"] == "failed":
             out[i] = "failed"
         elif call["outcome"] == "skipped":
@@ -1412,7 +1415,7 @@ def outcomes(inv: Invocation, ids: list[str]) -> dict[str, str]:
         elif call.get("wasxfail"):
             out[i] = "xpassed"
         elif teardown is None:
-            out[i] = "timeout" if inv.timed_out else "error"
+            out[i] = "timeout"
         elif teardown["outcome"] != "passed":
             out[i] = "error"
         else:
@@ -1783,7 +1786,32 @@ class _Calls:
                     mentioned.add(value)
         self.mentioned = sorted(mentioned)
 
+    _BLOCKS = (ast.If, ast.Try, ast.With, ast.AsyncWith, ast.For, ast.AsyncFor, ast.While, ast.Match) + \
+        ((ast.TryStar,) if hasattr(ast, "TryStar") else ())
+
     def _module_stmt(self, node):
+        if isinstance(node, self._BLOCKS):          # D32: a block's bindings are the module's, in source order
+            for name, value in ast.iter_fields(node):
+                for item in value if isinstance(value, list) else [value]:
+                    if isinstance(item, ast.stmt):
+                        self._module_stmt(item)
+                    elif isinstance(item, ast.ExceptHandler):
+                        if item.name:
+                            self.module.pop(item.name, None)
+                        for stmt in item.body:
+                            self._module_stmt(stmt)
+                    elif isinstance(item, ast.match_case):
+                        for sub in ast.walk(item.pattern):
+                            for n in (getattr(sub, "name", None), getattr(sub, "rest", None)):
+                                if isinstance(n, str):
+                                    self.module.pop(n, None)
+                        for stmt in item.body:
+                            self._module_stmt(stmt)
+                    elif isinstance(item, ast.AST):    # a header: a loop or `with` target rebinds its names
+                        for sub in ast.walk(item):
+                            if isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Store):
+                                self.module.pop(sub.id, None)
+            return
         if isinstance(node, ast.Import):
             for alias in node.names:
                 if alias.name == "silabas" or alias.name.startswith("silabas."):
@@ -1791,6 +1819,10 @@ class _Calls:
         elif isinstance(node, ast.ImportFrom):
             for alias in node.names:
                 name = alias.asname or alias.name
+                if alias.name == "*":                   # D32: syllables.py binds the three; elsewhere none known
+                    if node.module == "silabas.syllables" and not node.level:
+                        self.module.update({n: ("target", n) for n in TARGETS})
+                    continue
                 if _is_silabas(node.module) and alias.name in TARGETS:
                     self.module[name] = ("target", alias.name)
                 elif node.module == "silabas" and alias.name == "syllables":
@@ -1868,6 +1900,10 @@ class _Calls:
         called = {id(n.func) for n in nodes if isinstance(n, ast.Call)}
         found = False
         for node in nodes:
+            if isinstance(node, ast.Name) and node.id in TARGETS and isinstance(node.ctx, ast.Load) and \
+                    self._lookup(node.id, scopes) is None and node.id not in self.helpers and \
+                    node.id not in self.foreign:
+                notes.append(f"{node.id}, a name nothing in the file binds")
             if isinstance(node, (ast.Name, ast.Attribute)) and id(node) not in called and \
                     isinstance(getattr(node, "ctx", None), ast.Load):
                 target = self._resolve_value(node, scopes)
