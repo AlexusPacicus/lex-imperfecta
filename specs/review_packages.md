@@ -31,8 +31,9 @@ runs, the initial collection from the case's frozen record.
   neither inside the other; checked by real path at every command. The reviewer works in the review
   root only. Source: `specs/human_review.md`, "Keep automatic outputs and the key in a separate
   location outside the reviewer's working materials"; Engineering.
-- R2. **Commands,** each refusing (exit 2, nothing written) on an uncommitted change under
-  `analysis/` or `protocol/schedule.csv`, a root of R1 out of place, or an output that exists:
+- R2. **Commands,** each refusing (exit 2, nothing written) on a repository with no commit or in
+  which git fails, an uncommitted change under `analysis/` or `protocol/schedule.csv` (staged,
+  unstaged or untracked; `__pycache__` aside), a root of R1 out of place, or an output that exists:
   1. `draw`: R3. Reads only `protocol/schedule.csv`.
   2. `select --runs <kept root>`: R4. Reads the index (after the author's authorisation).
   3. `build --pass 1 --classify <folder> --score <folder>`: R5–R8; refused until the key's
@@ -56,8 +57,9 @@ runs, the initial collection from the case's frozen record.
   root>/draw.json`: `{"seed": 20261206, "schedule_sha256", "commit", "python", "permutations":
   {condition: [row, ...]}}`, UTF-8, keys sorted, two-space indent, final newline. The command
   prints only the SHA-256 of `draw.json`, which is committed in this record's status line before
-  `select` runs. A schedule whose conditions are not exactly the four, each with 20 distinct rows,
-  is refused. Source: §10, "chosen with seed 20261206"; `specs/human_review.md`, "Freeze all
+  `select` runs. A schedule that is not UTF-8 CSV with the columns `row`, `block`, `position` and
+  `condition`, or whose conditions are not exactly the four, each with 20 distinct rows written as
+  integers, is refused. Source: §10, "chosen with seed 20261206"; `specs/human_review.md`, "Freeze all
   four permutations before checking validity".
 - R4. **Selection, order and key** (P1, D1, D2). Per condition, the first four of its permutation;
   a row whose index outcome is terminal and not valid is replaced by the next of the same
