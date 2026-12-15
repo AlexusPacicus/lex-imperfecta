@@ -10,7 +10,8 @@ and writes only its output folders and disposable copies outside the repository 
 
 An <attempt> is the folder `<kept root>/<key>/`; its index is `<kept root>/index.csv`. Exit 0 when
 every output was written (a suspended attempt included, R22), 2 when refused (R2), nothing written;
-1 when an attempt was refused alone (R2), with its reason, and the others written.
+1 when an attempt was refused alone (R2), with its reason, and the others written; 3 when the command
+stops on an error of its own, the attempts written before it standing (D33).
 
 Outputs of a scoring (R3), in `<results>/score-<commit>/<key>/`, `<commit>` as `git rev-parse
 --short=7 HEAD` gives it in Setup.repo. Text files are UTF-8 with LF line ends; CSV files have the
@@ -829,7 +830,8 @@ def isolation_checks(setup: Setup, profile: str | None = None, runner: str | Non
 def mutate(setup: Setup, ids: list[str], operators: dict | None = None, module: bytes | None = None) -> dict[str, bytes]:
     """R12.1: applies each mutant (`<line>:<operator>:<occurrence>`) to the frozen
     case/silabas/syllables.py with `cosmic-ray apply`, each in its own copy, within LIMITS["apply"].
-    Returns {id: mutated bytes}. Raises Refused when one fails or leaves the module unchanged."""
+    Returns {id: mutated bytes}. Raises Refused when one fails, leaves the module unchanged or
+    changes any line other than its id's (D33)."""
     if module is None:
         module = tree_files(Path(setup.repo), "HEAD", "case/silabas/syllables.py")["case/silabas/syllables.py"]
     scratch = Path(os.path.realpath(Path(setup.scratch).expanduser()))
@@ -872,8 +874,8 @@ def mutate(setup: Setup, ids: list[str], operators: dict | None = None, module: 
             if done.returncode != 0 or mutated == module:
                 raise Refused(f"cosmic-ray could not apply {mid}: {done.stderr.strip()[-300:]}")
             line = mid.split(":", 1)[0]
-            if line.isdigit() and int(line) not in _changed_lines(module, mutated):
-                raise Refused(f"cosmic-ray applied {mid} elsewhere than its line {line}")
+            if line.isdigit() and _changed_lines(module, mutated) != {int(line)}:     # D33: its line alone
+                raise Refused(f"cosmic-ray applied {mid} elsewhere than its line {line} alone")
             return mid, mutated
         finally:
             shutil.rmtree(folder, ignore_errors=True)
@@ -1079,6 +1081,15 @@ def start_state(repo: Path, commit: str, condition: str) -> dict[str, bytes]:
 
 
 def read_states(attempt: Path, session: Session) -> States:
+    """See `_read_states`; a file or folder of the attempt that cannot be read or parsed refuses the
+    attempt alone (R2, D33)."""
+    try:
+        return _read_states(attempt, session)
+    except (OSError, ValueError) as exc:
+        raise Refused(f"{Path(attempt).name}: a file or folder cannot be read or parsed: {exc}")
+
+
+def _read_states(attempt: Path, session: Session) -> States:
     """R4 for one attempt: its index line (outcome must be `valid`), run.json, both snapshots, S1
     from the repository's objects at run.json's commit.study (equal to snapshot_before outside .git/),
     S2 read from work/ without following links (equal to snapshot_after outside .git/, R13's token
@@ -2559,11 +2570,12 @@ def _score_attempt(attempt: Path, session: Session, ledger: list) -> dict:
                   "s1": {p: sha256(b) for p, b in sorted(states.start.items())},
                   "session_invocations": [r["id"] for r in session.ledger if r.get("id")]}
     files["delta.csv"] = csv_bytes(DELTA_COLUMNS, states.delta)
-    tok = tokens(attempt)
+    tok = None
     rows: dict[str, dict] = {}
     staging = None
     d5 = {}
     try:
+        tok = tokens(attempt)
         staging = stage_copy(states, session)
         invocations += staging.invocations
         provenance["s4"] = {p: sha256((staging.s4 / p).read_bytes()) for p in staging.admitted}
@@ -2678,7 +2690,11 @@ def _score_attempt(attempt: Path, session: Session, ledger: list) -> dict:
         cov = coverage_of(staging.s4, eligible, session)
         # R20
         diag = diagnostic(states, staging, official, session)
-    except Fault as fault:
+    except Exception as exc:
+        if isinstance(exc, Refused):
+            raise
+        fault = exc if isinstance(exc, Fault) else \
+            Fault("evaluator", "R22", f"an exception of the evaluator: {exc!r}")      # D33
         score_json = {"status": "suspended", **head,
                       "fault": {"stage": fault.stage, "rule": fault.rule, "reason": fault.reason, "inputs": fault.inputs},
                       "diagnostic": {"output_tokens": tok}, "provenance": provenance}
@@ -3004,7 +3020,7 @@ def table(classify: Path, score_folder: Path, setup: Setup, reviewed: Path | Non
 
 def main(argv: list[str] | None = None) -> int:
     """The command line of the module docstring. Exit 0; 1 when an attempt was refused alone; 2 when
-    refused (R2)."""
+    refused (R2); 3 when the command stops on an error of its own (D33)."""
     ap = argparse.ArgumentParser(description="The scoring of lex-imperfecta (specs/score.md).")
     ap.add_argument("attempts", nargs="*", type=Path)
     ap.add_argument("--results", type=Path, default=RESULTS)
@@ -3037,6 +3053,11 @@ def main(argv: list[str] | None = None) -> int:
     except Refused as exc:
         print(f"score: refused: {exc}", file=sys.stderr)
         return 2
+    except Exception:                               # D33: never Python's exit 1, an attempt refused alone
+        import traceback
+        traceback.print_exc()
+        print("score: stopped on an error of its own; the attempts written before it stand", file=sys.stderr)
+        return 3
     return 0
 
 
