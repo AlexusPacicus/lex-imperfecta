@@ -8,7 +8,8 @@ the schedule was scored, and D31 on 15 December 2026; section 10 GREEN again at 
 (`process/testing/LEDGER.md`), no attempt of the schedule scored; D32 on 15 December 2026, after
 the phase 2 review, before any attempt of the schedule was scored; section 10 GREEN again at
 `de19264` (`process/testing/LEDGER.md`), no attempt of the schedule scored; D33 on 15 December
-2026, before any attempt of the schedule was scored. Decisions D1–D8
+2026, before any attempt of the schedule was scored; section 10 GREEN again at `e395f34`
+(`process/testing/LEDGER.md`), no attempt of the schedule scored. Decisions D1–D8
 by the author, 11 December 2026; D9–D33 by the author, 13 to 15 December 2026. Wording that the
 revisions replaced is listed at the end.
 Review: phase 1 of this text before the tests, phase 2 of the code before its first use on a row of
