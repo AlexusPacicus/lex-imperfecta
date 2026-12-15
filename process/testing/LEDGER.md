@@ -931,3 +931,70 @@ and R12.3 with the kept and reference tests kills exactly the 180 mutants `bank/
 final commit, each alone; the guard passes at both; the full suite (1002 tests, the classifier's and
 the matrix's included) passes at the final commit. Not yet done: the phase 2 review of
 `process/review/PROCEDURE.md`, prepared (its package built at `856ea96` in a dry run), not run.
+
+## analysis/tests (score), second cycle
+
+Tests for the second revision of `specs/score.md` (D23–D31: `408cac6`, `02d2111`, `3ef2bbd`), written in the main
+session, not by a blind subagent, each from the record's new text. Most are in a new file, `test_spec_score_h.py` (103
+tests); check 17's new test is in `test_spec_score_g.py`. They build synthetic attempts and synthetic mutants as the
+first cycle's do (`score_builders.py`); nothing of the kept root is read but the four pilot folders, by explicit path.
+The red commit adds interface stubs to `analysis/score.py`: `Invocation.id`, `status`, `failure`, `evidence`;
+`Staging.bindings`; `calls(source, test_id, binding)`; `recording(ledger)`; `d5_limit(slowest)`.
+
+| Check | Tests (cases) | What they catch |
+|---|---|---|
+| 1 | `test_score_01_the_table_refuses_what_the_scoring_refuses` (5), `…_the_table_refuses_roots_by_their_real_paths` (3), `…_the_table_runs_no_test_mutant_or_check` (1), `…_the_scoring_refuses_a_failing_git_and_its_other_inputs_uncommitted` (4), `…_the_scoring_refuses_one_root_inside_the_other` (2), `…_runs_naming_another_kept_root_is_refused_before_any_session` (1), `…_an_attempt_refused_alone_exits_1` (1) | R2's one contract: a failing `git status`, uncommitted `analysis/matrix.py`, `FIXED.md`, the schedule or `versions.txt`, `matrix.py` committed with another SHA-256, a root inside the other or a link into the repository, `--runs` naming another kept root, each accepted; the table starting a process |
+| 3 | `test_score_03_kept_ids_that_pass_in_a_process_that_exits_3_fail_r11_3` (1) | R11.3 holding when every kept id passes and pytest exits 3 |
+| 6 | `test_score_06_each_node_id_calls_only_through_the_case_pytest_binds_to_it` (7), `…_a_binding_that_cannot_be_traced_is_no_call_and_is_listed` (3), `…_a_direct_call_beside_an_unresolved_binding_calls` (1), `…_the_existing_cases_keep_their_verdict_with_their_binding` (1), `…_scored_r11_4_reads_each_node_id_alone` (2) | R10 per node id (D23): a mixed list, an alias, a module-level list, `pytest.param`, stacked decorators, ids naming the other function, a tuple of names; `make()`, `indirect` and a generator untraced and listed; R11.4 counting a node id that calls nothing |
+| 8 | `test_score_08_a_file_broken_by_the_mutant_kills_and_the_others_ids_are_not_executed` (1), `…_the_same_without_the_failed_report_is_a_fault` (1), `…_a_skip_an_xfail_or_an_xpass_alone_survives_and_is_kept` (3), `…_beside_a_failing_id_is_killed` (3), `…_a_strict_xpass_is_a_failure_and_kills` (1) | R12.3's order (D25, D26): an import failure a fault, the ids not executed not recorded, incidences not kept, a skip or xfail beside a failure not killing |
+| 9 | `test_score_09_an_oracle_of_its_own_rebuilds_the_score_and_the_grade_and_sees_an_altered_verdict` (1) | R13 checked by the module against itself: the oracle recomputes it from `kills.csv`, the bank's rows and `bank.json` |
+| 10 | `test_score_10_an_exception_of_strip_itself_is_a_fault_not_an_omission` (3), `…_a_file_its_encoding_cannot_decode_is_omitted_alone` (1), `…_the_repeat_of_the_branch_without_assertions_and_its_discrepancy` (1) | R14: `strip`'s own `SyntaxError` or `UnicodeDecodeError` taken for an omission; a decoding failure stopping the branch; the branch's repeat |
+| 11 | `test_score_11_a_result_line_without_a_count_is_unknown_unlike_no_result_line` (1) | R16: a result line without a count read as no result line |
+| 12 | `test_score_12_a_malformed_classification_field_refuses_the_table` (15), `…_a_malformed_score_measure_refuses_the_table` (8), `…_false_and_unknown_are_kept` (2), `…_inputs_json_gives_each_records_sha256` (1), `…_a_record_changed_before_the_table_is_written_refuses_it` (1), `…_the_table_writes_nothing_in_the_repository_bytecode_included` (1) | R17 (D24): a field absent, null, a number or a string read as a boolean; no per-record SHA-256; a record changed before writing; `matrix.py`'s bytecode written (with `sys.dont_write_bytecode` false) |
+| 13 | `test_score_13_no_process_can_start_on_the_real_profile_and_the_check_says_so` (1), `…_the_prevention_check_fails_with_process_fork_allowed` (1), `…_the_fresh_copy_check_fails_with_one_copy_reused` (1), `…_the_group_kill_is_what_ends_a_background_process` (2) | R18.5 (D31): the prevention check missing, or passing with `process-fork` allowed; the fresh-copy check passing with a copy reused; R18.2's group kill, under a profile that allows a process, with and without `_killpg` |
+| 14 | `test_score_14_d5_in_whole_milliseconds` (8), `…_d5_is_calculated_and_applied_in_both_branches` (1), `…_a_protected_candidate_is_in_round_0_of_staging` (1), `…_an_assert_count_is_unavailable_for_a_function_not_in_its_file_and_zero_for_one_without` (1), `…_an_error_of_the_assert_count_suspends_the_attempt` (1), `…_a_suspended_record_keeps_provenance_invocations_and_its_tokens_apart` (1) | R21's D5 in floating point (3.1004 s gives 31.004 s); D11's round 0; R15's count zero for a function not found, or an error escaping; a suspended record with top-level tokens |
+| 15 | `test_score_15_a_test_excluded_for_another_reason_is_not_listed_and_nothing_when_every_file_is_admitted` (1), `…_a_missing_report_in_the_diagnostic_is_unavailable_and_the_score_stands` (2) | R20 (D30): an unstable test listed, the diagnostic run with every file admitted, a missing record swallowed as an empty list |
+| 16 | `test_score_16_a_failed_collection_is_normalised_byte_identical_and_its_raw_output_kept` (1), `…_a_changed_error_changes_the_normalised_output` (1), `…_every_process_started_is_one_record_of_the_two_ledgers` (1), `…_the_index_and_s1_are_hashed` (1), `…_the_ledger_records_a_failed_start` (1), `…_an_interruption_is_recorded_and_kills_the_group` (1) | I2 (D27): copy paths and durations in the outputs; R18.6 (D28): a sandboxed process with no record, a failed start or an interruption unrecorded, the group alive after an interruption; R23's index and S1 hashes |
+| 17 | `test_spec_score_g.py::test_score_17_the_traced_ids_equal_a_derivation_from_the_pilots_source` (4) | the pilot's traced ids (D29) checked against a derivation of pytest's ids from each function's source, apart from the module |
+
+**Red (second cycle).** At `be4935b`, `test_spec_score_h.py` and the changed files give 72 failed, 225 passed. The
+67 tests of `red_green_score_2.json` (SD02 to SD68) fail in their own assertion, or in `pytest.raises`, with two
+exceptions raised by the code under test instead of a refusal: a results root that is a dangling link
+(`FileExistsError`) and an absent `displacement` (`KeyError`). Of the other failures, four are check 17's
+derivation, red only through a fault of the derivation (bytes ids), fixed before the commit; one is
+`test_spec_score_f.py::test_score_16_two_scorings_of_the_same_inputs_are_byte_identical_but_timings`, which
+fails at random against the first cycle's code, since its staging outputs carry pytest's durations, and is not
+listed. Tests that pass at red are controls or checks of behaviour the first cycle already had (check 3's exit,
+check 9's oracle, check 11, the fresh-copy check, the group kill under a forking profile, four of the fifteen
+malformed fields, false and unknown kept). The guard (SD01) passes.
+
+Tests changed in the red commit, each for the record's new text:
+1. `test_spec_score_c.py`: the case "a function passed in parametrize and called" leaves the list read without a
+   binding; R10 now reads each node id from its binding (D23), in `test_spec_score_h.py`.
+2. `test_spec_score_e.py::test_score_13_a_process_left_in_the_background_is_gone_after_the_invocation`: it runs
+   under R18's profile with `process-fork` added, since no process can start under R18's own (D31).
+3. `test_spec_score_f.py::listing`: I2's projection leaves out `raw/` as well as `timings.json` (D27).
+4. `test_spec_score_g.py`: the pilot's skip message says the check is not verified (D29).
+5. `score_builders.FIXED_ITEMS`: the synthetic `FIXED.md` lists `analysis/matrix.py` (R2, R17).
+
+**Green (second cycle).** `analysis/score.py`, in the main session, at `b0d890a`: R2's checks in one function for
+both commands; the runner reports each node id's binding, the positions whose object pytest bound; `calls` traces a
+parameter through them; `_verdict` in R12.3's order with its evidence; `invoke` records each invocation in a
+thread-local ledger (`attempt/<n>`, `<stage>/<mutant>/<n>`, `session/<n>`), on an interruption kills the group;
+staging outputs normalised, raw kept in `raw/`; D5 computed on Fractions; the table reads the schedule and
+`matrix.py` from HEAD and compiles it in memory, validates each field and hashes each record before and after;
+`(allow process-fork)` removed from the profile, the other allowances unchanged, the background check replaced by
+the prevention check. Two tests changed:
+6. `test_spec_score_b.py::test_score_02_a_test_file_over_the_code_and_over_conftest_is_protected_and_never_placed`
+   (at `b0d890a`): a protected file now has its row in round 0, status `protected`, with no invocation (D11); it
+   asserted no row.
+7. `test_spec_score_h.py::test_score_16_an_interruption_is_recorded_and_kills_the_group` (at `d137b94`): run alone,
+   its spy on `Popen` also counted the session's own subprocesses (the interpreter's versions, `otool`); it counts
+   the sandboxed invocation's only. It still fails against `be4935b`'s code.
+
+**Proof (second cycle).** `verify_red_green.py --base be4935b --final b0d890a --tests
+process/testing/red_green_score_2.json --suite analysis/tests` exited 1 on 15 December 2026: SD68 failed at the
+final commit when run alone (change 7). After `d137b94`, `--final d137b94` exits 0: the 67 red ids fail at the base
+and pass at the final commit, each alone; the guard passes at both; the full suite (1108 tests, the classifier's and
+the matrix's included) passes at the final commit. Both logs are kept outside the repository. This repository has
+no CI.

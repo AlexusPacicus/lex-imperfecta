@@ -244,8 +244,8 @@ RECORDS = {
                     "pilot/REPORT.md"),
         "code": ("analysis/score.py",),
         # Phase 2 adds the code, its tests and the proof of their red and green.
-        "phase2": ("analysis/", "process/testing/red_green_score.json", "process/testing/verify_red_green.py",
-                   "process/testing/LEDGER.md"),
+        "phase2": ("analysis/", "process/testing/red_green_score.json", "process/testing/red_green_score_2.json",
+                   "process/testing/verify_red_green.py", "process/testing/LEDGER.md"),
         "outputs": None,
     },
 }
