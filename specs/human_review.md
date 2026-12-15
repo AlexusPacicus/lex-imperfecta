@@ -10,7 +10,7 @@ The author reviews the packages. Claude operates the deterministic builder and, 
 
 The builder uses a private Python 3.11.6 random.Random(20261206) instance. In order A, B-hook, B-md, C, take each condition's 20 scheduled row IDs sorted ascending and call rng.sample(ids, len(ids)) once per condition without reseeding. Freeze all four permutations before checking validity. The first four per condition are primary. Replace terminally invalid rows only, in order from that condition's reserve. Use the single valid attempt, never superseded attempts. Retain valid rows with unknown measures. If fewer than four valid rows remain, take all available and disclose the shortfall. No cross-condition replacements.
 
-Shuffle the combined selection once with a separate random.Random("20261206:blind-order") instance. Assign unique opaque random IDs unrelated to row, block or condition. Record input hashes, versions, permutations, replacements, reasons, actual fractions and order. Withhold the key, draw and schedule from the reviewer through the blind lock.
+Shuffle the combined selection once with a random.Random instance seeded by a private seed generated with secrets, kept under custody with the key. Commit the key's SHA-256 before delivering any package, and reveal the seed only after both locks, so that the order can be verified. The stratified draw keeps the frozen seed. Assign unique opaque random IDs unrelated to row, block or condition. Record input hashes, versions, permutations, replacements, reasons, actual fractions and order. Withhold the key, draw and schedule from the reviewer through the blind lock.
 
 ## Pass 1 | Blind to condition and automatic labels
 

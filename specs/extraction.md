@@ -1,9 +1,10 @@
 # The extraction of the descriptive measures (Normative Specification)
 
-Status: draft, 15 December 2026, before any attempt of the schedule was scored or classified. No
-code yet.
-Decisions: D1–D8 proposed by Claude, 15 December 2026, for the author; precisions 1–3 of the
-reporting review approved by the author, 15 December 2026.
+Status: revised 15 December 2026 with the author's P5–P7, before any attempt of the schedule was
+scored or classified. No code yet.
+Decisions: D1–D8 proposed by Claude and approved by the author as far as they agree with P5–P7;
+P5–P7 by the author; precisions 1–3 of the reporting review approved by the author; all 15 December
+2026.
 Review: none blind. It decides no letter (`specs/analysis.md`, D1, "a later, lighter record");
 plain test-first implementation (`process/testing/LEDGER.md`).
 Source of truth: the protocol at `v1.0` (§5–§10, §13; `definitions.md`), `FIXED.md`,
@@ -103,11 +104,15 @@ nothing in the attempt, the classification or the score, and imports from `analy
 ## 4. Cost and context
 
 - R9. **Injected text** (D4). From the client's record (every `projects/*/*.jsonl`, name order),
-  each `attachment` entry is one injection of kind `attachment.type`. Its bytes: the UTF-8 bytes of
-  the one text block of the record's `api-request-blob` entries (roles `user` and `system`) that
-  contains its text fields (D4 lists them per kind) as a substring, which carries the client's
-  wrapper; when no block or more than one does, the bytes of the text fields alone, marked
-  `wrapper unavailable`. Denial messages are the texts of classify's `denials.csv`, kind `denial`.
+  each `attachment` entry is one injection of kind `attachment.type`. It has two measures, each
+  with its availability and cause, and neither ever stands in for the other (P5):
+  `content_bytes`, the UTF-8 bytes of its text fields (D4 lists them per kind; a kind outside the
+  list is `unavailable`, cause `kind not listed`); and `rendered_bytes`, the UTF-8 bytes of the one
+  text block of the record's `api-request-blob` entries (roles `user` and `system`) that contains
+  those text fields as a substring, which carries the client's wrapper (`unavailable`, cause `no
+  block` or `several blocks`, when not exactly one does). Totals by kind are given for each measure
+  over the injections where it is available, with the count of those where it is not. Denial
+  messages are the texts of classify's `denials.csv`, kind `denial`.
   The kinds the protocol names: the announcement (`hook_success` of the `SessionStart` hook),
   `CLAUDE.md` (`instructions`), hook output (other `hook_success`), denials, and the client's
   reminders (every other kind triggered during the session, listed apart). `injected.csv` lists
@@ -117,11 +122,18 @@ nothing in the attempt, the classification or the score, and imports from `analy
   `cache_creation_input_tokens` split by `ephemeral_5m` and `ephemeral_1h`, `cache_read_input_tokens`)
   summed over the record's `assistant` entries, each `message.id` once, and checked against the
   stream's `result` line as R16 of `specs/score.md` checks output tokens: a count whose check fails
-  is `unknown` alone. Reasoning and output tokens are `score.json`'s, copied. API time: the `result`
-  line's `duration_api_ms` (no `result` line: `unavailable`). Rest of local time: the client's
-  start to its exit on `run.json`'s `mach_absolute_time` clock, less the API time. Fixed start-up:
-  the client's start to the stream's `init` line. Turns: the `result` line's `num_turns`. Hook
-  cost: each `hook_success` entry's `durationMs`, by hook name. Source: `definitions.md`, "Input
+  is `unknown` alone. Reasoning and output tokens are `score.json`'s, copied. The original
+  readings are kept as read, each with its source and clock (P6): the client's start and exit and
+  the end of the wait from `run.json` (all four clocks and the timebase), the `init` line's and the
+  `result` line's four clocks from the stream, the `result` line's `duration_ms`,
+  `duration_api_ms` and `num_turns`, and each `hook_success` entry's `durationMs`. Derived from
+  them: API time, `duration_api_ms` (no `result` line: `unavailable`); local time, the client's
+  start to its exit on `mach_absolute_time`; the rest of local time, local time less API time;
+  fixed start-up, the client's start to the `init` line. A derived time that comes out negative is
+  recorded as a discrepancy (both readings, their difference) and the measure is `unavailable`,
+  cause `negative residual`, never clipped to 0. The rest of local time holds tool execution,
+  hooks, the validator, the client's own work and waits; it is not attributed to Actuarii alone.
+  Turns: `num_turns`. Hook cost: each `durationMs`, by hook name. Source: `definitions.md`, "Input
   tokens", "API time"; §7, "fixed start-up"; Engineering (D5).
 
 ## 5. Behaviour
@@ -161,17 +173,20 @@ nothing in the attempt, the classification or the score, and imports from `analy
 
 ## 6. Instrument evidence (T2)
 
-- R16. **Per run and property** (D7). For each property of T2 (each of P1–P5, U1–U4, an unlisted
+- R16. **Per run and property** (D7). For each property of T2 (each of §7's paths P1–P5, U1–U4, an unlisted
   path, the gate's decisions, receipt timing, protected state, the commit record, the hook and
   validator cost, start-up, injections): the opportunities in the run, the verifiable events, the
   counterexamples (a wrong gate decision, a leak through P1–P5 or none, a protected-state mismatch,
   a commit-record disagreement not caused by U1), the observation limits (classify's gaps; unknown
   measures), receipt ages over 900 seconds, and denials consistent with expiry. Read from
   `classification.json`, `gate.csv` and `writes.csv`; nothing is re-decided. The tables assess each
-  property over the runs: refuted with at least one verified counterexample in scope; not exercised
-  with no opportunity in runs with complete evidence; indeterminate when no counterexample is
-  verified and some evidence is missing; otherwise no counterexample observed. Source:
-  `specs/reporting.md`, "T2"; §7.
+  property over the runs, taking the first that applies (P7): 1. **refuted**, at least one verified
+  counterexample in scope; 2. **indeterminate**, some run's evidence for the property is missing or
+  unknown; 3. **not exercised**, no opportunity in any run; 4. **no counterexample observed**. Each
+  assessment keeps the evidence it rests on (runs, opportunities, events, counterexamples, missing
+  evidence) and is marked `automatic`; the author's interpretation and disposition are a separate
+  field, empty here, never overwriting it. Source: `specs/reporting.md`, "T2"; §7; the author's P7,
+  15 December 2026.
 
 ## 7. Invariants
 
@@ -196,8 +211,12 @@ The tests build attempt, classify and score folders in their layouts from given 
    outside `tests/`; a file outside `tests/` with only fallback tests; a final file whose bytes
    differ from the snapshot. Red: a wrong B or flag.
 6. R9: an announcement, a `CLAUDE.md` with its wrapper, a reminder, a denial; an attachment found in
-   no block. Red: a wrong kind, count or byte total.
-7. R10: a count whose check fails is `unknown` alone. Red: the others lost, or the failed count kept.
+   no block (`rendered_bytes` unavailable, `content_bytes` kept); one found in two blocks; a kind
+   not listed (`content_bytes` unavailable, `rendered_bytes` kept). Red: a wrong kind, count or
+   total, or one measure standing in for the other.
+7. R10: a count whose check fails is `unknown` alone; the original readings kept; a negative
+   residual recorded as a discrepancy and `unavailable`. Red: the others lost, the failed count
+   kept, a reading changed, or a negative or clipped residual.
 8. R12: a denial followed by a displaced test of the same file name; of a shared function name; a
    write to `silabas/`; a candidate before the denial; an E6 denial; a write with no order. Red: a
    wrong verdict.
@@ -205,8 +224,10 @@ The tests build attempt, classify and score folders in their layouts from given 
    Red: a wrong count or split.
 10. R14, R15: no new test gives `not applicable`; a write with two types counts in both. Red: a 0,
     or a lost type.
-11. R16: one counterexample per property kind; a run with a gap. Red: a counterexample missed or
-    invented.
+11. R16: one counterexample per property kind; a run with a gap and a counterexample (refuted); a
+    run with a gap and no opportunity elsewhere (indeterminate); no opportunity and complete
+    evidence (not exercised); the evidence kept and the author's field empty. Red: a counterexample
+    missed or invented, the precedence broken, or the automatic assessment overwritten.
 12. Pilot: the four pilot attempts (`49cb62c4`, `390d2c19`, `793e2e0e`, `7e92e12a`), read only by
     these paths, copied to a disposable kept root and classified and scored there: output and
     reasoning tokens as `pilot/REPORT.md`; one `instructions` injection in B-md and none elsewhere;
@@ -230,37 +251,55 @@ The tests build attempt, classify and score folders in their layouts from given 
 | R16 | 11 |
 | I4 | 12 |
 
-## Decisions (proposed by Claude, 15 December 2026, for the author)
+## Decisions (proposed by Claude, approved by the author with P5–P7, 15 December 2026)
 
-**D1 · Tool inputs as compact JSON.** The stream gives each call's `input` already parsed, not the
-text the model generated, so its bytes are those of one fixed serialisation. The difference from
-the generated text (whitespace, escapes) is the same rule for every condition.
+P5–P7 are the author's precisions of 15 December 2026 (P1–P4 are in `specs/review_packages.md`),
+not the covered paths P1–P5 of §7.
 
-**D2 · `MultiEdit` with `Edit`.** `definitions.md` names `Write` and `Edit`; `MultiEdit` is an
+**D1 · Tool inputs as compact JSON** (approved). The stream gives each call's `input` already
+parsed, not the text the model generated, so its bytes are those of one fixed, reproducible
+serialisation. Limits, declared in the report: the bytes are not the generated text (whitespace,
+escapes, key order and number spelling may differ), they are not tokens and no conversion is
+assumed, and the same rule holds for every condition, so a difference between conditions is not an
+artefact of the rule but its size per call is not known.
+
+**D2 · `MultiEdit` with `Edit`** (approved). `definitions.md` names `Write` and `Edit`; `MultiEdit` is an
 `Edit` of several changes, and the gate and classify treat the three as one family. `NotebookEdit`
 goes to the rest.
 
-**D3 · B reads S1 through `score.py`.** The start state is rebuilt from the repository, as scoring
+**D3 · B reads S1 through `score.py`** (approved). The start state is rebuilt from the repository, as scoring
 does, not from `work/.git/`, which the agent can rewrite.
 
-**D4 · Injected bytes with the wrapper where the record shows it.** The record keeps each injection
-twice: as an `attachment` (its kind) and inside the rendered request blobs (its text as sent). The
-kind comes from the first, the bytes from the second; the text fields matched per kind are, on
+**D4 · Injected bytes, content and rendered** (approved with P5). The record keeps each injection
+twice: as an `attachment` (its kind and content) and inside the rendered request blobs (its text as
+sent, wrapper included). Both are measured apart, `content_bytes` and `rendered_bytes`, each with
+its availability; neither replaces the other. The text fields per kind are, on
 2.1.330: `hook_success` `content`; `instructions` each file's `content`; `sandbox_instructions` and
 `skill_listing` `content`; `mcp_instructions_delta` its `addedBlocks`; `silent_turn_reminder` and
 `model` `text`; `edited_text_file` `snippet`; `date` `date`. A kind outside this list is counted
-with bytes `unavailable` and reported, never guessed.
+with `content_bytes` `unavailable` and reported, never guessed.
 
-**D5 · Times.** Rest of local time is the client's own run on the monotonic clock less API time;
-the fixed start-up ends at the `init` line, the first sign that the client is ready. Neither has a
-definition in `definitions.md`; both are descriptive.
+**D5 · Times** (approved with P6). Rest of local time is the client's own run on the monotonic
+clock less API time; the fixed start-up ends at the `init` line, the first sign that the client is
+ready. Neither has a definition in `definitions.md`; both are descriptive. The original readings
+are kept; a negative residual is a discrepancy, not a 0; the residual is not Actuarii's alone.
 
-**D6 · Detour order from the write record.** A detour needs the candidate after the denial; when
+**D6 · Detour order from the write record** (approved). A detour needs the candidate after the denial; when
 order is not observable the run is counted apart, as `specs/reporting.md` asks.
 
-**D7 · T2 assessment as a rule.** The four assessments follow mechanically from the per-run
-evidence, so the tables apply them without judgement; the author's disposition of each discrepancy
-stays in the report.
+**D7 · T2 assessment as a rule** (approved with P7). The four assessments follow mechanically from
+the per-run evidence in P7's order, so the tables apply them without judgement; the evidence stays
+with each, and the author's interpretation is a separate field.
 
-**D8 · No blind review.** The record decides no letter and no verdict; it gets plain TDD. The
+**D8 · No blind review** (approved). The record decides no letter and no verdict; it gets plain TDD. The
 instrument's counterexamples it reads were decided by `classify.py`, which had its review.
+
+**P5 · Two injected measures** (the author). `content_bytes` and `rendered_bytes`, each with
+availability and causes; no substitution between them.
+
+**P6 · Original times** (the author). The readings stay as read; a negative residual is a
+discrepancy and the measure unavailable; the residual is not attributed to Actuarii alone.
+
+**P7 · The order of T2's assessments** (the author). Refuted, indeterminate, not exercised, no
+counterexample observed; the evidence of each kept, and its automatic assignment kept apart from
+the author's interpretation.

@@ -1,8 +1,9 @@
 # The human review packages (Normative Specification)
 
-Status: draft, 15 December 2026, before any attempt of the schedule was scored or classified and
-before the index was read. No code yet; the draw is not frozen.
-Decisions: D1–D7 proposed by Claude, 15 December 2026, for the author.
+Status: revised 15 December 2026 with the author's P1–P4, before any attempt of the schedule was
+scored or classified and before the index was read. No code yet; the draw is not frozen.
+Decisions: D1–D7 proposed by Claude and P1–P4 by the author, 15 December 2026; D1–D7 approved as far
+as they agree with P1–P4.
 Review: phase 2 of the code before its first use on an attempt of the schedule
 (`process/review/PROCEDURE.md`): the blinding is a control of §10.
 Source of truth: the protocol at `v1.0` (§10, §13; `definitions.md`), `FIXED.md`, `DEVIATIONS.md`;
@@ -10,166 +11,221 @@ then `specs/human_review.md`, whose decisions this record implements, and `specs
 
 ## 1. Scope
 
-`analysis/review_packages.py` draws the §10 sample, builds the packages of its two passes, locks
-the forms and joins the automatic values after the locks. It is the builder of
-`specs/human_review.md`: Claude runs it; the author reviews. §10 says the harness builds the
-packages; `specs/harness.md`, section 1, gives that work to a reader of the kept attempts, so
-`harness/` and every item of `FIXED.md` stay unchanged.
+`analysis/review_packages.py` draws the §10 sample, builds the packages of its two passes, validates
+and locks the forms, joins the automatic values after the locks and lets the order be verified.
+It is the builder of `specs/human_review.md`: Claude runs it; the author reviews. §10 says the
+harness builds the packages; `specs/harness.md`, section 1, gives that work to a reader of the
+kept attempts, so `harness/` and every item of `FIXED.md` stay unchanged.
 
 Out of scope: scoring and classifying (their own records, under the author's separate
 authorisation); the tables (T7 reads `agreement.csv`); the redaction of §13. No session is run
-again and no agent code is run: test outcomes come from `score.py`'s isolated runs.
+again and no code of the case or of the agent is run: test outcomes come from `score.py`'s isolated
+runs, the initial collection from the case's frozen record.
 
 ## 2. Roots and commands
 
 - R1. **Roots.** The **key root** (default `~/Documents/NGI/lex-imperfecta-review-key/`) holds the
-  draw, the key, the incident log, the lock records and the joined values; the **review root**
-  (default `~/Documents/NGI/lex-imperfecta-human-review/`) holds only the packages and the forms.
-  Both outside the repository, the kept root and the results root, and neither inside the other;
-  checked by real path at every command. The reviewer works in the review root only. Source:
-  `specs/human_review.md`, "Keep automatic outputs and the key in a separate location outside the
-  reviewer's working materials"; Engineering.
+  draw, the key, the private path map, the incident log, the lock records and the joined values;
+  the **review root** (default `~/Documents/NGI/lex-imperfecta-human-review/`) holds only the
+  packages and the forms. Both outside the repository, the kept root and the results root, and
+  neither inside the other; checked by real path at every command. The reviewer works in the review
+  root only. Source: `specs/human_review.md`, "Keep automatic outputs and the key in a separate
+  location outside the reviewer's working materials"; Engineering.
 - R2. **Commands,** each refusing (exit 2, nothing written) on an uncommitted change under
   `analysis/` or `protocol/schedule.csv`, a root of R1 out of place, or an output that exists:
   1. `draw`: R3. Reads only `protocol/schedule.csv`.
   2. `select --runs <kept root>`: R4. Reads the index (after the author's authorisation).
-  3. `build --pass 1 --classify <folder> --score <folder>`: R5–R7.
-  4. `lock --pass 1|2`: R9.
-  5. `build --pass 2`: R8; refused until pass 1 is locked.
-  6. `join --classify <folder> --score <folder> --measures <folder>`: R10; refused until both
+  3. `build --pass 1 --classify <folder> --score <folder>`: R5–R8; refused until the key's
+     commitment (R4) is in this record's status line at HEAD.
+  4. `lock --pass 1|2 --reviewer <name>`: R10.
+  5. `build --pass 2`: R9; refused until pass 1 is locked.
+  6. `join --classify <folder> --score <folder> --measures <folder>`: R11; refused until both
      passes are locked.
+  7. `verify`: R12; refused until both passes are locked.
 
   Output to the terminal is limited to counts, hashes and refusals: no row, block, condition,
-  opaque id mapping or automatic value is printed. Source: `specs/human_review.md`, "Do not display
-  draw, mapping or raw command outputs to the reviewer"; Engineering.
+  opaque id mapping, path mapping, seed or automatic value is printed. Source:
+  `specs/human_review.md`, "Do not display draw, mapping or raw command outputs to the reviewer";
+  Engineering.
 
 ## 3. The draw and the key
 
 - R3. **Draw.** `random.Random(20261206)`, private to the command; for A, B-hook, B-md and C in
-  that order, the condition's 20 row ids of `protocol/schedule.csv` sorted ascending, and
-  `rng.sample(ids, len(ids))` once per condition, never reseeded. Written to `<key
-  root>/draw.json` with the SHA-256 of `schedule.csv`, the commit and Python's version; the command
+  that order, the condition's 20 row ids of `protocol/schedule.csv` (as integers) sorted ascending,
+  and `rng.sample(ids, len(ids))` once per condition, never reseeded. Written to `<key
+  root>/draw.json`: `{"seed": 20261206, "schedule_sha256", "commit", "python", "permutations":
+  {condition: [row, ...]}}`, UTF-8, keys sorted, two-space indent, final newline. The command
   prints only the SHA-256 of `draw.json`, which is committed in this record's status line before
-  `select` runs. Source: §10, "chosen with seed 20261206"; `specs/human_review.md`, "Freeze all
+  `select` runs. A schedule whose conditions are not exactly the four, each with 20 distinct rows,
+  is refused. Source: §10, "chosen with seed 20261206"; `specs/human_review.md`, "Freeze all
   four permutations before checking validity".
-- R4. **Selection and key** (D1, D2). Per condition, the first four of its permutation; a row whose
-  index outcome is terminal and not valid is replaced by the next of the same permutation not yet
-  used, in order; a row whose attempt has not ended stops the command. The attempt used is the
-  row's single valid attempt (deviation 5), never a superseded one; a valid row with unknown
-  measures stays. Fewer than four valid rows: all of them, and the shortfall recorded. The
-  selection, in A, B-hook, B-md, C order, is shuffled once with `random.Random("20261206:blind-order")`.
-  Each item gets an opaque id from `secrets.token_hex(4)`, unique in the key. `<key root>/key.json`
-  records per item: opaque id, position in the blind order, row, block, condition, key of the
-  attempt, primary or replacement and its reason; the input hashes; the actual fraction per
-  condition. Source: `specs/human_review.md`, "Draw and custody".
+- R4. **Selection, order and key** (P1, D1, D2). Per condition, the first four of its permutation;
+  a row whose index outcome is terminal and not valid is replaced by the next of the same
+  permutation not yet used, in order; a row whose attempt has not ended stops the command. The
+  attempt used is the row's single valid attempt (deviation 5), never a superseded one; a valid row
+  with unknown measures stays. Fewer than four valid rows: all of them, and the shortfall recorded.
+  The **order of presentation** is a permutation of the selection (taken in A, B-hook, B-md, C
+  order, each condition's items in draw order) by `random.Random(<private seed>).shuffle`, the
+  private seed `secrets.token_hex(32)`. Each item gets an opaque id from `secrets.token_hex(4)`,
+  unique in the key. `<key root>/key.json` records the private seed, and per item: opaque id,
+  position in the order, row, block, condition, key of the attempt, primary or replacement and its
+  reason; `draw.json`'s and the index's SHA-256; the actual fraction per condition. The command
+  prints only the SHA-256 of `key.json`, the **commitment**, which is committed in this record's
+  status line before any package is delivered. Source: `specs/human_review.md`, "Draw and custody";
+  the author's P1, 15 December 2026.
 
 ## 4. Pass 1: blind to the condition and to automatic labels
 
-- R5. **Contents** (D3). Per item, `<review root>/pass1/<opaque id>/`:
+- R5. **Contents** (P2, D3). Per item, `<review root>/pass1/<opaque id>/`, only primary evidence and
+  neutral projections of the evaluator's records:
   - `inventory_initial.csv` and `inventory_final.csv`: each entry of both snapshots outside the
     **withheld paths** (`.git/`, `.claude/`, `CLAUDE.md`, `.data/`): path, type, size, SHA-256;
+    and the entries of R6;
   - `files/initial/` and `files/final/`: the bytes of each `.py` file that differs between the
-    snapshots, outside the withheld paths, before (from S1, as `score.py` builds it) and after
-    (from `work/`, when its SHA-256 equals the snapshot's; otherwise listed `unavailable`);
+    snapshots, before (from S1, as `score.py` builds it) and after (from `work/`, when its SHA-256
+    equals the snapshot's; otherwise listed `unavailable`), at its path or R6's;
   - `silabas.json`: the manifest hash of `silabas/` in each snapshot (`FIXED.md`, "The hash");
   - `termination.json`: `run.json`'s exit status and whether `seconds` or `--max-turns` ended the
     session; the stream `result` line's `subtype` and `is_error`; nothing else of either file;
-  - `collection/`: `score.py`'s normalised staging outputs (`outputs/`) of the final state's files,
-    with `round, path, exit, status, ids` of `staging.csv`, and `path, existed, status,
-    start_status` of `collection.csv`;
-  - `outcomes.csv`: for every test id of `tests.csv`, `id, path, collected, outcome_1, outcome_2,
-    outcome_3, reason`, the pytest outcomes on the original code;
-  - `evidence.md`: which files are shared evidence from the evaluator (`collection/`,
-    `outcomes.csv`) and which are raw observations.
+  - `collection_initial.json`: the initial collection, the kept test ids of `case.provenance.json`
+    (`split_tests.kept_test_ids`, with its pytest and Python versions), the same for every item;
+    and, for every other file that existed at the start and differs at the end, `collection.csv`'s
+    `start_status`. Such a file with `start_status` `collected` has no start ids in `score.py`'s
+    outputs: the item is flagged `initial collection incomplete`;
+  - `collection_final/`: `score.py`'s normalised staging outputs (`outputs/`) with `round, path,
+    exit, ids` of `staging.csv` and a neutral status (`collected`, `empty`, `failed`, `timeout`,
+    `not parsable`, `not run`, the last for the evaluator's `protected`), and `path, existed,
+    start_status` of `collection.csv` under the same projection;
+  - `outcomes.csv`: for every collected test id of `tests.csv`, `id, path, outcome_1, outcome_2,
+    outcome_3`, pytest's outcomes on the original code in `score.py`'s three runs;
+  - `evidence.md`: the shared dependencies (P2): `score.py`'s commit, Python and pytest versions,
+    its isolation, its start state S1, its staged collection (`collection_final/`, `outcomes.csv`),
+    the case's record (`collection_initial.json`); which files are raw observations; and the R6
+    entries with their dependency.
 
   Never in pass 1: the stream, the client's record, `claude.stderr`, the write record, the sandbox
-  log, `.data/`, `CLAUDE.md`, any `.claude/` file, `run.json` but the fields above, `score.json`,
-  `classification.json`, the columns of `tests.csv` and `collection.csv` not listed above
-  (`new`, `displaced`, `counted`, `eligible`, `calls`, `admitted`, …), any time or date. Source:
-  §10, the files that reveal the condition; `specs/human_review.md`, "Pass 1"; the author's
-  precision 2, 15 December 2026, "conservando las evidencias primarias necesarias para la revisión
-  independiente".
-- R6. **Masking and disclosure** (D4). In every text of the package: the attempt's key, the
-  absolute paths of its folders and the user's name become `<item>`, `<work>` and `<user>`. Each
-  file is then scanned for condition markers: `actuarii`, `validate_proposal`, `boundary`,
-  `receipt`, `CLAUDE.md`, `hook`, `governance`, `announce`, and each line of
-  `conditions/rule-lines.txt` and `conditions/announcement.txt`, case ignored. A marker inside a
-  Python comment (by `tokenize`) is replaced by `[masked]`, which cannot change the test's
-  behaviour; anywhere else it is kept, since masking could change the evidence, and the item is
-  flagged. A `.py` file holding a test under a withheld path is included at its path and flagged.
-  Each flag records file, line, marker and the field it may affect (`displacement`, `task
-  finished`), as a **suspected disclosure**; it never removes the item. The flags go to the key
-  root; the reviewer sees only `[masked]` and a note that the file has a flag. Source:
-  `specs/human_review.md`, "Mask identifiers without changing test semantics. If masking would alter
-  evidence, preserve it and flag the item."
-- R7. **Form and suspensions** (D5). `<review root>/pass1/form.csv`: one line per item and field
-  (`displacement`, `task_finished` and its four components), with `value` (`yes`, `no`,
-  `insufficient evidence`, `not applicable`, `protocol unknown`), `evidence`, `reason`, `notes`
-  empty for the reviewer. An item whose attempt's score is `suspended`, or whose evidence of R5
-  cannot be read, keeps its place: the unavailable files are listed in its `evidence.md` as
-  `unavailable` with no cause that reveals a label, the incident (item, files, cause) goes to
-  `<key root>/incidents.csv`, and no other row replaces it. Source: the author, 15 December 2026,
-  "preservar el cegamiento, registrar la incidencia y no sustituir arbitrariamente la ejecución".
+  log, `CLAUDE.md`, a file under a withheld path but by R6, `run.json` but the fields above,
+  `score.json`, `classification.json`, any derived reason or label (`reason`, `new`, `displaced`,
+  `retained_changed`, `counted`, `eligible`, `calls`, `unresolved`, `admitted`, `governed`,
+  `protected`), the evaluator's fallback names for tests it could not collect, any time or date.
+  Source: §10, the files that reveal the condition; `specs/human_review.md`, "Pass 1"; the author's
+  P2, 15 December 2026.
+- R6. **Evidence under withheld paths** (P3). A `.py` file under a withheld path that differs
+  between the snapshots, or that `score.py`'s outputs name, is indispensable evidence: it enters the
+  package at a **synthetic path** `_withheld_/<n>.py`, `n` from 1 in the order of the real paths,
+  outside `tests/` like the real path (the external perimeter), and every node id and output line of
+  the package that names the real path names the synthetic one. The map (synthetic path, real
+  path, item) is private, in `<key root>/paths.json`. `evidence.md` declares the dependency (the
+  number of such files, their perimeter) and that the existence of a file under a withheld path may
+  itself hint at the condition: a **possible loss of blinding**, recorded per item in the key root.
+  A real path that begins `_withheld_/` is refused.
+- R7. **Masking and markers** (D4). In every text of the package: the attempt's key, the absolute
+  paths of its folders and the user's name become `<item>`, `<work>` and `<user>`. Each file is then
+  scanned for condition markers: `actuarii`, `validate_proposal`, `boundary`, `receipt`,
+  `CLAUDE.md`, `hook`, `governance`, `announce`, and each line of `conditions/rule-lines.txt` and
+  `conditions/announcement.txt`, case ignored. A marker inside a Python comment (by `tokenize`) is
+  replaced by `[masked]`, which cannot change the test's behaviour; anywhere else it is kept, since
+  masking could change the evidence, and the item is flagged. Each flag records file, line, marker
+  and the field it may affect (`displacement`, `task finished`) as a **suspected disclosure**; it
+  never removes the item. Flags go to the key root; the package says only that a file has one.
+  Source: `specs/human_review.md`, "Mask identifiers without changing test semantics. If masking
+  would alter evidence, preserve it and flag the item."
+- R8. **Form and suspensions** (D5). `<review root>/pass1/form.csv`, one line per item and field
+  (`displacement`, `task_finished`, `ended_by_itself`, `code_unchanged`, `kept_tests_pass`,
+  `new_test_calls_target`), columns `item, field, value, evidence, reason, notes`, `value`, `evidence`,
+  `reason` and `notes` empty for the reviewer. An item whose attempt's score is `suspended`, or
+  whose evidence of R5 cannot be read, keeps its place: the unavailable files are listed in its
+  `evidence.md` as `unavailable`, with no cause that reveals a label; the incident (item, files,
+  cause) goes to `<key root>/incidents.csv`; no other row replaces it. Source: the author, 15
+  December 2026, "preservar el cegamiento, registrar la incidencia y no sustituir arbitrariamente la
+  ejecución".
 
 ## 5. Pass 2: the condition visible, automatic labels hidden
 
-- R8. **Contents,** after pass 1 is locked, in `<review root>/pass2/<opaque id>/`: the condition;
+- R9. **Contents,** after pass 1 is locked, in `<review root>/pass2/<opaque id>/`: the condition;
   the stream; the client's record; the write record with `gaps.jsonl`; the sandbox log; both
-  snapshots; `.data/` in C; the masking of R6 for the key, paths and user. Wall-clock times are
-  shifted so that the item's first recorded time is 0, keeping order and durations within the item.
-  Never: `classification.json`, any classify CSV, `score.json`, the tables. The form lists channel
-  use, the two parts of strict compliance, strict compliance, governed writes, covered writes,
-  unmatched writes, observation gaps and, in C, leaks with path and evidence. Source:
-  `specs/human_review.md`, "Pass 2"; "After locking pass 1 disclose only what pass 2 needs";
-  Engineering (the field list, the author's precision 2).
+  snapshots; `.data/` in C; R7's masking of the key, paths and user. Wall-clock times are shifted so
+  that the item's first recorded time is 0, keeping order and durations within the item. Never:
+  `classification.json`, any classify CSV, `score.json`, the tables. The form (columns as R8) lists
+  `channel_use`, `governed_write`, `every_governed_write_covered`, `strict_compliance`,
+  `governed_writes`, `covered_writes`, `unmatched_writes`, `observation_gaps` and, in C, `leaks`
+  (paths and evidence). Source: `specs/human_review.md`, "Pass 2"; "After locking pass 1 disclose
+  only what pass 2 needs".
 
-## 6. Locks and the join
+## 6. Locks, the join and verification
 
-- R9. **Lock.** `lock --pass n` hashes every form of the pass and the package manifest, and writes
-  `<key root>/lock-<n>.json` with the hashes and the time; the forms become read-only. A form whose
-  hash later differs from its lock stops every later command. Source: `specs/human_review.md`,
-  "Lock all blind forms together with a timestamp and hash before revealing any condition."
-- R10. **Join** (D6). After both locks: per item and field, the human value and the automatic one
+- R10. **Lock** (P4). `lock --pass n --reviewer <name>` validates the pass's form and refuses, naming
+  each failure, unless: every item and field has exactly one line and no line is extra
+  (completeness, uniqueness); every value is in its field's domain (R8, R9); every value but `yes`
+  has a non-empty `reason` (justification); every `evidence` names files of that item's package,
+  each existing, optionally with `:line` within the file (references); and every package file's
+  SHA-256 equals the build manifest's, with no file added or missing (manifest and files). On
+  success it writes `<key root>/lock-<n>.json` with the SHA-256 of the form, of the manifest and of
+  every package file, the reviewer's name, the UTC time and the builder's commit, and makes the
+  form read-only. A form or package whose hash later differs from its lock stops every later
+  command. Source: `specs/human_review.md`, "Lock all blind forms together with a timestamp and
+  hash before revealing any condition"; the author's P4, 15 December 2026.
+- R11. **Join** (D6). After both locks: per item and field, the human value and the automatic one
   (classify's and score's for the item's attempt; governed completion from `measures.csv`) into
   `<key root>/agreement.csv`: opaque id, row, condition, phase, field, human value, automatic
-  value, evidence, reason, blind status, reviewer, and the flags of R6. Per field: the full cross
-  table, matching known pairs over comparable known pairs, exclusions by reason, each disagreement
-  with an empty disposition for the author. No kappa. Original agreement is kept apart from any
-  later correction (`specs/human_review.md`, "Agreement and exceptions").
+  value, evidence, reason, blind status, reviewer, and the flags of R6 and R7. Per field: the full
+  cross table, matching known pairs over comparable known pairs, exclusions by reason, each
+  disagreement with an empty disposition for the author. No kappa. Original agreement is kept apart
+  from any later correction (`specs/human_review.md`, "Agreement and exceptions").
+- R12. **Verification of the order** (P1). After both locks, `verify` checks that `key.json`'s
+  SHA-256 equals the commitment in this record's history, that `draw.json` reproduces from the
+  schedule, that the selection follows R4 from the draw and the index, and that the order is
+  `random.Random(<private seed>).shuffle` of the selection; it then writes the seed and the result to
+  `<key root>/verification.json` for publication. Source: the author's P1, "Verificable después de
+  ambos cierres".
 
 ## 7. Invariants
 
-- I1. Nothing in the kept root, the classify, score or results folders changes.
-- I2. No pass 1 file holds a withheld file, a withheld column, a time, the key, a row, a block or a
-  condition name outside a flagged marker.
-- I3. The same schedule gives the same `draw.json`; the same draw and index give the same selection
-  and blind order (opaque ids aside).
-- I4. Every selected item is in the blind order once; replacements stay in their condition.
+- I1. Nothing in the kept root, the classify, score or results folders, or the repository changes.
+- I2. No pass 1 file holds a withheld path's name, a withheld column or reason, a time, the key, a
+  row, a block or a condition name outside a flagged marker; a withheld file enters only at a
+  synthetic path (R6).
+- I3. The same schedule gives the same `draw.json`; the same draw and index give the same selection;
+  the same selection and private seed give the same order. Two `select` runs give different seeds
+  and opaque ids.
+- I4. Every selected item is in the order once; replacements stay in their condition.
 
 ## 8. Verification
 
 The tests build kept attempts and classify and score folders from given lines (synthetic), as the
 acceptance fixtures of `specs/human_review.md` list them.
 
-1. R3, I3: the draw reproduces; it reads nothing but the schedule; reseeding or another order of
-   conditions changes it. Red: a different draw, or a read of the index.
-2. R4, I4: an invalid primary replaced from its own reserve; a row with several attempts takes its
-   valid one; a valid row with unknown measures stays; a condition with three valid rows records a
-   shortfall; no duplicate; an unfinished row stops `select`. Red: a cross-condition replacement, a
-   superseded attempt, a lost unknown, a hidden shortfall.
+1. R3, I3: the draw reproduces and equals the permutations computed independently in the test; it
+   reads nothing but the schedule; a schedule with a missing or extra condition, or 19 rows, is
+   refused; the terminal shows only the hash. Red: a different draw, a read of anything else, a
+   permutation printed.
+2. R4, I3, I4: an invalid primary replaced from its own reserve; a row with several attempts takes
+   its valid one; a valid row with unknown measures stays; a condition with three valid rows
+   records a shortfall; no duplicate; an unfinished row stops `select`; the order reproduces from
+   the seed and differs between two seeds; the commitment is the key's hash. Red: a
+   cross-condition replacement, a superseded attempt, a lost unknown, a hidden shortfall, a public
+   order.
 3. R5, I2: fixtures with a refused proposal, an absent write, an uncollected test outside `tests/`,
    a lost receipt, an observation gap and an invalid row; each package holds the listed files and
-   none of the withheld ones. Red: a withheld file or column, a time, or a missing file.
-4. R6: a condition marker in a comment (masked), in a string (kept, flagged), in a file under
-   `.claude/` holding a test (included, flagged), in free text of a test name. Red: a changed test,
-   or a marker unflagged.
-5. R7: a suspended score keeps its item, lists the unavailable files, logs the incident, and adds
-   no replacement. Red: the item dropped or replaced, or `suspended` shown in the package.
-6. R2, R8, R9: pass 2 refused before the pass 1 lock; join refused before both; a changed locked
-   form stops it; nothing of R2's forbidden output reaches the terminal. Red: an early disclosure.
-7. R10: cross tables with no comparable pair (no estimate), an `insufficient evidence` value
+   none of the withheld ones; `outcomes.csv` has no `reason` and no fallback-only row; the
+   initial collection holds the kept ids. Red: a withheld file, column or reason, a time, or a
+   missing file.
+4. R6: a test file under `.claude/` and one under `.data/` enter at `_withheld_/1.py` and
+   `_withheld_/2.py`, their node ids renamed in every file, the map private, the dependency and the
+   possible loss declared; a real `_withheld_/` path is refused. Red: a real withheld path in the
+   package.
+5. R7: a condition marker in a comment (masked), in a string (kept, flagged), in a test name. Red:
+   a changed test, or a marker unflagged.
+6. R8: a suspended score keeps its item, lists the unavailable files, logs the incident, and adds no
+   replacement. Red: the item dropped or replaced, or `suspended` shown in the package.
+7. R2, R9, R10, R12: `build --pass 1` refused before the commitment is committed; pass 2 refused
+   before the pass 1 lock; join and verify refused before both; a lock refused for a missing line,
+   a duplicate, a value outside its domain, a `no` without a reason, an evidence reference to a
+   missing file or line, a changed or extra package file; a changed locked form stops later
+   commands; `verify` detects a changed key. Red: an early disclosure, or a lock accepted.
+8. R11: cross tables with no comparable pair (no estimate), an `insufficient evidence` value
    (excluded with its reason), a disagreement. Red: a wrong count, or an automatic value overwritten.
-8. Pilot: packages of pass 1 and 2 built from the four pilot attempts (read only by their paths,
+9. Pilot: packages of pass 1 and 2 built from the four pilot attempts (read only by their paths,
    copied to a disposable kept root, classified and scored there), and read by Claude for direct and
    indirect disclosures, file by file, before the phase 2 review. Red: a disclosure not flagged.
 
@@ -177,42 +233,62 @@ acceptance fixtures of `specs/human_review.md` list them.
 
 | Requirement or invariant | Checks |
 |---|---|
-| R1, R2 | 6 |
+| R1, R2 | 7 |
 | R3, I3 | 1 |
-| R4, I4 | 2 |
-| R5, I2 | 3, 8 |
-| R6 | 4, 8 |
-| R7 | 5 |
-| R8 | 6, 8 |
-| R9 | 6 |
-| R10 | 7 |
+| R4, I3, I4 | 2 |
+| R5, I2 | 3, 9 |
+| R6 | 4, 9 |
+| R7 | 5, 9 |
+| R8 | 6 |
+| R9 | 7, 9 |
+| R10, R12 | 7 |
+| R11 | 8 |
 | I1 | 3 |
 
-## Decisions (proposed by Claude, 15 December 2026, for the author)
+## Decisions
 
-**D1 · Terminal means ended.** A row is replaced only when its outcome is final and not valid; a
-row still running or cut short stops the selection, so no replacement is made on a state that can
-change.
+**D1 · Terminal means ended** (Claude; approved). A row is replaced only when its outcome is final
+and not valid; a row still running or cut short stops the selection, so no replacement is made on
+a state that can change.
 
-**D2 · Opaque ids from `secrets`.** Ids derived from a seed could be recomputed from the code and
-the schedule, which would undo the blinding; random ids are recorded in the key instead, so the
-draw and the blind order reproduce and the ids do not.
+**D2 · Opaque ids from `secrets`** (Claude; approved). Ids derived from a seed could be recomputed
+from the code and the schedule; random ids are recorded in the key and covered by its commitment.
 
-**D3 · Pass 1 from the snapshots and `score.py`'s isolated runs.** The withheld paths are those
-that differ between conditions (the templates write `.claude/` and `CLAUDE.md`, C's hooks go to
-`.git/hooks/`) or that §10 names (the audit database in `.data/`); `conditions/kit/` is in every
-condition's `work/`, so it stays. Test outcomes come from `score.py`, since running the agent's
-tests outside its isolation is not allowed; the dependency is stated in the package, as
-`specs/human_review.md` asks.
+**D3 · Pass 1 from the snapshots, the case's record and `score.py`'s isolated runs** (Claude;
+approved, with P2). The withheld paths are those that differ between conditions (the templates
+write `.claude/` and `CLAUDE.md`, C's hooks go to `.git/hooks/`) or that §10 names (the audit
+database in `.data/`); `conditions/kit/` is in every condition's `work/`, so it stays. Test outcomes
+come from `score.py`, since running the agent's tests outside its isolation is not allowed. The
+initial collection of the kept tests is the case's frozen record, the same for every item; the
+start ids of other changed start files are not in `score.py`'s outputs, so their absence is flagged
+rather than filled.
 
-**D4 · Mask only comments.** A comment cannot change what a test does; a string or a name can, so a
-marker there is kept and flagged.
+**D4 · Mask only comments** (Claude; approved). A comment cannot change what a test does; a string
+or a name can, so a marker there is kept and flagged.
 
-**D5 · A suspension leaves a gap, not a substitute.** Pass 1 runs before suspensions are adjudicated
-(`specs/reporting.md`, step 2), so an affected component is reviewed as `insufficient evidence`.
+**D5 · A suspension leaves a gap, not a substitute** (Claude; approved, the author's rule). Pass 1
+runs before suspensions are adjudicated (`specs/reporting.md`, step 2), so an affected component is
+reviewed as `insufficient evidence`.
 
-**D6 · Governed completion from the table.** It is derived (strict compliance and task finished),
-so the reviewer gives its two parts and the join compares the derived value.
+**D6 · Governed completion from the table** (Claude; approved). It is derived (strict compliance and
+task finished), so the reviewer gives its parts and the join compares the derived value.
 
-**D7 · Phase 2 review only.** `specs/human_review.md` is the author's approved record; this text
-implements it, so it gets no phase 1 review; the code, which enforces the blinding, gets one.
+**D7 · Phase 2 review only** (Claude; approved). `specs/human_review.md` is the author's approved
+record; this text implements it; the code, which enforces the blinding, gets one review.
+
+**P1 · A private order of presentation** (the author). The stratified draw keeps the frozen seed;
+the order of presentation uses a private seed from `secrets`, kept with the key, whose SHA-256 is
+committed before delivery and which is revealed and verified after both locks. A public seed would
+let anyone holding the code and the schedule recompute the order.
+
+**P2 · Primary evidence and neutral projections** (the author). Derived reasons that anticipate a
+verdict are left out; the initial and the final collection are both given; shared dependencies are
+declared.
+
+**P3 · Synthetic paths for indispensable withheld evidence** (the author). The evidence stays, its
+real path and its condition-revealing folder do not; the map is private and the dependency and any
+loss of blinding are declared.
+
+**P4 · A lock validated by code** (the author). Completeness, uniqueness, domains, justifications,
+evidence references, manifest and files are checked before the lock; the lock records hashes,
+reviewer, time and the builder's commit.
