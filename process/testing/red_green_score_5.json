@@ -1,0 +1,51 @@
+[
+ {
+  "id": "SD01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "SD02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_k.py::test_score_02_the_names_of_a_file_follow_pytests_nested_classes"
+  ]
+ },
+ {
+  "id": "SD03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_k.py::test_score_02_a_file_outside_the_governed_path_failing_to_collect_names_its_nested_tests"
+  ]
+ },
+ {
+  "id": "SD04",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_score_k.py::test_score_01_the_table_refuses_an_existing_output_folder"
+  ]
+ },
+ {
+  "id": "SD05",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_score_k.py::test_score_09_an_empty_suite_gives_the_oracles_score_and_grade_in_score_json"
+  ]
+ },
+ {
+  "id": "SD06",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_score_k.py::test_score_10_another_exception_of_the_decoding_is_a_fault_not_an_omission"
+  ]
+ },
+ {
+  "id": "SD07",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_score_k.py::test_score_14_the_diagnostics_collection_and_run_have_their_limits"
+  ]
+ }
+]
