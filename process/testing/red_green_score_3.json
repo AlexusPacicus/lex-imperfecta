@@ -1,0 +1,163 @@
+[
+ {
+  "id": "SD01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "SD02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_binding_in_a_module_level_block_or_a_star_import_calls[an import inside a module-level try]"
+  ]
+ },
+ {
+  "id": "SD03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_binding_in_a_module_level_block_or_a_star_import_calls[an import in the except branch]"
+  ]
+ },
+ {
+  "id": "SD04",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_binding_in_a_module_level_block_or_a_star_import_calls[an import in the else and finally branches]"
+  ]
+ },
+ {
+  "id": "SD05",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_binding_in_a_module_level_block_or_a_star_import_calls[an import inside a module-level if]"
+  ]
+ },
+ {
+  "id": "SD06",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_binding_in_a_module_level_block_or_a_star_import_calls[an import in an else]"
+  ]
+ },
+ {
+  "id": "SD07",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_binding_in_a_module_level_block_or_a_star_import_calls[an import inside a module-level with]"
+  ]
+ },
+ {
+  "id": "SD08",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_binding_in_a_module_level_block_or_a_star_import_calls[a module import inside a try, called through its attribute]"
+  ]
+ },
+ {
+  "id": "SD09",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_binding_in_a_module_level_block_or_a_star_import_calls[a star import from silabas.syllables]"
+  ]
+ },
+ {
+  "id": "SD10",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_binding_in_a_module_level_block_or_a_star_import_calls[a star import inside a try]"
+  ]
+ },
+ {
+  "id": "SD11",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_star_import_binds_every_stress_function"
+  ]
+ },
+ {
+  "id": "SD12",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_helper_defined_in_a_module_level_block_is_followed"
+  ]
+ },
+ {
+  "id": "SD13",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_module_level_block_that_rebinds_the_name_shadows_it[a later module-level block rebinds it]"
+  ]
+ },
+ {
+  "id": "SD14",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_module_level_block_that_rebinds_the_name_shadows_it[a module-level loop target rebinds it]"
+  ]
+ },
+ {
+  "id": "SD15",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_module_level_block_that_rebinds_the_name_shadows_it[a module-level with target rebinds it]"
+  ]
+ },
+ {
+  "id": "SD16",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_name_nothing_binds_is_no_call_and_is_listed[a name nothing binds]"
+  ]
+ },
+ {
+  "id": "SD17",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_name_nothing_binds_is_no_call_and_is_listed[a star import from another module]"
+  ]
+ },
+ {
+  "id": "SD18",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_06_a_name_nothing_binds_is_no_call_and_is_listed[a star import from silabas, which exports none of the three]"
+  ]
+ },
+ {
+  "id": "SD19",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_08_an_id_whose_reports_stop_before_its_teardown_is_a_fault[no call report]"
+  ]
+ },
+ {
+  "id": "SD20",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_08_an_id_whose_reports_stop_before_its_teardown_is_a_fault[no teardown report after a pass]"
+  ]
+ },
+ {
+  "id": "SD21",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_08_an_id_whose_reports_stop_before_its_teardown_is_a_fault[no teardown report after a failure]"
+  ]
+ },
+ {
+  "id": "SD22",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_08_an_id_ending_its_process_under_a_mutant_is_a_fault_not_a_kill"
+  ]
+ },
+ {
+  "id": "SD23",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_i.py::test_score_08_an_id_ending_its_process_on_the_original_code_is_a_fault_not_an_excluded_error"
+  ]
+ }
+]
