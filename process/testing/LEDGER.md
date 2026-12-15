@@ -1026,3 +1026,30 @@ passed, unless the invocation timed out; a timed-out id keeps its earlier outcom
 process/testing/red_green_score_3.json --suite analysis/tests` exits 0 on 15 December 2026: the 22 red ids fail at
 the base and pass at the final commit, each alone; the guard passes at both; the full suite (1135 tests) passes at
 the final commit. The log is kept outside the repository. This repository has no CI.
+
+## analysis/tests (score), fourth cycle
+
+Tests for D33 of `specs/score.md` (`8d8e5d4`), written in the main session from the record's new text, in a new file,
+`test_spec_score_j.py` (6 tests). They use synthetic attempts and a fake `cosmic-ray` that appends a comment to the
+lines its operator names (`score_builders.py`). Nothing of the kept root is read.
+
+| Check | Tests (cases) | What they catch |
+|---|---|---|
+| 1 | `test_score_01_an_attempt_whose_files_cannot_be_read_is_refused_alone` (2), `…_an_error_of_the_command_itself_exits_3` (1) | R2 (D33): a folder or file of `work/` made unreadable raising `PermissionError` out of the command; R3: an error of the command leaving with Python's exit 1, the code of an attempt refused alone |
+| 8 | `test_score_08_a_mutant_that_changes_its_line_and_another_stops_the_session` (1) | R12.1 (D33): a mutant that changes its line and another accepted; its line alone accepted and another line alone refused (controls) |
+| 14 | `test_score_14_an_exception_of_the_evaluator_suspends_the_attempt` (2) | R22 (D33): an exception of the evaluator, in the official stages or in the output tokens, escaping the attempt instead of suspending it |
+
+**Red (fourth cycle).** At `c22b1e3`, `test_spec_score_j.py` gives 6 failed: each in its own assertion,
+`pytest.raises`, or a `pytest.fail` that reports the exception escaping. The guard (SD01) passes.
+
+**Green (fourth cycle).** `analysis/score.py`, at `e395f34`: `read_states` turns an `OSError` or `ValueError` into a
+refusal of the attempt alone; `_score_attempt` reads the output tokens inside its fault handling and turns any
+exception but a refusal into a fault of rule R22, so the attempt is suspended; `main` exits 3 on any other exception,
+after printing it; `mutate` refuses a mutant unless the lines it changes are exactly its id's line. No test changed.
+The `-k score` suite (408 tests) passes, check 18 among them: the 188 mutants of the real bank each change their
+line alone.
+
+**Proof (fourth cycle).** `verify_red_green.py --base c22b1e3 --final e395f34 --tests
+process/testing/red_green_score_4.json --suite analysis/tests` exits 0 on 15 December 2026: the 6 red ids fail at the
+base and pass at the final commit, each alone; the guard passes at both; the full suite (1141 tests) passes at the
+final commit. The log is kept outside the repository. This repository has no CI.
