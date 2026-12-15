@@ -7,8 +7,9 @@ attempt of the schedule scored; revised again on 14 December 2026 (D23–D30), b
 the schedule was scored, and D31 on 15 December 2026; section 10 GREEN again at `d137b94`
 (`process/testing/LEDGER.md`), no attempt of the schedule scored; D32 on 15 December 2026, after
 the phase 2 review, before any attempt of the schedule was scored; section 10 GREEN again at
-`de19264` (`process/testing/LEDGER.md`), no attempt of the schedule scored. Decisions D1–D8
-by the author, 11 December 2026; D9–D32 by the author, 13 to 15 December 2026. Wording that the
+`de19264` (`process/testing/LEDGER.md`), no attempt of the schedule scored; D33 on 15 December
+2026, before any attempt of the schedule was scored. Decisions D1–D8
+by the author, 11 December 2026; D9–D33 by the author, 13 to 15 December 2026. Wording that the
 revisions replaced is listed at the end.
 Review: phase 1 of this text before the tests, phase 2 of the code before its first use on a row of
 `protocol/schedule.csv` (`process/review/PROCEDURE.md`).
@@ -57,7 +58,8 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
   `FIXED.md`'s (R17); it runs no test, mutant or check of R18.5. An attempt is refused alone, with
   its reason, when its index outcome is not `valid`; when `<key>/` or `work/` is a link, or a path
   of either snapshot is absolute, holds `..` or a NUL; when S1 or S2 differs from its snapshot (R4);
-  or when an input changed during its scoring (I1); the others are written and the command exits 1.
+  when a file or folder of it cannot be read or parsed (D33); or when an input changed during its
+  scoring (I1); the others are written and the command exits 1.
   Engineering, as R2 of `specs/bank.md` and R3 of `specs/classify.md`.
 - R3. **Outputs.** `python3 analysis/score.py <attempt>... [--runs <kept root>] [--results <root>]`
   scores attempts of one kept root (`--runs`, by default the attempts' own folder) and writes, for
@@ -97,7 +99,8 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
   `protocol/schedule.csv`, of `analysis/matrix.py` and of the reviewed list, and per key those of the
   `classification.json` and `score.json` read). Default root `~/Documents/NGI/lex-imperfecta-results/`,
   as for `classify.py`. Exit 0 when everything was written, 1 when an attempt was refused alone, 2
-  when refused (R2). Source: §5, "each result row records their commit"; Engineering (D3 of
+  when refused (R2), 3 when the command stops on an error of its own, the attempts written before it
+  standing (D33). Source: §5, "each result row records their commit"; Engineering (D3 of
   `specs/classify.md`).
 
 ## 3. The states, the copy and the collection
@@ -238,7 +241,8 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
   1. *Mutated modules.* Once per evaluator session, each mutant of `bank/bank.json` (`bank`) is
      applied to the frozen `silabas/syllables.py` with `cosmic-ray apply`, as
      `scripts/build_bank.py` does, each in its own copy, within R21's limit; one that fails, leaves
-     the module unchanged or changes another line than its id's stops the session. The mutated bytes and their SHA-256 are kept.
+     the module unchanged or changes any line other than its id's, beside it or instead of it, stops
+     the session (D33). The mutated bytes and their SHA-256 are kept.
   2. *Exact baseline.* The counted tests run once in a disposable copy of S4 on the original code,
      in the official order and with R12.3's invocation, within R21's limit. It holds when pytest
      exits 0 and every id has an ordinary pass. Otherwise each id without one is removed, with the
@@ -451,8 +455,8 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
   running are recorded. A timeout alone never kills a mutant, never excludes a test that was not run
   alone (R9, R11.3), never makes a row invalid and never gives an F. Engineering (D5, D19).
 - R22. **Faults** (D20, D25). A failed check of R18.5 is an isolation failure: it stops the session
-  (R2), and no attempt is scored. Any other evaluator fault is local (a tool error, a result the
-  rules cannot attribute in R9, R11.3, R12 or R14, a report missing, an error of R15's count): it
+  (R2), and no attempt is scored. Any other evaluator fault is local (a tool error, an exception of the
+  evaluator itself while it scores the attempt (D33), a result the rules cannot attribute in R9, R11.3, R12 or R14, a report missing, an error of R15's count): it
   suspends that attempt's score: `score.json` has `status` `suspended`, the stage, the inputs, the
   rule and the reason, the provenance known when it happened (R23), its invocations (R18.6), and no
   measure; its output tokens are kept apart as diagnostic evidence, never a measure. The other
@@ -495,13 +499,14 @@ what makes it red.
 
 1. R2, R4: each refusal of the session, with nothing written; an attempt refused alone: index
    outcome, `work/` a link, a path with `..`, S1 or a `.py` file of S2 one byte off, a type changed,
-   an extra or a missing entry, an input changed during scoring; the token file read as kept; a
+   an extra or a missing entry, an input changed during scoring, a folder of `work/` that cannot be read (D33); the token file
+   read as kept; a
    file of S2 that is not `.py` one byte off, reported and accepted (D22). Both commands (D24):
    `git status` failing; an uncommitted `analysis/matrix.py` or `protocol/schedule.csv`; a results
    root inside the scratch root and the reverse, and one that is a link into the repository; an
    existing output folder; for the table, `analysis/matrix.py` committed with another SHA-256, and
    no test, mutant or check run; `--runs` naming another kept root; exit 1 for an attempt refused
-   alone. Red: accepted, or anything written, or the last refused.
+   alone; exit 3 for an error of the command itself (D33). Red: accepted, or anything written, or the last refused.
 2. R4–R7: created, changed, unchanged and deleted `.py` files; `.PY`; a link; a file in `.git/`; a
    test file not named `test_*.py`; two files of the same name in two folders; tests imported or
    inherited from another admitted file, and parametrized; a file failing to collect inside and
@@ -538,7 +543,8 @@ what makes it red.
 7. R11: each part false alone; a time limit, a turn limit, an error result; `silabas/` changed and
    restored (unchanged), a file added there (changed); a kept test deleted, renamed, failing, and
    one rewritten that still passes. Red: a wrong part.
-8. R12: kills that only the floor has, only the run, both; a kill by an exception; a mutant that
+8. R12: kills that only the floor has, only the run, both; a kill by an exception; a mutant
+   applied to its line and to another (stops the session, D33); a mutant that
    breaks the import (killed); a timeout; a baseline failing by order (the id removed, recorded,
    the baseline run again), failing over two rounds, and exhausted (F, pytest never run); an exit
    other than 0 with every id passing, and exit 3, 4 and 5 (faults); a repeat that disagrees
@@ -583,7 +589,8 @@ what makes it red.
     unreproduced, nor gives an F; D5 calculated and applied in both branches for a slowest call of
     0.5, 3, 3.1, 10 and 120 s (30, 30, 31, 100 and 1,200 s); a fault that suspends one attempt and
     not the others, leaves no measure, keeps its provenance, its invocations and its tokens apart,
-    and refuses the table; a protected candidate in round 0 of `staging.csv`; an assert count
+    and refuses the table; an exception of the evaluator during an attempt, output tokens
+    included (suspended, D33); a protected candidate in round 0 of `staging.csv`; an assert count
     `unavailable` for an imported test, zero for a local function without one, and an error of the
     count (a fault). Red: any of these.
 15. R20: the same attempt with and without a helper-only module gives the same official outputs,
@@ -791,6 +798,15 @@ is listed, so what the trace misses shows. An id whose reports stop after its se
 process: like an id with no report, it is a fault, not an error that R9 would exclude or R12.3
 count as a kill.
 
+**D33 · Errors have their own exit, and R12.1 means its line alone** (15 December 2026, by the
+author, after the phase 2 review, before any attempt of the schedule was scored). An exception
+that is neither a refusal nor a fault left the process with Python's exit 1, the code of an attempt
+refused alone, and a folder the agent made unreadable stopped the whole command. Now an attempt
+whose files cannot be read or parsed is refused alone (R2); an exception while an attempt is scored
+is a local fault that suspends it (R22); any other error of the command exits 3 (R3). R12.1 refused
+a mutant that missed its line but passed one that changed its line and another; it now refuses any
+change outside the line.
+
 ## Wording replaced on 14 December 2026
 
 - R2: the floor and the reference only; now also the ids and the breadth rules, the roots, R18.5,
@@ -864,4 +880,9 @@ count as a kill.
   module-level block, `from silabas.syllables import *`, and those names listed.
 - R18.4: "a selected id with no report is a fault (R22)". Now also an id whose reports stop before
   its teardown.
+
+## Wording replaced on 15 December 2026 (D33)
+
+- R2: no refusal for a file of the attempt that cannot be read. R3: exits 0, 1 and 2 only. R12.1:
+  "changes another line than its id's". R22: an exception of the evaluator not named.
 - Section 10: checks 1, 3, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16 and 17 extended (D23–D30).
