@@ -4,9 +4,9 @@ Status: draft for phase 1, 11 December 2026, written before the first row of
 `protocol/schedule.csv` ran; revised 14 December 2026, before `score.py` existed and before any
 attempt of the schedule was scored; section 10 GREEN at `856ea96` (`process/testing/LEDGER.md`), no
 attempt of the schedule scored; revised again on 14 December 2026 (D23–D30), before any attempt of
-the schedule was scored, its section 10 not yet green. Decisions D1–D8 by the author, 11 December
-2026; D9–D30 by the author, 13 and 14 December 2026. Wording that the revisions replaced is listed
-at the end.
+the schedule was scored, its section 10 not yet green; D31 on 15 December 2026. Decisions D1–D8
+by the author, 11 December 2026; D9–D31 by the author, 13 to 15 December 2026. Wording that the
+revisions replaced is listed at the end.
 Review: phase 1 of this text before the tests, phase 2 of the code before its first use on a row of
 `protocol/schedule.csv` (`process/review/PROCEDURE.md`).
 Source of truth: the protocol at `v1.0` (§3, §5, §6, §8, §9; `definitions.md`), `FIXED.md`,
@@ -376,10 +376,14 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
      any path, pytest's collection, so a path's names, sizes and times stay readable, a declared
      limit; `sysctl-read`, the system values the standard library reads (`os.cpu_count`,
      `platform`, `socket.gethostname`); `mach-lookup`, the user database (`pwd`, `getpass`), not
-     narrowed to named services, a declared limit; `process-fork` and `signal` within the same
-     sandbox, the processes a test starts and signals (`subprocess`, `os.system`,
-     `platform.processor`) and R18.5's background check; `file-ioctl` of `/dev/null` alone, the
-     queries on stdin, which no check here needs.
+     narrowed to named services, a declared limit; `signal` within the same sandbox, which no check
+     here needs; `file-ioctl` of `/dev/null` alone, the queries on stdin, which no check here needs.
+     No process can be started inside it (D31): `process-fork` is not allowed, so `fork`,
+     `posix_spawn`, `subprocess`, `os.system` and `multiprocessing` fail there. A test of the run
+     that needs a process of its own (a command, an interpreter, a helper server) therefore fails or
+     errors on the original code and is excluded with that reason (R9), a declared limit; the standard library's answers that start one change too
+     (`platform.processor()` is empty, `platform.platform()` lacks the processor). Measured on the
+     four pilots, it changes no outcome, count or coverage.
   4. *Outcomes.* The runner is `score.py`'s, not the run's: it starts pytest in its process with an
      observer that writes each collection report, each test's start and each test report (node id,
      phase, outcome, xfail), and at the end of the collection each node id with its binding (R10),
@@ -391,9 +395,10 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
      `bank/`, `reference/`, another copy, or a synthetic credential canary outside the copy is
      denied; one that writes outside the copy, and one that opens a socket, are denied; the
      environment is exactly the list, a canary variable of `score.py`'s own environment absent; no
-     other descriptor is open; a process the test starts and leaves in the background is gone after
-     the invocation (when none could be started the check fails); a file written in one copy is
-     absent from the next. One failure stops the session (exit 2), before any attempt is read.
+     other descriptor is open; no process can be started: `fork`, `posix_spawn`, `subprocess` and
+     `os.system` are each refused and the file the child would write is absent (a check that sees
+     a process start fails); a file written in one copy is absent from the next. One failure stops
+     the session (exit 2), before any attempt is read.
   6. *Ledger* (D28). `invoke`, the one place a process of R18.2 starts, records each invocation
      before it starts (id, stage, arguments, limit, coverage) and completes the record when it ends
      (`completed` or `timeout`, the exit status, the changed files, the evidence) or fails
@@ -558,10 +563,11 @@ what makes it red.
     refusal. Red: a wrong field, a malformed value accepted, a missing or wrong SHA-256, a file
     written in the repository, or a table written that R17 or R2 of `specs/analysis.md` refuses.
 13. R18: each check of R18.5 passes on the real profile, and fails on a profile, list or runner
-    with its control removed (the session then runs no file of a run): among them the
-    background-process check with the group kill removed and with a profile under which no process
-    can start, and the fresh-copy check with one copy reused; the copy's differences recorded.
-    Red: a check that cannot fail, or a run's file run after a failed check.
+    with its control removed (the session then runs no file of a run): among them the prevention
+    check with `process-fork` allowed again, and the fresh-copy check with one copy reused; with a
+    profile that allows processes, a test's background process gone after the invocation, and
+    alive with the group kill removed (R18.2's kill); the copy's differences recorded. Red: a check
+    that cannot fail, or a run's file run after a failed check.
 14. R19, R21, R22: each limit applied to its stage; a timeout that neither kills, nor excludes
     unreproduced, nor gives an F; D5 calculated and applied in both branches for a slowest call of
     0.5, 3, 3.1, 10 and 120 s (30, 30, 31, 100 and 1,200 s); a fault that suspends one attempt and
@@ -757,6 +763,14 @@ not a derivation.
 the difference, the one cause it can attribute; a test excluded for another reason is not listed. A
 failure of its own collection or run makes it `unavailable` and never reaches an official value.
 
+**D31 · No process starts inside the sandbox** (15 December 2026, by the author, before any attempt
+of the schedule was scored). Killing the process group leaves a process that leaves its group
+(`setsid`, a double fork); one did, and wrote again into its removed copy. Denying `process-fork`
+prevents it for every way of starting one, and the four pilots score the same. The cost, a test
+that needs a process of its own failing on the original code, is a declared limit (R18.3), not a
+deviation: the protocol fixes where scoring runs and what reaches the copy (§8), not the
+evaluator's sandbox, which D7 already restricts. The other allowances are unchanged.
+
 ## Wording replaced on 14 December 2026
 
 - R2: the floor and the reference only; now also the ids and the breadth rules, the roots, R18.5,
@@ -813,8 +827,9 @@ failure of its own collection or run makes it `unavailable` and never reaches an
   Now from the commit, each field validated (D24).
 - R18.2: the group killed when the invocation ends or its limit passes. Now also on an interruption.
   R18.3: "A path's metadata stays readable, a declared limit", the other allowances unexplained. Now
-  each with what needs it. R18.4: no bindings. R18.5: a background check that passes when no process could start. R18.6 new
-  (D28).
+  each with what needs it. R18.4: no bindings. R18.3 and R18.5, on 15 December 2026 (D31): `process-fork`
+  allowed, and "a process the test starts and leaves in the background is gone after the
+  invocation". Now no process can be started, and the check says so. R18.6 new (D28).
 - R19: no `unavailable` or `not executed`. R20: "A new test that passes there and is not collected,
   or does not count, in the official evaluation because a file was not admitted is listed". Now D30.
 - R21: D5 in seconds. Now in whole milliseconds, with its values.
