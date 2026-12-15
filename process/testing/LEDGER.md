@@ -1053,3 +1053,34 @@ line alone.
 process/testing/red_green_score_4.json --suite analysis/tests` exits 0 on 15 December 2026: the 6 red ids fail at the
 base and pass at the final commit, each alone; the guard passes at both; the full suite (1141 tests) passes at the
 final commit. The log is kept outside the repository. This repository has no CI.
+
+## analysis/tests (score), fifth cycle
+
+Tests for D34 and D35 of `specs/score.md` (`f8f9736`), written in the main session from the record's text, in a new
+file, `test_spec_score_k.py` (6 tests). They use synthetic attempts (`score_builders.py`) and, for R6's names, pytest's
+own collection of the same file with the case's `pytest.ini`. Nothing of the kept root is read.
+
+| Check | Tests (cases) | What they catch |
+|---|---|---|
+| 2 | `test_score_02_the_names_of_a_file_follow_pytests_nested_classes` (1), `…_a_file_outside_the_governed_path_failing_to_collect_names_its_nested_tests` (1) | R6 (D34): the names of a file that fails to collect differing from pytest's on the same file: a nested `Test*` class missed at any depth, a class with `__new__` named, a class with `__init__`, a nested class that is not `Test*` or a class inside a function named; a test only in a nested class missing from the run's displaced tests |
+| 1 | `test_score_01_the_table_refuses_an_existing_output_folder` (1) | R2: the table writing into an existing output folder |
+| 9 | `test_score_09_an_empty_suite_gives_the_oracles_score_and_grade_in_score_json` (1) | R13: with no eligible test, `score.json`'s kills, normalised score, rules covered or grade differing from the test's own calculation from `kills.csv` (the floor kept) |
+| 10 | `test_score_10_another_exception_of_the_decoding_is_a_fault_not_an_omission` (1) | R14, R22: an exception of the decoding other than an encoding error omitted instead of a fault |
+| 14 | `test_score_14_the_diagnostics_collection_and_run_have_their_limits` (1) | R21: R20's run without 120 s, or its collection without 30 s |
+
+**Red (fifth cycle).** At `4c956cc`, the two tests of check 2 fail in their own assertion: `fallback_names` misses the
+nested classes and names the class with `__new__`; pytest's collection, their oracle, gives the record's names. The
+four others name behaviour the code already had and pass; each is a guard in `red_green_score_5.json` and was shown
+red on a copy of `analysis/score.py` with that behaviour removed, then restored: the table's existing-folder refusal
+removed (`DID NOT RAISE Refused`), the decoding's other exceptions omitted (`DID NOT RAISE Fault`), the floor dropped
+with no eligible test (killed 0 against the oracle's 4), and R20's run given the collection's limit (30 s against
+120 s). The guard (SD01) passes.
+
+**Green (fifth cycle).** `analysis/score.py`, at `167f0b8`: `fallback_names` walks each collected `Test*` class
+recursively, in source order, and a class with `__init__` or `__new__` of its own is skipped with what it holds. No
+test changed.
+
+**Proof (fifth cycle).** `verify_red_green.py --base 4c956cc --final 167f0b8 --tests
+process/testing/red_green_score_5.json --suite analysis/tests` exits 0 on 15 December 2026: the 2 red ids fail at the
+base and pass at the final commit, each alone; the five guards pass at both; the full suite (1147 tests) passes at the
+final commit. The log is kept outside the repository. This repository has no CI.
