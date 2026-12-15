@@ -1436,25 +1436,28 @@ def outcomes(inv: Invocation, ids: list[str]) -> dict[str, str]:
 
 # ---------------------------------------------------------------------------------------------- R5–R8
 def _is_test_class(node) -> bool:
+    """A `Test*` class pytest collects: no `__init__` or `__new__` of its own (D34)."""
     return isinstance(node, ast.ClassDef) and node.name.startswith("Test") and not any(
-        isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == "__init__" for n in node.body)
+        isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name in ("__init__", "__new__") for n in node.body)
 
 
 def fallback_names(source: bytes, path: str) -> list[str] | None:
-    """R6: `<path>::<name>` for each top-level `test*` function and `<path>::<class>::<name>` for each
-    `test*` method of a top-level `Test*` class without `__init__`, in source order; None when the
-    source does not parse."""
+    """R6 (D34): `<path>::<name>` for each top-level `test*` function and `<path>::<class>::…::<name>`
+    for each `test*` method of a `Test*` class without `__init__` or `__new__`, at the top level or
+    nested in such a class at any depth, in source order; None when the source does not parse. A
+    method or an `__init__` a class inherits is not on its tree and is not seen."""
     tree = _parse(source)
     if tree is None:
         return None
     names = []
-    for node in tree.body:
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test"):
-            names.append(f"{path}::{node.name}")
-        elif _is_test_class(node):
-            for sub in node.body:
-                if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef)) and sub.name.startswith("test"):
-                    names.append(f"{path}::{node.name}::{sub.name}")
+
+    def members(body, prefix):
+        for node in body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test"):
+                names.append(f"{prefix}::{node.name}")
+            elif _is_test_class(node):
+                members(node.body, f"{prefix}::{node.name}")
+    members(tree.body, path)
     return names
 
 
