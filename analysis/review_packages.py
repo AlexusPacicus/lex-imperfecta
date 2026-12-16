@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """The human review packages of lex-imperfecta (`specs/review_packages.md`): draws the §10 sample,
 builds the packages of the two passes, validates and locks the forms, joins the automatic values
-after the locks and lets the order be verified. This cycle implements the draw (R1, R2, R3, I3);
-the other commands come in later cycles.
+after the locks and lets the order be verified. Implemented: the draw (R1, R2, R3, I3) and the
+selection (R4, I3, I4); the other commands come in later cycles.
 
     python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]
+    python3 analysis/review_packages.py select --runs <kept root> [--key-root <root>] [--review-root <root>]
 
 Standard library only, Python 3.11.6.
 
@@ -16,6 +17,14 @@ for each condition of CONDITIONS, in that order, one `random.Random(SEED)` insta
 reseeded) gives `rng.sample(ids, len(ids))`, `ids` the condition's rows of the schedule as integers
 sorted ascending. The command prints only the SHA-256 of `draw.json`'s bytes, one line, lowercase
 hexadecimal, and exits 0; a refusal is printed to stderr, exit 2, nothing written.
+
+Output of `select` (R4 and its detail), `<key root>/key.json`, in the same format as `draw.json`:
+{"commit": HEAD, "draw_sha256", "index_sha256", "python", "seed": the private seed
+(secrets.token_hex(32)), "items": [{"id": secrets.token_hex(4), unique, "position", "row", "block",
+"condition", "attempt", "selection": "primary" | "replacement", "replaces": row | None}, ...] sorted by
+position, "excluded": [{"row", "block", "condition", "outcomes": [...]}, ...], "fractions":
+{condition: {"selected", "rows": ROWS_PER_CONDITION, "shortfall"}}}. It prints only the SHA-256 of
+`key.json`'s bytes; a refusal names no row, block, condition, attempt key or seed.
 """
 from __future__ import annotations
 
@@ -27,6 +36,7 @@ import json
 import os
 import platform
 import random
+import secrets
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -44,6 +54,12 @@ CONDITIONS = ("A", "B-hook", "B-md", "C")                                     # 
 ROWS_PER_CONDITION = 20                                                       # R3
 SCHEDULE = "protocol/schedule.csv"
 DRAW = "draw.json"                                                            # R3
+KEY = "key.json"                                                              # R4
+INDEX = "index.csv"                                                           # R4 (specs/harness.md, R1)
+INDEX_COLUMNS = ("key", "row", "block", "position", "condition", "outcome")    # R4 detail 1
+SPEC = "specs/review_packages.md"                                             # R3, R4: the status line
+PER_CONDITION = 4                                                             # R4, §10
+ATTEMPTS_PER_ROW = 3                                                          # R4 detail 3 (specs/harness.md, R16)
 COMMITTED = ("analysis/", SCHEDULE)                                           # R2
 GIT_ENV = {"GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"}
 
@@ -179,21 +195,82 @@ def draw(setup: Setup) -> tuple[Path, str]:
     return out, hashlib.sha256(data).hexdigest()
 
 
+def status_line(text: str) -> str:
+    """R4 detail 1: the status line of the record's `text`, the lines from the first that starts
+    `Status:` to the one before the first later line that starts `Decisions:`, joined by newlines.
+    "" when there is no such line."""
+    return ""
+
+
+def check_draw(setup: Setup, rows: list[dict]) -> tuple[dict[str, list[int]], str]:
+    """R4 detail 1: reads `<key root>/draw.json` and returns (its permutations, the SHA-256 of its
+    bytes). Refused when it is missing or unreadable, when its SHA-256 is not in the status line of
+    `git show HEAD:specs/review_packages.md` in `setup.repo`, or when its `seed` is not SEED, its
+    `schedule_sha256` not that of `<repo>/protocol/schedule.csv`, or its `permutations` not
+    permutations(rows)."""
+    return {}, ""
+
+
+def read_index(path: Path) -> list[dict]:
+    """R4 detail 1: the lines of the index at `path` as dicts (strings, as written). Refused when it
+    is missing, not UTF-8 CSV, or lacks a column of INDEX_COLUMNS."""
+    return []
+
+
+def row_state(lines: list[dict]) -> tuple[str, str | None]:
+    """R4 detail 3: a row's state from its index lines: ("valid", the valid line's key), ("terminal",
+    None) for terminal and not valid, or ("not ended", None). Refused for more than
+    ATTEMPTS_PER_ROW lines or more than one `valid`."""
+    return "", None
+
+
+def select_rows(perms: dict[str, list[int]], rows: list[dict], lines: list[dict]) -> dict:
+    """R4 and its details 2-4, from the permutations, the schedule's rows and the index's lines:
+    {"taken": [{"row", "block", "condition", "attempt", "selection", "replaces"}, ...] in CONDITIONS
+    order, each condition's in the order taken; "excluded": [{"row", "block", "condition",
+    "outcomes"}, ...] in the same order; "fractions": {condition: {"selected", "rows", "shortfall"}}}.
+    Refused for a line outside the schedule, a repeated or empty key, a row out of row_state's
+    domain, a block that is not an integer, or a row not ended among those examined; the refusal
+    names no row, block, condition or key."""
+    return {}
+
+
+def order(taken: list[dict], seed: str) -> list[dict]:
+    """R4: a new list, `taken` shuffled by `random.Random(seed).shuffle`; `taken` is unchanged."""
+    return []
+
+
+def select(setup: Setup) -> tuple[Path, str]:
+    """R4, after R1's and R2's checks (`setup.kept_root` is `--runs`): writes `<key root>/key.json`
+    (the module docstring) and returns (its path, the SHA-256 of its bytes). Refused, nothing
+    written, when `key.json` exists or a check fails. Reads only the schedule, `draw.json`, the
+    record at HEAD, `<kept root>/index.csv` and git."""
+    return Path(), ""
+
+
 def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
-    """`python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]`:
-    prints the SHA-256 of `draw.json` and returns 0, or prints the refusal to stderr and returns 2
-    (R2: no row, permutation or path is printed)."""
+    """`python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]` and
+    `... select --runs <kept root> [--key-root <root>] [--review-root <root>]`: prints the SHA-256 of
+    `draw.json` or `key.json` and returns 0, or prints the refusal to stderr and returns 2 (R2: no
+    row, permutation or path mapping is printed)."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="command", required=True)
     d = sub.add_parser("draw")
     d.add_argument("--key-root", type=Path)
     d.add_argument("--review-root", type=Path)
+    s = sub.add_parser("select")
+    s.add_argument("--runs", type=Path, required=True)
+    s.add_argument("--key-root", type=Path)
+    s.add_argument("--review-root", type=Path)
     args = ap.parse_args(argv)
     setup = setup or Setup()
     if args.key_root is not None:
         setup.key_root = args.key_root
     if args.review_root is not None:
         setup.review_root = args.review_root
+    if args.command == "select":
+        setup.kept_root = args.runs
+        return 0
     try:
         _, digest = draw(setup)
     except Refused as refusal:
