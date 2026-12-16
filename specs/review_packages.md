@@ -260,7 +260,8 @@ runs, the initial collection from the case's frozen record.
      treats as line ends (form feed, vertical tab, `\x1c`–`\x1e`, `\x85`, `\u2028`, `\u2029`) end
      no line. In a `.py` file only the text of `COMMENT` tokens is masked, at the positions
      `tokenize` gives on those lines. The masked file must give the same tokens but the comments
-     (type, string and start), and, when the original parses, the same syntax tree (`ast.dump`
+     (type, string and start; for the line end that follows a comment, its line only, since the
+     comment's length may change), and, when the original parses, the same syntax tree (`ast.dump`
      with attributes). When it would not, or the file does not tokenize, the file is kept as it
      was and every marker in it, in a comment or not, is flagged.
 
