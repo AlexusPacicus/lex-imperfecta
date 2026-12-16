@@ -36,6 +36,7 @@ import json
 import os
 import platform
 import random
+import re
 import secrets
 import subprocess
 import sys
@@ -198,8 +199,24 @@ def draw(setup: Setup) -> tuple[Path, str]:
 def status_line(text: str) -> str:
     """R4 detail 1: the status line of the record's `text`, the lines from the first that starts
     `Status:` to the one before the first later line that starts `Decisions:`, joined by newlines.
-    "" when there is no such line."""
-    return ""
+    "" when either line is missing."""
+    lines = text.splitlines()
+    start = next((i for i, line in enumerate(lines) if line.startswith("Status:")), None)
+    if start is None:
+        return ""
+    end = next((j for j in range(start + 1, len(lines)) if lines[j].startswith("Decisions:")), None)
+    if end is None:
+        return ""
+    return "\n".join(lines[start:end])
+
+
+def _sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _is_int(text) -> bool:
+    """A non-negative integer written as Python writes it: digits, no sign, no leading zero."""
+    return isinstance(text, str) and text.isascii() and text.isdigit() and str(int(text)) == text
 
 
 def check_draw(setup: Setup, rows: list[dict]) -> tuple[dict[str, list[int]], str]:
@@ -208,20 +225,84 @@ def check_draw(setup: Setup, rows: list[dict]) -> tuple[dict[str, list[int]], st
     `git show HEAD:specs/review_packages.md` in `setup.repo`, or when its `seed` is not SEED, its
     `schedule_sha256` not that of `<repo>/protocol/schedule.csv`, or its `permutations` not
     permutations(rows)."""
-    return {}, ""
+    path = Path(setup.key_root) / DRAW
+    try:
+        data = path.read_bytes()
+    except OSError:
+        raise Refused(f"{DRAW} is missing or unreadable in the key root")
+    digest = _sha256(data)
+    record = _git(Path(setup.repo), "show", f"HEAD:{SPEC}")
+    if record is None:
+        raise Refused(f"cannot read {SPEC} at HEAD")
+    if not re.search(rf"(?<![0-9A-Za-z]){digest}(?![0-9A-Za-z])", status_line(record)):
+        raise Refused(f"the SHA-256 of {DRAW} is not in the status line of {SPEC} at HEAD")
+    try:
+        obj = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        raise Refused(f"{DRAW} is not UTF-8 JSON")
+    if not isinstance(obj, dict):
+        raise Refused(f"{DRAW} is not an object")
+    seed = obj.get("seed")
+    if type(seed) is not int or seed != SEED:
+        raise Refused(f"the seed of {DRAW} is not the record's")
+    try:
+        schedule_bytes = (Path(setup.repo) / SCHEDULE).read_bytes()
+    except OSError:
+        raise Refused(f"cannot read {SCHEDULE}")
+    if obj.get("schedule_sha256") != _sha256(schedule_bytes):
+        raise Refused(f"the schedule's SHA-256 in {DRAW} is not that of {SCHEDULE}")
+    try:
+        perms = permutations(rows)
+    except Refused:
+        raise Refused(f"{SCHEDULE} does not give R3's draw: its rows or conditions are not the record's")
+    if obj.get("permutations") != perms:
+        raise Refused(f"the permutations of {DRAW} are not R3's from {SCHEDULE}")
+    return perms, digest
+
+
+def _parse_index(data: bytes, path: Path) -> list[dict]:
+    try:
+        reader = csv.DictReader(io.StringIO(data.decode("utf-8"), newline=""))
+        raw = list(reader)
+    except (UnicodeDecodeError, csv.Error):
+        raise Refused(f"the index {path} is not UTF-8 CSV")
+    missing = set(INDEX_COLUMNS) - set(reader.fieldnames or ())
+    if missing:
+        raise Refused(f"the index {path} lacks the columns {', '.join(sorted(missing))}")
+    lines = []
+    for line in raw:
+        if None in line:
+            raise Refused(f"a line of the index {path} has more fields than its header")
+        lines.append({k: ("" if v is None else v) for k, v in line.items()})
+    return lines
 
 
 def read_index(path: Path) -> list[dict]:
     """R4 detail 1: the lines of the index at `path` as dicts (strings, as written). Refused when it
     is missing, not UTF-8 CSV, or lacks a column of INDEX_COLUMNS."""
-    return []
+    try:
+        data = Path(path).read_bytes()
+    except OSError:
+        raise Refused(f"the index {path} is missing or unreadable")
+    return _parse_index(data, Path(path))
 
 
 def row_state(lines: list[dict]) -> tuple[str, str | None]:
     """R4 detail 3: a row's state from its index lines: ("valid", the valid line's key), ("terminal",
     None) for terminal and not valid, or ("not ended", None). Refused for more than
     ATTEMPTS_PER_ROW lines or more than one `valid`."""
-    return "", None
+    if len(lines) > ATTEMPTS_PER_ROW:
+        raise Refused(f"a row has more than {ATTEMPTS_PER_ROW} lines in the index")
+    valid = [line for line in lines if line.get("outcome") == "valid"]
+    if len(valid) > 1:
+        raise Refused("a row has more than one valid attempt in the index")
+    if any(not line.get("outcome") for line in lines):
+        return "not ended", None
+    if valid:
+        return "valid", valid[0].get("key")
+    if len(lines) == ATTEMPTS_PER_ROW:
+        return "terminal", None
+    return "not ended", None
 
 
 def select_rows(perms: dict[str, list[int]], rows: list[dict], lines: list[dict]) -> dict:
@@ -232,12 +313,70 @@ def select_rows(perms: dict[str, list[int]], rows: list[dict], lines: list[dict]
     Refused for a line outside the schedule, a repeated or empty key, a row out of row_state's
     domain, a block that is not an integer, or a row not ended among those examined; the refusal
     names no row, block, condition or key."""
-    return {}
+    schedule = {int(r["row"]): r for r in rows}
+    bad_blocks = sum(1 for r in rows if not _is_int(r.get("block")))
+    if bad_blocks:
+        raise Refused(f"{bad_blocks} block(s) of the schedule are not integers")
+    by_row: dict[int, list[dict]] = {}
+    keys: set[str] = set()
+    outside = disagree = empty = repeated = 0
+    for line in lines:
+        text = line.get("row") or ""
+        if not (text.isascii() and text.isdigit()):
+            continue                                    # the pilot's lines (detail 2)
+        row = int(text)
+        if row not in schedule:
+            outside += 1
+            continue
+        s = schedule[row]
+        if any(line.get(c) != s.get(c) for c in ("block", "position", "condition")):
+            disagree += 1
+        key = line.get("key") or ""
+        if not key:
+            empty += 1
+        elif key in keys:
+            repeated += 1
+        keys.add(key)
+        by_row.setdefault(row, []).append(line)
+    for count, what in ((outside, "name a row outside the schedule"), (disagree, "disagree with the schedule"),
+                        (empty, "have an empty key"), (repeated, "repeat a key")):
+        if count:
+            raise Refused(f"{count} line(s) of the index {what}")
+    states = {row: row_state(found) for row, found in by_row.items()}
+    taken_all: list[dict] = []
+    excluded_all: list[dict] = []
+    fractions: dict[str, dict] = {}
+    for condition in CONDITIONS:
+        taken: list[dict] = []
+        pending: list[int] = []                         # excluded primaries not yet replaced
+        for place, row in enumerate(perms[condition]):
+            if len(taken) == PER_CONDITION:
+                break
+            state, key = states.get(row, ("not ended", None))
+            block = int(schedule[row]["block"])
+            if state == "valid":
+                primary = place < PER_CONDITION
+                taken.append({"row": row, "block": block, "condition": condition, "attempt": key,
+                              "selection": "primary" if primary else "replacement",
+                              "replaces": None if primary else pending.pop(0)})
+            elif state == "terminal":
+                excluded_all.append({"row": row, "block": block, "condition": condition,
+                                     "outcomes": [line.get("outcome") for line in by_row[row]]})
+                if place < PER_CONDITION:
+                    pending.append(row)
+            else:
+                raise Refused("a row the selection examines has not ended")
+        taken_all += taken
+        fractions[condition] = {"selected": len(taken), "rows": ROWS_PER_CONDITION,
+                                "shortfall": max(0, PER_CONDITION - len(taken))}
+    return {"taken": taken_all, "excluded": excluded_all, "fractions": fractions}
 
 
 def order(taken: list[dict], seed: str) -> list[dict]:
     """R4: a new list, `taken` shuffled by `random.Random(seed).shuffle`; `taken` is unchanged."""
-    return []
+    out = list(taken)
+    random.Random(seed).shuffle(out)
+    return out
 
 
 def select(setup: Setup) -> tuple[Path, str]:
@@ -245,7 +384,35 @@ def select(setup: Setup) -> tuple[Path, str]:
     (the module docstring) and returns (its path, the SHA-256 of its bytes). Refused, nothing
     written, when `key.json` exists or a check fails. Reads only the schedule, `draw.json`, the
     record at HEAD, `<kept root>/index.csv` and git."""
-    return Path(), ""
+    head = check_committed(setup)
+    check_roots(setup)
+    out = Path(setup.key_root) / KEY
+    if out.exists() or out.is_symlink():
+        raise Refused(f"{KEY} exists already in the key root; the key is never overwritten")
+    rows = read_schedule(Path(setup.repo) / SCHEDULE)
+    perms, draw_digest = check_draw(setup, rows)
+    index_path = Path(setup.kept_root) / INDEX
+    try:
+        index_bytes = index_path.read_bytes()
+    except OSError:
+        raise Refused(f"the index {index_path} is missing or unreadable")
+    chosen = select_rows(perms, rows, _parse_index(index_bytes, index_path))
+    seed = secrets.token_hex(32)
+    ids: set[str] = set()
+    items = []
+    for position, item in enumerate(order(chosen["taken"], seed), start=1):
+        opaque = secrets.token_hex(4)
+        while opaque in ids:
+            opaque = secrets.token_hex(4)
+        ids.add(opaque)
+        items.append({"id": opaque, "position": position, **item})
+    obj = {"commit": head, "draw_sha256": draw_digest, "index_sha256": _sha256(index_bytes),
+           "python": platform.python_version(), "seed": seed, "items": items,
+           "excluded": chosen["excluded"], "fractions": chosen["fractions"]}
+    data = (json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+    with open(out, "xb") as f:
+        f.write(data)
+    return out, _sha256(data)
 
 
 def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
@@ -270,9 +437,8 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
         setup.review_root = args.review_root
     if args.command == "select":
         setup.kept_root = args.runs
-        return 0
     try:
-        _, digest = draw(setup)
+        _, digest = select(setup) if args.command == "select" else draw(setup)
     except Refused as refusal:
         print(f"review_packages: {refusal}", file=sys.stderr)
         return 2

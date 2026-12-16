@@ -458,8 +458,9 @@ def test_select_row_state_refuses_more_than_three_lines_or_two_valid(M, outcomes
 # ------------------------------------------------------------------------------------------ the order
 
 def _taken(n: int = 16) -> list[dict]:
-    return [{"row": 100 + i, "block": i, "condition": PD.CONDITIONS[i % 4], "attempt": f"a{i}", "selection": "primary",
-             "replaces": None} for i in range(n)]
+    """Rows not in ascending order (7 is prime to 16), so that the mutant "taken sorted by row" differs from the order."""
+    return [{"row": 100 + (7 * i) % n, "block": i, "condition": PD.CONDITIONS[i % 4], "attempt": f"a{i}",
+             "selection": "primary", "replaces": None} for i in range(n)]
 
 
 @pytest.mark.parametrize("seed", ["0123456789abcdef" * 4, "f" * 64, "00ff" * 16])
