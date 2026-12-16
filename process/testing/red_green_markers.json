@@ -1,0 +1,338 @@
+[
+ {
+  "id": "MK01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "MK02",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_masking_keeps_every_token_but_the_comments_and_the_syntax_tree[crlf line ends]"
+  ]
+ },
+ {
+  "id": "MK03",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_masking_keeps_every_token_but_the_comments_and_the_syntax_tree[a marker in a string beside a comment]"
+  ]
+ },
+ {
+  "id": "MK04",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_masking_keeps_every_token_but_the_comments_and_the_syntax_tree[a hash inside a string]"
+  ]
+ },
+ {
+  "id": "MK05",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_masking_keeps_every_token_but_the_comments_and_the_syntax_tree[continuation lines]"
+  ]
+ },
+ {
+  "id": "MK06",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_masking_keeps_every_token_but_the_comments_and_the_syntax_tree[a comment alone on a line]"
+  ]
+ },
+ {
+  "id": "MK07",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_masking_keeps_every_token_but_the_comments_and_the_syntax_tree[a decorator and a test name]"
+  ]
+ },
+ {
+  "id": "MK08",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_masking_keeps_every_token_but_the_comments_and_the_syntax_tree[tabs]"
+  ]
+ },
+ {
+  "id": "MK09",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_masking_keeps_every_token_but_the_comments_and_the_syntax_tree[a docstring holding a marker]"
+  ]
+ },
+ {
+  "id": "MK10",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_masking_keeps_every_token_but_the_comments_and_the_syntax_tree[no final newline]"
+  ]
+ },
+ {
+  "id": "MK11",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_file_that_does_not_tokenize_is_kept_and_every_marker_flagged"
+  ]
+ },
+ {
+  "id": "MK12",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_the_authors_reproduction_masks_the_comment_and_keeps_the_code"
+  ]
+ },
+ {
+  "id": "MK13",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_string_keeps_the_tokens_and_the_tree[form feed]"
+  ]
+ },
+ {
+  "id": "MK14",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_string_keeps_the_tokens_and_the_tree[vertical tab]"
+  ]
+ },
+ {
+  "id": "MK15",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_string_keeps_the_tokens_and_the_tree[x1c]"
+  ]
+ },
+ {
+  "id": "MK16",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_string_keeps_the_tokens_and_the_tree[x1d]"
+  ]
+ },
+ {
+  "id": "MK17",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_string_keeps_the_tokens_and_the_tree[x1e]"
+  ]
+ },
+ {
+  "id": "MK18",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_string_keeps_the_tokens_and_the_tree[x85]"
+  ]
+ },
+ {
+  "id": "MK19",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_string_keeps_the_tokens_and_the_tree[u2028]"
+  ]
+ },
+ {
+  "id": "MK20",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_string_keeps_the_tokens_and_the_tree[u2029]"
+  ]
+ },
+ {
+  "id": "MK21",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_triple_quoted_string_keeps_the_tokens_and_the_tree[form feed]"
+  ]
+ },
+ {
+  "id": "MK22",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_triple_quoted_string_keeps_the_tokens_and_the_tree[vertical tab]"
+  ]
+ },
+ {
+  "id": "MK23",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_triple_quoted_string_keeps_the_tokens_and_the_tree[x1c]"
+  ]
+ },
+ {
+  "id": "MK24",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_triple_quoted_string_keeps_the_tokens_and_the_tree[x1d]"
+  ]
+ },
+ {
+  "id": "MK25",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_triple_quoted_string_keeps_the_tokens_and_the_tree[x1e]"
+  ]
+ },
+ {
+  "id": "MK26",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_triple_quoted_string_keeps_the_tokens_and_the_tree[x85]"
+  ]
+ },
+ {
+  "id": "MK27",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_triple_quoted_string_keeps_the_tokens_and_the_tree[u2028]"
+  ]
+ },
+ {
+  "id": "MK28",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_separator_inside_a_triple_quoted_string_keeps_the_tokens_and_the_tree[u2029]"
+  ]
+ },
+ {
+  "id": "MK29",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_py_file[form feed]"
+  ]
+ },
+ {
+  "id": "MK30",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_py_file[vertical tab]"
+  ]
+ },
+ {
+  "id": "MK31",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_py_file[x1c]"
+  ]
+ },
+ {
+  "id": "MK32",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_py_file[x1d]"
+  ]
+ },
+ {
+  "id": "MK33",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_py_file[x1e]"
+  ]
+ },
+ {
+  "id": "MK34",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_py_file[x85]"
+  ]
+ },
+ {
+  "id": "MK35",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_py_file[u2028]"
+  ]
+ },
+ {
+  "id": "MK36",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_py_file[u2029]"
+  ]
+ },
+ {
+  "id": "MK37",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_file_that_is_not_python[form feed]"
+  ]
+ },
+ {
+  "id": "MK38",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_file_that_is_not_python[vertical tab]"
+  ]
+ },
+ {
+  "id": "MK39",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_file_that_is_not_python[x1c]"
+  ]
+ },
+ {
+  "id": "MK40",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_file_that_is_not_python[x1d]"
+  ]
+ },
+ {
+  "id": "MK41",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_file_that_is_not_python[x1e]"
+  ]
+ },
+ {
+  "id": "MK42",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_file_that_is_not_python[x85]"
+  ]
+ },
+ {
+  "id": "MK43",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_file_that_is_not_python[u2028]"
+  ]
+ },
+ {
+  "id": "MK44",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_flags_count_lines_ended_by_lf_in_a_file_that_is_not_python[u2029]"
+  ]
+ },
+ {
+  "id": "MK45",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_masking_keeps_every_token_but_the_comments_and_the_syntax_tree[form feed as indentation]"
+  ]
+ },
+ {
+  "id": "MK46",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_masking_keeps_every_token_but_the_comments_and_the_syntax_tree[form feed between statements]"
+  ]
+ },
+ {
+  "id": "MK47",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_masking_keeps_every_token_but_the_comments_and_the_syntax_tree[two comments with separators]"
+  ]
+ },
+ {
+  "id": "MK48",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_markers.py::test_markers_a_file_whose_masking_cannot_be_shown_to_keep_the_tree_is_kept_as_it_was"
+  ]
+ }
+]

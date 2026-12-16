@@ -1320,3 +1320,33 @@ in `collection_initial`'s docstring; untested. `score.py` is loaded once from th
 analysis/tests` exits 0 on 16 December 2026: the 302 red ids fail at the base and pass at the final commit, each alone; the
 guard passes at both; the full suite (1897 tests) passes at the final commit. The log is kept outside the repository. This
 repository has no CI. `build --pass 1` has not been run on any attempt of the study or of the pilot.
+
+## analysis/tests, the review packages (scan_markers regression)
+
+A regression of `scan_markers` (`build --pass 1` detail 9, added on 16 December 2026 at the author's request; R7, D4), found by
+the author after the green of `build --pass 1`: `x = 1\f\ny = 2 # receipt\n` was masked as `x = 1\f\n# [masked]y = 2 #
+receipt\n`. The masking took the comment's position from `tokenize`, whose lines end only at LF, and applied it to the lines of
+`str.splitlines`, which also end at a form feed, a vertical tab, `\x1c` to `\x1e`, `\x85`, ` ` and ` `; the comment
+landed on another line and `y = 2` became a comment, a changed syntax tree. Flags counted lines the same wrong way. Not a blind
+cycle: the tests were written by the main session from the author's reproduction, since the defect and its case were given;
+`analysis/tests/test_spec_markers.py`, with the module from the temporary repository of `packages_builders`. They check the
+author's case exactly; each separator inside a string and inside a triple-quoted string (text, tokens and tree kept, comment
+masked, no flag); flags counted by LF lines in a `.py` file and in a CSV; twelve sources (form feed as indentation and between
+statements, CRLF, a marker in a string beside a comment, a hash inside a string, continuation lines, a comment alone, a
+decorator and a test name, tabs, a docstring, no final newline, separators in two strings) for the same tokens but the
+comments (the line end after a comment by its line only) and the same tree with attributes, and no marker left in a comment;
+the fallback, with `ast.dump` made to differ, keeps the file as it was and flags every marker; a file that does not tokenize is
+kept and every marker flagged. A first draft compared the full start of the line end after a comment, which masking shifts:
+the test and the record's sentence were corrected before the red commit.
+
+**Red.** Against `561f890`'s code, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_markers.py -q
+-p no:cacheprovider` gives 37 failed, 11 passed on 16 December 2026 (48 collected). By reason: 16 flags on the wrong line (one
+too far, at the separator); 17 masked text that differs from the expected (the comment moved to another line, or left
+unmasked); 3 tokens of the twelve sources changed (form feed as indentation and between statements, separators in two
+strings); 1 the fallback (the file is masked although its tree cannot be shown to be kept). None on an ImportError, NameError,
+AttributeError, TypeError, KeyError or fixture error. The eleven that pass are guards: the record's texts (`LEX_SPEC=<copy>`
+with "ended by LF" changed to "ended by CR": `AssertionError`), nine sources without a separator, and the file that does not
+tokenize. `red_green_markers.json` lists them (MK01 to MK11 guards, MK12 to MK48 red).
+
+Left untested: masking in a file that tokenizes but does not parse (only the tokens are compared then); a marker split across
+two comments; the builder's use of `scan_markers` on a package file with a separator (the function is tested alone).
