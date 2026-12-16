@@ -254,6 +254,15 @@ runs, the initial collection from the case's frozen record.
      SHA-256}}` for every other file under `pass1/`. JSON files are written with two-space indent,
      keys sorted and a final newline; CSV files are UTF-8 with LF line ends. The command prints the
      manifest's SHA-256 and a line `items <n> unavailable <n> flags <n>`, nothing else.
+  9. **Lines and semantic preservation** (R7, D4; the author, 16 December 2026). A file's lines are
+     those ended by LF, as `io.StringIO(text).readlines()` reads them, the reader `tokenize` uses;
+     flags and evidence references count them from 1. Other characters that `str.splitlines`
+     treats as line ends (form feed, vertical tab, `\x1c`–`\x1e`, `\x85`, `\u2028`, `\u2029`) end
+     no line. In a `.py` file only the text of `COMMENT` tokens is masked, at the positions
+     `tokenize` gives on those lines. The masked file must give the same tokens but the comments
+     (type, string and start), and, when the original parses, the same syntax tree (`ast.dump`
+     with attributes). When it would not, or the file does not tokenize, the file is kept as it
+     was and every marker in it, in a comment or not, is flagged.
 
 ## 5. Pass 2: the condition visible, automatic labels hidden
 
@@ -298,8 +307,8 @@ runs, the initial collection from the case's frozen record.
      go in `notes`. Values are compared exactly.
   4. **References.** `evidence` is never empty: references separated by `;`, spaces around each
      ignored, each a path relative to the item's folder that names a file of that item in the
-     manifest, optionally followed by `:<line>`, 1 to the file's number of lines (as
-     `str.splitlines` counts them).
+     manifest, optionally followed by `:<line>`, 1 to the file's number of lines (counted as item
+     9 of `build --pass 1` counts them).
   5. **Integrity.** The files under `pass<n>/` but `form.csv` are exactly the manifest's `files`
      (`<id>/<path>`), each with its SHA-256.
   6. **Refusal and record.** A refusal names every failure (opaque id, field, rule), and nothing
