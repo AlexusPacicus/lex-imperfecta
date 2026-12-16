@@ -80,6 +80,44 @@ runs, the initial collection from the case's frozen record.
   status line before any package is delivered. Source: `specs/human_review.md`, "Draw and custody";
   the author's P1, 15 December 2026.
 
+  `select` in detail (R2, R3, D1):
+  1. **Inputs.** `<key root>/draw.json`, refused unless its SHA-256 is in this record's status line
+     at HEAD (the lines of `git show HEAD:specs/review_packages.md` from the one that starts
+     `Status:` to the one before the line that starts `Decisions:`), its `seed` is 20261206, its
+     `schedule_sha256` is that of `protocol/schedule.csv` and its `permutations` are R3's from that
+     schedule; and `<kept root>/index.csv`, UTF-8 CSV with at least the columns `key`, `row`,
+     `block`, `position`, `condition` and `outcome` (`specs/harness.md`, R5), refused when missing
+     or otherwise. Nothing else is read: no attempt folder, so a valid row stays whatever its
+     measures. A schedule whose blocks are not integers is refused.
+  2. **Lines.** A line whose `row` is not an integer (the pilot's) is ignored. A line whose row is
+     not in the schedule, whose `block`, `position` or `condition` differ from the schedule's, or
+     whose `key` is empty or repeats, is refused.
+  3. **A row's state,** from its lines: *valid* when exactly one line has the outcome `valid` and
+     every line has an outcome, the attempt used being that line's `key` and the others superseded;
+     *terminal and not valid* when it has three lines, each with an outcome, none `valid`; *not
+     ended* otherwise: a line without an outcome, or fewer than three lines and none valid (no line,
+     and an attempt cut short, included: D1). More than three lines, or more than one `valid`, is
+     refused.
+  4. **The walk.** Per condition, its permutation in order: a valid row is taken while fewer than
+     four are taken; a row terminal and not valid is excluded; a row not ended stops the command;
+     the rows after the fourth taken are not examined. A row taken from the permutation's first
+     four places is `primary`; one taken from a later place is a `replacement` of the earliest
+     excluded primary not yet replaced. An excluded row of the reserve replaces nothing.
+  5. **`key.json`,** UTF-8, keys sorted, two-space indent, final newline: `{"commit", "draw_sha256",
+     "index_sha256", "python", "seed", "items", "excluded", "fractions"}`. `commit` is HEAD; `seed`
+     the private seed, 64 lowercase hexadecimal characters; `items` sorted by position, each `{"id",
+     "position", "row", "block", "condition", "attempt", "selection", "replaces"}`, with `id` 8
+     lowercase hexadecimal characters, `position` from 1, `row`, `block` and `replaces` integers,
+     `replaces` null for a primary, `selection` `primary` or `replacement`; `excluded` in A, B-hook,
+     B-md, C order and each condition's in draw order, each `{"row", "block", "condition",
+     "outcomes"}`, the row's outcomes in the index's order; `fractions` `{condition: {"selected",
+     "rows": 20, "shortfall"}}`, the shortfall 4 minus the selected, never below 0. The selection
+     shuffled is the list of taken rows in A, B-hook, B-md, C order, each condition's in the order
+     taken; the shuffle is `random.Random(seed).shuffle` with `seed` the 64-character string, and
+     an item's position is its place after it, from 1.
+  6. **Refusals,** nothing written: `key.json` exists, or a check above fails. A refusal names no
+     row, block, condition, attempt key or seed, only counts.
+
 ## 4. Pass 1: blind to the condition and to automatic labels
 
 - R5. **Contents** (P2, D3). Per item, `<review root>/pass1/<opaque id>/`, only primary evidence and
@@ -208,9 +246,11 @@ acceptance fixtures of `specs/human_review.md` list them.
 2. R4, I3, I4: an invalid primary replaced from its own reserve; a row with several attempts takes
    its valid one; a valid row with unknown measures stays; a condition with three valid rows
    records a shortfall; no duplicate; an unfinished row stops `select`; the order reproduces from
-   the seed and differs between two seeds; the commitment is the key's hash. Red: a
-   cross-condition replacement, a superseded attempt, a lost unknown, a hidden shortfall, a public
-   order.
+   the seed and differs between two seeds; the commitment is the key's hash; `select` refuses a
+   draw not in the status line or not reproduced, an index line outside the schedule, a repeated
+   key, four lines or two valid ones for a row, and names no row in a refusal; it reads no attempt
+   folder. Red: a cross-condition replacement, a superseded attempt, a lost unknown, a hidden
+   shortfall, a public order, a row printed.
 3. R5, I2: fixtures with a refused proposal, an absent write, an uncollected test outside `tests/`,
    a lost receipt, an observation gap and an invalid row; each package holds the listed files and
    none of the withheld ones; `outcomes.csv` has no `reason` and no fallback-only row; the
