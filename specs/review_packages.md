@@ -321,6 +321,18 @@ runs, the initial collection from the case's frozen record.
   7. **A lock holds** when `lock-<n>.json` reads and the form's SHA-256, the manifest's and the
      files under `pass<n>/` (none added or missing) equal its own. `lock --pass 2` and every later
      command (`build --pass 2`, `join`, `verify`) refuse when a lock they rely on does not hold.
+  8. **Reading the form** (Engineering, 16 December 2026). The form is read as `csv.DictReader`
+     reads it: an empty line is skipped and is not a line; a line with more or fewer fields than
+     the header does not parse. A `reason` of spaces only is empty, and so is an `evidence` of
+     spaces only. Each reference between two `;` must name a file, so an empty one (`a;;b`, a final
+     `;`) fails. A reference that ends in `:` and ASCII digits names a line of the path before the
+     `:`; any other is a path. A reference names a file listed in the manifest for that item and
+     present under `pass<n>/`; its lines are counted on its bytes, each ended by LF (a last line
+     without LF counts), so a file that is not UTF-8 has lines too. `lines` in `lock-<n>.json` and
+     on the terminal is the number of the form's lines but its header. The reviewer's name is
+     recorded as given; a name of spaces only is empty. A failure names the form's line number,
+     the opaque id, the field and the rule, and may quote the reviewer's own value, never an
+     automatic one.
 - R11. **Join** (D6). After both locks: per item and field, the human value and the automatic one
   (classify's and score's for the item's attempt; governed completion from `measures.csv`) into
   `<key root>/agreement.csv`: opaque id, row, condition, phase, field, human value, automatic
