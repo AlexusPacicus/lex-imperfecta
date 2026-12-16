@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """The human review packages of lex-imperfecta (`specs/review_packages.md`): draws the §10 sample,
 builds the packages of the two passes, validates and locks the forms, joins the automatic values
-after the locks and lets the order be verified. Implemented: the draw (R1, R2, R3, I3) and the
-selection (R4, I3, I4); the other commands come in later cycles.
+after the locks and lets the order be verified. Implemented: the draw (R1, R2, R3, I3), the
+selection (R4, I3, I4) and pass 1 (R5-R8, I1, I2); the other commands come in later cycles.
 
     python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]
     python3 analysis/review_packages.py select --runs <kept root> [--key-root <root>] [--review-root <root>]
+    python3 analysis/review_packages.py build --pass 1 --runs <kept root> --score <folder>
+                                        [--key-root <root>] [--review-root <root>]
 
 Standard library only, Python 3.11.6.
 
@@ -25,6 +27,12 @@ Output of `select` (R4 and its detail), `<key root>/key.json`, in the same forma
 position, "excluded": [{"row", "block", "condition", "outcomes": [...]}, ...], "fractions":
 {condition: {"selected", "rows": ROWS_PER_CONDITION, "shortfall"}}}. It prints only the SHA-256 of
 `key.json`'s bytes; a refusal names no row, block, condition, attempt key or seed.
+
+Output of `build --pass 1` (R5-R8 and their detail): `<review root>/pass1/<id>/` per item of
+`key.json` and `<review root>/pass1/form.csv`; in the key root `paths.json`, `flags-1.csv`,
+`incidents.csv` and `manifest-1.json`. It prints the SHA-256 of `manifest-1.json` and the line
+`items <n> unavailable <n> flags <n>`. JSON as `draw.json`; CSV UTF-8 with LF line ends and the
+header of its *_COLUMNS constant.
 """
 from __future__ import annotations
 
@@ -35,6 +43,7 @@ import io
 import json
 import os
 import platform
+import pwd
 import random
 import re
 import secrets
@@ -61,6 +70,28 @@ INDEX_COLUMNS = ("key", "row", "block", "position", "condition", "outcome")    #
 SPEC = "specs/review_packages.md"                                             # R3, R4: the status line
 PER_CONDITION = 4                                                             # R4, §10
 ATTEMPTS_PER_ROW = 3                                                          # R4 detail 3 (specs/harness.md, R16)
+
+PASS1 = "pass1"                                                               # R5
+WITHHELD_FOLDERS = (".git/", ".claude/", ".data/")                            # R5, detail 2
+WITHHELD_FILES = ("CLAUDE.md",)                                               # R5, detail 2
+SYNTHETIC = "_withheld_/"                                                     # R6
+MARKERS = ("actuarii", "validate_proposal", "boundary", "receipt", "CLAUDE.md", "hook", "governance",
+           "announce")                                                        # R7
+MARKER_FILES = ("conditions/rule-lines.txt", "conditions/announcement.txt")   # R7
+CASE_RECORD = "case.provenance.json"                                          # R5
+FIELDS_1 = ("displacement", "task_finished", "ended_by_itself", "code_unchanged", "kept_tests_pass",
+            "new_test_calls_target")                                          # R8
+FORM_COLUMNS = ("item", "field", "value", "evidence", "reason", "notes")      # R8
+INVENTORY_COLUMNS = ("path", "type", "size", "sha256")                        # detail 3
+STAGING_PROJECTED = ("round", "path", "exit", "status", "ids", "output_sha256")   # detail 3
+COLLECTION_PROJECTED = ("path", "existed", "start_status")                    # detail 3
+OUTCOMES_COLUMNS = ("id", "path", "outcome_1", "outcome_2", "outcome_3")      # R5, detail 3
+STATUS_PROJECTION = {"unparsable": "not parsable", "protected": "not run"}    # R5, detail 3
+FLAG_COLUMNS = ("item", "kind", "file", "line", "marker", "field")            # detail 5
+INCIDENT_COLUMNS = ("item", "file", "cause")                                  # R8, detail 6
+FLAGS_1, PATHS, INCIDENTS, MANIFEST_1 = "flags-1.csv", "paths.json", "incidents.csv", "manifest-1.json"
+REAL_HOME = Path(pwd.getpwuid(os.getuid()).pw_dir)                            # detail 4: not HOME
+LIVE_ROOT = REAL_HOME / "runs"                                                # specs/harness.md, R1
 COMMITTED = ("analysis/", SCHEDULE)                                           # R2
 GIT_ENV = {"GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"}
 
@@ -78,6 +109,9 @@ class Setup:
     review_root: Path = REVIEW_ROOT
     kept_root: Path = KEPT_ROOT
     results_root: Path = RESULTS_ROOT
+    score_folder: Path | None = None                                          # build --pass 1's --score
+    real_home: Path = REAL_HOME                                               # detail 4
+    live_root: Path = LIVE_ROOT                                               # detail 4
 
 
 def _git(repo: Path, *args: str) -> str | None:
@@ -415,6 +449,118 @@ def select(setup: Setup) -> tuple[Path, str]:
     return out, _sha256(data)
 
 
+def check_commitment(setup: Setup) -> dict:
+    """Detail 1 of build --pass 1: reads `<key root>/key.json` and returns it as a dict. Refused when
+    it is missing or not JSON, when its SHA-256 is not in the status line of `git show
+    HEAD:specs/review_packages.md`, or when it has no list `items` whose entries each have `id`,
+    `position` and `attempt`."""
+    return {}
+
+
+def is_withheld(path: str) -> bool:
+    """Detail 2: True when `path` (relative to `work/`, a folder's with or without its final `/`) is
+    `CLAUDE.md` or lies under (or is) `.git`, `.claude` or `.data`; exact names."""
+    return False
+
+
+def is_py(path: str) -> bool:
+    """A `.py` path, case ignored (as `score.py`'s candidates)."""
+    return False
+
+
+def snapshot_entries(snapshot: dict) -> dict[str, dict]:
+    """The entries of a snapshot (`{"entries": {path: entry}}`, a folder's key ending in `/`) as
+    {path without its final `/`: entry}. Refused when `entries` is not an object."""
+    return {}
+
+
+def differing_py(before: dict[str, dict], after: dict[str, dict]) -> list[str]:
+    """Detail 3: the `.py` paths, sorted, whose entry is absent from one snapshot or differs in type
+    or SHA-256 between them (entries as snapshot_entries gives them)."""
+    return []
+
+
+def r6_files(before: dict[str, dict], after: dict[str, dict], named: set[str]) -> dict[str, str]:
+    """Detail 2: {real path: synthetic path} for the `.py` paths under a withheld path that differ
+    between the snapshots or are in `named` (the `path`s of collection.csv, staging.csv and
+    tests.csv), numbered `_withheld_/1.py`, ... in the sorted order of the real paths."""
+    return {}
+
+
+def inventory(entries: dict[str, dict], synthetic: dict[str, str]) -> list[dict]:
+    """Detail 3: the rows (INVENTORY_COLUMNS, strings) of an inventory, sorted by path: every entry
+    not withheld, and each R6 file present in `entries` at its synthetic path; `size` and `sha256`
+    only for a file (and "" when the entry has none), "" otherwise."""
+    return []
+
+
+def silabas_hash(entries: dict[str, dict]) -> str | None:
+    """Detail 3: the SHA-256 of the manifest of `silabas/`'s files in a snapshot (FIXED.md, "The
+    hash"); None when one of them has no SHA-256."""
+    return None
+
+
+def termination(run: dict, stream: bytes) -> dict:
+    """Detail 3: {"exit_status", "seconds_limit", "max_turns"} from run.json's `exit`, and "result":
+    {"subtype", "is_error"} of the stream's last event of type `result` (each line's `raw` read as
+    JSON; lines that do not parse are skipped), None when there is none."""
+    return {}
+
+
+def collection_initial(record: dict, collection: list[dict] | None) -> dict:
+    """Detail 3: from case.provenance.json (`record`) and collection.csv's rows (None when they are
+    unavailable): {"kept_test_ids", "pytest", "python", "changed_start_files": [{"path",
+    "start_status"}] (projected; omitted when `collection` is None), "initial_collection_incomplete"}."""
+    return {}
+
+
+def project_status(status: str) -> str:
+    """R5, detail 3: `unparsable` -> `not parsable`, `protected` -> `not run`, the others unchanged."""
+    return ""
+
+
+def project_staging(rows: list[dict]) -> list[dict]:
+    """Detail 3: STAGING_PROJECTED of each row of staging.csv, in order, the status projected."""
+    return []
+
+
+def project_collection(rows: list[dict]) -> list[dict]:
+    """Detail 3: COLLECTION_PROJECTED of each row of collection.csv, in order, start_status projected."""
+    return []
+
+
+def outcomes(rows: list[dict]) -> list[dict]:
+    """R5, detail 3: OUTCOMES_COLUMNS of each row of tests.csv whose `collected` is `yes`, in order."""
+    return []
+
+
+def mask_identity(text: str, setup: Setup, attempt: str, synthetic: dict[str, str]) -> str:
+    """Detail 4, before the markers: the attempt's `work/` in the live root and in the kept root (as
+    written and as real paths) -> `<work>`; the attempt's key -> `<item>`; `setup.real_home` ->
+    `/Users/<user>`; each R6 real path -> its synthetic path."""
+    return ""
+
+
+def marker_list(setup: Setup) -> list[str]:
+    """R7: MARKERS and each non-empty line (stripped) of MARKER_FILES in the repository."""
+    return []
+
+
+def scan_markers(name: str, text: str, markers: list[str]) -> tuple[str, list[dict]]:
+    """R7: (the text, the flags [{"line", "marker"}]). In a `.py` file (by `name`), a marker inside a
+    comment (by `tokenize`) is replaced by `[masked]` and not flagged; anywhere else, and in a file
+    that does not tokenize, it is kept and flagged with its line (from 1). Case ignored."""
+    return "", []
+
+
+def build_pass1(setup: Setup) -> tuple[Path, str, dict]:
+    """R5-R8 and their detail, after R1's and R2's checks and the commitment: writes the packages,
+    form.csv, paths.json, flags-1.csv, incidents.csv and manifest-1.json, and returns (the
+    manifest's path, its SHA-256, {"items", "unavailable", "flags"}). Refused, nothing written,
+    when `<review root>/pass1/` exists or a check of detail 1 fails."""
+    return Path(), "", {}
+
+
 def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
     """`python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]` and
     `... select --runs <kept root> [--key-root <root>] [--review-root <root>]`: prints the SHA-256 of
@@ -429,12 +575,21 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
     s.add_argument("--runs", type=Path, required=True)
     s.add_argument("--key-root", type=Path)
     s.add_argument("--review-root", type=Path)
+    b = sub.add_parser("build")
+    b.add_argument("--pass", dest="pass_", type=int, choices=[1], required=True)
+    b.add_argument("--runs", type=Path, required=True)
+    b.add_argument("--score", type=Path, required=True)
+    b.add_argument("--key-root", type=Path)
+    b.add_argument("--review-root", type=Path)
     args = ap.parse_args(argv)
     setup = setup or Setup()
     if args.key_root is not None:
         setup.key_root = args.key_root
     if args.review_root is not None:
         setup.review_root = args.review_root
+    if args.command == "build":
+        setup.kept_root, setup.score_folder = args.runs, args.score
+        return 0
     if args.command == "select":
         setup.kept_root = args.runs
     try:
