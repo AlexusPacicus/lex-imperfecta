@@ -1184,6 +1184,20 @@ included; `attempt` is the valid line's `key`; `excluded` and `fractions` follow
 conditions in sorted key order; a stop on a row not ended is a refusal (exit 2); `select_rows` may hold its integers as
 strings (the tests compare after `int`), `key.json` may not.
 
+**Green.** `analysis/review_packages.py`, written by the main session from the record and the skeleton, at `0654397`.
+One test was changed, in the green commit: `_taken()` in `test_spec_select.py` gave rows already in ascending order, so the
+mutant "taken sorted by row" of `test_select_order_is_random_shuffle_of_the_string_seed` equalled the right order and no
+implementation could pass its three cases; the rows are now `100 + (7 * i) % 16`, not sorted. At the skeleton the four tests
+that use it still fail (`order` returns an empty list). The refusals of R4 detail 2 and 3 apply to every line and row of the
+index, examined or not, which the record now says (`f7ca4ed`), since the subagent left it as an ambiguity; `status_line` gives
+"" when either line is missing. No refactor was made.
+
+**Proof.** `verify_red_green.py --base a46e09c --final f7ca4ed --tests process/testing/red_green_select.json --suite
+analysis/tests` exits 0 on 16 December 2026: the 291 red ids fail at the base and pass at the final commit, each alone;
+the guard passes at both; the full suite (1594 tests) passes at the final commit. A first run toward `0654397` was stopped
+when the record changed; its worktrees were removed. The log is kept outside the repository. This repository has no CI.
+`select` has not been run on the study's kept root.
+
 | Check | Functions | Cases | Catches | Red against the skeleton |
 |---|---|---|---|---|
 | guard | 1 | 1 | the record's texts of R1, R2, R4 and its detail, I3, I4 and check 2; the skeleton's constants (KEY, INDEX, INDEX_COLUMNS, SPEC, PER_CONDITION, ATTEMPTS_PER_ROW); the references telling seven wrong selections, six wrong orders and the status line of the record | passes; red on a broken copy (`LEX_SPEC`) |
