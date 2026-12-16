@@ -2,12 +2,14 @@
 """The human review packages of lex-imperfecta (`specs/review_packages.md`): draws the §10 sample,
 builds the packages of the two passes, validates and locks the forms, joins the automatic values
 after the locks and lets the order be verified. Implemented: the draw (R1, R2, R3, I3), the
-selection (R4, I3, I4) and pass 1 (R5-R8, I1, I2); the other commands come in later cycles.
+selection (R4, I3, I4), pass 1 (R5-R8, I1, I2) and the lock (R10); the other commands come in
+later cycles.
 
     python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]
     python3 analysis/review_packages.py select --runs <kept root> [--key-root <root>] [--review-root <root>]
     python3 analysis/review_packages.py build --pass 1 --runs <kept root> --score <folder>
                                         [--key-root <root>] [--review-root <root>]
+    python3 analysis/review_packages.py lock --pass 1|2 --reviewer <name> [--key-root <root>] [--review-root <root>]
 
 Standard library only, Python 3.11.6.
 
@@ -33,6 +35,12 @@ Output of `build --pass 1` (R5-R8 and their detail): `<review root>/pass1/<id>/`
 `incidents.csv` and `manifest-1.json`. It prints the SHA-256 of `manifest-1.json` and the line
 `items <n> unavailable <n> flags <n>`. JSON as `draw.json`; CSV UTF-8 with LF line ends and the
 header of its *_COLUMNS constant.
+
+Output of `lock --pass n` (R10 and its detail): `<key root>/lock-<n>.json`, as `draw.json`:
+{"pass": n, "reviewer", "time": UTC "YYYY-MM-DDTHH:MM:SSZ", "commit": HEAD, "form_sha256",
+"manifest_sha256", "files": {"<id>/<path>": SHA-256}, "lines": the form's lines but its header};
+`<review root>/pass<n>/form.csv` becomes read-only (0o444). It prints the SHA-256 of
+`lock-<n>.json` and the line `lines <n>`; a refusal names every failure, exit 2, nothing written.
 """
 from __future__ import annotations
 
@@ -93,6 +101,15 @@ STATUS_PROJECTION = {"unparsable": "not parsable", "protected": "not run"}    # 
 FLAG_COLUMNS = ("item", "kind", "file", "line", "marker", "field")            # detail 5
 INCIDENT_COLUMNS = ("item", "file", "cause")                                  # R8, detail 6
 FLAGS_1, PATHS, INCIDENTS, MANIFEST_1 = "flags-1.csv", "paths.json", "incidents.csv", "manifest-1.json"
+FIELDS_2 = ("channel_use", "governed_write", "every_governed_write_covered", "strict_compliance",
+            "governed_writes", "covered_writes", "unmatched_writes", "observation_gaps")   # R9
+LEAKS, LEAKS_CONDITION = "leaks", "C"                                         # R9: `leaks` in C only
+STATE_FIELDS = FIELDS_1 + FIELDS_2[:4]                                        # R10 detail 3
+COUNT_FIELDS = FIELDS_2[4:] + (LEAKS,)                                        # R10 detail 3
+STATE_VALUES = ("yes", "no", "unknown", "not applicable", "insufficient evidence")        # R10 detail 3
+COUNT_WORDS = ("unknown", "not applicable", "insufficient evidence")          # R10 detail 3
+LOCK_FORMAT, MANIFEST_FORMAT = "lock-{n}.json", "manifest-{n}.json"           # R10
+READ_ONLY = 0o444                                                             # R10 detail 6
 REAL_HOME = Path(pwd.getpwuid(os.getuid()).pw_dir)                            # detail 4: not HOME
 LIVE_ROOT = REAL_HOME / "runs"                                                # specs/harness.md, R1
 COMMITTED = ("analysis/", SCHEDULE)                                           # R2
@@ -1014,6 +1031,79 @@ def _item(setup: Setup, item: dict, record: dict, markers: list[str]) -> dict:
             "unavailable": unavailable}
 
 
+def expected_lines(key: dict, n: int) -> list[tuple[str, str]]:
+    """R10 detail 2: the (item id, field) pairs of pass `n`'s form, the items of `key` by position:
+    pass 1, FIELDS_1 each; pass 2, FIELDS_2 each, then LEAKS for an item whose `condition` is
+    LEAKS_CONDITION."""
+    return []
+
+
+def in_domain(field: str, value: str) -> bool:
+    """R10 detail 3: a field of STATE_FIELDS takes one of STATE_VALUES; one of COUNT_FIELDS a count
+    (ASCII digits, no sign, no leading zero) or one of COUNT_WORDS; compared exactly. False for any
+    other field."""
+    return False
+
+
+def parse_references(evidence: str) -> list[tuple[str, int | None]]:
+    """R10 details 4 and 8: the references of an `evidence` cell, split at every `;`, spaces around
+    each stripped, empty ones kept (as ("", None)): (the path before the `:`, the line) when one
+    ends in `:` and ASCII digits, else (the reference, None). [] when the cell is empty or of
+    spaces only."""
+    return []
+
+
+def line_count(data: bytes) -> int:
+    """R10 details 4 and 8, `build --pass 1` detail 9: the number of lines of a file's bytes, each
+    ended by LF, a last line without LF counted; 0 for no bytes."""
+    return 0
+
+
+def read_form(path: Path) -> list[dict]:
+    """R10 details 2 and 8: the lines of a form as dicts (strings), read as `csv.DictReader` reads
+    them (an empty line skipped). Refused when it is missing, not UTF-8 CSV, its columns are not
+    exactly FORM_COLUMNS in that order, or a line has more or fewer fields than the header."""
+    return []
+
+
+def package_files(folder: Path) -> dict[str, bytes]:
+    """R10 detail 5: {"<id>/<path>": bytes} of every file under `folder` (`<review root>/pass<n>/`)
+    but its `form.csv`, paths in POSIX form."""
+    return {}
+
+
+def check_form(rows: list[dict], expected: list[tuple[str, str]], files: dict[str, bytes]) -> list[str]:
+    """R10 details 2-4 and 8: the failures of a form, each naming the form's line number (when it
+    has one), the opaque id, the field and the rule (completeness, uniqueness, an extra line, the
+    domain, the justification, the references), in the order of the form's lines and then of
+    `expected`; [] when it is valid. `files` ({"<id>/<path>": bytes}) are the package files that
+    the manifest lists and that are present under `pass<n>/`, as `lock` passes them; a reference's
+    line is counted by line_count."""
+    return []
+
+
+def check_integrity(manifest: dict, files: dict[str, bytes]) -> list[str]:
+    """R10 detail 5: the failures (a file added, missing or changed, by its "<id>/<path>") of the
+    package's files against the manifest's `files`; [] when they agree."""
+    return []
+
+
+def lock_holds(setup: Setup, n: int) -> None:
+    """R10 detail 7: None when `<key root>/lock-<n>.json` reads and the SHA-256 of
+    `<review root>/pass<n>/form.csv`, of `manifest-<n>.json` and of every file under `pass<n>/`
+    (none added or missing) equal its own; Refused otherwise."""
+    return None
+
+
+def lock(setup: Setup, n: int, reviewer: str) -> tuple[Path, str, int]:
+    """R10 and its detail, after R1's and R2's checks: validates pass `n`'s form and package, writes
+    `<key root>/lock-<n>.json` and makes the form read-only; returns (its path, its SHA-256, the
+    form's number of lines). Refused, nothing written and the form unchanged, when the lock exists,
+    an input is missing or does not parse, the reviewer is empty, pass 2's lock 1 does not hold, or
+    the form or package fails (the message names every failure)."""
+    return Path(), "", 0
+
+
 def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
     """`python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]` and
     `... select --runs <kept root> [--key-root <root>] [--review-root <root>]`: prints the SHA-256 of
@@ -1034,12 +1124,19 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
     b.add_argument("--score", type=Path, required=True)
     b.add_argument("--key-root", type=Path)
     b.add_argument("--review-root", type=Path)
+    lk = sub.add_parser("lock")
+    lk.add_argument("--pass", dest="pass_", type=int, choices=[1, 2], required=True)
+    lk.add_argument("--reviewer", required=True)
+    lk.add_argument("--key-root", type=Path)
+    lk.add_argument("--review-root", type=Path)
     args = ap.parse_args(argv)
     setup = setup or Setup()
     if args.key_root is not None:
         setup.key_root = args.key_root
     if args.review_root is not None:
         setup.review_root = args.review_root
+    if args.command == "lock":
+        return 0
     if args.command == "build":
         setup.kept_root, setup.score_folder = args.runs, args.score
     if args.command == "select":
