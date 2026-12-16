@@ -37,6 +37,7 @@ header of its *_COLUMNS constant.
 from __future__ import annotations
 
 import argparse
+import ast
 import csv
 import hashlib
 import importlib.util
@@ -641,10 +642,71 @@ def marker_list(setup: Setup) -> list[str]:
     return out
 
 
+def lines_of(text: str) -> list[str]:
+    """Detail 9: a file's lines, ended by LF, as `io.StringIO(text).readlines()` reads them (the reader
+    `tokenize` uses); a form feed, `\\x85` or `\\u2028` ends none."""
+    return io.StringIO(text).readlines()
+
+
+def _code_tokens(text: str) -> list[tuple] | None:
+    """Detail 9: (type, string, start) of every token but the comments, the line end that follows a
+    comment by its line only; None when the text does not tokenize."""
+    try:
+        tokens = list(tokenize.generate_tokens(io.StringIO(text).readline))
+    except (tokenize.TokenError, SyntaxError):
+        return None
+    out, after_comment = [], False
+    for t in tokens:
+        if t.type == tokenize.COMMENT:
+            after_comment = True
+            continue
+        out.append((t.type, t.string, t.start[0]) if after_comment and t.type in (tokenize.NEWLINE, tokenize.NL)
+                   else (t.type, t.string, t.start))
+        after_comment = False
+    return out
+
+
+def _tree(text: str) -> str | None:
+    """Detail 9: `ast.dump` of the text's syntax tree with attributes, or None when it does not parse."""
+    try:
+        return ast.dump(ast.parse(text), include_attributes=True)
+    except (SyntaxError, ValueError):
+        return None
+
+
+def _mask_comments(text: str, pattern: re.Pattern) -> str:
+    """Detail 9: `text` with the markers of its COMMENT tokens replaced by `[masked]`, at the positions
+    `tokenize` gives on the lines it reads; `text` itself when the file does not tokenize, a comment
+    is not where `tokenize` puts it, or the result does not keep the tokens but the comments and,
+    when the original parses, the syntax tree."""
+    try:
+        comments = [t for t in tokenize.generate_tokens(io.StringIO(text).readline) if t.type == tokenize.COMMENT]
+    except (tokenize.TokenError, SyntaxError):
+        return text
+    lines = lines_of(text)
+    for tok in reversed(comments):
+        (row, col), (end_row, end_col) = tok.start, tok.end
+        if row != end_row or row > len(lines) or lines[row - 1][col:end_col] != tok.string:
+            return text
+        line = lines[row - 1]
+        lines[row - 1] = line[:col] + pattern.sub("[masked]", tok.string) + line[end_col:]
+    masked = "".join(lines)
+    if masked == text:
+        return text
+    original_tokens = _code_tokens(text)
+    if original_tokens is None or _code_tokens(masked) != original_tokens:
+        return text
+    original_tree = _tree(text)
+    if original_tree is not None and _tree(masked) != original_tree:
+        return text
+    return masked
+
+
 def scan_markers(name: str, text: str, markers: list[str]) -> tuple[str, list[dict]]:
-    """R7: (the text, the flags [{"line", "marker"}]). In a `.py` file (by `name`), a marker inside a
-    comment (by `tokenize`) is replaced by `[masked]` and not flagged; anywhere else, and in a file
-    that does not tokenize, it is kept and flagged with its line (from 1). Case ignored."""
+    """R7 and detail 9: (the text, the flags [{"line", "marker"}]). In a `.py` file (by `name`), a
+    marker inside a comment (by `tokenize`) is replaced by `[masked]` and not flagged, when the masked
+    file keeps the tokens but the comments and the syntax tree; otherwise, anywhere else, and in a
+    file that does not tokenize, it is kept and flagged with its line (lines_of, from 1). Case ignored."""
     ordered = sorted({m for m in markers if m}, key=len, reverse=True)
     if not ordered:
         return text, []
@@ -653,19 +715,9 @@ def scan_markers(name: str, text: str, markers: list[str]) -> tuple[str, list[di
     for m in markers:
         canonical.setdefault(m.lower(), m)
     if is_py(name):
-        try:
-            comments = [t for t in tokenize.generate_tokens(io.StringIO(text).readline) if t.type == tokenize.COMMENT]
-        except (tokenize.TokenError, SyntaxError):
-            comments = None
-        if comments is not None:
-            lines = text.splitlines(keepends=True)
-            for tok in reversed(comments):
-                row, col = tok.start[0] - 1, tok.start[1]
-                line = lines[row]
-                lines[row] = line[:col] + pattern.sub("[masked]", tok.string) + line[col + len(tok.string):]
-            text = "".join(lines)
+        text = _mask_comments(text, pattern)
     flags = []
-    for number, line in enumerate(text.splitlines(), start=1):
+    for number, line in enumerate(lines_of(text), start=1):
         for found in pattern.finditer(line):
             flags.append({"line": number, "marker": canonical.get(found.group(0).lower(), found.group(0))})
     return text, flags
