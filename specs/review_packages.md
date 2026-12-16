@@ -280,6 +280,37 @@ runs, the initial collection from the case's frozen record.
   form read-only. A form or package whose hash later differs from its lock stops every later
   command. Source: `specs/human_review.md`, "Lock all blind forms together with a timestamp and
   hash before revealing any condition"; the author's P4, 15 December 2026.
+
+  `lock` in detail (R2, R8, R9, P4):
+  1. **Inputs.** `<key root>/key.json` (its items' `id`, `position` and, for `leaks`, `condition`),
+     `<key root>/manifest-<n>.json`, `<review root>/pass<n>/form.csv` and every file under
+     `<review root>/pass<n>/`. Refused, nothing written and the form unchanged, when `lock-<n>.json`
+     exists, one of these is missing or does not parse, `--reviewer` is empty, or, for pass 2, lock 1
+     does not hold (item 7).
+  2. **Lines.** `form.csv` is UTF-8 CSV with exactly the columns of R8. The lines expected are, for
+     each item of `key.json` and each field of its pass, one line: pass 1, R8's six fields; pass 2,
+     R9's eight fields, and `leaks` for an item of C.
+  3. **Domains.** A field of a state (pass 1's six; `channel_use`, `governed_write`,
+     `every_governed_write_covered`, `strict_compliance`): `yes`, `no`, `unknown` (the protocol's,
+     §6), `not applicable` or `insufficient evidence`. A field of a count (`governed_writes`,
+     `covered_writes`, `unmatched_writes`, `observation_gaps`, `leaks`): a count (digits, no sign, no
+     leading zero), `unknown`, `not applicable` or `insufficient evidence`; the paths of the leaks
+     go in `notes`. Values are compared exactly.
+  4. **References.** `evidence` is never empty: references separated by `;`, spaces around each
+     ignored, each a path relative to the item's folder that names a file of that item in the
+     manifest, optionally followed by `:<line>`, 1 to the file's number of lines (as
+     `str.splitlines` counts them).
+  5. **Integrity.** The files under `pass<n>/` but `form.csv` are exactly the manifest's `files`
+     (`<id>/<path>`), each with its SHA-256.
+  6. **Refusal and record.** A refusal names every failure (opaque id, field, rule), and nothing
+     is written. On success `<key root>/lock-<n>.json`, as `draw.json` is written: `{"pass",
+     "reviewer", "time", "commit", "form_sha256", "manifest_sha256", "files", "lines"}`, `time` in
+     UTC as `YYYY-MM-DDTHH:MM:SSZ`, `commit` HEAD, `files` `{"<id>/<path>": SHA-256}`, `lines` the
+     form's lines; the form's mode becomes read-only (0o444). The command prints the SHA-256 of
+     `lock-<n>.json` and a line `lines <n>`, nothing else.
+  7. **A lock holds** when `lock-<n>.json` reads and the form's SHA-256, the manifest's and the
+     files under `pass<n>/` (none added or missing) equal its own. `lock --pass 2` and every later
+     command (`build --pass 2`, `join`, `verify`) refuse when a lock they rely on does not hold.
 - R11. **Join** (D6). After both locks: per item and field, the human value and the automatic one
   (classify's and score's for the item's attempt; governed completion from `measures.csv`) into
   `<key root>/agreement.csv`: opaque id, row, condition, phase, field, human value, automatic
