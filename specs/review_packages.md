@@ -333,7 +333,9 @@ runs, the initial collection from the case's frozen record.
      recorded as given; a name of spaces only is empty. A failure names the form's line number,
      the opaque id, the field and the rule, and may quote the reviewer's own value, never an
      automatic one. An empty line before the header is skipped too, which `csv.DictReader` alone
-     would take for the header (found at the green of `lock`).
+     would take for the header (found at the green of `lock`). A link under `pass<n>/` is not
+     followed: the package cannot be read and the lock is refused. When the form cannot be made
+     read-only, `lock-<n>.json` is removed and the lock refused.
 - R11. **Join** (D6). After both locks: per item and field, the human value and the automatic one
   (classify's and score's for the item's attempt; governed completion from `measures.csv`) into
   `<key root>/agreement.csv`: opaque id, row, condition, phase, field, human value, automatic

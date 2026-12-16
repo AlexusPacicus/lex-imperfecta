@@ -1351,6 +1351,22 @@ tokenize. `red_green_markers.json` lists them (MK01 to MK11 guards, MK12 to MK48
 Left untested: masking in a file that tokenizes but does not parse (only the tokens are compared then); a marker split across
 two comments; the builder's use of `scan_markers` on a package file with a separator (the function is tested alone).
 
+**Green.** `analysis/review_packages.py`, written by the main session from the record, at `847609b`: `lines_of` reads a
+file's lines as `io.StringIO(text).readlines()`; `_mask_comments` masks each `COMMENT` token at the position `tokenize`
+gives on those lines, and keeps the file as it was when a comment is not where `tokenize` puts it, or when the masked text
+does not give the same tokens but the comments (`_code_tokens`, the line end after a comment by its line only) or, when the
+original parses, the same `ast.dump` with attributes; flags count the lines of `lines_of`. No test was changed. The 351
+tests of `test_spec_markers.py` and `test_spec_pass1.py` passed before the commit; the full suite was left to the proof.
+
+**Proof.** `verify_red_green.py --base b978e55 --final 847609b --tests process/testing/red_green_markers.json --suite
+analysis/tests`. A first run, on 16 December 2026, exited 1: the 37 red ids failed at the base and passed at the final
+commit, each alone, and the 11 guards passed at both, but the full suite at the final commit had 1 failure of 1945,
+`test_spec_classify_poc.py::test_classify_14_an_attempt_made_by_the_harness_is_classified_with_its_writes_at_their_relative_paths`
+("the write record's end canary did not arrive"), an end-to-end attempt with a simulated eslogger, run while a subagent ran
+tests on the same machine. Nothing it uses differs between the red and the final commit, and alone it passed three times out
+of three. A second run, alone on the machine, exits 0 on 17 December 2026: the same ids as before, and the full suite (1945
+tests) passes at the final commit. Both logs are kept outside the repository. This repository has no CI.
+
 ## analysis/tests, the review packages (lock)
 
 The tests of `lock` of `specs/review_packages.md`, written from the record and the committed skeleton (HEAD `6018a93`) before any
@@ -1397,3 +1413,18 @@ Left untested: a BOM at the start of the form; CRLF line ends in the form; a for
 line number; a symlink inside a package; a file named `form.csv` inside an item's folder; `lock_holds` with a lock whose `files` has
 non-string values; the order in which failures are listed beyond "form lines, then expected"; that `lock` refuses a form that is
 read-only before locking; `build --pass 2`, `join` and `verify` (not implemented); the real default roots (never touched).
+
+**Green.** `analysis/review_packages.py`, written by the main session from the record and the skeleton, at `2dfe462` (drafted
+before the red was read, applied after the red commit). One test failed at the first green run:
+`test_read_form_skips_an_empty_line_and_does_not_count_it` puts an empty line before the header, which `csv.DictReader` takes
+for the header; item 8 says an empty line is skipped, so the code reads the form with `csv.reader`, skips every empty line, the
+one before the header included, and the record says so in a sentence at the end of item 8 (in the green commit). No test was
+changed. Behaviour the record did not name, added to item 8 after the proof (`lock`'s record only, no guarded sentence edited): a
+link under `pass<n>/` is not followed and refuses the lock; when the form cannot be made read-only, `lock-<n>.json` is removed
+and the lock refused. Both untested. A refusal of `lock --pass 2` because lock 1 does not hold names what differs (the form, the
+manifest, the package's files), not which file. No refactor.
+
+**Proof.** `verify_red_green.py --base d81315d --final 2dfe462 --tests process/testing/red_green_lock.json --suite
+analysis/tests` exits 0 on 17 December 2026: the 394 red ids fail at the base and pass at the final commit, each alone; the
+guard passes at both; the full suite (2340 tests) passes at the final commit. The log is kept outside the repository. This
+repository has no CI. `lock` has not been run on any form of the study.
