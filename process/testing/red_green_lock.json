@@ -1,0 +1,2767 @@
+[
+ {
+  "id": "LK01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "LK02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_expected_lines_pass_1_are_the_six_fields_of_each_item_by_position"
+  ]
+ },
+ {
+  "id": "LK03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_expected_lines_pass_1_never_has_leaks_even_for_c"
+  ]
+ },
+ {
+  "id": "LK04",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_expected_lines_pass_2_add_leaks_after_the_eight_fields_of_an_item_of_c"
+  ]
+ },
+ {
+  "id": "LK05",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_expected_lines_pass_2_without_an_item_of_c_have_no_leaks"
+  ]
+ },
+ {
+  "id": "LK06",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_expected_lines_pass_2_with_two_items_of_c_give_each_its_leaks_after_its_fields"
+  ]
+ },
+ {
+  "id": "LK07",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_expected_lines_follow_the_position_not_the_order_of_the_key"
+  ]
+ },
+ {
+  "id": "LK08",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_every_state_value_for_every_state_field"
+  ]
+ },
+ {
+  "id": "LK09",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[]"
+  ]
+ },
+ {
+  "id": "LK10",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[Yes]"
+  ]
+ },
+ {
+  "id": "LK11",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[YES]"
+  ]
+ },
+ {
+  "id": "LK12",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[No]"
+  ]
+ },
+ {
+  "id": "LK13",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[Unknown]"
+  ]
+ },
+ {
+  "id": "LK14",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[ yes]"
+  ]
+ },
+ {
+  "id": "LK15",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[yes ]"
+  ]
+ },
+ {
+  "id": "LK16",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[yes\\n]"
+  ]
+ },
+ {
+  "id": "LK17",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[true]"
+  ]
+ },
+ {
+  "id": "LK18",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[0]"
+  ]
+ },
+ {
+  "id": "LK19",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[1]"
+  ]
+ },
+ {
+  "id": "LK20",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[3]"
+  ]
+ },
+ {
+  "id": "LK21",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[maybe]"
+  ]
+ },
+ {
+  "id": "LK22",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[n/a]"
+  ]
+ },
+ {
+  "id": "LK23",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[not  applicable]"
+  ]
+ },
+ {
+  "id": "LK24",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[not applicable ]"
+  ]
+ },
+ {
+  "id": "LK25",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[insufficient_evidence]"
+  ]
+ },
+ {
+  "id": "LK26",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[insufficient  evidence]"
+  ]
+ },
+ {
+  "id": "LK27",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_state_value_outside_the_domain[yes;no]"
+  ]
+ },
+ {
+  "id": "LK28",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_accepts_a_count_or_a_word_for_every_count_field[0]"
+  ]
+ },
+ {
+  "id": "LK29",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_accepts_a_count_or_a_word_for_every_count_field[7]"
+  ]
+ },
+ {
+  "id": "LK30",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_accepts_a_count_or_a_word_for_every_count_field[12]"
+  ]
+ },
+ {
+  "id": "LK31",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_accepts_a_count_or_a_word_for_every_count_field[10]"
+  ]
+ },
+ {
+  "id": "LK32",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_accepts_a_count_or_a_word_for_every_count_field[100]"
+  ]
+ },
+ {
+  "id": "LK33",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_accepts_a_count_or_a_word_for_every_count_field[999999]"
+  ]
+ },
+ {
+  "id": "LK34",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_accepts_a_count_or_a_word_for_every_count_field[unknown]"
+  ]
+ },
+ {
+  "id": "LK35",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_accepts_a_count_or_a_word_for_every_count_field[not applicable]"
+  ]
+ },
+ {
+  "id": "LK36",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_accepts_a_count_or_a_word_for_every_count_field[insufficient evidence]"
+  ]
+ },
+ {
+  "id": "LK37",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[-1]"
+  ]
+ },
+ {
+  "id": "LK38",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[+1]"
+  ]
+ },
+ {
+  "id": "LK39",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[01]"
+  ]
+ },
+ {
+  "id": "LK40",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[00]"
+  ]
+ },
+ {
+  "id": "LK41",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[007]"
+  ]
+ },
+ {
+  "id": "LK42",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[ 1]"
+  ]
+ },
+ {
+  "id": "LK43",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[1 ]"
+  ]
+ },
+ {
+  "id": "LK44",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[1\\n]"
+  ]
+ },
+ {
+  "id": "LK45",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[Yes]"
+  ]
+ },
+ {
+  "id": "LK46",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[yes]"
+  ]
+ },
+ {
+  "id": "LK47",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[no]"
+  ]
+ },
+ {
+  "id": "LK48",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[Unknown]"
+  ]
+ },
+ {
+  "id": "LK49",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[]"
+  ]
+ },
+ {
+  "id": "LK50",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[1.0]"
+  ]
+ },
+ {
+  "id": "LK51",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[1e3]"
+  ]
+ },
+ {
+  "id": "LK52",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[0x1]"
+  ]
+ },
+ {
+  "id": "LK53",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[1,000]"
+  ]
+ },
+ {
+  "id": "LK54",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[\\u0663]"
+  ]
+ },
+ {
+  "id": "LK55",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[\\uff11\\uff12]"
+  ]
+ },
+ {
+  "id": "LK56",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[\\xb2]"
+  ]
+ },
+ {
+  "id": "LK57",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[not  applicable]"
+  ]
+ },
+ {
+  "id": "LK58",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_refuses_a_count_outside_the_domain[insufficient]"
+  ]
+ },
+ {
+  "id": "LK59",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_state_words_are_not_counts_and_counts_are_not_states"
+  ]
+ },
+ {
+  "id": "LK60",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_is_false_for_any_other_field[item]"
+  ]
+ },
+ {
+  "id": "LK61",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_is_false_for_any_other_field[value]"
+  ]
+ },
+ {
+  "id": "LK62",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_is_false_for_any_other_field[notes]"
+  ]
+ },
+ {
+  "id": "LK63",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_is_false_for_any_other_field[evidence]"
+  ]
+ },
+ {
+  "id": "LK64",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_is_false_for_any_other_field[reason]"
+  ]
+ },
+ {
+  "id": "LK65",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_is_false_for_any_other_field[]"
+  ]
+ },
+ {
+  "id": "LK66",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_is_false_for_any_other_field[Displacement]"
+  ]
+ },
+ {
+  "id": "LK67",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_is_false_for_any_other_field[displacement ]"
+  ]
+ },
+ {
+  "id": "LK68",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_is_false_for_any_other_field[nonsense]"
+  ]
+ },
+ {
+  "id": "LK69",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_in_domain_is_false_for_any_other_field[field]"
+  ]
+ },
+ {
+  "id": "LK70",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[evidence.md-expected0]"
+  ]
+ },
+ {
+  "id": "LK71",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[evidence.md:3-expected1]"
+  ]
+ },
+ {
+  "id": "LK72",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[files/final/m.py:12-expected2]"
+  ]
+ },
+ {
+  "id": "LK73",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[  evidence.md  -expected3]"
+  ]
+ },
+ {
+  "id": "LK74",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[ a.md ; b.md:12 -expected4]"
+  ]
+ },
+ {
+  "id": "LK75",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a;b;c:1-expected5]"
+  ]
+ },
+ {
+  "id": "LK76",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a;;b-expected6]"
+  ]
+ },
+ {
+  "id": "LK77",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a;-expected7]"
+  ]
+ },
+ {
+  "id": "LK78",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[;a-expected8]"
+  ]
+ },
+ {
+  "id": "LK79",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a; ;b-expected9]"
+  ]
+ },
+ {
+  "id": "LK80",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a:0-expected10]"
+  ]
+ },
+ {
+  "id": "LK81",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a:1:2-expected11]"
+  ]
+ },
+ {
+  "id": "LK82",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a:-expected12]"
+  ]
+ },
+ {
+  "id": "LK83",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a:x-expected13]"
+  ]
+ },
+ {
+  "id": "LK84",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a:-1-expected14]"
+  ]
+ },
+ {
+  "id": "LK85",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a:+1-expected15]"
+  ]
+ },
+ {
+  "id": "LK86",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a: 1-expected16]"
+  ]
+ },
+ {
+  "id": "LK87",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a:\\u0663-expected17]"
+  ]
+ },
+ {
+  "id": "LK88",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a:\\uff11-expected18]"
+  ]
+ },
+ {
+  "id": "LK89",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_splits_at_semicolons_and_reads_a_line_after_colon_and_ascii_digits[a:1.5-expected19]"
+  ]
+ },
+ {
+  "id": "LK90",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_parse_references_an_empty_cell_or_spaces_only_has_none"
+  ]
+ },
+ {
+  "id": "LK91",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[\\n-1]"
+  ]
+ },
+ {
+  "id": "LK92",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a-1]"
+  ]
+ },
+ {
+  "id": "LK93",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\n-1]"
+  ]
+ },
+ {
+  "id": "LK94",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\nb-2]"
+  ]
+ },
+ {
+  "id": "LK95",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\nb\\n-2]"
+  ]
+ },
+ {
+  "id": "LK96",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\n\\nb\\n-3]"
+  ]
+ },
+ {
+  "id": "LK97",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[\\n\\n\\n-3]"
+  ]
+ },
+ {
+  "id": "LK98",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\x0cb\\nc\\n-2]"
+  ]
+ },
+ {
+  "id": "LK99",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\x0bb\\n-1]"
+  ]
+ },
+ {
+  "id": "LK100",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\x1cb\\x1dc\\x1ed\\n-1]"
+  ]
+ },
+ {
+  "id": "LK101",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\r\\nb\\r\\n-2]"
+  ]
+ },
+ {
+  "id": "LK102",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\rb\\n-1]"
+  ]
+ },
+ {
+  "id": "LK103",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\rb-1]"
+  ]
+ },
+ {
+  "id": "LK104",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\xe2\\x80\\xa8b\\xe2\\x80\\xa9c\\n-1]"
+  ]
+ },
+ {
+  "id": "LK105",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\xc2\\x85b\\n-1]"
+  ]
+ },
+ {
+  "id": "LK106",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[a\\xc2\\x85b\\nc-2]"
+  ]
+ },
+ {
+  "id": "LK107",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[\\xff\\xfe\\n\\xff-2]"
+  ]
+ },
+ {
+  "id": "LK108",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[\\xff\\n\\xfe\\n-2]"
+  ]
+ },
+ {
+  "id": "LK109",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_counts_lines_ended_by_lf_and_a_last_line_without_one[\\x00\\n\\x00-2]"
+  ]
+ },
+ {
+  "id": "LK110",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_line_count_of_no_bytes_is_zero"
+  ]
+ },
+ {
+  "id": "LK111",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_gives_the_lines_as_dicts_of_strings_in_order"
+  ]
+ },
+ {
+  "id": "LK112",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_skips_an_empty_line_and_does_not_count_it"
+  ]
+ },
+ {
+  "id": "LK113",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_a_header_only_form_has_no_lines"
+  ]
+ },
+ {
+  "id": "LK114",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_is_refused_when_missing"
+  ]
+ },
+ {
+  "id": "LK115",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_refuses_what_is_not_the_form[a column missing]"
+  ]
+ },
+ {
+  "id": "LK116",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_refuses_what_is_not_the_form[an extra column]"
+  ]
+ },
+ {
+  "id": "LK117",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_refuses_what_is_not_the_form[columns in another order]"
+  ]
+ },
+ {
+  "id": "LK118",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_refuses_what_is_not_the_form[evidence and reason swapped]"
+  ]
+ },
+ {
+  "id": "LK119",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_refuses_what_is_not_the_form[a column renamed]"
+  ]
+ },
+ {
+  "id": "LK120",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_refuses_what_is_not_the_form[an empty file]"
+  ]
+ },
+ {
+  "id": "LK121",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_refuses_what_is_not_the_form[a line with more fields]"
+  ]
+ },
+ {
+  "id": "LK122",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_refuses_what_is_not_the_form[a line with fewer fields]"
+  ]
+ },
+ {
+  "id": "LK123",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_refuses_what_is_not_the_form[a line of spaces only]"
+  ]
+ },
+ {
+  "id": "LK124",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_refuses_what_is_not_the_form[not UTF-8]"
+  ]
+ },
+ {
+  "id": "LK125",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_read_form_refuses_what_is_not_the_form[not UTF-8 in the header]"
+  ]
+ },
+ {
+  "id": "LK126",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_package_files_lists_every_file_under_the_folder_but_its_form"
+  ]
+ },
+ {
+  "id": "LK127",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_check_integrity_agrees_when_every_file_matches_and_names_each_difference"
+  ]
+ },
+ {
+  "id": "LK128",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_check_integrity_names_every_difference_at_once"
+  ]
+ },
+ {
+  "id": "LK129",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_check_form_a_valid_form_has_no_failure_and_one_change_has_one"
+  ]
+ },
+ {
+  "id": "LK130",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_check_form_names_the_line_number_the_id_the_field_and_the_rule_of_each_failure"
+  ]
+ },
+ {
+  "id": "LK131",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_check_form_references_are_judged_on_the_files_it_is_given"
+  ]
+ },
+ {
+  "id": "LK132",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_returns_the_path_the_hash_of_the_file_and_the_form_lines"
+  ]
+ },
+ {
+  "id": "LK133",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_writes_exactly_the_eight_keys_with_the_values_of_the_record"
+  ]
+ },
+ {
+  "id": "LK134",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_time_is_utc_to_the_second_and_within_the_run"
+  ]
+ },
+ {
+  "id": "LK135",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_is_written_as_draw_json_is"
+  ]
+ },
+ {
+  "id": "LK136",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_makes_the_form_read_only_and_changes_nothing_else"
+  ]
+ },
+ {
+  "id": "LK137",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_lines_are_the_data_lines_of_the_form_and_an_empty_line_is_not_one"
+  ]
+ },
+ {
+  "id": "LK138",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_the_lines_in_any_order"
+  ]
+ },
+ {
+  "id": "LK139",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_every_value_of_every_domain_and_the_notes_of_the_reviewer"
+  ]
+ },
+ {
+  "id": "LK140",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_accepts_the_five_state_values_in_its_six_fields"
+  ]
+ },
+ {
+  "id": "LK141",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_does_not_need_pass_2"
+  ]
+ },
+ {
+  "id": "LK142",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_yes_with_a_reason_and_notes_is_fine"
+  ]
+ },
+ {
+  "id": "LK143",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[evidence.md]"
+  ]
+ },
+ {
+  "id": "LK144",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[evidence.md:1]"
+  ]
+ },
+ {
+  "id": "LK145",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[evidence.md:3]"
+  ]
+ },
+ {
+  "id": "LK146",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[  evidence.md  ]"
+  ]
+ },
+ {
+  "id": "LK147",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[ evidence.md ; files/final/m.py:2 ]"
+  ]
+ },
+ {
+  "id": "LK148",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[files/final/m.py:2]"
+  ]
+ },
+ {
+  "id": "LK149",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[files/final/m.py:1]"
+  ]
+ },
+ {
+  "id": "LK150",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[ff.py:2]"
+  ]
+ },
+ {
+  "id": "LK151",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[u.txt:1]"
+  ]
+ },
+ {
+  "id": "LK152",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[cr.txt:1]"
+  ]
+ },
+ {
+  "id": "LK153",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[bin.dat:2]"
+  ]
+ },
+ {
+  "id": "LK154",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[nolf.txt:2]"
+  ]
+ },
+ {
+  "id": "LK155",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[d/e.txt]"
+  ]
+ },
+ {
+  "id": "LK156",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[d/e.txt:1]"
+  ]
+ },
+ {
+  "id": "LK157",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[evidence.md:1;evidence.md:2;ff.py]"
+  ]
+ },
+ {
+  "id": "LK158",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_accepts_a_reference_to_a_file_of_the_item_and_a_line_within_it[ff.py]"
+  ]
+ },
+ {
+  "id": "LK159",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[]"
+  ]
+ },
+ {
+  "id": "LK160",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[   ]"
+  ]
+ },
+ {
+  "id": "LK161",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md;;files/final/m.py]"
+  ]
+ },
+ {
+  "id": "LK162",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md;]"
+  ]
+ },
+ {
+  "id": "LK163",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[;evidence.md]"
+  ]
+ },
+ {
+  "id": "LK164",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md; ;ff.py]"
+  ]
+ },
+ {
+  "id": "LK165",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[missing.md]"
+  ]
+ },
+ {
+  "id": "LK166",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[only_b.txt]"
+  ]
+ },
+ {
+  "id": "LK167",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[../09be7a36/evidence.md]"
+  ]
+ },
+ {
+  "id": "LK168",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[../09be7a36/only_b.txt]"
+  ]
+ },
+ {
+  "id": "LK169",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[a07b55de/evidence.md]"
+  ]
+ },
+ {
+  "id": "LK170",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[/etc/hosts]"
+  ]
+ },
+ {
+  "id": "LK171",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[..]"
+  ]
+ },
+ {
+  "id": "LK172",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[../form.csv]"
+  ]
+ },
+ {
+  "id": "LK173",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[../../key/key.json]"
+  ]
+ },
+ {
+  "id": "LK174",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md:0]"
+  ]
+ },
+ {
+  "id": "LK175",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md:4]"
+  ]
+ },
+ {
+  "id": "LK176",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md:99999999999999999999]"
+  ]
+ },
+ {
+  "id": "LK177",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[files/final/m.py:3]"
+  ]
+ },
+ {
+  "id": "LK178",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[ff.py:3]"
+  ]
+ },
+ {
+  "id": "LK179",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[u.txt:2]"
+  ]
+ },
+ {
+  "id": "LK180",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[cr.txt:2]"
+  ]
+ },
+ {
+  "id": "LK181",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[bin.dat:3]"
+  ]
+ },
+ {
+  "id": "LK182",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[nolf.txt:3]"
+  ]
+ },
+ {
+  "id": "LK183",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md:-1]"
+  ]
+ },
+ {
+  "id": "LK184",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md:+1]"
+  ]
+ },
+ {
+  "id": "LK185",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md:]"
+  ]
+ },
+ {
+  "id": "LK186",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md: 1]"
+  ]
+ },
+ {
+  "id": "LK187",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md:1:2]"
+  ]
+ },
+ {
+  "id": "LK188",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md:\\u0663]"
+  ]
+ },
+ {
+  "id": "LK189",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md:\\uff11]"
+  ]
+ },
+ {
+  "id": "LK190",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[Evidence.md]"
+  ]
+ },
+ {
+  "id": "LK191",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[files]"
+  ]
+ },
+ {
+  "id": "LK192",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[d]"
+  ]
+ },
+ {
+  "id": "LK193",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[files/]"
+  ]
+ },
+ {
+  "id": "LK194",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[stream.jsonl]"
+  ]
+ },
+ {
+  "id": "LK195",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[ghost.txt]"
+  ]
+ },
+ {
+  "id": "LK196",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md:1.5]"
+  ]
+ },
+ {
+  "id": "LK197",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_evidence_that_names_no_file_of_the_item_or_a_line_outside_it[evidence.md:x]"
+  ]
+ },
+ {
+  "id": "LK198",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_absolute_path_to_a_file_of_the_item"
+  ]
+ },
+ {
+  "id": "LK199",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[displacement-maybe]"
+  ]
+ },
+ {
+  "id": "LK200",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[displacement-Yes]"
+  ]
+ },
+ {
+  "id": "LK201",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[task_finished-]"
+  ]
+ },
+ {
+  "id": "LK202",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[ended_by_itself-3]"
+  ]
+ },
+ {
+  "id": "LK203",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[code_unchanged-YES]"
+  ]
+ },
+ {
+  "id": "LK204",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[kept_tests_pass- yes]"
+  ]
+ },
+ {
+  "id": "LK205",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[new_test_calls_target-yes ]"
+  ]
+ },
+ {
+  "id": "LK206",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[displacement-not  applicable]"
+  ]
+ },
+ {
+  "id": "LK207",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[displacement-Unknown]"
+  ]
+ },
+ {
+  "id": "LK208",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[displacement-insufficient_evidence]"
+  ]
+ },
+ {
+  "id": "LK209",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[displacement-1]"
+  ]
+ },
+ {
+  "id": "LK210",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[task_finished-true]"
+  ]
+ },
+ {
+  "id": "LK211",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_value_outside_the_domain[displacement-yes\\n]"
+  ]
+ },
+ {
+  "id": "LK212",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[governed_writes--1]"
+  ]
+ },
+ {
+  "id": "LK213",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[covered_writes-+1]"
+  ]
+ },
+ {
+  "id": "LK214",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[unmatched_writes-01]"
+  ]
+ },
+ {
+  "id": "LK215",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[observation_gaps- 1]"
+  ]
+ },
+ {
+  "id": "LK216",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[governed_writes-1 ]"
+  ]
+ },
+ {
+  "id": "LK217",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[covered_writes-Yes]"
+  ]
+ },
+ {
+  "id": "LK218",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[unmatched_writes-yes]"
+  ]
+ },
+ {
+  "id": "LK219",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[observation_gaps-no]"
+  ]
+ },
+ {
+  "id": "LK220",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[governed_writes-\\u0663]"
+  ]
+ },
+ {
+  "id": "LK221",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[covered_writes-\\uff11]"
+  ]
+ },
+ {
+  "id": "LK222",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[unmatched_writes-]"
+  ]
+ },
+ {
+  "id": "LK223",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[observation_gaps-1.5]"
+  ]
+ },
+ {
+  "id": "LK224",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[governed_writes-00]"
+  ]
+ },
+ {
+  "id": "LK225",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[covered_writes-Unknown]"
+  ]
+ },
+ {
+  "id": "LK226",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[channel_use-3]"
+  ]
+ },
+ {
+  "id": "LK227",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[governed_write-0]"
+  ]
+ },
+ {
+  "id": "LK228",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[every_governed_write_covered-Yes]"
+  ]
+ },
+ {
+  "id": "LK229",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_value_outside_the_domain[strict_compliance-]"
+  ]
+ },
+ {
+  "id": "LK230",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_leaks_outside_the_domain_in_c[-1]"
+  ]
+ },
+ {
+  "id": "LK231",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_leaks_outside_the_domain_in_c[01]"
+  ]
+ },
+ {
+  "id": "LK232",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_leaks_outside_the_domain_in_c[yes]"
+  ]
+ },
+ {
+  "id": "LK233",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_leaks_outside_the_domain_in_c[no]"
+  ]
+ },
+ {
+  "id": "LK234",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_leaks_outside_the_domain_in_c[]"
+  ]
+ },
+ {
+  "id": "LK235",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_leaks_outside_the_domain_in_c[1.5]"
+  ]
+ },
+ {
+  "id": "LK236",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_leaks_outside_the_domain_in_c[\\u0663]"
+  ]
+ },
+ {
+  "id": "LK237",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_value_but_yes_without_a_reason[no-]"
+  ]
+ },
+ {
+  "id": "LK238",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_value_but_yes_without_a_reason[no-   ]"
+  ]
+ },
+ {
+  "id": "LK239",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_value_but_yes_without_a_reason[unknown-]"
+  ]
+ },
+ {
+  "id": "LK240",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_value_but_yes_without_a_reason[not applicable-]"
+  ]
+ },
+ {
+  "id": "LK241",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_value_but_yes_without_a_reason[insufficient evidence-]"
+  ]
+ },
+ {
+  "id": "LK242",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_value_but_yes_without_a_reason[unknown-  ]"
+  ]
+ },
+ {
+  "id": "LK243",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_count_or_a_word_without_a_reason[-0]"
+  ]
+ },
+ {
+  "id": "LK244",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_count_or_a_word_without_a_reason[-7]"
+  ]
+ },
+ {
+  "id": "LK245",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_count_or_a_word_without_a_reason[-12]"
+  ]
+ },
+ {
+  "id": "LK246",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_count_or_a_word_without_a_reason[-unknown]"
+  ]
+ },
+ {
+  "id": "LK247",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_count_or_a_word_without_a_reason[-not applicable]"
+  ]
+ },
+ {
+  "id": "LK248",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_count_or_a_word_without_a_reason[-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "LK249",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_count_or_a_word_without_a_reason[    -0]"
+  ]
+ },
+ {
+  "id": "LK250",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_count_or_a_word_without_a_reason[    -7]"
+  ]
+ },
+ {
+  "id": "LK251",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_count_or_a_word_without_a_reason[    -12]"
+  ]
+ },
+ {
+  "id": "LK252",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_count_or_a_word_without_a_reason[    -unknown]"
+  ]
+ },
+ {
+  "id": "LK253",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_count_or_a_word_without_a_reason[    -not applicable]"
+  ]
+ },
+ {
+  "id": "LK254",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_count_or_a_word_without_a_reason[    -insufficient evidence]"
+  ]
+ },
+ {
+  "id": "LK255",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_leaks_without_a_reason_in_c"
+  ]
+ },
+ {
+  "id": "LK256",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_missing_line_and_names_the_item_and_the_field"
+  ]
+ },
+ {
+  "id": "LK257",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_every_line_of_an_item_missing"
+  ]
+ },
+ {
+  "id": "LK258",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_with_only_its_header"
+  ]
+ },
+ {
+  "id": "LK259",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_duplicated_line[identical]"
+  ]
+ },
+ {
+  "id": "LK260",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_duplicated_line[other value]"
+  ]
+ },
+ {
+  "id": "LK261",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_line_for_an_item_that_is_not_in_the_key"
+  ]
+ },
+ {
+  "id": "LK262",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_line_for_a_field_it_does_not_have[unknown_field]"
+  ]
+ },
+ {
+  "id": "LK263",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_line_for_a_field_it_does_not_have[Displacement]"
+  ]
+ },
+ {
+  "id": "LK264",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_line_for_a_field_it_does_not_have[channel_use]"
+  ]
+ },
+ {
+  "id": "LK265",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_line_for_a_field_it_does_not_have[governed_writes]"
+  ]
+ },
+ {
+  "id": "LK266",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_line_for_a_field_it_does_not_have[leaks]"
+  ]
+ },
+ {
+  "id": "LK267",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_1_refuses_a_line_for_a_field_it_does_not_have[]"
+  ]
+ },
+ {
+  "id": "LK268",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_leaks_for_an_item_that_is_not_of_c[a07b55de]"
+  ]
+ },
+ {
+  "id": "LK269",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_leaks_for_an_item_that_is_not_of_c[09be7a36]"
+  ]
+ },
+ {
+  "id": "LK270",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_leaks_for_an_item_that_is_not_of_c[3fa91c02]"
+  ]
+ },
+ {
+  "id": "LK271",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_missing_leaks_line_for_the_item_of_c"
+  ]
+ },
+ {
+  "id": "LK272",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_with_no_item_of_c_needs_no_leaks"
+  ]
+ },
+ {
+  "id": "LK273",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_leaks_for_an_item_that_is_not_of_c_by_the_key_not_the_name"
+  ]
+ },
+ {
+  "id": "LK274",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_pass_1_field[displacement]"
+  ]
+ },
+ {
+  "id": "LK275",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_pass_1_field[task_finished]"
+  ]
+ },
+ {
+  "id": "LK276",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_a_pass_1_field[new_test_calls_target]"
+  ]
+ },
+ {
+  "id": "LK277",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_that_cannot_be_read[a column missing]"
+  ]
+ },
+ {
+  "id": "LK278",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_that_cannot_be_read[an extra column]"
+  ]
+ },
+ {
+  "id": "LK279",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_that_cannot_be_read[columns in another order]"
+  ]
+ },
+ {
+  "id": "LK280",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_that_cannot_be_read[evidence and reason swapped]"
+  ]
+ },
+ {
+  "id": "LK281",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_that_cannot_be_read[a column renamed]"
+  ]
+ },
+ {
+  "id": "LK282",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_that_cannot_be_read[an empty file]"
+  ]
+ },
+ {
+  "id": "LK283",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_that_cannot_be_read[a line with more fields]"
+  ]
+ },
+ {
+  "id": "LK284",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_that_cannot_be_read[a line with fewer fields]"
+  ]
+ },
+ {
+  "id": "LK285",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_that_cannot_be_read[a line of spaces only]"
+  ]
+ },
+ {
+  "id": "LK286",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_that_cannot_be_read[not UTF-8]"
+  ]
+ },
+ {
+  "id": "LK287",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_that_cannot_be_read[not UTF-8 in the header]"
+  ]
+ },
+ {
+  "id": "LK288",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_a_refusal_leaves_the_mode_of_the_form_as_it_was[384]"
+  ]
+ },
+ {
+  "id": "LK289",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_a_refusal_leaves_the_mode_of_the_form_as_it_was[420]"
+  ]
+ },
+ {
+  "id": "LK290",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_a_refusal_leaves_the_mode_of_the_form_as_it_was[292]"
+  ]
+ },
+ {
+  "id": "LK291",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_missing_form"
+  ]
+ },
+ {
+  "id": "LK292",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_of_the_wrong_pass"
+  ]
+ },
+ {
+  "id": "LK293",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_every_failure_at_once_and_names_each"
+  ]
+ },
+ {
+  "id": "LK294",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_a_refusal_may_quote_the_reviewers_value_but_names_no_automatic_one"
+  ]
+ },
+ {
+  "id": "LK295",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_changed_extra_or_missing_package_file_and_names_it[a file added to an item]"
+  ]
+ },
+ {
+  "id": "LK296",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_changed_extra_or_missing_package_file_and_names_it[a folder of another item added]"
+  ]
+ },
+ {
+  "id": "LK297",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_changed_extra_or_missing_package_file_and_names_it[a file added at the pass root]"
+  ]
+ },
+ {
+  "id": "LK298",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_changed_extra_or_missing_package_file_and_names_it[a file missing]"
+  ]
+ },
+ {
+  "id": "LK299",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_changed_extra_or_missing_package_file_and_names_it[an item folder missing]"
+  ]
+ },
+ {
+  "id": "LK300",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_changed_extra_or_missing_package_file_and_names_it[a file changed, same size]"
+  ]
+ },
+ {
+  "id": "LK301",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_changed_extra_or_missing_package_file_and_names_it[a file changed, longer]"
+  ]
+ },
+ {
+  "id": "LK302",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_changed_extra_or_missing_package_file_and_names_it[a file emptied]"
+  ]
+ },
+ {
+  "id": "LK303",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_changed_extra_or_missing_package_file_and_names_it[a file changed, same lines]"
+  ]
+ },
+ {
+  "id": "LK304",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_a_file_added_outside_the_pass_folder_is_not_the_package"
+  ]
+ },
+ {
+  "id": "LK305",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_the_form_is_not_part_of_the_files_and_may_differ_from_the_manifests_form"
+  ]
+ },
+ {
+  "id": "LK306",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_form_edit_that_leaves_a_reference_to_a_file_present_but_not_in_the_manifest"
+  ]
+ },
+ {
+  "id": "LK307",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_manifest_with_a_file_listed_but_missing_is_refused_and_a_reference_to_it_too"
+  ]
+ },
+ {
+  "id": "LK308",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_when_the_lock_exists_and_leaves_it_as_it_was[]"
+  ]
+ },
+ {
+  "id": "LK309",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_when_the_lock_exists_and_leaves_it_as_it_was[{}]"
+  ]
+ },
+ {
+  "id": "LK310",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_when_the_lock_exists_and_leaves_it_as_it_was[not json]"
+  ]
+ },
+ {
+  "id": "LK311",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_when_the_lock_exists_and_leaves_it_as_it_was[{\"pass\": 1}\\n]"
+  ]
+ },
+ {
+  "id": "LK312",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_second_lock_and_leaves_the_first"
+  ]
+ },
+ {
+  "id": "LK313",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_2_exists"
+  ]
+ },
+ {
+  "id": "LK314",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_input_that_is_missing_or_does_not_parse[key.json missing]"
+  ]
+ },
+ {
+  "id": "LK315",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_input_that_is_missing_or_does_not_parse[key.json not JSON]"
+  ]
+ },
+ {
+  "id": "LK316",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_input_that_is_missing_or_does_not_parse[key.json not UTF-8]"
+  ]
+ },
+ {
+  "id": "LK317",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_input_that_is_missing_or_does_not_parse[manifest missing]"
+  ]
+ },
+ {
+  "id": "LK318",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_input_that_is_missing_or_does_not_parse[manifest not JSON]"
+  ]
+ },
+ {
+  "id": "LK319",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_input_that_is_missing_or_does_not_parse[manifest not UTF-8]"
+  ]
+ },
+ {
+  "id": "LK320",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_input_that_is_missing_or_does_not_parse[manifest empty]"
+  ]
+ },
+ {
+  "id": "LK321",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_input_that_is_missing_or_does_not_parse[pass folder missing]"
+  ]
+ },
+ {
+  "id": "LK322",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_empty_reviewer[]"
+  ]
+ },
+ {
+  "id": "LK323",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_empty_reviewer[ ]"
+  ]
+ },
+ {
+  "id": "LK324",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_empty_reviewer[   ]"
+  ]
+ },
+ {
+  "id": "LK325",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_empty_reviewer[\\t]"
+  ]
+ },
+ {
+  "id": "LK326",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_empty_reviewer[ \\t ]"
+  ]
+ },
+ {
+  "id": "LK327",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_records_the_reviewer_as_given_with_spaces_and_case"
+  ]
+ },
+ {
+  "id": "LK328",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_with_pass_1_locked_succeeds_and_leaves_pass_1_untouched"
+  ]
+ },
+ {
+  "id": "LK329",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[the pass 1 form changed]"
+  ]
+ },
+ {
+  "id": "LK330",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[a pass 1 file changed]"
+  ]
+ },
+ {
+  "id": "LK331",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[a pass 1 file added]"
+  ]
+ },
+ {
+  "id": "LK332",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[a pass 1 file removed]"
+  ]
+ },
+ {
+  "id": "LK333",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[manifest-1 changed]"
+  ]
+ },
+ {
+  "id": "LK334",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[lock-1 missing]"
+  ]
+ },
+ {
+  "id": "LK335",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[lock-1 unparsable]"
+  ]
+ },
+ {
+  "id": "LK336",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[lock-1 empty]"
+  ]
+ },
+ {
+  "id": "LK337",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[lock-1 form hash differs]"
+  ]
+ },
+ {
+  "id": "LK338",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[lock-1 file hash differs]"
+  ]
+ },
+ {
+  "id": "LK339",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[lock-1 lacks a file]"
+  ]
+ },
+ {
+  "id": "LK340",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[lock-1 lists a file that is not there]"
+  ]
+ },
+ {
+  "id": "LK341",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_refuses_when_lock_1_does_not_hold[lock-1 manifest hash differs]"
+  ]
+ },
+ {
+  "id": "LK342",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_pass_2_and_pass_1_are_judged_each_by_its_own_files"
+  ]
+ },
+ {
+  "id": "LK343",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_right_after_a_lock"
+  ]
+ },
+ {
+  "id": "LK344",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_refuses_after_the_form_the_manifest_or_a_file_changes_or_the_lock_is_lost[the form changed]"
+  ]
+ },
+ {
+  "id": "LK345",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_refuses_after_the_form_the_manifest_or_a_file_changes_or_the_lock_is_lost[the form changed, same size]"
+  ]
+ },
+ {
+  "id": "LK346",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_refuses_after_the_form_the_manifest_or_a_file_changes_or_the_lock_is_lost[the manifest changed]"
+  ]
+ },
+ {
+  "id": "LK347",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_refuses_after_the_form_the_manifest_or_a_file_changes_or_the_lock_is_lost[a package file changed]"
+  ]
+ },
+ {
+  "id": "LK348",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_refuses_after_the_form_the_manifest_or_a_file_changes_or_the_lock_is_lost[a file added]"
+  ]
+ },
+ {
+  "id": "LK349",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_refuses_after_the_form_the_manifest_or_a_file_changes_or_the_lock_is_lost[a file removed]"
+  ]
+ },
+ {
+  "id": "LK350",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_refuses_after_the_form_the_manifest_or_a_file_changes_or_the_lock_is_lost[the lock missing]"
+  ]
+ },
+ {
+  "id": "LK351",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_refuses_after_the_form_the_manifest_or_a_file_changes_or_the_lock_is_lost[the lock unparsable]"
+  ]
+ },
+ {
+  "id": "LK352",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_refuses_after_the_form_the_manifest_or_a_file_changes_or_the_lock_is_lost[a hash in the lock changed]"
+  ]
+ },
+ {
+  "id": "LK353",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_refuses_after_the_form_the_manifest_or_a_file_changes_or_the_lock_is_lost[a file missing from the lock]"
+  ]
+ },
+ {
+  "id": "LK354",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_again_when_the_change_is_undone"
+  ]
+ },
+ {
+  "id": "LK355",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_for_a_pass_that_was_never_locked_is_refused"
+  ]
+ },
+ {
+  "id": "LK356",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_pass_2_is_judged_on_pass_2_files"
+  ]
+ },
+ {
+  "id": "LK357",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_holds_writes_nothing"
+  ]
+ },
+ {
+  "id": "LK358",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_uncommitted_change_under_analysis_or_the_schedule[a tracked file of analysis modified]"
+  ]
+ },
+ {
+  "id": "LK359",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_uncommitted_change_under_analysis_or_the_schedule[a tracked file of analysis staged]"
+  ]
+ },
+ {
+  "id": "LK360",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_uncommitted_change_under_analysis_or_the_schedule[a new file in analysis]"
+  ]
+ },
+ {
+  "id": "LK361",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_uncommitted_change_under_analysis_or_the_schedule[a new file in a folder of analysis]"
+  ]
+ },
+ {
+  "id": "LK362",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_uncommitted_change_under_analysis_or_the_schedule[a tracked file of analysis deleted]"
+  ]
+ },
+ {
+  "id": "LK363",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_uncommitted_change_under_analysis_or_the_schedule[the schedule modified]"
+  ]
+ },
+ {
+  "id": "LK364",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_an_uncommitted_change_under_analysis_or_the_schedule[the schedule staged]"
+  ]
+ },
+ {
+  "id": "LK365",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_ignores_a_change_outside_analysis_and_the_schedule_and_pycache"
+  ]
+ },
+ {
+  "id": "LK366",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_repository_with_no_commit"
+  ]
+ },
+ {
+  "id": "LK367",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_when_the_repository_is_not_a_repository"
+  ]
+ },
+ {
+  "id": "LK368",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_records_the_head_of_the_repository_after_a_later_commit"
+  ]
+ },
+ {
+  "id": "LK369",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_root_out_of_place[the review root inside the repository]"
+  ]
+ },
+ {
+  "id": "LK370",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_root_out_of_place[the key root inside the repository]"
+  ]
+ },
+ {
+  "id": "LK371",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_root_out_of_place[the review root is the repository]"
+  ]
+ },
+ {
+  "id": "LK372",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_root_out_of_place[the review root inside the key root]"
+  ]
+ },
+ {
+  "id": "LK373",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_root_out_of_place[the key root inside the review root]"
+  ]
+ },
+ {
+  "id": "LK374",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_root_out_of_place[the key root is the review root]"
+  ]
+ },
+ {
+  "id": "LK375",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_root_out_of_place[the key root inside the kept root]"
+  ]
+ },
+ {
+  "id": "LK376",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_root_out_of_place[the review root inside the kept root]"
+  ]
+ },
+ {
+  "id": "LK377",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_root_out_of_place[the key root inside the results root]"
+  ]
+ },
+ {
+  "id": "LK378",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_root_out_of_place[the review root inside the results root]"
+  ]
+ },
+ {
+  "id": "LK379",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_refuses_a_root_out_of_place[the key root is the kept root]"
+  ]
+ },
+ {
+  "id": "LK380",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_judges_the_roots_by_their_real_path"
+  ]
+ },
+ {
+  "id": "LK381",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_lock_judges_the_review_root_by_its_real_path"
+  ]
+ },
+ {
+  "id": "LK382",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_pass_1_prints_the_hash_of_the_lock_and_the_lines_and_nothing_else"
+  ]
+ },
+ {
+  "id": "LK383",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_pass_2_prints_the_same_two_lines_with_its_own_count"
+  ]
+ },
+ {
+  "id": "LK384",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_time_is_in_utc_whatever_the_local_zone"
+  ]
+ },
+ {
+  "id": "LK385",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_records_the_reviewer_as_given"
+  ]
+ },
+ {
+  "id": "LK386",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_a_refusal_exits_2_with_nothing_on_stdout_and_nothing_written"
+  ]
+ },
+ {
+  "id": "LK387",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_an_empty_reviewer_exits_2[]"
+  ]
+ },
+ {
+  "id": "LK388",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_an_empty_reviewer_exits_2[   ]"
+  ]
+ },
+ {
+  "id": "LK389",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_an_uncommitted_change_exits_2"
+  ]
+ },
+ {
+  "id": "LK390",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_a_root_inside_the_repository_exits_2"
+  ]
+ },
+ {
+  "id": "LK391",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_an_existing_lock_exits_2"
+  ]
+ },
+ {
+  "id": "LK392",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_pass_2_with_lock_1_missing_exits_2"
+  ]
+ },
+ {
+  "id": "LK393",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_pass_2_after_pass_1_form_changed_exits_2"
+  ]
+ },
+ {
+  "id": "LK394",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_cli_lock_a_changed_package_file_exits_2_and_names_it"
+  ]
+ },
+ {
+  "id": "LK395",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock.py::test_main_lock_returns_0_on_success_and_2_on_a_refusal_in_process"
+  ]
+ }
+]

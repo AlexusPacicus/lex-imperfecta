@@ -1350,3 +1350,50 @@ tokenize. `red_green_markers.json` lists them (MK01 to MK11 guards, MK12 to MK48
 
 Left untested: masking in a file that tokenizes but does not parse (only the tokens are compared then); a marker split across
 two comments; the builder's use of `scan_markers` on a package file with a separator (the function is tested alone).
+
+## analysis/tests, the review packages (lock)
+
+The tests of `lock` of `specs/review_packages.md`, written from the record and the committed skeleton (HEAD `6018a93`) before any
+implementation: R10 and "`lock` in detail" items 1-8; R8 and R9 as the form's fields, columns and domains; R1 and R2 as they apply to
+`lock` (roots by real path, an uncommitted change under `analysis/` or `protocol/schedule.csv`, no commit, an output that exists, exit
+2 with nothing written, terminal limited to hash and count); `build --pass 1` detail 9 only as lock counts lines; and the part of
+check 7 that concerns `lock` (a lock refused for a missing line, a duplicate, a value outside its domain, a `no` without a reason, an
+evidence reference to a missing file or line, a changed or extra package file; a changed locked form stops `lock --pass 2` and
+`lock_holds`). `analysis/tests/test_spec_lock.py` and `analysis/tests/lock_builders.py`; the world of each test (a committed copy of the
+temporary study repository, a key root and a review root outside it, key.json, packages, `manifest-<n>.json`, form.csv, and for pass 2 a
+hand-written lock-1.json) is built under `tmp_path`, and every expected value (the lines of detail 2, the domains, the reference
+grammar, the record of detail 6, the hashes) is computed in the tests from the record's words. The command line runs with HOME moved.
+Covered: the unit functions (`expected_lines` in pass 1 and 2, with and without C, in position order not key order; `in_domain` for
+every state value and field, counts `0`, `7`, `12`, refusals of `-1`, `+1`, `01`, ` 1`, `Yes`, ASCII look-alikes in other scripts,
+empty; `parse_references`; `line_count` with form feed, `\x1c`-`\x1e`, `\x85`, U+2028/9, CR, CRLF, no final LF, not UTF-8;
+`read_form`; `package_files`; `check_form`; `check_integrity`); `lock` end to end (the exact keys and values of `lock-<n>.json`, time
+in UTC, commit, hashes, files without `form.csv`, written as `draw.json`, mode 0o444, nothing else changed; 39 references that
+fail and 16 that pass; every domain, justification, completeness, uniqueness, extra-line, form-reading and integrity failure; several
+failures at once each named with line number, id, field and rule and no automatic value; a refusal that leaves the form's bytes and
+mode and the whole tree unchanged; inputs missing or unparsable; empty reviewer; second lock; pass 2's dependence on lock 1 in 13
+ways); `lock_holds` after every kind of change; R1 and R2 (11 roots out of place, real paths through links, 7 uncommitted changes,
+changes that must not refuse); the command line (exact stdout, exit 2 with empty stdout) and `main` in process.
+
+**Red.** Against `6018a93`'s skeleton, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_lock.py -q -p no:cacheprovider`
+gives 394 failed, 1 passed on 16 December 2026 (395 collected). By reason: 200 `pytest.raises(Refused)` that does not raise
+(`lock`, `read_form`, `lock_holds`: Failed: DID NOT RAISE); 50 `lock-<n>.json` not written (the success paths and everything that
+locks first); 51 `in_domain` returning False for a value it must accept; 93 in the tests' own assertions on the skeleton's empty values
+(`expected_lines`, `parse_references`, `line_count`, `read_form`, `package_files`, `check_form`, `check_integrity` return `[]`, `{}`
+or 0; the command line exits 0 where 2 is expected or prints nothing). None fails on an ImportError, NameError, AttributeError,
+TypeError from a wrong call, KeyError, SyntaxError or fixture error (checked with `--tb=short`, grouped). The one that passes is the
+guard `test_lock_data_matches_the_spec` (record texts of R10 and items 1-8, and the skeleton's constants against the record's words);
+with `LEX_SPEC` pointing to a copy of the record with "each ended by LF" changed to "each ended by CR" and "(0o444)" to "(0o400)" it
+fails (`AssertionError` on the first changed sentence); the copy was made in a folder inside `analysis/tests` and deleted.
+`red_green_lock.json` lists them (LK01 guard, LK02 to LK395 red). Every non-guard test that is true of the skeleton by accident (a
+refusal on a world the skeleton does not touch, an empty value) is paired with an assertion the skeleton fails.
+
+Written by a blind Sonnet subagent from the record and the skeleton. Where the record and the docstrings seem to differ, the record
+was followed: the manifest's `form` is not compared with the locked form (the record compares the form's hash with the lock, and the
+manifest's `form` is that of the blank form the builder wrote); `check_form` is expected to return at least one string per failure and
+exactly one for a single change; a refusal's line number is accepted as the form's physical line (header is line 1) or the data line;
+the rule is looked for by the record's words (completeness, uniqueness, extra, domain, justification/reason, reference/evidence).
+
+Left untested: a BOM at the start of the form; CRLF line ends in the form; a form line with an embedded newline in a refusal's
+line number; a symlink inside a package; a file named `form.csv` inside an item's folder; `lock_holds` with a lock whose `files` has
+non-string values; the order in which failures are listed beyond "form lines, then expected"; that `lock` refuses a form that is
+read-only before locking; `build --pass 2`, `join` and `verify` (not implemented); the real default roots (never touched).
