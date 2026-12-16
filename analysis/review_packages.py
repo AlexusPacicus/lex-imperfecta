@@ -47,6 +47,7 @@ from __future__ import annotations
 import argparse
 import ast
 import csv
+import datetime
 import hashlib
 import importlib.util
 import io
@@ -1035,13 +1036,21 @@ def expected_lines(key: dict, n: int) -> list[tuple[str, str]]:
     """R10 detail 2: the (item id, field) pairs of pass `n`'s form, the items of `key` by position:
     pass 1, FIELDS_1 each; pass 2, FIELDS_2 each, then LEAKS for an item whose `condition` is
     LEAKS_CONDITION."""
-    return []
+    out = []
+    for item in sorted(key.get("items") or [], key=lambda i: i["position"]):
+        fields = FIELDS_1 if n == 1 else FIELDS_2 + ((LEAKS,) if item.get("condition") == LEAKS_CONDITION else ())
+        out += [(item["id"], field) for field in fields]
+    return out
 
 
 def in_domain(field: str, value: str) -> bool:
     """R10 detail 3: a field of STATE_FIELDS takes one of STATE_VALUES; one of COUNT_FIELDS a count
     (ASCII digits, no sign, no leading zero) or one of COUNT_WORDS; compared exactly. False for any
     other field."""
+    if field in STATE_FIELDS:
+        return value in STATE_VALUES
+    if field in COUNT_FIELDS:
+        return value in COUNT_WORDS or _is_int(value)
     return False
 
 
@@ -1050,26 +1059,58 @@ def parse_references(evidence: str) -> list[tuple[str, int | None]]:
     each stripped, empty ones kept (as ("", None)): (the path before the `:`, the line) when one
     ends in `:` and ASCII digits, else (the reference, None). [] when the cell is empty or of
     spaces only."""
-    return []
+    if not (evidence or "").strip():
+        return []
+    out = []
+    for ref in evidence.split(";"):
+        ref = ref.strip()
+        found = re.fullmatch(r"(.*):([0-9]+)", ref, re.DOTALL)
+        out.append((found.group(1), int(found.group(2))) if found else (ref, None))
+    return out
 
 
 def line_count(data: bytes) -> int:
     """R10 details 4 and 8, `build --pass 1` detail 9: the number of lines of a file's bytes, each
     ended by LF, a last line without LF counted; 0 for no bytes."""
-    return 0
+    return data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
 
 
 def read_form(path: Path) -> list[dict]:
     """R10 details 2 and 8: the lines of a form as dicts (strings), read as `csv.DictReader` reads
-    them (an empty line skipped). Refused when it is missing, not UTF-8 CSV, its columns are not
+    them (an empty line skipped, before the header too). Refused when it is missing, not UTF-8 CSV, its columns are not
     exactly FORM_COLUMNS in that order, or a line has more or fewer fields than the header."""
-    return []
+    try:
+        text = Path(path).read_bytes().decode("utf-8")
+    except (OSError, UnicodeDecodeError):
+        raise Refused(f"the form {path} is missing, unreadable or not UTF-8")
+    try:
+        lines = [row for row in csv.reader(io.StringIO(text, newline="")) if row]
+    except csv.Error as error:
+        raise Refused(f"the form {path} does not parse as CSV: {error}")
+    header = tuple(lines[0]) if lines else ()
+    if header != FORM_COLUMNS:
+        raise Refused(f"the form {path} has the columns {list(header)}, not {list(FORM_COLUMNS)}")
+    rows = []
+    for number, line in enumerate(lines[1:], start=1):
+        if len(line) != len(FORM_COLUMNS):
+            raise Refused(f"line {number} of the form {path} has more or fewer fields than its header")
+        rows.append(dict(zip(FORM_COLUMNS, line)))
+    return rows
 
 
 def package_files(folder: Path) -> dict[str, bytes]:
     """R10 detail 5: {"<id>/<path>": bytes} of every file under `folder` (`<review root>/pass<n>/`)
     but its `form.csv`, paths in POSIX form."""
-    return {}
+    folder = Path(folder)
+    out = {}
+    for top, dirs, names in os.walk(folder, followlinks=False):
+        dirs.sort()
+        for name in sorted(names):
+            path = Path(top) / name
+            rel = path.relative_to(folder).as_posix()
+            if rel != "form.csv":
+                out[rel] = _read_nofollow(path)
+    return dict(sorted(out.items()))
 
 
 def check_form(rows: list[dict], expected: list[tuple[str, str]], files: dict[str, bytes]) -> list[str]:
@@ -1079,20 +1120,78 @@ def check_form(rows: list[dict], expected: list[tuple[str, str]], files: dict[st
     `expected`; [] when it is valid. `files` ({"<id>/<path>": bytes}) are the package files that
     the manifest lists and that are present under `pass<n>/`, as `lock` passes them; a reference's
     line is counted by line_count."""
-    return []
+    failures = []
+    wanted, seen = set(expected), set()
+    for number, row in enumerate(rows, start=1):
+        item, field = row.get("item", ""), row.get("field", "")
+        value, reason, evidence = row.get("value", ""), row.get("reason", ""), row.get("evidence", "")
+        where = f"line {number}, item {item}, field {field}"
+        if (item, field) not in wanted:
+            failures.append(f"{where}: an extra line (no such item and field in this pass)")
+            continue
+        if (item, field) in seen:
+            failures.append(f"{where}: a second line for the item and field (uniqueness)")
+        seen.add((item, field))
+        if not in_domain(field, value):
+            failures.append(f"{where}: the value {value!r} is outside the field's domain")
+        if value != "yes" and not reason.strip():
+            failures.append(f"{where}: a value other than yes with an empty reason (justification)")
+        refs = parse_references(evidence)
+        if not refs:
+            failures.append(f"{where}: an empty evidence (references)")
+        for path, line in refs:
+            data = files.get(f"{item}/{path}") if path else None
+            if data is None:
+                failures.append(f"{where}: the reference {path!r} names no file of the item's package (references)")
+            elif line is not None and not 1 <= line <= line_count(data):
+                failures.append(f"{where}: the reference {path}:{line} lies outside the file's "
+                                f"{line_count(data)} lines (references)")
+    for item, field in expected:
+        if (item, field) not in seen:
+            failures.append(f"item {item}, field {field}: no line (completeness)")
+    return failures
 
 
 def check_integrity(manifest: dict, files: dict[str, bytes]) -> list[str]:
     """R10 detail 5: the failures (a file added, missing or changed, by its "<id>/<path>") of the
     package's files against the manifest's `files`; [] when they agree."""
-    return []
+    listed = manifest.get("files") if isinstance(manifest, dict) else None
+    listed = listed if isinstance(listed, dict) else {}
+    failures = []
+    for rel in sorted(set(files) | set(listed)):
+        if rel not in listed:
+            failures.append(f"{rel}: a file added to the package since the build (manifest and files)")
+        elif rel not in files:
+            failures.append(f"{rel}: a file missing from the package (manifest and files)")
+        elif _sha256(files[rel]) != listed[rel]:
+            failures.append(f"{rel}: a file changed since the build (manifest and files)")
+    return failures
 
 
 def lock_holds(setup: Setup, n: int) -> None:
     """R10 detail 7: None when `<key root>/lock-<n>.json` reads and the SHA-256 of
     `<review root>/pass<n>/form.csv`, of `manifest-<n>.json` and of every file under `pass<n>/`
     (none added or missing) equal its own; Refused otherwise."""
-    return None
+    key_root, folder = Path(setup.key_root), Path(setup.review_root) / f"pass{n}"
+    name = LOCK_FORMAT.format(n=n)
+    try:
+        record = json.loads((key_root / name).read_bytes().decode("utf-8"))
+        form = (folder / "form.csv").read_bytes()
+        manifest = (key_root / MANIFEST_FORMAT.format(n=n)).read_bytes()
+        files = package_files(folder)
+    except (OSError, UnicodeDecodeError, ValueError):
+        raise Refused(f"lock {n} does not hold: {name}, the form, the manifest or the package cannot be read")
+    if not isinstance(record, dict):
+        raise Refused(f"lock {n} does not hold: {name} is not a JSON object")
+    problems = []
+    if record.get("form_sha256") != _sha256(form):
+        problems.append("the form differs from its lock")
+    if record.get("manifest_sha256") != _sha256(manifest):
+        problems.append("the manifest differs from its lock")
+    if record.get("files") != {rel: _sha256(data) for rel, data in files.items()}:
+        problems.append("the package's files differ from their lock")
+    if problems:
+        raise Refused(f"lock {n} does not hold: " + "; ".join(problems))
 
 
 def lock(setup: Setup, n: int, reviewer: str) -> tuple[Path, str, int]:
@@ -1101,14 +1200,66 @@ def lock(setup: Setup, n: int, reviewer: str) -> tuple[Path, str, int]:
     form's number of lines). Refused, nothing written and the form unchanged, when the lock exists,
     an input is missing or does not parse, the reviewer is empty, pass 2's lock 1 does not hold, or
     the form or package fails (the message names every failure)."""
-    return Path(), "", 0
+    head = check_committed(setup)
+    check_roots(setup)
+    key_root, folder = Path(setup.key_root), Path(setup.review_root) / f"pass{n}"
+    out = key_root / LOCK_FORMAT.format(n=n)
+    if out.exists() or out.is_symlink():
+        raise Refused(f"{out.name} exists already in the key root")
+    if not (reviewer or "").strip():
+        raise Refused("the reviewer's name is empty")
+    if n == 2:
+        lock_holds(setup, 1)
+    manifest_name = MANIFEST_FORMAT.format(n=n)
+    try:
+        key = json.loads((key_root / KEY).read_bytes().decode("utf-8"))
+        manifest_bytes = (key_root / manifest_name).read_bytes()
+        manifest = json.loads(manifest_bytes.decode("utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError):
+        raise Refused(f"{KEY} or {manifest_name} is missing or does not parse")
+    items = key.get("items") if isinstance(key, dict) else None
+    if not isinstance(items, list) or not all(
+            isinstance(i, dict) and isinstance(i.get("id"), str) and _is_position(i.get("position")) for i in items):
+        raise Refused(f"{KEY} does not give each item an id and a position")
+    listed = manifest.get("files") if isinstance(manifest, dict) else None
+    if not isinstance(listed, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in listed.items()):
+        raise Refused(f"{manifest_name} does not give its files' SHA-256")
+    form_path = folder / "form.csv"
+    rows = read_form(form_path)
+    try:
+        files = package_files(folder)
+    except OSError as error:
+        raise Refused(f"the package under {folder} cannot be read: {error}")
+    present = {rel: data for rel, data in files.items() if rel in listed}
+    failures = check_form(rows, expected_lines(key, n), present) + check_integrity(manifest, files)
+    if failures:
+        raise Refused(f"the form or package of pass {n} fails ({len(failures)}):\n" + "\n".join(failures))
+    form = form_path.read_bytes()
+    record = {"pass": n, "reviewer": reviewer, "commit": head,
+              "time": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "form_sha256": _sha256(form), "manifest_sha256": _sha256(manifest_bytes),
+              "files": {rel: _sha256(data) for rel, data in files.items()}, "lines": len(rows)}
+    data = _json_bytes(record)
+    with open(out, "xb") as f:
+        f.write(data)
+    try:
+        os.chmod(form_path, READ_ONLY)
+    except OSError as error:
+        out.unlink()
+        raise Refused(f"the form could not be made read-only: {error}")
+    return out, _sha256(data), len(rows)
+
+
+def _is_position(value) -> bool:
+    return type(value) is int
 
 
 def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
     """`python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]` and
     `... select --runs <kept root> [--key-root <root>] [--review-root <root>]`: prints the SHA-256 of
     `draw.json` or `key.json` and returns 0, or prints the refusal to stderr and returns 2 (R2: no
-    row, permutation or path mapping is printed)."""
+    row, permutation or path mapping is printed). `build --pass 1` and `lock` print as the module
+    docstring says."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="command", required=True)
     d = sub.add_parser("draw")
@@ -1135,13 +1286,16 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
         setup.key_root = args.key_root
     if args.review_root is not None:
         setup.review_root = args.review_root
-    if args.command == "lock":
-        return 0
     if args.command == "build":
         setup.kept_root, setup.score_folder = args.runs, args.score
     if args.command == "select":
         setup.kept_root = args.runs
     try:
+        if args.command == "lock":
+            _, digest, lines = lock(setup, args.pass_, args.reviewer)
+            print(digest)
+            print(f"lines {lines}")
+            return 0
         if args.command == "build":
             _, digest, counts = build_pass1(setup)
             print(digest)

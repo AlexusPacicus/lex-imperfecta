@@ -332,7 +332,8 @@ runs, the initial collection from the case's frozen record.
      on the terminal is the number of the form's lines but its header. The reviewer's name is
      recorded as given; a name of spaces only is empty. A failure names the form's line number,
      the opaque id, the field and the rule, and may quote the reviewer's own value, never an
-     automatic one.
+     automatic one. An empty line before the header is skipped too, which `csv.DictReader` alone
+     would take for the header (found at the green of `lock`).
 - R11. **Join** (D6). After both locks: per item and field, the human value and the automatic one
   (classify's and score's for the item's attempt; governed completion from `measures.csv`) into
   `<key root>/agreement.csv`: opaque id, row, condition, phase, field, human value, automatic
