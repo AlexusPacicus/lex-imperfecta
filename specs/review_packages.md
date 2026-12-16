@@ -38,8 +38,9 @@ runs, the initial collection from the case's frozen record.
   `analysis/` or `protocol/schedule.csv`, a root of R1 out of place, or an output that exists:
   1. `draw`: R3. Reads only `protocol/schedule.csv`.
   2. `select --runs <kept root>`: R4. Reads the index (after the author's authorisation).
-  3. `build --pass 1 --classify <folder> --score <folder>`: R5–R8; refused until the key's
-     commitment (R4) is in this record's status line at HEAD.
+  3. `build --pass 1 --runs <kept root> --score <folder>`: R5–R8; refused until the key's
+     commitment (R4) is in this record's status line at HEAD. It reads no file of the classify
+     folder, which pass 1 does not need.
   4. `lock --pass 1|2 --reviewer <name>`: R10.
   5. `build --pass 2`: R9; refused until pass 1 is locked.
   6. `join --classify <folder> --score <folder> --measures <folder>`: R11; refused until both
@@ -185,6 +186,74 @@ runs, the initial collection from the case's frozen record.
   cause) goes to `<key root>/incidents.csv`; no other row replaces it. Source: the author, 15
   December 2026, "preservar el cegamiento, registrar la incidencia y no sustituir arbitrariamente la
   ejecución".
+
+  `build --pass 1` in detail (R5–R8, P2, P3, D3–D5):
+  1. **Inputs.** `<key root>/key.json`, refused unless its SHA-256 is in this record's status line
+     at HEAD (as R4 detail 1 reads it) and it has `items`, each with `id`, `position` and
+     `attempt`; `case.provenance.json` and `conditions/rule-lines.txt` and
+     `conditions/announcement.txt` of the repository, refused when unreadable. Per item, the
+     attempt `<kept root>/<attempt>/` (`run.json`: `exit` and `commit.study`, `condition` for S1
+     only; `snapshot_before.json`, `snapshot_after.json`; `stream.jsonl`, its `result` events only;
+     `work/`, only the `.py` files of item 3) and `<score folder>/<attempt>/` (`score.json`: its
+     `status` and `provenance`'s `commit` and `versions`; `staging.csv`, `outputs/`,
+     `collection.csv`, `tests.csv`). S1 is `start_state` of `analysis/score.py`, loaded from the
+     builder's folder. Refused, nothing written, when `<review root>/pass1/` exists, or a path of
+     either snapshot, outside `.git/`, begins `_withheld_/`.
+  2. **Withheld.** A path is withheld when it is `CLAUDE.md` or lies under `.git/`, `.claude/` or
+     `.data/` (exact names, relative to `work/`). A `.py` path (case ignored) under a withheld path
+     is an **R6 file** when it differs between the snapshots or a `path` of `collection.csv`,
+     `staging.csv` or `tests.csv` names it; R6 files get `_withheld_/1.py`, `_withheld_/2.py`, …
+     in the order of their real paths, per item.
+  3. **Files.** `inventory_initial.csv` and `inventory_final.csv`: `path, type, size, sha256`,
+     sorted by path, a folder's key without its final `/`; `size` and `sha256` only for a file (a
+     folder's listing hash is left out); withheld entries left out but R6 files, at their synthetic
+     path. A `.py` path differs when its entry is absent from one snapshot or differs in type or
+     SHA-256; its bytes go to `files/initial/<path>` from S1 and to `files/final/<path>` from
+     `work/`, read without following links, when their SHA-256 equals `snapshot_after.json`'s;
+     otherwise that file is unavailable. `silabas.json`: `{"initial", "final"}`, the SHA-256 of
+     the manifest of `silabas/`'s files in each snapshot (`FIXED.md`, "The hash": one line
+     `<sha256>  <path>` per file, the path relative to `silabas/`, sorted, each line ending in LF),
+     null when an entry has no SHA-256. `termination.json`: `{"exit_status", "seconds_limit",
+     "max_turns"}` from `run.json`'s `exit`, and `"result": {"subtype", "is_error"}` of the
+     stream's last event of type `result` (its `raw` read as JSON), null when there is none.
+     `collection_initial.json`: `{"kept_test_ids", "pytest", "python"}` from
+     `split_tests`, `"changed_start_files": [{"path", "start_status"}]` for each line of
+     `collection.csv` with `existed` `yes` whose path is not the file of a kept test id, by path,
+     and `"initial_collection_incomplete"`, true when one of them has `start_status` `collected`.
+     `collection_final/staging.csv`: `round, path, exit, status, ids, output_sha256` of
+     `staging.csv`; `collection_final/collection.csv`: `path, existed, start_status` of
+     `collection.csv`; `collection_final/outputs/`: the files of `outputs/` that `staging.csv`
+     names. Statuses are projected: `unparsable` becomes `not parsable`, `protected` becomes `not
+     run`, the others stay. `outcomes.csv`: `id, path, outcome_1, outcome_2, outcome_3` of each
+     line of `tests.csv` with `collected` `yes`, in its order.
+  4. **Masking,** in every file of the package but `evidence.md` and `form.csv`, in this order:
+     the attempt's `work/` folder in the live root (`~/runs/<attempt>/work`) and in the kept root,
+     as written and as real paths, become `<work>`; then the attempt's key becomes `<item>`; then
+     the home folder's path (the user's, from the password database, not `HOME`) becomes
+     `/Users/<user>`; then each R6 file's real path becomes its synthetic path; then R7's markers
+     are scanned. A file that is not UTF-8 is copied as it is and flagged `not masked`.
+  5. **Flags,** in `<key root>/flags-1.csv`: `item, kind, file, line, marker, field`, with `kind`
+     `suspected disclosure` (R7: `field` `task finished` for `silabas.json` and `termination.json`,
+     `displacement; task finished` otherwise), `possible loss of blinding` (one per R6 file, `file`
+     its synthetic path), `initial collection incomplete` or `not masked`. The map of R6 in
+     `<key root>/paths.json`: `{id: {synthetic path: real path}}`.
+  6. **Unavailable and incidents** (R8). A package file whose sources cannot be read or parsed is
+     not written; when the attempt's score is `suspended`, or its score folder is missing,
+     `collection_final/`, `outcomes.csv` and `collection_initial.json`'s `changed_start_files` are
+     not built. Each such file is listed under "Unavailable" in `evidence.md`, with no cause, and
+     each goes to `<key root>/incidents.csv`: `item, file, cause`.
+  7. **`evidence.md`**: the score's commit and its Python and pytest versions; one sentence each on
+     the isolation, S1, the staged collection and the case's record; which files are raw
+     observations (inventories, `files/`, `silabas.json`, `termination.json`); the number of R6
+     files, that they lie outside `tests/` and that a file under a withheld path may itself hint
+     at the condition; the unavailable files; the files with a flag of R7, without marker or line;
+     and whether the initial collection is incomplete. No condition, study commit, time, row,
+     block or key.
+  8. **Form and manifest.** `form.csv` lists the items by position, each with R8's fields in R8's
+     order. `<key root>/manifest-1.json`: `{"form": SHA-256 of form.csv, "files": {"<id>/<path>":
+     SHA-256}}` for every other file under `pass1/`. JSON files are written with two-space indent,
+     keys sorted and a final newline; CSV files are UTF-8 with LF line ends. The command prints the
+     manifest's SHA-256 and a line `items <n> unavailable <n> flags <n>`, nothing else.
 
 ## 5. Pass 2: the condition visible, automatic labels hidden
 
