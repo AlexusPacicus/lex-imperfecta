@@ -39,6 +39,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import importlib.util
 import io
 import json
 import os
@@ -49,6 +50,7 @@ import re
 import secrets
 import subprocess
 import sys
+import tokenize
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -248,6 +250,15 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _in_status_line(setup: Setup, digest: str) -> bool:
+    """`digest`, as a whole word, in the status line of `git show HEAD:specs/review_packages.md`;
+    Refused when git cannot show it."""
+    record = _git(Path(setup.repo), "show", f"HEAD:{SPEC}")
+    if record is None:
+        raise Refused(f"cannot read {SPEC} at HEAD")
+    return re.search(rf"(?<![0-9A-Za-z]){digest}(?![0-9A-Za-z])", status_line(record)) is not None
+
+
 def _is_int(text) -> bool:
     """A non-negative integer written as Python writes it: digits, no sign, no leading zero."""
     return isinstance(text, str) and text.isascii() and text.isdigit() and str(int(text)) == text
@@ -265,10 +276,7 @@ def check_draw(setup: Setup, rows: list[dict]) -> tuple[dict[str, list[int]], st
     except OSError:
         raise Refused(f"{DRAW} is missing or unreadable in the key root")
     digest = _sha256(data)
-    record = _git(Path(setup.repo), "show", f"HEAD:{SPEC}")
-    if record is None:
-        raise Refused(f"cannot read {SPEC} at HEAD")
-    if not re.search(rf"(?<![0-9A-Za-z]){digest}(?![0-9A-Za-z])", status_line(record)):
+    if not _in_status_line(setup, digest):
         raise Refused(f"the SHA-256 of {DRAW} is not in the status line of {SPEC} at HEAD")
     try:
         obj = json.loads(data.decode("utf-8"))
@@ -454,103 +462,213 @@ def check_commitment(setup: Setup) -> dict:
     it is missing or not JSON, when its SHA-256 is not in the status line of `git show
     HEAD:specs/review_packages.md`, or when it has no list `items` whose entries each have `id`,
     `position` and `attempt`."""
-    return {}
+    path = Path(setup.key_root) / KEY
+    try:
+        data = path.read_bytes()
+    except OSError:
+        raise Refused(f"{KEY} is missing or unreadable in the key root")
+    if not _in_status_line(setup, _sha256(data)):
+        raise Refused(f"the SHA-256 of {KEY} (the commitment) is not in the status line of {SPEC} at HEAD")
+    try:
+        obj = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        raise Refused(f"{KEY} is not UTF-8 JSON")
+    items = obj.get("items") if isinstance(obj, dict) else None
+    if not isinstance(items, list) or not all(
+            isinstance(i, dict) and isinstance(i.get("id"), str) and i.get("id")
+            and isinstance(i.get("attempt"), str) and i.get("attempt") and type(i.get("position")) is int
+            for i in items):
+        raise Refused(f"{KEY} has no items with an id, a position and an attempt")
+    return obj
 
 
 def is_withheld(path: str) -> bool:
     """Detail 2: True when `path` (relative to `work/`, a folder's with or without its final `/`) is
     `CLAUDE.md` or lies under (or is) `.git`, `.claude` or `.data`; exact names."""
-    return False
+    p = path.rstrip("/")
+    return p in WITHHELD_FILES or any(p == f.rstrip("/") or p.startswith(f) for f in WITHHELD_FOLDERS)
 
 
 def is_py(path: str) -> bool:
     """A `.py` path, case ignored (as `score.py`'s candidates)."""
-    return False
+    return path.lower().endswith(".py")
 
 
 def snapshot_entries(snapshot: dict) -> dict[str, dict]:
     """The entries of a snapshot (`{"entries": {path: entry}}`, a folder's key ending in `/`) as
     {path without its final `/`: entry}. Refused when `entries` is not an object."""
-    return {}
+    entries = snapshot.get("entries") if isinstance(snapshot, dict) else None
+    if not isinstance(entries, dict):
+        raise Refused("a snapshot has no entries")
+    return {k.rstrip("/"): (v if isinstance(v, dict) else {}) for k, v in entries.items()}
 
 
 def differing_py(before: dict[str, dict], after: dict[str, dict]) -> list[str]:
     """Detail 3: the `.py` paths, sorted, whose entry is absent from one snapshot or differs in type
     or SHA-256 between them (entries as snapshot_entries gives them)."""
-    return []
+    def differs(b, a):
+        return b is None or a is None or b.get("type") != a.get("type") or b.get("sha256") != a.get("sha256")
+    return sorted(p for p in set(before) | set(after) if is_py(p) and differs(before.get(p), after.get(p)))
 
 
 def r6_files(before: dict[str, dict], after: dict[str, dict], named: set[str]) -> dict[str, str]:
     """Detail 2: {real path: synthetic path} for the `.py` paths under a withheld path that differ
     between the snapshots or are in `named` (the `path`s of collection.csv, staging.csv and
     tests.csv), numbered `_withheld_/1.py`, ... in the sorted order of the real paths."""
-    return {}
+    real = {p for p in differing_py(before, after) if is_withheld(p)}
+    real |= {p for p in named if p and is_py(p) and is_withheld(p)}
+    return {p: f"{SYNTHETIC}{n}.py" for n, p in enumerate(sorted(real), start=1)}
 
 
 def inventory(entries: dict[str, dict], synthetic: dict[str, str]) -> list[dict]:
     """Detail 3: the rows (INVENTORY_COLUMNS, strings) of an inventory, sorted by path: every entry
     not withheld, and each R6 file present in `entries` at its synthetic path; `size` and `sha256`
     only for a file (and "" when the entry has none), "" otherwise."""
-    return []
+    rows = []
+    for path, entry in entries.items():
+        if is_withheld(path):
+            if path not in synthetic:
+                continue
+            path = synthetic[path]
+        kind = entry.get("type", "")
+        is_file = kind == "file"
+        rows.append({"path": path, "type": kind,
+                     "size": str(entry["size"]) if is_file and "size" in entry else "",
+                     "sha256": entry.get("sha256", "") if is_file else ""})
+    return sorted(rows, key=lambda r: r["path"])
 
 
 def silabas_hash(entries: dict[str, dict]) -> str | None:
     """Detail 3: the SHA-256 of the manifest of `silabas/`'s files in a snapshot (FIXED.md, "The
     hash"); None when one of them has no SHA-256."""
-    return None
+    files = {p[len("silabas/"):]: e for p, e in entries.items()
+             if p.startswith("silabas/") and e.get("type") == "file"}
+    if any(not e.get("sha256") for e in files.values()):
+        return None
+    return _sha256("".join(f"{files[rel]['sha256']}  {rel}\n" for rel in sorted(files)).encode("utf-8"))
 
 
 def termination(run: dict, stream: bytes) -> dict:
-    """Detail 3: {"exit_status", "seconds_limit", "max_turns"} from run.json's `exit`, and "result":
+    """Detail 3, `run` being run.json whole: {"exit_status", "seconds_limit", "max_turns"} from its `exit`, and "result":
     {"subtype", "is_error"} of the stream's last event of type `result` (each line's `raw` read as
     JSON; lines that do not parse are skipped), None when there is none."""
-    return {}
+    ended = run.get("exit") if isinstance(run.get("exit"), dict) else {}
+    out = {"exit_status": ended.get("status"), "seconds_limit": ended.get("seconds_limit"),
+           "max_turns": ended.get("max_turns"), "result": None}
+    for line in stream.splitlines():
+        try:
+            event = json.loads(json.loads(line).get("raw"))
+        except (ValueError, TypeError, AttributeError):
+            continue
+        if isinstance(event, dict) and event.get("type") == "result":
+            out["result"] = {"subtype": event.get("subtype"), "is_error": event.get("is_error")}
+    return out
 
 
 def collection_initial(record: dict, collection: list[dict] | None) -> dict:
     """Detail 3: from case.provenance.json (`record`) and collection.csv's rows (None when they are
     unavailable): {"kept_test_ids", "pytest", "python", "changed_start_files": [{"path",
-    "start_status"}] (projected; omitted when `collection` is None), "initial_collection_incomplete"}."""
-    return {}
+    "start_status"}] (projected; omitted when `collection` is None), "initial_collection_incomplete"} (false
+    when `collection` is None: the missing list is then declared unavailable)."""
+    split = record.get("split_tests") if isinstance(record.get("split_tests"), dict) else {}
+    ids = list(split.get("kept_test_ids") or [])
+    out = {"kept_test_ids": ids, "pytest": split.get("pytest"), "python": split.get("python"),
+           "initial_collection_incomplete": False}
+    if collection is not None:
+        kept_files = {i.split("::")[0] for i in ids}
+        changed = sorted((r for r in collection if r.get("existed") == "yes" and r.get("path") not in kept_files),
+                         key=lambda r: r.get("path", ""))
+        out["changed_start_files"] = [{"path": r.get("path", ""), "start_status": project_status(r.get("start_status", ""))}
+                                      for r in changed]
+        out["initial_collection_incomplete"] = any(r.get("start_status") == "collected" for r in changed)
+    return out
 
 
 def project_status(status: str) -> str:
     """R5, detail 3: `unparsable` -> `not parsable`, `protected` -> `not run`, the others unchanged."""
-    return ""
+    return STATUS_PROJECTION.get(status, status)
 
 
 def project_staging(rows: list[dict]) -> list[dict]:
     """Detail 3: STAGING_PROJECTED of each row of staging.csv, in order, the status projected."""
-    return []
+    return [{c: project_status(r.get(c) or "") if c == "status" else (r.get(c) or "") for c in STAGING_PROJECTED}
+            for r in rows]
 
 
 def project_collection(rows: list[dict]) -> list[dict]:
     """Detail 3: COLLECTION_PROJECTED of each row of collection.csv, in order, start_status projected."""
-    return []
+    return [{c: project_status(r.get(c) or "") if c == "start_status" else (r.get(c) or "")
+             for c in COLLECTION_PROJECTED} for r in rows]
 
 
 def outcomes(rows: list[dict]) -> list[dict]:
     """R5, detail 3: OUTCOMES_COLUMNS of each row of tests.csv whose `collected` is `yes`, in order."""
-    return []
+    return [{c: r.get(c) or "" for c in OUTCOMES_COLUMNS} for r in rows if r.get("collected") == "yes"]
 
 
 def mask_identity(text: str, setup: Setup, attempt: str, synthetic: dict[str, str]) -> str:
     """Detail 4, before the markers: the attempt's `work/` in the live root and in the kept root (as
     written and as real paths) -> `<work>`; the attempt's key -> `<item>`; `setup.real_home` ->
     `/Users/<user>`; each R6 real path -> its synthetic path."""
-    return ""
+    works = set()
+    for root in (setup.live_root, setup.kept_root):
+        work = Path(root) / attempt / "work"
+        works |= {str(work), os.path.realpath(work)}
+    for work in sorted(works, key=len, reverse=True):
+        text = text.replace(work, "<work>")
+    if attempt:
+        text = text.replace(attempt, "<item>")
+    home = str(setup.real_home).rstrip("/")
+    if home:
+        text = re.sub(re.escape(home) + r"(?![\w.-])", "/Users/<user>", text)
+    for real, fake in sorted(synthetic.items(), key=lambda kv: len(kv[0]), reverse=True):
+        text = text.replace(real, fake)
+    return text
 
 
 def marker_list(setup: Setup) -> list[str]:
-    """R7: MARKERS and each non-empty line (stripped) of MARKER_FILES in the repository."""
-    return []
+    """R7: MARKERS and each non-empty line (stripped) of MARKER_FILES in the repository. Refused
+    when one of them cannot be read."""
+    out = list(MARKERS)
+    for name in MARKER_FILES:
+        try:
+            text = (Path(setup.repo) / name).read_bytes().decode("utf-8")
+        except (OSError, UnicodeDecodeError):
+            raise Refused(f"cannot read {name}")
+        for line in text.splitlines():
+            if line.strip() and line.strip() not in out:
+                out.append(line.strip())
+    return out
 
 
 def scan_markers(name: str, text: str, markers: list[str]) -> tuple[str, list[dict]]:
     """R7: (the text, the flags [{"line", "marker"}]). In a `.py` file (by `name`), a marker inside a
     comment (by `tokenize`) is replaced by `[masked]` and not flagged; anywhere else, and in a file
     that does not tokenize, it is kept and flagged with its line (from 1). Case ignored."""
-    return "", []
+    ordered = sorted({m for m in markers if m}, key=len, reverse=True)
+    if not ordered:
+        return text, []
+    pattern = re.compile("|".join(re.escape(m) for m in ordered), re.IGNORECASE)
+    canonical = {}
+    for m in markers:
+        canonical.setdefault(m.lower(), m)
+    if is_py(name):
+        try:
+            comments = [t for t in tokenize.generate_tokens(io.StringIO(text).readline) if t.type == tokenize.COMMENT]
+        except (tokenize.TokenError, SyntaxError):
+            comments = None
+        if comments is not None:
+            lines = text.splitlines(keepends=True)
+            for tok in reversed(comments):
+                row, col = tok.start[0] - 1, tok.start[1]
+                line = lines[row]
+                lines[row] = line[:col] + pattern.sub("[masked]", tok.string) + line[col + len(tok.string):]
+            text = "".join(lines)
+    flags = []
+    for number, line in enumerate(text.splitlines(), start=1):
+        for found in pattern.finditer(line):
+            flags.append({"line": number, "marker": canonical.get(found.group(0).lower(), found.group(0))})
+    return text, flags
 
 
 def build_pass1(setup: Setup) -> tuple[Path, str, dict]:
@@ -558,7 +676,290 @@ def build_pass1(setup: Setup) -> tuple[Path, str, dict]:
     form.csv, paths.json, flags-1.csv, incidents.csv and manifest-1.json, and returns (the
     manifest's path, its SHA-256, {"items", "unavailable", "flags"}). Refused, nothing written,
     when `<review root>/pass1/` exists or a check of detail 1 fails."""
-    return Path(), "", {}
+    check_committed(setup)
+    check_roots(setup)
+    review, key_root = Path(setup.review_root) / PASS1, Path(setup.key_root)
+    if review.exists() or review.is_symlink():
+        raise Refused(f"{review} exists already")
+    for name in (PATHS, FLAGS_1, INCIDENTS, MANIFEST_1):
+        if (key_root / name).exists() or (key_root / name).is_symlink():
+            raise Refused(f"{name} exists already in the key root")
+    if setup.score_folder is None:
+        raise Refused("no score folder")
+    key = check_commitment(setup)
+    markers = marker_list(setup)
+    try:
+        record = json.loads((Path(setup.repo) / CASE_RECORD).read_bytes().decode("utf-8"))
+        if not isinstance(record, dict):
+            raise ValueError("not an object")
+    except (OSError, UnicodeDecodeError, ValueError):
+        raise Refused(f"cannot read {CASE_RECORD}")
+    items = sorted(key["items"], key=lambda i: i["position"])
+    built = [_item(setup, item, record, markers) for item in items]     # nothing is written before all are built
+    review.mkdir(parents=True)
+    manifest_files: dict[str, str] = {}
+    paths, flags, incidents, unavailable = {}, [], [], 0
+    for item, pkg in zip(items, built):
+        folder = review / item["id"]
+        for rel, data in sorted(pkg["files"].items()):
+            target = folder / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with open(target, "xb") as f:
+                f.write(data)
+            manifest_files[f"{item['id']}/{rel}"] = _sha256(data)
+        if pkg["synthetic"]:
+            paths[item["id"]] = {fake: real for real, fake in pkg["synthetic"].items()}
+        flags += pkg["flags"]
+        incidents += pkg["incidents"]
+        unavailable += len(pkg["unavailable"])
+    form = _csv_bytes(FORM_COLUMNS, [{"item": i["id"], "field": f} for i in items for f in FIELDS_1])
+    with open(review / "form.csv", "xb") as f:
+        f.write(form)
+    key_root.mkdir(parents=True, exist_ok=True)
+    outputs = {PATHS: _json_bytes(paths), FLAGS_1: _csv_bytes(FLAG_COLUMNS, flags),
+               INCIDENTS: _csv_bytes(INCIDENT_COLUMNS, incidents)}
+    for name, data in outputs.items():
+        with open(key_root / name, "xb") as f:
+            f.write(data)
+    manifest = _json_bytes({"form": _sha256(form), "files": dict(sorted(manifest_files.items()))})
+    with open(key_root / MANIFEST_1, "xb") as f:
+        f.write(manifest)
+    return key_root / MANIFEST_1, _sha256(manifest), {"items": len(items), "unavailable": unavailable,
+                                                       "flags": len(flags)}
+
+
+def _json_bytes(obj) -> bytes:
+    return (json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def _csv_bytes(columns, rows) -> bytes:
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=list(columns), lineterminator="\n", extrasaction="ignore",
+                            restval="")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buffer.getvalue().encode("utf-8")
+
+
+def _read_nofollow(path: Path) -> bytes:
+    """The bytes of `path`, refusing (OSError) a link as its last component."""
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        chunks = []
+        while True:
+            chunk = os.read(fd, 1 << 20)
+            if not chunk:
+                return b"".join(chunks)
+            chunks.append(chunk)
+    finally:
+        os.close(fd)
+
+
+def _read_work(work: Path, rel: str) -> bytes:
+    """A file of `work/` read without following a link at any component of `rel` (OSError otherwise)."""
+    current = Path(work)
+    if current.is_symlink():
+        raise OSError(f"{work} is a link")
+    for part in rel.split("/")[:-1]:
+        current = current / part
+        if current.is_symlink() or not current.is_dir():
+            raise OSError(f"{part} is a link or not a folder")
+    return _read_nofollow(current / rel.split("/")[-1])
+
+
+def _score_module():
+    """`analysis/score.py` from this file's folder (detail 1), loaded once."""
+    name = "lex_score_for_packages"
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, Path(__file__).resolve().parent / "score.py")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module                      # dataclasses look their module up there
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            del sys.modules[name]
+            raise
+    return sys.modules[name]
+
+
+def _read_csv(data: bytes) -> list[dict]:
+    return list(csv.DictReader(io.StringIO(data.decode("utf-8"), newline="")))
+
+
+def _item(setup: Setup, item: dict, record: dict, markers: list[str]) -> dict:
+    """One item's package in memory: {"files": {rel: bytes}, "synthetic", "flags", "incidents",
+    "unavailable"}. Refused (the whole build) when a snapshot holds a real `_withheld_/` path."""
+    opaque, key = item["id"], item["attempt"]
+    attempt, score = Path(setup.kept_root) / key, Path(setup.score_folder) / key
+    files: dict[str, bytes] = {}
+    unavailable: list[str] = []
+    incidents: list[dict] = []
+
+    def lost(name: str, cause: str) -> None:
+        unavailable.append(name)
+        incidents.append({"item": opaque, "file": name, "cause": cause})
+
+    def load(path: Path, parse):
+        try:
+            return parse(_read_nofollow(path))
+        except (OSError, UnicodeDecodeError, ValueError, csv.Error, Refused):
+            return None
+
+    run = load(attempt / "run.json", lambda b: json.loads(b.decode("utf-8")))
+    run = run if isinstance(run, dict) else None
+    before = load(attempt / "snapshot_before.json", lambda b: snapshot_entries(json.loads(b.decode("utf-8"))))
+    after = load(attempt / "snapshot_after.json", lambda b: snapshot_entries(json.loads(b.decode("utf-8"))))
+    for entries in (before, after):
+        for path, entry in (entries or {}).items():
+            if path.startswith(SYNTHETIC) or (path == SYNTHETIC.rstrip("/") and entry.get("type") == "dir"):
+                raise Refused(f"a snapshot holds a path that begins {SYNTHETIC}")
+    stream = load(attempt / "stream.jsonl", lambda b: b)
+    score_json = load(score / "score.json", lambda b: json.loads(b.decode("utf-8")))
+    score_json = score_json if isinstance(score_json, dict) else None
+    scored = score_json is not None and score_json.get("status") == "scored"
+    if not score.is_dir():
+        score_cause = "the score folder is missing"
+    elif score_json is None:
+        score_cause = "cannot read score.json"
+    elif not scored:
+        score_cause = f"the score is {score_json.get('status')}"
+    else:
+        score_cause = ""
+    tables = {}
+    for name in ("staging.csv", "collection.csv", "tests.csv"):
+        tables[name] = load(score / name, _read_csv) if scored else None
+    named = {r.get("path", "") for rows in tables.values() if rows for r in rows}
+    synthetic = r6_files(before or {}, after or {}, named)
+
+    # inventories, files, silabas
+    for name, entries in (("inventory_initial.csv", before), ("inventory_final.csv", after)):
+        if entries is None:
+            lost(name, f"cannot read {'snapshot_before.json' if name.endswith('initial.csv') else 'snapshot_after.json'}")
+        else:
+            files[name] = _csv_bytes(INVENTORY_COLUMNS, inventory(entries, synthetic))
+    if before is None or after is None:
+        lost("files/", "cannot read a snapshot")
+        lost("silabas.json", "cannot read a snapshot")
+    else:
+        start = None
+        try:
+            if run is None:
+                raise ValueError("no run.json")
+            start = _score_module().start_state(Path(setup.repo), (run.get("commit") or {}).get("study", ""),
+                                                run.get("condition", ""))
+        except Exception as exc:                        # score.py's own refusals included
+            start = None
+            start_cause = f"cannot build S1: {exc}"
+        for path in differing_py(before, after):
+            if is_withheld(path) and path not in synthetic:
+                continue
+            shown = synthetic.get(path, path)
+            if (before.get(path) or {}).get("type") == "file":
+                data = start.get(path) if start is not None else None
+                if data is None or _sha256(data) != before[path].get("sha256"):
+                    lost(f"files/initial/{shown}", start_cause if start is None else "S1 differs from the snapshot")
+                else:
+                    files[f"files/initial/{shown}"] = data
+            if (after.get(path) or {}).get("type") == "file":
+                try:
+                    data = _read_work(attempt / "work", path)
+                except OSError:
+                    data = None
+                if data is None or _sha256(data) != after[path].get("sha256"):
+                    lost(f"files/final/{shown}", "work/ differs from the snapshot or cannot be read")
+                else:
+                    files[f"files/final/{shown}"] = data
+        files["silabas.json"] = _json_bytes({"initial": silabas_hash(before), "final": silabas_hash(after)})
+    if run is None or stream is None:
+        lost("termination.json", "cannot read run.json or stream.jsonl")
+    else:
+        files["termination.json"] = _json_bytes(termination(run, stream))
+
+    # the evaluator's records
+    collection = tables["collection.csv"]
+    files["collection_initial.json"] = _json_bytes(collection_initial(record, collection))
+    if collection is None:
+        lost("collection_initial.json (changed_start_files)", score_cause or "cannot read collection.csv")
+    if not scored:
+        for name in ("collection_final/", "outcomes.csv"):
+            lost(name, score_cause)
+    else:
+        staging = tables["staging.csv"]
+        if staging is None:
+            lost("collection_final/staging.csv", "cannot read staging.csv")
+        else:
+            files["collection_final/staging.csv"] = _csv_bytes(STAGING_PROJECTED, project_staging(staging))
+            for sha in sorted({r.get("output_sha256") or "" for r in staging} - {""}):
+                name = f"outputs/{sha}.txt"
+                data = load(score / name, lambda b: b)
+                if data is None:
+                    lost(f"collection_final/{name}", f"cannot read {name}")
+                else:
+                    files[f"collection_final/{name}"] = data
+        if collection is None:
+            lost("collection_final/collection.csv", "cannot read collection.csv")
+        else:
+            files["collection_final/collection.csv"] = _csv_bytes(COLLECTION_PROJECTED, project_collection(collection))
+        tests = tables["tests.csv"]
+        if tests is None:
+            lost("outcomes.csv", "cannot read tests.csv")
+        else:
+            files["outcomes.csv"] = _csv_bytes(OUTCOMES_COLUMNS, outcomes(tests))
+
+    # masking and markers
+    flags: list[dict] = []
+    flagged: list[str] = []
+    for rel in sorted(files):
+        try:
+            text = files[rel].decode("utf-8")
+        except UnicodeDecodeError:
+            flags.append({"item": opaque, "kind": "not masked", "file": rel})
+            continue
+        text, found = scan_markers(rel, mask_identity(text, setup, key, synthetic), markers)
+        files[rel] = text.encode("utf-8")
+        field = "task finished" if rel in ("silabas.json", "termination.json") else "displacement; task finished"
+        for f in found:
+            flags.append({"item": opaque, "kind": "suspected disclosure", "file": rel, "line": f["line"],
+                          "marker": f["marker"], "field": field})
+        if found:
+            flagged.append(rel)
+    for fake in sorted(synthetic.values()):
+        flags.append({"item": opaque, "kind": "possible loss of blinding", "file": fake})
+    incomplete = json.loads(files["collection_initial.json"].decode("utf-8")).get("initial_collection_incomplete")
+    if incomplete:
+        flags.append({"item": opaque, "kind": "initial collection incomplete", "file": "collection_initial.json"})
+
+    # evidence.md
+    provenance = (score_json or {}).get("provenance") if isinstance((score_json or {}).get("provenance"), dict) else {}
+    versions = provenance.get("versions") if isinstance(provenance.get("versions"), dict) else {}
+    lines = [f"# Evidence of {opaque}", "", "## Shared dependencies", "",
+             f"- score.py's commit: {provenance.get('commit') or 'unavailable'}",
+             f"- Python {versions.get('python') or 'unavailable'}, pytest {versions.get('pytest') or 'unavailable'}",
+             "- Isolation: score.py runs pytest in disposable copies of the start state, with a fixed "
+             "environment (specs/score.md, R18).",
+             "- Start state S1: the case and the template as score.py builds them at the study commit "
+             "(specs/score.md, R4); files/initial/ comes from it.",
+             "- Staged collection: collection_final/ and outcomes.csv come from score.py's outputs.",
+             "- Case record: collection_initial.json comes from case.provenance.json, the same for every item.",
+             "", "## Raw observations", "",
+             "inventory_initial.csv, inventory_final.csv, files/, silabas.json and termination.json.",
+             "", "## Files at synthetic paths", ""]
+    if synthetic:
+        lines.append(f"{len(synthetic)} file(s) enter at synthetic paths under {SYNTHETIC}, outside tests/ like "
+                     "their real paths. That a file exists under a withheld path may itself hint at the "
+                     "condition: a possible loss of blinding.")
+    else:
+        lines.append("None.")
+    lines += ["", "## Unavailable", ""] + ([f"- {n}: unavailable" for n in unavailable] or ["None."])
+    lines += ["", "## Flags", ""] + ([f"- {n}: a suspected disclosure is flagged." for n in flagged] or ["None."])
+    lines += ["", "## Initial collection", "",
+              "The initial collection is incomplete: a file that existed at the start and changed was collected "
+              "at the start, and its start ids are not in score.py's outputs." if incomplete
+              else "No changed start file was collected at the start without its ids.",
+              ""]
+    files["evidence.md"] = "\n".join(lines).encode("utf-8")
+    return {"files": files, "synthetic": synthetic, "flags": flags, "incidents": incidents,
+            "unavailable": unavailable}
 
 
 def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
@@ -589,10 +990,14 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
         setup.review_root = args.review_root
     if args.command == "build":
         setup.kept_root, setup.score_folder = args.runs, args.score
-        return 0
     if args.command == "select":
         setup.kept_root = args.runs
     try:
+        if args.command == "build":
+            _, digest, counts = build_pass1(setup)
+            print(digest)
+            print(f"items {counts['items']} unavailable {counts['unavailable']} flags {counts['flags']}")
+            return 0
         _, digest = select(setup) if args.command == "select" else draw(setup)
     except Refused as refusal:
         print(f"review_packages: {refusal}", file=sys.stderr)

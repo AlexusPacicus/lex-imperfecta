@@ -349,12 +349,12 @@ RES = lambda **kw: P.stream_line({"type": "result", **kw})     # noqa: E731
 
 
 def test_pass1_termination_takes_the_exit_and_the_result_event(M):
-    got = M.termination(EXIT, _stream(P.stream_line({"type": "system"}), RES(subtype="success", is_error=False, result="ZZ")))
+    got = M.termination({"exit": EXIT}, _stream(P.stream_line({"type": "system"}), RES(subtype="success", is_error=False, result="ZZ")))
     assert got == {"exit_status": 3, "seconds_limit": True, "max_turns": False, "result": {"subtype": "success", "is_error": False}}
 
 
 def test_pass1_termination_takes_the_last_result_event(M):
-    got = M.termination(EXIT, _stream(RES(subtype="first", is_error=False), P.stream_line({"type": "assistant"}),
+    got = M.termination({"exit": EXIT}, _stream(RES(subtype="first", is_error=False), P.stream_line({"type": "assistant"}),
                                       RES(subtype="last", is_error=True), P.stream_line({"type": "assistant"})))
     assert got.get("result") == {"subtype": "last", "is_error": True} and got.get("exit_status") == 3
 
@@ -365,18 +365,18 @@ def test_pass1_termination_takes_the_last_result_event(M):
                                           ("a partial line", _stream(P.stream_line({"type": "system"})) +
                                            b'{"t_mono": 1, "raw": "{\\"type\\": \\"res", "partial": true}\n')])
 def test_pass1_termination_has_no_result_when_the_stream_has_none(M, name, stream):
-    got = M.termination(EXIT, stream)
+    got = M.termination({"exit": EXIT}, stream)
     assert got == {"exit_status": 3, "seconds_limit": True, "max_turns": False, "result": None}
 
 
 def test_pass1_termination_skips_the_lines_that_do_not_parse(M):
     stream = _stream("garbage", RES(subtype="a", is_error=False), '{"raw": "not json"}', RES(subtype="b", is_error=False),
                      '{"t_mono": 1, "raw": "{\\"type\\": \\"res"}')
-    assert M.termination(EXIT, stream).get("result") == {"subtype": "b", "is_error": False}
+    assert M.termination({"exit": EXIT}, stream).get("result") == {"subtype": "b", "is_error": False}
 
 
 def test_pass1_termination_carries_nothing_else(M):
-    got = M.termination({"status": 0, "seconds_limit": False, "max_turns": True}, _stream(RES(subtype="s", is_error=False, result="ZZ")))
+    got = M.termination({"exit": {"status": 0, "seconds_limit": False, "max_turns": True}}, _stream(RES(subtype="s", is_error=False, result="ZZ")))
     assert set(got) == {"exit_status", "seconds_limit", "max_turns", "result"} and set(got.get("result") or ()) == {"subtype", "is_error"}
     assert got.get("exit_status") == 0 and got.get("max_turns") is True and got.get("seconds_limit") is False
 
