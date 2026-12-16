@@ -1305,4 +1305,18 @@ when the initial collection is, and the paths (not the markers or the lines) of 
 | 7 (R1, output exists) | 11 | 21 | a key root or review root inside or equal to the repository, kept root, results root or each other, a link; `pass1/` existing, even empty or holding a file; other files in the review root accepted; look-alike roots accepted; a second run refused | exit 0 where 2; `DID NOT RAISE Refused`; output not written |
 | in process | 3 | 3 | `build_pass1` returns the manifest, its hash and the counts; `main` prints the hash and the counts line and returns 0, or 2 on a refusal | output not written |
 
-Green: not yet. Proof: not yet.
+**Green.** `analysis/review_packages.py`, written by the main session from the record and the skeleton, at `311bb8a`.
+Eight cases were changed, in the green commit: the `termination` tests called it with run.json's `exit` object, where the
+skeleton's contract names `run`, run.json whole, which is what the builder passes; they now pass `{"exit": ...}`. At the
+skeleton the 16 tests that `-k termination` selects still fail. The other two failures of the first green run were the
+code's: a file named `_withheld_` was refused, which the record does not refuse (only a path that begins `_withheld_/`), and
+`evidence.md` wrote "Incomplete" with a capital, which the needle "incomplete" did not find; both were fixed in the code.
+`initial_collection_incomplete` is false when `collection.csv` is unavailable (its list is then declared unavailable), now
+in `collection_initial`'s docstring; untested. `score.py` is loaded once from the builder's folder and registered in
+`sys.modules`, since its dataclasses look their module up there. No refactor was made but `_in_status_line`, shared by
+`check_draw` and `check_commitment`.
+
+**Proof.** `verify_red_green.py --base b277064 --final 311bb8a --tests process/testing/red_green_pass1.json --suite
+analysis/tests` exits 0 on 16 December 2026: the 302 red ids fail at the base and pass at the final commit, each alone; the
+guard passes at both; the full suite (1897 tests) passes at the final commit. The log is kept outside the repository. This
+repository has no CI. `build --pass 1` has not been run on any attempt of the study or of the pilot.
