@@ -97,7 +97,8 @@ runs, the initial collection from the case's frozen record.
      *terminal and not valid* when it has three lines, each with an outcome, none `valid`; *not
      ended* otherwise: a line without an outcome, or fewer than three lines and none valid (no line,
      and an attempt cut short, included: D1). More than three lines, or more than one `valid`, is
-     refused.
+     refused. The refusals of items 2 and 3 hold for every line and row of the index, examined or
+     not; only a row not ended waits for the walk (item 4).
   4. **The walk.** Per condition, its permutation in order: a valid row is taken while fewer than
      four are taken; a row terminal and not valid is excluded; a row not ended stops the command;
      the rows after the fourth taken are not examined. A row taken from the permutation's first
