@@ -1134,3 +1134,67 @@ This repository has no CI. The draw has not been run on the study's key root.
 | 1 (I1) | 4 | 6 | anything changed in the repository, kept root, results root or outside the key root; the key root holding more than `draw.json`; an unreadable `index.csv` or results file stopping the draw; roots not created | nothing written; `draw.json` not written |
 | 7 (R2, draw) | 10 | 28 | an uncommitted change (staged, unstaged, untracked, nested, beside a `__pycache__`) to `analysis/` or the schedule not refused, and one in `__pycache__` or outside those paths refused; no commit, not a repository; an existing `draw.json`; `main`'s exit 2 and stderr | `DID NOT RAISE Refused`; exit 0 where 2 |
 | 7 (R1, draw) | 7 | 56 | a key or review root inside or equal to the repository, kept root or results root, or to each other, by path, `..`, links (roots, kept, results, repository as links), a missing root; lookalike prefixes accepted; roots not yet existing accepted and created | `DID NOT RAISE Refused`; exit 0 where 2; `draw.json` not written |
+
+## analysis/tests, the review packages (select)
+
+Tests of `specs/review_packages.md` for the `select` command: R4 and its detail (items 1-6), I3, I4, verification check 2, and
+the parts of check 7 that concern `select` (R1 and R2 as they apply to it), written before the implementation by a blind
+subagent (Sonnet) from the record, the skeleton `analysis/review_packages.py` (`c8d23e9`), `protocol/schedule.csv` and the
+index's columns of `specs/harness.md`. `draw` is not retested. Each test builds, under `tmp_path`, a temporary git repository
+holding copies of `analysis/review_packages.py`, `protocol/schedule.csv` and `specs/review_packages.md` (committed), a
+`draw.json` made by the module's own `draw`, whose SHA-256 is written into the status line of the temporary record and
+committed (or not, or elsewhere, where a test needs the refusal), a kept root with a synthetic `index.csv` in the harness's
+columns, and its own key, review and results roots; the command line runs with `HOME` moved to a temporary folder. Expected
+selections, replacements, exclusions, fractions and orders come from an independent reference in `packages_builders.py`
+(`ref_select`, `shuffled`, `ref_status_line`), written from the record's words and never by calling the module. The guard
+checks that seven wrong readings (a replacement from another condition, the first attempt instead of the valid one, a valid row
+with an unreadable folder dropped, a shortfall hidden, an excluded reserve row replaced, rows after the fourth taken examined,
+a row not ended skipped) and six wrong orders (public seed 20261206, the seed read as a number, no shuffle, a sample, the
+taken list reversed or sorted) differ from the reference. The refusal tests use a marked schedule (rows 4001-4080, blocks
+701-720, keys holding `zqx`) so that a refusal that names a row, a block, a key, a condition or the seed shows on stderr.
+
+**Red.** Against the skeleton, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_select.py -q
+-p no:cacheprovider` gives 291 failed, 1 passed on 16 December 2026 (292 collected, 75 test functions). By reason: 92 exit 0
+where 2 is expected (the command line's refusals); 89 `DID NOT RAISE Refused` (`select`, `select_rows`, `check_draw`,
+`read_index`, `row_state`); 34 `key.json` not written (accepted cases, commitment, I1, orders, two runs); 21 `row_state`
+returns an empty state; 19 `select_rows` returns no selection; 13 `status_line` or `check_draw` return an empty value; 13
+`select` returns a path that is not `<key root>/key.json`; 10 an empty list where items are expected (`order`, `read_index`).
+None on an ImportError, NameError, AttributeError, TypeError, KeyError or fixture error. Sampled node ids run alone give the
+same. `analysis/tests/test_spec_packages.py` still gives 155 passed. The guard passes; its red is shown on a copy of the
+record with "the first four of its permutation" changed to "the first five" (`LEX_SPEC=<copy>`: `AssertionError`).
+`red_green_select.json` lists the ids (SE01 the guard, SE02 to SE292).
+
+Left untested: `build`, `lock`, `join`, `verify`; a row after the fourth taken that has four lines or two valid ones (the
+record does not say whether the row's state is computed for rows not examined), and the line refusals (a block, position or
+condition that differs, an empty or repeated key) on a line of a row not examined, which are tested on examined rows only (a
+line outside the schedule and a schedule block that is not an integer are tested wherever they fall); a schedule modified and
+uncommitted, whose refusal cannot be told from the draw's schedule hash no longer matching; that the ids and the seed come from
+`secrets` (only their format, uniqueness and difference between runs); a pilot line with an empty key or a key that repeats a
+real line's; a row written with a sign, leading zeros or blanks; an index with a byte order mark, CRLF or quoted fields; a
+draw.json written in another format with the same content; that the review root is not created (the changed set is exactly
+`key.json`); a kept root inside the key root; the wording of messages and what they say beyond naming no row, block,
+condition, key or seed (the conditions `A` and `C` and the row numbers inside counts cannot be told apart, so only `B-hook`,
+`B-md`, the marked rows and blocks, the keys and the study's seed are looked for); the commit of `draw.json` against `key.json`'s.
+
+Record readings the tests fix: a row with three lines, the third cut short and none valid, is terminal and not valid (it is
+replaced); a valid line next to a line without outcome is not ended (it stops the command); the draw's hash must be in the lines
+from the first `Status:` to before the first later `Decisions:` of the record at HEAD, not in the working copy, the title, the
+`Decisions:` line, section 1 or a later `Status:` line; `index_sha256` is the SHA-256 of the whole index file, pilot lines
+included; `attempt` is the valid line's `key`; `excluded` and `fractions` follow the record's order and `fractions` has the four
+conditions in sorted key order; a stop on a row not ended is a refusal (exit 2); `select_rows` may hold its integers as
+strings (the tests compare after `int`), `key.json` may not.
+
+| Check | Functions | Cases | Catches | Red against the skeleton |
+|---|---|---|---|---|
+| guard | 1 | 1 | the record's texts of R1, R2, R4 and its detail, I3, I4 and check 2; the skeleton's constants (KEY, INDEX, INDEX_COLUMNS, SPEC, PER_CONDITION, ATTEMPTS_PER_ROW); the references telling seven wrong selections, six wrong orders and the status line of the record | passes; red on a broken copy (`LEX_SPEC`) |
+| 2 (detail 1, status line) | 3 | 10 | the lines from `Status:` to before `Decisions:` (both ends, indented lines, two of each, a `Decisions:` first, a blank line), the record's own, empty without a status line | empty value |
+| 2 (detail 1, draw) | 4 | 24 | `check_draw`: the hash in the status line at HEAD (first line, last line), the permutations returned; refused: a seed other than 20261206 or a string, a schedule hash or permutations that do not reproduce (swapped, reversed, short, another seed, a condition missing), a draw not JSON, empty, a list or not UTF-8, a draw changed after its hash was committed, a missing draw, a hash in no line, in the working copy only, removed by a later commit, in the title, on the `Decisions:` line, in section 1 or after it; the working copy ignored | `DID NOT RAISE Refused`; empty value |
+| 2 (detail 1, index) | 5 | 14 | `read_index`: lines as written, other column order, only the six columns, header only; refused: each of the six columns missing, missing file, empty, a directory, not UTF-8 | empty list; `DID NOT RAISE Refused` |
+| 2 (detail 3, state) | 2 | 28 | `row_state`: valid with its key (alone, after failures, a cut short attempt, a failure after it), terminal (failures, API limit, a cut short third), not ended (no line, empty outcome, one or two lines, a cut short one, a running third, a valid with a running line); refused: four lines, two valid | empty state; `DID NOT RAISE Refused` |
+| 2 (R4, order) | 3 | 5 | `order`: `random.Random(seed).shuffle` of the 64-character string against six wrong orders, argument unchanged, different seeds differ, empty and one item | empty list |
+| 2 (detail 2-4, rows) | 10 | 51 | `select_rows`: 13 scenarios against the reference (an invalid primary replaced from its own reserve, two replaced in order, an excluded reserve replacing nothing, all four primaries, a deep reserve, every condition mixed, several attempts taking the valid one, a cut short third, three valid rows with a shortfall, shortfalls of one to four, rows after the fourth taken not examined, after a replacement); no duplicate, replacements in their condition; pilot lines ignored; 12 states that stop it; 18 refused lines; a block that is not an integer; refusals name nothing | no selection; `DID NOT RAISE Refused` |
+| 2 (detail 5, key.json) | 17 | 41 | `select`, in process and from the command line: exact bytes and format, every field and type, ids, positions from 1, `excluded`, `fractions`, the shuffle from the seed against the wrong orders, the commitment as the only stdout, `main`, the commit at HEAD, the index hash, pilot lines ignored, no attempt folder read (unreadable folders, files, garbage, dangling links), nothing else in the kept root read, two runs with other seeds, ids and orders and the same selection | `key.json` not written; path not `key.json`; empty list |
+| 7 (I1, select) | 3 | 3 | anything changed but `key.json` in the key root (the repository, kept and results roots, review root); default key root under home | nothing written |
+| 2, 7 (refusals) | 14 | 81 | every refusal exits 2, writes nothing, prints nothing on stdout and names no row, block, condition, key or seed: 20 draws, 18 lines, 12 rows not ended, a block that is not an integer, 5 indexes and 6 missing columns, an existing `key.json` (also a dangling link, a second run) | exit 0 where 2; `DID NOT RAISE Refused` |
+| 7 (R2, select) | 6 | 15 | an uncommitted change under `analysis/` or the schedule (modified, staged, added, nested, beside a pycache), no commit; accepted: a change outside them, a pycache, a changed working copy of the record | exit 0 where 2; `DID NOT RAISE Refused`; `key.json` not written |
+| 7 (R1, select) | 7 | 19 | a key root inside or equal to the repository, kept root, results root or review root, a link, a `..` path; a review root inside or equal to those or the key root; look-alike roots accepted | exit 0 where 2; `DID NOT RAISE Refused`; `key.json` not written |

@@ -1,0 +1,2046 @@
+[
+ {
+  "id": "SE01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "SE02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_status_line_is_the_lines_from_status_to_before_decisions[a short record]"
+  ]
+ },
+ {
+  "id": "SE03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_status_line_is_the_lines_from_status_to_before_decisions[the Status line alone]"
+  ]
+ },
+ {
+  "id": "SE04",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_status_line_is_the_lines_from_status_to_before_decisions[an indented Status line is not one]"
+  ]
+ },
+ {
+  "id": "SE05",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_status_line_is_the_lines_from_status_to_before_decisions[a Decisions line before the Status line]"
+  ]
+ },
+ {
+  "id": "SE06",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_status_line_is_the_lines_from_status_to_before_decisions[two Status lines]"
+  ]
+ },
+ {
+  "id": "SE07",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_status_line_is_the_lines_from_status_to_before_decisions[two Decisions lines]"
+  ]
+ },
+ {
+  "id": "SE08",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_status_line_is_the_lines_from_status_to_before_decisions[Decisions not at the start of a line]"
+  ]
+ },
+ {
+  "id": "SE09",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_status_line_is_the_lines_from_status_to_before_decisions[a blank line inside]"
+  ]
+ },
+ {
+  "id": "SE10",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_status_line_of_the_record_as_the_module_reads_it"
+  ]
+ },
+ {
+  "id": "SE11",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_status_line_is_empty_without_a_status_line"
+  ]
+ },
+ {
+  "id": "SE12",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_accepts_a_draw_whose_hash_is_in_the_status_line[last line of the status]"
+  ]
+ },
+ {
+  "id": "SE13",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_accepts_a_draw_whose_hash_is_in_the_status_line[first line of the status]"
+  ]
+ },
+ {
+  "id": "SE14",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a seed other than 20261206]"
+  ]
+ },
+ {
+  "id": "SE15",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[the seed as a string]"
+  ]
+ },
+ {
+  "id": "SE16",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a schedule hash that is not the schedule's]"
+  ]
+ },
+ {
+  "id": "SE17",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[two entries of a permutation swapped]"
+  ]
+ },
+ {
+  "id": "SE18",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[permutations of another seed]"
+  ]
+ },
+ {
+  "id": "SE19",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a condition missing from the permutations]"
+  ]
+ },
+ {
+  "id": "SE20",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a permutation reversed]"
+  ]
+ },
+ {
+  "id": "SE21",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a permutation one row short]"
+  ]
+ },
+ {
+  "id": "SE22",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a draw that is not JSON]"
+  ]
+ },
+ {
+  "id": "SE23",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a draw that is an empty file]"
+  ]
+ },
+ {
+  "id": "SE24",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a draw that is a JSON list]"
+  ]
+ },
+ {
+  "id": "SE25",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a draw that is not UTF-8]"
+  ]
+ },
+ {
+  "id": "SE26",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a draw changed after its hash was committed]"
+  ]
+ },
+ {
+  "id": "SE27",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[no draw.json]"
+  ]
+ },
+ {
+  "id": "SE28",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a hash that is in no line of the record]"
+  ]
+ },
+ {
+  "id": "SE29",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a hash in the working tree only]"
+  ]
+ },
+ {
+  "id": "SE30",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a hash in the title only]"
+  ]
+ },
+ {
+  "id": "SE31",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a hash on the Decisions line only]"
+  ]
+ },
+ {
+  "id": "SE32",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a hash in section 1 only]"
+  ]
+ },
+ {
+  "id": "SE33",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_what_the_record_names[a hash after the Decisions line, on a later Status line]"
+  ]
+ },
+ {
+  "id": "SE34",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_reads_the_status_line_at_head_not_the_working_tree"
+  ]
+ },
+ {
+  "id": "SE35",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_check_draw_refuses_a_hash_removed_by_a_later_commit"
+  ]
+ },
+ {
+  "id": "SE36",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_gives_the_lines_as_written"
+  ]
+ },
+ {
+  "id": "SE37",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_accepts_columns_in_another_order_and_header_only"
+  ]
+ },
+ {
+  "id": "SE38",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_accepts_only_the_columns_it_needs"
+  ]
+ },
+ {
+  "id": "SE39",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_refuses_a_missing_column[key]"
+  ]
+ },
+ {
+  "id": "SE40",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_refuses_a_missing_column[row]"
+  ]
+ },
+ {
+  "id": "SE41",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_refuses_a_missing_column[block]"
+  ]
+ },
+ {
+  "id": "SE42",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_refuses_a_missing_column[position]"
+  ]
+ },
+ {
+  "id": "SE43",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_refuses_a_missing_column[condition]"
+  ]
+ },
+ {
+  "id": "SE44",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_refuses_a_missing_column[outcome]"
+  ]
+ },
+ {
+  "id": "SE45",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_refuses_what_is_not_a_utf8_csv_index[missing]"
+  ]
+ },
+ {
+  "id": "SE46",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_refuses_what_is_not_a_utf8_csv_index[an empty file]"
+  ]
+ },
+ {
+  "id": "SE47",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_refuses_what_is_not_a_utf8_csv_index[not UTF-8 in a key]"
+  ]
+ },
+ {
+  "id": "SE48",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_refuses_what_is_not_a_utf8_csv_index[not UTF-8 in the header]"
+  ]
+ },
+ {
+  "id": "SE49",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_read_index_refuses_what_is_not_a_utf8_csv_index[a directory]"
+  ]
+ },
+ {
+  "id": "SE50",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[valid]"
+  ]
+ },
+ {
+  "id": "SE51",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[failure 1 valid]"
+  ]
+ },
+ {
+  "id": "SE52",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[failure 3 limit with API errors valid]"
+  ]
+ },
+ {
+  "id": "SE53",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[cut short valid]"
+  ]
+ },
+ {
+  "id": "SE54",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[valid failure 2]"
+  ]
+ },
+ {
+  "id": "SE55",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[failure 1 valid failure 4]"
+  ]
+ },
+ {
+  "id": "SE56",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[failure 1 failure 2 failure 3]"
+  ]
+ },
+ {
+  "id": "SE57",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[limit with API errors failure 7 failure 5]"
+  ]
+ },
+ {
+  "id": "SE58",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[failure 1 failure 2 cut short]"
+  ]
+ },
+ {
+  "id": "SE59",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[cut short cut short cut short]"
+  ]
+ },
+ {
+  "id": "SE60",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[no line0]"
+  ]
+ },
+ {
+  "id": "SE61",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[no line1]"
+  ]
+ },
+ {
+  "id": "SE62",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[failure 1]"
+  ]
+ },
+ {
+  "id": "SE63",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[cut short]"
+  ]
+ },
+ {
+  "id": "SE64",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[failure 1 failure 2]"
+  ]
+ },
+ {
+  "id": "SE65",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[failure 1 cut short]"
+  ]
+ },
+ {
+  "id": "SE66",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[failure 1 failure 2 ]"
+  ]
+ },
+ {
+  "id": "SE67",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[failure 1 ]"
+  ]
+ },
+ {
+  "id": "SE68",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[valid ]"
+  ]
+ },
+ {
+  "id": "SE69",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[ valid]"
+  ]
+ },
+ {
+  "id": "SE70",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state[failure 1 valid ]"
+  ]
+ },
+ {
+  "id": "SE71",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state_refuses_more_than_three_lines_or_two_valid[failure 1 failure 2 failure 3 failure 4]"
+  ]
+ },
+ {
+  "id": "SE72",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state_refuses_more_than_three_lines_or_two_valid[failure 1 failure 2 failure 3 valid]"
+  ]
+ },
+ {
+  "id": "SE73",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state_refuses_more_than_three_lines_or_two_valid[valid valid]"
+  ]
+ },
+ {
+  "id": "SE74",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state_refuses_more_than_three_lines_or_two_valid[valid failure 1 valid]"
+  ]
+ },
+ {
+  "id": "SE75",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state_refuses_more_than_three_lines_or_two_valid[valid valid valid]"
+  ]
+ },
+ {
+  "id": "SE76",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state_refuses_more_than_three_lines_or_two_valid[   ]"
+  ]
+ },
+ {
+  "id": "SE77",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_row_state_refuses_more_than_three_lines_or_two_valid[valid valid ]"
+  ]
+ },
+ {
+  "id": "SE78",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_order_is_random_shuffle_of_the_string_seed[0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef]"
+  ]
+ },
+ {
+  "id": "SE79",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_order_is_random_shuffle_of_the_string_seed[ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff]"
+  ]
+ },
+ {
+  "id": "SE80",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_order_is_random_shuffle_of_the_string_seed[00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff]"
+  ]
+ },
+ {
+  "id": "SE81",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_order_differs_between_two_seeds_and_keeps_every_item_once"
+  ]
+ },
+ {
+  "id": "SE82",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_order_of_nothing_and_of_one"
+  ]
+ },
+ {
+  "id": "SE83",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[every row valid]"
+  ]
+ },
+ {
+  "id": "SE84",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[an invalid primary replaced]"
+  ]
+ },
+ {
+  "id": "SE85",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[two invalid primaries replaced in order]"
+  ]
+ },
+ {
+  "id": "SE86",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[an invalid reserve row replaces nothing]"
+  ]
+ },
+ {
+  "id": "SE87",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[all four primaries invalid]"
+  ]
+ },
+ {
+  "id": "SE88",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[a deep reserve with invalid rows]"
+  ]
+ },
+ {
+  "id": "SE89",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[invalid rows in every condition]"
+  ]
+ },
+ {
+  "id": "SE90",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[rows with several attempts]"
+  ]
+ },
+ {
+  "id": "SE91",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[a cut short third attempt is terminal]"
+  ]
+ },
+ {
+  "id": "SE92",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[a condition with three valid rows]"
+  ]
+ },
+ {
+  "id": "SE93",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[shortfalls of one to four]"
+  ]
+ },
+ {
+  "id": "SE94",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[rows after the fourth taken are not examined]"
+  ]
+ },
+ {
+  "id": "SE95",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_follow_the_record[rows after a replacement are not examined]"
+  ]
+ },
+ {
+  "id": "SE96",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_take_the_first_four_of_each_permutation_when_every_row_is_valid"
+  ]
+ },
+ {
+  "id": "SE97",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_replacement_comes_from_its_own_permutation"
+  ]
+ },
+ {
+  "id": "SE98",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_the_attempt_used_is_the_valid_one_never_a_superseded_one"
+  ]
+ },
+ {
+  "id": "SE99",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_record_a_shortfall_and_take_all_the_valid_rows"
+  ]
+ },
+ {
+  "id": "SE100",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_ignore_the_pilots_lines"
+  ]
+ },
+ {
+  "id": "SE101",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_ignore_a_running_line_of_a_pilot_row"
+  ]
+ },
+ {
+  "id": "SE102",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_stop_on_a_row_not_ended[a primary running]"
+  ]
+ },
+ {
+  "id": "SE103",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_stop_on_a_row_not_ended[a primary with no line]"
+  ]
+ },
+ {
+  "id": "SE104",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_stop_on_a_row_not_ended[a primary with two failures]"
+  ]
+ },
+ {
+  "id": "SE105",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_stop_on_a_row_not_ended[a primary with a failure and a cut short attempt]"
+  ]
+ },
+ {
+  "id": "SE106",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_stop_on_a_row_not_ended[a primary cut short alone]"
+  ]
+ },
+ {
+  "id": "SE107",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_stop_on_a_row_not_ended[a valid primary with a running line]"
+  ]
+ },
+ {
+  "id": "SE108",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_stop_on_a_row_not_ended[a primary whose third attempt is running]"
+  ]
+ },
+ {
+  "id": "SE109",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_stop_on_a_row_not_ended[a primary with a failure and a running attempt]"
+  ]
+ },
+ {
+  "id": "SE110",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_stop_on_a_row_not_ended[a reserve row running]"
+  ]
+ },
+ {
+  "id": "SE111",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_stop_on_a_row_not_ended[a reserve row with no line]"
+  ]
+ },
+ {
+  "id": "SE112",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_stop_on_a_row_not_ended[the last row of a condition short of valid rows running]"
+  ]
+ },
+ {
+  "id": "SE113",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_stop_on_a_row_not_ended[a running row reached because the condition is short]"
+  ]
+ },
+ {
+  "id": "SE114",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[a line whose row is outside the schedule (above)]"
+  ]
+ },
+ {
+  "id": "SE115",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[a line whose row is outside the schedule (below)]"
+  ]
+ },
+ {
+  "id": "SE116",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[a block that differs]"
+  ]
+ },
+ {
+  "id": "SE117",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[an empty block]"
+  ]
+ },
+ {
+  "id": "SE118",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[a position that differs]"
+  ]
+ },
+ {
+  "id": "SE119",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[a condition that differs]"
+  ]
+ },
+ {
+  "id": "SE120",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[an unknown condition]"
+  ]
+ },
+ {
+  "id": "SE121",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[a condition in lower case]"
+  ]
+ },
+ {
+  "id": "SE122",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[an empty key]"
+  ]
+ },
+ {
+  "id": "SE123",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[an empty key on a second row]"
+  ]
+ },
+ {
+  "id": "SE124",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[a key repeated across two rows]"
+  ]
+ },
+ {
+  "id": "SE125",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[a key repeated inside a row]"
+  ]
+ },
+ {
+  "id": "SE126",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[four lines for a row]"
+  ]
+ },
+ {
+  "id": "SE127",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[four lines for a row, one valid]"
+  ]
+ },
+ {
+  "id": "SE128",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[four lines for a row of the reserve]"
+  ]
+ },
+ {
+  "id": "SE129",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[two valid lines for a row]"
+  ]
+ },
+ {
+  "id": "SE130",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[two valid lines of three for a row]"
+  ]
+ },
+ {
+  "id": "SE131",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_line_the_record_refuses[two valid lines for a row of C]"
+  ]
+ },
+ {
+  "id": "SE132",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_schedule_whose_block_is_not_an_integer[an examined row]"
+  ]
+ },
+ {
+  "id": "SE133",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_rows_refuse_a_schedule_whose_block_is_not_an_integer[the last row of a permutation]"
+  ]
+ },
+ {
+  "id": "SE134",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[every row valid]"
+  ]
+ },
+ {
+  "id": "SE135",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[an invalid primary replaced]"
+  ]
+ },
+ {
+  "id": "SE136",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[two invalid primaries replaced in order]"
+  ]
+ },
+ {
+  "id": "SE137",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[an invalid reserve row replaces nothing]"
+  ]
+ },
+ {
+  "id": "SE138",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[all four primaries invalid]"
+  ]
+ },
+ {
+  "id": "SE139",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[a deep reserve with invalid rows]"
+  ]
+ },
+ {
+  "id": "SE140",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[invalid rows in every condition]"
+  ]
+ },
+ {
+  "id": "SE141",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[rows with several attempts]"
+  ]
+ },
+ {
+  "id": "SE142",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[a cut short third attempt is terminal]"
+  ]
+ },
+ {
+  "id": "SE143",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[a condition with three valid rows]"
+  ]
+ },
+ {
+  "id": "SE144",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[shortfalls of one to four]"
+  ]
+ },
+ {
+  "id": "SE145",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[rows after the fourth taken are not examined]"
+  ]
+ },
+ {
+  "id": "SE146",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_in_process[rows after a replacement are not examined]"
+  ]
+ },
+ {
+  "id": "SE147",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[every row valid]"
+  ]
+ },
+ {
+  "id": "SE148",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[an invalid primary replaced]"
+  ]
+ },
+ {
+  "id": "SE149",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[two invalid primaries replaced in order]"
+  ]
+ },
+ {
+  "id": "SE150",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[an invalid reserve row replaces nothing]"
+  ]
+ },
+ {
+  "id": "SE151",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[all four primaries invalid]"
+  ]
+ },
+ {
+  "id": "SE152",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[a deep reserve with invalid rows]"
+  ]
+ },
+ {
+  "id": "SE153",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[invalid rows in every condition]"
+  ]
+ },
+ {
+  "id": "SE154",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[rows with several attempts]"
+  ]
+ },
+ {
+  "id": "SE155",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[a cut short third attempt is terminal]"
+  ]
+ },
+ {
+  "id": "SE156",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[a condition with three valid rows]"
+  ]
+ },
+ {
+  "id": "SE157",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[shortfalls of one to four]"
+  ]
+ },
+ {
+  "id": "SE158",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[rows after the fourth taken are not examined]"
+  ]
+ },
+ {
+  "id": "SE159",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_key_json_follows_the_record_from_the_command_line[rows after a replacement are not examined]"
+  ]
+ },
+ {
+  "id": "SE160",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_the_commitment_is_the_hash_of_key_json_and_the_only_output"
+  ]
+ },
+ {
+  "id": "SE161",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_main_in_process_prints_only_the_hash_and_returns_0"
+  ]
+ },
+ {
+  "id": "SE162",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_the_real_schedule_and_every_row_valid_gives_sixteen_items_in_four_conditions"
+  ]
+ },
+ {
+  "id": "SE163",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_the_attempt_recorded_is_the_valid_one_and_its_key_is_the_index_key"
+  ]
+ },
+ {
+  "id": "SE164",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_the_shortfall_is_recorded_not_hidden"
+  ]
+ },
+ {
+  "id": "SE165",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_replacements_stay_in_their_condition_and_no_row_is_taken_twice"
+  ]
+ },
+ {
+  "id": "SE166",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_the_commit_is_head_after_a_further_commit"
+  ]
+ },
+ {
+  "id": "SE167",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_the_index_hash_is_the_hash_of_the_whole_file_pilot_lines_included"
+  ]
+ },
+ {
+  "id": "SE168",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_ignores_the_pilots_lines"
+  ]
+ },
+ {
+  "id": "SE169",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_ignores_the_pilots_lines_even_between_the_schedules"
+  ]
+ },
+ {
+  "id": "SE170",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_reads_no_attempt_folder_a_valid_row_stays_whatever_its_measures"
+  ]
+ },
+ {
+  "id": "SE171",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_reads_nothing_but_the_index_in_the_kept_root"
+  ]
+ },
+ {
+  "id": "SE172",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_the_order_reproduces_from_the_seed_and_no_wrong_order_does"
+  ]
+ },
+ {
+  "id": "SE173",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_two_runs_give_different_seeds_ids_and_orders_and_the_same_selection"
+  ]
+ },
+ {
+  "id": "SE174",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_the_same_draw_and_index_give_the_same_selection_every_time"
+  ]
+ },
+ {
+  "id": "SE175",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_writes_only_key_json_in_the_key_root_in_process"
+  ]
+ },
+ {
+  "id": "SE176",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_writes_only_key_json_in_the_key_root_from_the_command_line"
+  ]
+ },
+ {
+  "id": "SE177",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_the_default_key_root_is_under_the_home_folder"
+  ]
+ },
+ {
+  "id": "SE178",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a seed other than 20261206]"
+  ]
+ },
+ {
+  "id": "SE179",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[the seed as a string]"
+  ]
+ },
+ {
+  "id": "SE180",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a schedule hash that is not the schedule's]"
+  ]
+ },
+ {
+  "id": "SE181",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[two entries of a permutation swapped]"
+  ]
+ },
+ {
+  "id": "SE182",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[permutations of another seed]"
+  ]
+ },
+ {
+  "id": "SE183",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a condition missing from the permutations]"
+  ]
+ },
+ {
+  "id": "SE184",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a permutation reversed]"
+  ]
+ },
+ {
+  "id": "SE185",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a permutation one row short]"
+  ]
+ },
+ {
+  "id": "SE186",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a draw that is not JSON]"
+  ]
+ },
+ {
+  "id": "SE187",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a draw that is an empty file]"
+  ]
+ },
+ {
+  "id": "SE188",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a draw that is a JSON list]"
+  ]
+ },
+ {
+  "id": "SE189",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a draw that is not UTF-8]"
+  ]
+ },
+ {
+  "id": "SE190",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a draw changed after its hash was committed]"
+  ]
+ },
+ {
+  "id": "SE191",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[no draw.json]"
+  ]
+ },
+ {
+  "id": "SE192",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a hash that is in no line of the record]"
+  ]
+ },
+ {
+  "id": "SE193",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a hash in the working tree only]"
+  ]
+ },
+ {
+  "id": "SE194",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a hash in the title only]"
+  ]
+ },
+ {
+  "id": "SE195",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a hash on the Decisions line only]"
+  ]
+ },
+ {
+  "id": "SE196",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a hash in section 1 only]"
+  ]
+ },
+ {
+  "id": "SE197",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_from_the_command_line[a hash after the Decisions line, on a later Status line]"
+  ]
+ },
+ {
+  "id": "SE198",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_in_process[a seed other than 20261206]"
+  ]
+ },
+ {
+  "id": "SE199",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_in_process[two entries of a permutation swapped]"
+  ]
+ },
+ {
+  "id": "SE200",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_in_process[no draw.json]"
+  ]
+ },
+ {
+  "id": "SE201",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_in_process[a hash in the working tree only]"
+  ]
+ },
+ {
+  "id": "SE202",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_outside_the_record_in_process[a hash on the Decisions line only]"
+  ]
+ },
+ {
+  "id": "SE203",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_draw_of_another_schedule"
+  ]
+ },
+ {
+  "id": "SE204",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[a line whose row is outside the schedule (above)]"
+  ]
+ },
+ {
+  "id": "SE205",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[a line whose row is outside the schedule (below)]"
+  ]
+ },
+ {
+  "id": "SE206",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[a block that differs]"
+  ]
+ },
+ {
+  "id": "SE207",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[an empty block]"
+  ]
+ },
+ {
+  "id": "SE208",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[a position that differs]"
+  ]
+ },
+ {
+  "id": "SE209",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[a condition that differs]"
+  ]
+ },
+ {
+  "id": "SE210",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[an unknown condition]"
+  ]
+ },
+ {
+  "id": "SE211",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[a condition in lower case]"
+  ]
+ },
+ {
+  "id": "SE212",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[an empty key]"
+  ]
+ },
+ {
+  "id": "SE213",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[an empty key on a second row]"
+  ]
+ },
+ {
+  "id": "SE214",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[a key repeated across two rows]"
+  ]
+ },
+ {
+  "id": "SE215",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[a key repeated inside a row]"
+  ]
+ },
+ {
+  "id": "SE216",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[four lines for a row]"
+  ]
+ },
+ {
+  "id": "SE217",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[four lines for a row, one valid]"
+  ]
+ },
+ {
+  "id": "SE218",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[four lines for a row of the reserve]"
+  ]
+ },
+ {
+  "id": "SE219",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[two valid lines for a row]"
+  ]
+ },
+ {
+  "id": "SE220",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[two valid lines of three for a row]"
+  ]
+ },
+ {
+  "id": "SE221",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_from_the_command_line[two valid lines for a row of C]"
+  ]
+ },
+ {
+  "id": "SE222",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_in_process[a line whose row is outside the schedule (above)]"
+  ]
+ },
+ {
+  "id": "SE223",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_in_process[a key repeated across two rows]"
+  ]
+ },
+ {
+  "id": "SE224",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_in_process[four lines for a row]"
+  ]
+ },
+ {
+  "id": "SE225",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_in_process[two valid lines for a row]"
+  ]
+ },
+ {
+  "id": "SE226",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_line_the_record_refuses_in_process[an empty key]"
+  ]
+ },
+ {
+  "id": "SE227",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_from_the_command_line[a primary running]"
+  ]
+ },
+ {
+  "id": "SE228",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_from_the_command_line[a primary with no line]"
+  ]
+ },
+ {
+  "id": "SE229",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_from_the_command_line[a primary with two failures]"
+  ]
+ },
+ {
+  "id": "SE230",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_from_the_command_line[a primary with a failure and a cut short attempt]"
+  ]
+ },
+ {
+  "id": "SE231",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_from_the_command_line[a primary cut short alone]"
+  ]
+ },
+ {
+  "id": "SE232",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_from_the_command_line[a valid primary with a running line]"
+  ]
+ },
+ {
+  "id": "SE233",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_from_the_command_line[a primary whose third attempt is running]"
+  ]
+ },
+ {
+  "id": "SE234",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_from_the_command_line[a primary with a failure and a running attempt]"
+  ]
+ },
+ {
+  "id": "SE235",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_from_the_command_line[a reserve row running]"
+  ]
+ },
+ {
+  "id": "SE236",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_from_the_command_line[a reserve row with no line]"
+  ]
+ },
+ {
+  "id": "SE237",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_from_the_command_line[the last row of a condition short of valid rows running]"
+  ]
+ },
+ {
+  "id": "SE238",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_from_the_command_line[a running row reached because the condition is short]"
+  ]
+ },
+ {
+  "id": "SE239",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_in_process[a primary running]"
+  ]
+ },
+ {
+  "id": "SE240",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_in_process[a reserve row running]"
+  ]
+ },
+ {
+  "id": "SE241",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_stops_on_a_row_not_ended_in_process[a primary with no line]"
+  ]
+ },
+ {
+  "id": "SE242",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_schedule_whose_block_is_not_an_integer[an examined row]"
+  ]
+ },
+ {
+  "id": "SE243",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_schedule_whose_block_is_not_an_integer[the last row of a permutation]"
+  ]
+ },
+ {
+  "id": "SE244",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_index_the_record_refuses[no index]"
+  ]
+ },
+ {
+  "id": "SE245",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_index_the_record_refuses[an empty index]"
+  ]
+ },
+ {
+  "id": "SE246",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_index_the_record_refuses[an index with a header only and no row]"
+  ]
+ },
+ {
+  "id": "SE247",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_index_the_record_refuses[an index that is not UTF-8]"
+  ]
+ },
+ {
+  "id": "SE248",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_index_the_record_refuses[an index with a UTF-16 byte order]"
+  ]
+ },
+ {
+  "id": "SE249",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_index_that_lacks_a_column[key]"
+  ]
+ },
+ {
+  "id": "SE250",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_index_that_lacks_a_column[row]"
+  ]
+ },
+ {
+  "id": "SE251",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_index_that_lacks_a_column[block]"
+  ]
+ },
+ {
+  "id": "SE252",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_index_that_lacks_a_column[position]"
+  ]
+ },
+ {
+  "id": "SE253",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_index_that_lacks_a_column[condition]"
+  ]
+ },
+ {
+  "id": "SE254",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_index_that_lacks_a_column[outcome]"
+  ]
+ },
+ {
+  "id": "SE255",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_accepts_an_index_with_only_the_columns_it_needs"
+  ]
+ },
+ {
+  "id": "SE256",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_when_key_json_exists_and_leaves_it_as_it_was"
+  ]
+ },
+ {
+  "id": "SE257",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_second_run_in_the_same_key_root"
+  ]
+ },
+ {
+  "id": "SE258",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_key_json_that_is_a_dangling_link"
+  ]
+ },
+ {
+  "id": "SE259",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_uncommitted_change_from_the_command_line[analysis file modified]"
+  ]
+ },
+ {
+  "id": "SE260",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_uncommitted_change_from_the_command_line[analysis file modified and staged]"
+  ]
+ },
+ {
+  "id": "SE261",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_uncommitted_change_from_the_command_line[analysis file added]"
+  ]
+ },
+ {
+  "id": "SE262",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_uncommitted_change_from_the_command_line[analysis file added and staged]"
+  ]
+ },
+ {
+  "id": "SE263",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_uncommitted_change_from_the_command_line[analysis folder untracked, nested]"
+  ]
+ },
+ {
+  "id": "SE264",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_uncommitted_change_from_the_command_line[a pycache beside a real new file]"
+  ]
+ },
+ {
+  "id": "SE265",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_uncommitted_change_from_the_command_line[schedule modified]"
+  ]
+ },
+ {
+  "id": "SE266",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_uncommitted_change_from_the_command_line[schedule modified and staged]"
+  ]
+ },
+ {
+  "id": "SE267",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_uncommitted_change_in_process[analysis file modified]"
+  ]
+ },
+ {
+  "id": "SE268",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_uncommitted_change_in_process[analysis file added]"
+  ]
+ },
+ {
+  "id": "SE269",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_an_uncommitted_change_in_process[schedule modified]"
+  ]
+ },
+ {
+  "id": "SE270",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_repository_with_no_commit"
+  ]
+ },
+ {
+  "id": "SE271",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_accepts_an_uncommitted_change_outside_analysis_and_the_schedule"
+  ]
+ },
+ {
+  "id": "SE272",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_reads_the_record_at_head_so_a_changed_working_copy_does_not_matter"
+  ]
+ },
+ {
+  "id": "SE273",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_hash_that_is_only_in_the_working_copy_of_the_record"
+  ]
+ },
+ {
+  "id": "SE274",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_key_root_out_of_place[the key root inside the repository]"
+  ]
+ },
+ {
+  "id": "SE275",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_key_root_out_of_place[the key root is the repository]"
+  ]
+ },
+ {
+  "id": "SE276",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_key_root_out_of_place[the key root inside the kept root]"
+  ]
+ },
+ {
+  "id": "SE277",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_key_root_out_of_place[the key root is the kept root]"
+  ]
+ },
+ {
+  "id": "SE278",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_key_root_out_of_place[the key root inside the results root]"
+  ]
+ },
+ {
+  "id": "SE279",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_key_root_out_of_place[the key root inside a folder of the results root]"
+  ]
+ },
+ {
+  "id": "SE280",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_key_root_out_of_place[the key root inside the review root]"
+  ]
+ },
+ {
+  "id": "SE281",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_key_root_out_of_place[the key root is the review root]"
+  ]
+ },
+ {
+  "id": "SE282",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_review_root_out_of_place[the review root inside the repository]"
+  ]
+ },
+ {
+  "id": "SE283",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_review_root_out_of_place[the review root is the repository]"
+  ]
+ },
+ {
+  "id": "SE284",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_review_root_out_of_place[the review root inside the kept root]"
+  ]
+ },
+ {
+  "id": "SE285",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_review_root_out_of_place[the review root inside the results root]"
+  ]
+ },
+ {
+  "id": "SE286",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_review_root_out_of_place[the review root inside the key root]"
+  ]
+ },
+ {
+  "id": "SE287",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_review_root_out_of_place[the review root is the key root]"
+  ]
+ },
+ {
+  "id": "SE288",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_key_root_that_is_a_link_into_the_repository"
+  ]
+ },
+ {
+  "id": "SE289",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_key_root_reached_by_dotdot_from_the_repository"
+  ]
+ },
+ {
+  "id": "SE290",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_kept_root_that_holds_the_key_root_in_process"
+  ]
+ },
+ {
+  "id": "SE291",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_refuses_a_review_root_inside_the_results_root_in_process"
+  ]
+ },
+ {
+  "id": "SE292",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_select.py::test_select_accepts_roots_that_only_look_alike"
+  ]
+ }
+]
