@@ -98,7 +98,8 @@ runs, the initial collection from the case's frozen record.
      ended* otherwise: a line without an outcome, or fewer than three lines and none valid (no line,
      and an attempt cut short, included: D1). More than three lines, or more than one `valid`, is
      refused. The refusals of items 2 and 3 hold for every line and row of the index, examined or
-     not; only a row not ended waits for the walk (item 4).
+     not; only a row not ended waits for the walk (item 4). A third attempt cut short leaves the row
+     terminal and not valid; one cut short with fewer than three attempts is pending resolution (D1).
   4. **The walk.** Per condition, its permutation in order: a valid row is taken while fewer than
      four are taken; a row terminal and not valid is excluded; a row not ended stops the command;
      the rows after the fourth taken are not examined. A row taken from the permutation's first
@@ -294,9 +295,18 @@ acceptance fixtures of `specs/human_review.md` list them.
 
 ## Decisions
 
-**D1 · Terminal means ended** (Claude; approved). A row is replaced only when its outcome is final
-and not valid; a row still running or cut short stops the selection, so no replacement is made on
-a state that can change.
+**D1 · Terminal means ended** (Claude; approved; clarified 16 December 2026 at the author's
+request). A row is replaced only when its outcome is final and not valid; a row whose state can
+still change stops the selection, so no replacement is made on it. Two cases of an attempt cut
+short are told apart:
+- *pending resolution*: a row with fewer than three attempts, none valid, the last cut short, or
+  with a line that has no outcome yet. Whether it runs again is the author's decision, written in
+  `DEVIATIONS.md` (`specs/harness.md`, R17); until then the row is not ended, and `select` stops
+  when it examines it;
+- *attempts exhausted*: a third attempt recorded as cut short, after two ended ones, none valid. A
+  row has at most three attempts, the one cut short among them (§6; `specs/harness.md`, R16), so
+  none is left: the row is terminal and not valid, replaced from its own reserve, and its three
+  outcomes are kept in `key.json`'s `excluded`.
 
 **D2 · Opaque ids from `secrets`** (Claude; approved). Ids derived from a seed could be recomputed
 from the code and the schedule; random ids are recorded in the key and covered by its commitment.
