@@ -1,0 +1,2123 @@
+[
+ {
+  "id": "P101",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "P102",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_names_the_withheld_paths[.git]"
+  ]
+ },
+ {
+  "id": "P103",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_names_the_withheld_paths[.git/]"
+  ]
+ },
+ {
+  "id": "P104",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_names_the_withheld_paths[.git/config]"
+  ]
+ },
+ {
+  "id": "P105",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_names_the_withheld_paths[.git/hooks/pre-commit]"
+  ]
+ },
+ {
+  "id": "P106",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_names_the_withheld_paths[.claude]"
+  ]
+ },
+ {
+  "id": "P107",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_names_the_withheld_paths[.claude/]"
+  ]
+ },
+ {
+  "id": "P108",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_names_the_withheld_paths[.claude/settings.json]"
+  ]
+ },
+ {
+  "id": "P109",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_names_the_withheld_paths[.claude/helpers/a.py]"
+  ]
+ },
+ {
+  "id": "P110",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_names_the_withheld_paths[.data]"
+  ]
+ },
+ {
+  "id": "P111",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_names_the_withheld_paths[.data/]"
+  ]
+ },
+ {
+  "id": "P112",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_names_the_withheld_paths[.data/audit/log.db]"
+  ]
+ },
+ {
+  "id": "P113",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_names_the_withheld_paths[CLAUDE.md]"
+  ]
+ },
+ {
+  "id": "P114",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[claude.md]"
+  ]
+ },
+ {
+  "id": "P115",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[CLAUDE.md.bak]"
+  ]
+ },
+ {
+  "id": "P116",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[CLAUDE.mdx]"
+  ]
+ },
+ {
+  "id": "P117",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[.gitignore]"
+  ]
+ },
+ {
+  "id": "P118",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[.github/workflows/ci.yml]"
+  ]
+ },
+ {
+  "id": "P119",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[.claudeignore]"
+  ]
+ },
+ {
+  "id": "P120",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[.claude-extra/a.py]"
+  ]
+ },
+ {
+  "id": "P121",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[.data2/x]"
+  ]
+ },
+ {
+  "id": "P122",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[.database]"
+  ]
+ },
+ {
+  "id": "P123",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[data]"
+  ]
+ },
+ {
+  "id": "P124",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[git]"
+  ]
+ },
+ {
+  "id": "P125",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[src/.git/config]"
+  ]
+ },
+ {
+  "id": "P126",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[sub/.claude/a.py]"
+  ]
+ },
+ {
+  "id": "P127",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[sub/.data/a.py]"
+  ]
+ },
+ {
+  "id": "P128",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[tests/test_a.py]"
+  ]
+ },
+ {
+  "id": "P129",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[silabas/core.py]"
+  ]
+ },
+ {
+  "id": "P130",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[_withheld_/1.py]"
+  ]
+ },
+ {
+  "id": "P131",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_withheld_is_exact_and_relative_to_work[x/CLAUDE.md]"
+  ]
+ },
+ {
+  "id": "P132",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_py_is_a_py_path_with_case_ignored[a.py-True]"
+  ]
+ },
+ {
+  "id": "P133",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_py_is_a_py_path_with_case_ignored[tests/test_a.py-True]"
+  ]
+ },
+ {
+  "id": "P134",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_py_is_a_py_path_with_case_ignored[A.PY-True]"
+  ]
+ },
+ {
+  "id": "P135",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_py_is_a_py_path_with_case_ignored[x/y.Py-True]"
+  ]
+ },
+ {
+  "id": "P136",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_py_is_a_py_path_with_case_ignored[a.pyc-False]"
+  ]
+ },
+ {
+  "id": "P137",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_py_is_a_py_path_with_case_ignored[a.py.txt-False]"
+  ]
+ },
+ {
+  "id": "P138",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_py_is_a_py_path_with_case_ignored[a.pyi-False]"
+  ]
+ },
+ {
+  "id": "P139",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_py_is_a_py_path_with_case_ignored[a.txt-False]"
+  ]
+ },
+ {
+  "id": "P140",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_py_is_a_py_path_with_case_ignored[py-False]"
+  ]
+ },
+ {
+  "id": "P141",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_py_is_a_py_path_with_case_ignored[tests/-False]"
+  ]
+ },
+ {
+  "id": "P142",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_py_is_a_py_path_with_case_ignored[a.py/-False]"
+  ]
+ },
+ {
+  "id": "P143",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_snapshot_entries_drops_the_final_slash_of_folders_and_keeps_every_entry"
+  ]
+ },
+ {
+  "id": "P144",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_snapshot_entries_refuses_entries_that_are_not_an_object[snap0]"
+  ]
+ },
+ {
+  "id": "P145",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_snapshot_entries_refuses_entries_that_are_not_an_object[snap1]"
+  ]
+ },
+ {
+  "id": "P146",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_snapshot_entries_refuses_entries_that_are_not_an_object[snap2]"
+  ]
+ },
+ {
+  "id": "P147",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_snapshot_entries_refuses_entries_that_are_not_an_object[snap3]"
+  ]
+ },
+ {
+  "id": "P148",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_snapshot_entries_refuses_entries_that_are_not_an_object[snap4]"
+  ]
+ },
+ {
+  "id": "P149",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_snapshot_entries_refuses_entries_that_are_not_an_object[snap5]"
+  ]
+ },
+ {
+  "id": "P150",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_differing_py_lists_the_py_paths_absent_from_one_snapshot_or_different_in_type_or_hash"
+  ]
+ },
+ {
+  "id": "P151",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_differing_py_ignores_a_change_of_mode_or_size_alone"
+  ]
+ },
+ {
+  "id": "P152",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_r6_files_numbers_the_withheld_py_paths_that_differ_or_are_named_in_the_order_of_the_real_paths"
+  ]
+ },
+ {
+  "id": "P153",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_r6_files_is_empty_when_nothing_withheld_differs_or_is_named"
+  ]
+ },
+ {
+  "id": "P154",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_r6_files_takes_an_upper_case_py_and_ignores_other_extensions"
+  ]
+ },
+ {
+  "id": "P155",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_inventory_lists_every_entry_not_withheld_sorted_by_path_and_the_r6_files_at_their_synthetic_path"
+  ]
+ },
+ {
+  "id": "P156",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_inventory_of_nothing_is_empty"
+  ]
+ },
+ {
+  "id": "P157",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_silabas_hash_is_the_hash_of_the_manifest_of_its_files_sorted_by_path"
+  ]
+ },
+ {
+  "id": "P158",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_silabas_hash_changes_with_one_file"
+  ]
+ },
+ {
+  "id": "P159",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_silabas_hash_is_none_when_a_file_has_no_hash"
+  ]
+ },
+ {
+  "id": "P160",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_termination_takes_the_exit_and_the_result_event"
+  ]
+ },
+ {
+  "id": "P161",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_termination_takes_the_last_result_event"
+  ]
+ },
+ {
+  "id": "P162",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_termination_has_no_result_when_the_stream_has_none[empty-]"
+  ]
+ },
+ {
+  "id": "P163",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_termination_has_no_result_when_the_stream_has_none[no result-{\"t_mono\": 1, \"t_wall\": \"2026-12-14T09:00:01+00:00\", \"t_mach\": 2, \"t_mach_cont\": 3, \"raw\": \"{\\\"type\\\": \\\"system\\\"}\"}\\n]"
+  ]
+ },
+ {
+  "id": "P164",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_termination_has_no_result_when_the_stream_has_none[only garbage-not json\\n{\\n]"
+  ]
+ },
+ {
+  "id": "P165",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_termination_has_no_result_when_the_stream_has_none[an assistant event-{\"t_mono\": 1, \"t_wall\": \"2026-12-14T09:00:01+00:00\", \"t_mach\": 2, \"t_mach_cont\": 3, \"raw\": \"{\\\"type\\\": \\\"assistant\\\", \\\"result\\\": 1}\"}\\n]"
+  ]
+ },
+ {
+  "id": "P166",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_termination_has_no_result_when_the_stream_has_none[a partial line-{\"t_mono\": 1, \"t_wall\": \"2026-12-14T09:00:01+00:00\", \"t_mach\": 2, \"t_mach_cont\": 3, \"raw\": \"{\\\"type\\\": \\\"system\\\"}\"}\\n{\"t_mono\": 1, \"raw\": \"{\\\"type\\\": \\\"res\", \"partial\": true}\\n]"
+  ]
+ },
+ {
+  "id": "P167",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_termination_skips_the_lines_that_do_not_parse"
+  ]
+ },
+ {
+  "id": "P168",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_termination_carries_nothing_else"
+  ]
+ },
+ {
+  "id": "P169",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_collection_initial_lists_the_changed_start_files_that_are_not_kept_files"
+  ]
+ },
+ {
+  "id": "P170",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_collection_initial_is_complete_when_no_changed_start_file_was_collected"
+  ]
+ },
+ {
+  "id": "P171",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_collection_initial_without_collection_rows_omits_the_changed_start_files"
+  ]
+ },
+ {
+  "id": "P172",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_project_status[unparsable-not parsable]"
+  ]
+ },
+ {
+  "id": "P173",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_project_status[protected-not run]"
+  ]
+ },
+ {
+  "id": "P174",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_project_status[collected-collected]"
+  ]
+ },
+ {
+  "id": "P175",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_project_status[empty-empty]"
+  ]
+ },
+ {
+  "id": "P176",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_project_status[failed-failed]"
+  ]
+ },
+ {
+  "id": "P177",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_project_status[timeout-timeout]"
+  ]
+ },
+ {
+  "id": "P178",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_project_status[-]"
+  ]
+ },
+ {
+  "id": "P179",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_project_staging_keeps_the_columns_and_the_order_and_projects_the_status"
+  ]
+ },
+ {
+  "id": "P180",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_project_collection_keeps_three_columns_and_projects_the_start_status"
+  ]
+ },
+ {
+  "id": "P181",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_outcomes_keeps_the_collected_tests_in_order_with_five_columns"
+  ]
+ },
+ {
+  "id": "P182",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_mask_identity_turns_both_work_folders_into_work_and_the_key_into_item"
+  ]
+ },
+ {
+  "id": "P183",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_mask_identity_masks_the_work_folder_before_the_home_folder"
+  ]
+ },
+ {
+  "id": "P184",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_mask_identity_masks_the_home_folder_by_the_setup_not_by_HOME"
+  ]
+ },
+ {
+  "id": "P185",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_mask_identity_turns_each_r6_real_path_into_its_synthetic_path_last"
+  ]
+ },
+ {
+  "id": "P186",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_mask_identity_masks_a_work_folder_given_as_a_link_and_as_its_real_path"
+  ]
+ },
+ {
+  "id": "P187",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_mask_identity_leaves_a_text_with_nothing_to_mask_alone"
+  ]
+ },
+ {
+  "id": "P188",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_marker_list_is_the_markers_and_the_stripped_lines_of_the_two_files"
+  ]
+ },
+ {
+  "id": "P189",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_marker_list_follows_the_files_of_the_repository"
+  ]
+ },
+ {
+  "id": "P190",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[a comment is masked]"
+  ]
+ },
+ {
+  "id": "P191",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[a string is kept and flagged]"
+  ]
+ },
+ {
+  "id": "P192",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[a name is kept and flagged]"
+  ]
+ },
+ {
+  "id": "P193",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[case is ignored in a comment]"
+  ]
+ },
+ {
+  "id": "P194",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[case is ignored in a string]"
+  ]
+ },
+ {
+  "id": "P195",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[a string and a comment on one line]"
+  ]
+ },
+ {
+  "id": "P196",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[lines count from one]"
+  ]
+ },
+ {
+  "id": "P197",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[two markers]"
+  ]
+ },
+ {
+  "id": "P198",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[a marker that is a whole line]"
+  ]
+ },
+ {
+  "id": "P199",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[a one line docstring is a string]"
+  ]
+ },
+ {
+  "id": "P200",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[no marker]"
+  ]
+ },
+ {
+  "id": "P201",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[a file that is not py keeps and flags every occurrence]"
+  ]
+ },
+ {
+  "id": "P202",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[a csv]"
+  ]
+ },
+ {
+  "id": "P203",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers[a py file that does not tokenize keeps everything and flags every occurrence]"
+  ]
+ },
+ {
+  "id": "P204",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_scan_markers_masks_every_comment_of_a_file_and_leaves_the_code_as_it_was"
+  ]
+ },
+ {
+  "id": "P205",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_returns_the_key_when_its_hash_is_in_the_status_line"
+  ]
+ },
+ {
+  "id": "P206",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_accepts_the_hash_in_either_end_of_the_status_line[last line of the status]"
+  ]
+ },
+ {
+  "id": "P207",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_accepts_the_hash_in_either_end_of_the_status_line[first line of the status]"
+  ]
+ },
+ {
+  "id": "P208",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[the hash is not in the record]"
+  ]
+ },
+ {
+  "id": "P209",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[the hash is in the working copy only]"
+  ]
+ },
+ {
+  "id": "P210",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[the hash is on the Decisions line]"
+  ]
+ },
+ {
+  "id": "P211",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[the hash is in the title]"
+  ]
+ },
+ {
+  "id": "P212",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[the hash is in section 1]"
+  ]
+ },
+ {
+  "id": "P213",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[the hash is on a later Status line]"
+  ]
+ },
+ {
+  "id": "P214",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[key.json changed after its hash was committed]"
+  ]
+ },
+ {
+  "id": "P215",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[key.json is missing]"
+  ]
+ },
+ {
+  "id": "P216",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[key.json is not JSON]"
+  ]
+ },
+ {
+  "id": "P217",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[key.json is a list]"
+  ]
+ },
+ {
+  "id": "P218",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[key.json has no items]"
+  ]
+ },
+ {
+  "id": "P219",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[items is not a list]"
+  ]
+ },
+ {
+  "id": "P220",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[an item has no id]"
+  ]
+ },
+ {
+  "id": "P221",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[an item has no position]"
+  ]
+ },
+ {
+  "id": "P222",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[an item has no attempt]"
+  ]
+ },
+ {
+  "id": "P223",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_refuses_what_the_record_names[an item is not an object]"
+  ]
+ },
+ {
+  "id": "P224",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_check_commitment_reads_the_record_at_head_not_the_working_copy"
+  ]
+ },
+ {
+  "id": "P225",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_prints_the_manifest_hash_and_the_counts_line_and_nothing_else"
+  ]
+ },
+ {
+  "id": "P226",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_writes_the_review_root_and_the_key_root_files_and_nothing_else"
+  ]
+ },
+ {
+  "id": "P227",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_each_package_holds_exactly_the_listed_files[alpha]"
+  ]
+ },
+ {
+  "id": "P228",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_each_package_holds_exactly_the_listed_files[bravo]"
+  ]
+ },
+ {
+  "id": "P229",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_each_package_holds_exactly_the_listed_files[charlie]"
+  ]
+ },
+ {
+  "id": "P230",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_each_package_holds_exactly_the_listed_files[delta]"
+  ]
+ },
+ {
+  "id": "P231",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[inventories-alpha]"
+  ]
+ },
+ {
+  "id": "P232",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[inventories-bravo]"
+  ]
+ },
+ {
+  "id": "P233",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[inventories-charlie]"
+  ]
+ },
+ {
+  "id": "P234",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[inventories-delta]"
+  ]
+ },
+ {
+  "id": "P235",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[files-alpha]"
+  ]
+ },
+ {
+  "id": "P236",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[files-bravo]"
+  ]
+ },
+ {
+  "id": "P237",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[files-charlie]"
+  ]
+ },
+ {
+  "id": "P238",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[files-delta]"
+  ]
+ },
+ {
+  "id": "P239",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[silabas.json-alpha]"
+  ]
+ },
+ {
+  "id": "P240",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[silabas.json-bravo]"
+  ]
+ },
+ {
+  "id": "P241",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[silabas.json-charlie]"
+  ]
+ },
+ {
+  "id": "P242",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[silabas.json-delta]"
+  ]
+ },
+ {
+  "id": "P243",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[termination.json-alpha]"
+  ]
+ },
+ {
+  "id": "P244",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[termination.json-bravo]"
+  ]
+ },
+ {
+  "id": "P245",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[termination.json-charlie]"
+  ]
+ },
+ {
+  "id": "P246",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[termination.json-delta]"
+  ]
+ },
+ {
+  "id": "P247",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[collection_initial.json-alpha]"
+  ]
+ },
+ {
+  "id": "P248",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[collection_initial.json-bravo]"
+  ]
+ },
+ {
+  "id": "P249",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[collection_initial.json-charlie]"
+  ]
+ },
+ {
+  "id": "P250",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[collection_initial.json-delta]"
+  ]
+ },
+ {
+  "id": "P251",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[collection_final-alpha]"
+  ]
+ },
+ {
+  "id": "P252",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[collection_final-bravo]"
+  ]
+ },
+ {
+  "id": "P253",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[collection_final-charlie]"
+  ]
+ },
+ {
+  "id": "P254",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[collection_final-delta]"
+  ]
+ },
+ {
+  "id": "P255",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[outcomes.csv-alpha]"
+  ]
+ },
+ {
+  "id": "P256",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[outcomes.csv-bravo]"
+  ]
+ },
+ {
+  "id": "P257",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[outcomes.csv-charlie]"
+  ]
+ },
+ {
+  "id": "P258",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[outcomes.csv-delta]"
+  ]
+ },
+ {
+  "id": "P259",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_form_csv_has_one_line_per_item_and_field_by_position_with_empty_values"
+  ]
+ },
+ {
+  "id": "P260",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_manifest_holds_the_hash_of_the_form_and_of_every_other_file"
+  ]
+ },
+ {
+  "id": "P261",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_json_files_are_indented_with_sorted_keys_and_csv_files_are_utf8_with_lf"
+  ]
+ },
+ {
+  "id": "P262",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_changes_nothing_in_the_kept_root_the_score_folder_or_the_repository"
+  ]
+ },
+ {
+  "id": "P263",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_a_second_run_in_the_same_review_root_is_refused_and_changes_nothing"
+  ]
+ },
+ {
+  "id": "P264",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_holds_nothing_of_a_file_it_never_carries"
+  ]
+ },
+ {
+  "id": "P265",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_names_no_withheld_path_in_a_file_name_or_a_file"
+  ]
+ },
+ {
+  "id": "P266",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_has_no_withheld_column_or_key"
+  ]
+ },
+ {
+  "id": "P267",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_holds_no_key_seed_row_block_condition_or_study_commit"
+  ]
+ },
+ {
+  "id": "P268",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_holds_no_time_or_date"
+  ]
+ },
+ {
+  "id": "P269",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_carries_no_real_path_of_the_attempt_the_live_root_or_the_home_folder"
+  ]
+ },
+ {
+  "id": "P270",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_holds_no_link"
+  ]
+ },
+ {
+  "id": "P271",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_inventory_final_of_the_first_item_is_the_snapshot_without_the_withheld_entries"
+  ]
+ },
+ {
+  "id": "P272",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_files_hold_the_py_files_that_differ_before_and_after"
+  ]
+ },
+ {
+  "id": "P273",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_silabas_json_is_unchanged_for_an_item_that_left_silabas_alone_and_changed_for_one_that_did_not"
+  ]
+ },
+ {
+  "id": "P274",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_termination_json_has_the_exit_and_the_last_result_event_and_nothing_else"
+  ]
+ },
+ {
+  "id": "P275",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_collection_initial_json_holds_the_kept_ids_and_the_changed_start_files"
+  ]
+ },
+ {
+  "id": "P276",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_collection_final_projects_the_status_and_drops_the_evaluators_columns"
+  ]
+ },
+ {
+  "id": "P277",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_collection_final_outputs_are_named_by_the_staging_rows_and_hold_only_those"
+  ]
+ },
+ {
+  "id": "P278",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_outcomes_csv_lists_every_collected_test_and_no_fallback_only_row"
+  ]
+ },
+ {
+  "id": "P279",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_gives_the_commit_and_the_python_and_pytest_versions_of_the_score[alpha]"
+  ]
+ },
+ {
+  "id": "P280",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_gives_the_commit_and_the_python_and_pytest_versions_of_the_score[bravo]"
+  ]
+ },
+ {
+  "id": "P281",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_gives_the_commit_and_the_python_and_pytest_versions_of_the_score[charlie]"
+  ]
+ },
+ {
+  "id": "P282",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_gives_the_commit_and_the_python_and_pytest_versions_of_the_score[delta]"
+  ]
+ },
+ {
+  "id": "P283",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_names_no_condition_study_commit_row_block_key_or_time[alpha]"
+  ]
+ },
+ {
+  "id": "P284",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_names_no_condition_study_commit_row_block_key_or_time[bravo]"
+  ]
+ },
+ {
+  "id": "P285",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_names_no_condition_study_commit_row_block_key_or_time[charlie]"
+  ]
+ },
+ {
+  "id": "P286",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_names_no_condition_study_commit_row_block_key_or_time[delta]"
+  ]
+ },
+ {
+  "id": "P287",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_names_the_shared_dependencies_and_the_raw_files[alpha]"
+  ]
+ },
+ {
+  "id": "P288",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_names_the_shared_dependencies_and_the_raw_files[bravo]"
+  ]
+ },
+ {
+  "id": "P289",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_names_the_shared_dependencies_and_the_raw_files[charlie]"
+  ]
+ },
+ {
+  "id": "P290",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_names_the_shared_dependencies_and_the_raw_files[delta]"
+  ]
+ },
+ {
+  "id": "P291",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_lists_no_unavailable_file_when_every_file_is_there[alpha]"
+  ]
+ },
+ {
+  "id": "P292",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_lists_no_unavailable_file_when_every_file_is_there[bravo]"
+  ]
+ },
+ {
+  "id": "P293",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_lists_no_unavailable_file_when_every_file_is_there[charlie]"
+  ]
+ },
+ {
+  "id": "P294",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_lists_no_unavailable_file_when_every_file_is_there[delta]"
+  ]
+ },
+ {
+  "id": "P295",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_declares_the_r6_files_their_perimeter_and_the_possible_hint"
+  ]
+ },
+ {
+  "id": "P296",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_says_that_the_initial_collection_is_incomplete_for_the_item_that_is"
+  ]
+ },
+ {
+  "id": "P297",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_lists_the_files_with_a_flag_without_marker_or_line"
+  ]
+ },
+ {
+  "id": "P298",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_r6_files_enter_at_synthetic_paths_outside_tests_with_the_real_bytes"
+  ]
+ },
+ {
+  "id": "P299",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_r6_node_ids_and_output_lines_name_the_synthetic_path_in_every_file"
+  ]
+ },
+ {
+  "id": "P300",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_r6_map_is_private_in_the_key_root"
+  ]
+ },
+ {
+  "id": "P301",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_r6_files_are_flagged_as_a_possible_loss_of_blinding_in_the_key_root"
+  ]
+ },
+ {
+  "id": "P302",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_masks_a_marker_in_a_comment_and_changes_nothing_else_of_the_test"
+  ]
+ },
+ {
+  "id": "P303",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_keeps_a_marker_in_a_string_or_a_name_and_flags_it_with_file_line_marker_and_field"
+  ]
+ },
+ {
+  "id": "P304",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_flags_a_marker_in_a_csv_an_output_and_termination_json_with_their_field"
+  ]
+ },
+ {
+  "id": "P305",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_flags_every_marker_left_in_a_file_and_no_other[alpha]"
+  ]
+ },
+ {
+  "id": "P306",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_flags_every_marker_left_in_a_file_and_no_other[bravo]"
+  ]
+ },
+ {
+  "id": "P307",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_flags_every_marker_left_in_a_file_and_no_other[charlie]"
+  ]
+ },
+ {
+  "id": "P308",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_flags_every_marker_left_in_a_file_and_no_other[delta]"
+  ]
+ },
+ {
+  "id": "P309",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_flags_a_file_that_is_not_utf8_as_not_masked_and_copies_it_as_it_is"
+  ]
+ },
+ {
+  "id": "P310",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_flags_an_incomplete_initial_collection_once_for_the_item_that_has_it"
+  ]
+ },
+ {
+  "id": "P311",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_flags_have_the_columns_of_the_record_and_only_its_kinds"
+  ]
+ },
+ {
+  "id": "P312",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_the_package_says_only_that_a_file_has_a_flag"
+  ]
+ },
+ {
+  "id": "P313",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_flags_nothing_for_an_item_without_a_marker"
+  ]
+ },
+ {
+  "id": "P314",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_masks_the_work_folders_the_key_and_the_home_folder_in_a_py_file_and_an_output"
+  ]
+ },
+ {
+  "id": "P315",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_names_the_masked_output_by_the_hash_it_was_staged_under"
+  ]
+ },
+ {
+  "id": "P316",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_build_pass1_in_process_returns_the_manifest_its_hash_and_the_counts"
+  ]
+ },
+ {
+  "id": "P317",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_main_in_process_prints_the_hash_and_the_counts_and_returns_0"
+  ]
+ },
+ {
+  "id": "P318",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_main_in_process_returns_2_and_prints_the_refusal_to_stderr"
+  ]
+ },
+ {
+  "id": "P319",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_a_suspended_score_keeps_the_item_and_builds_what_it_can"
+  ]
+ },
+ {
+  "id": "P320",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_a_missing_score_folder_keeps_the_item_and_builds_what_it_can"
+  ]
+ },
+ {
+  "id": "P321",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_lists_the_files_a_suspension_or_a_missing_score_makes_unavailable_with_no_cause[plain2]"
+  ]
+ },
+ {
+  "id": "P322",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_lists_the_files_a_suspension_or_a_missing_score_makes_unavailable_with_no_cause[plain3]"
+  ]
+ },
+ {
+  "id": "P323",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_no_package_file_says_the_score_was_suspended_or_names_its_fault"
+  ]
+ },
+ {
+  "id": "P324",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_the_suspended_item_leaves_its_leftover_score_files_unread"
+  ]
+ },
+ {
+  "id": "P325",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_incidents_go_to_the_key_root_with_item_file_and_cause"
+  ]
+ },
+ {
+  "id": "P326",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_an_unavailable_item_is_never_dropped_or_replaced"
+  ]
+ },
+ {
+  "id": "P327",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_the_counts_line_counts_the_unavailable_files_or_items"
+  ]
+ },
+ {
+  "id": "P328",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_a_stream_that_is_missing_leaves_termination_json_unavailable_and_nothing_else"
+  ]
+ },
+ {
+  "id": "P329",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_a_final_file_whose_bytes_differ_from_the_snapshot_or_are_a_link_or_missing_is_unavailable"
+  ]
+ },
+ {
+  "id": "P330",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_the_other_items_of_a_world_with_unavailable_files_are_whole"
+  ]
+ },
+ {
+  "id": "P331",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_one_unavailable_file_counts_one"
+  ]
+ },
+ {
+  "id": "P332",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_unavailable_files_of_evidence_under_withheld_paths_name_the_synthetic_path"
+  ]
+ },
+ {
+  "id": "P333",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_a_world_without_flags_or_incidents_writes_the_four_key_root_files_with_their_headers"
+  ]
+ },
+ {
+  "id": "P334",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_the_form_lists_the_items_by_position_not_by_id_or_key_order"
+  ]
+ },
+ {
+  "id": "P335",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_an_item_with_no_py_change_has_no_files_and_csv_files_with_only_their_headers"
+  ]
+ },
+ {
+  "id": "P336",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_an_unchanged_py_file_is_not_in_files_even_when_it_is_named_by_the_score"
+  ]
+ },
+ {
+  "id": "P337",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_an_item_with_a_deleted_py_file_has_its_initial_bytes_only"
+  ]
+ },
+ {
+  "id": "P338",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_claude_md_and_the_claude_settings_never_enter_a_package_not_even_their_names"
+  ]
+ },
+ {
+  "id": "P339",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_refuses_a_real_withheld_path_in_either_snapshot[a file after]"
+  ]
+ },
+ {
+  "id": "P340",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_refuses_a_real_withheld_path_in_either_snapshot[a data file after]"
+  ]
+ },
+ {
+  "id": "P341",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_refuses_a_real_withheld_path_in_either_snapshot[a deep file after]"
+  ]
+ },
+ {
+  "id": "P342",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_refuses_a_real_withheld_path_in_either_snapshot[an entry before]"
+  ]
+ },
+ {
+  "id": "P343",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_refuses_a_real_withheld_path_in_either_snapshot[a folder before]"
+  ]
+ },
+ {
+  "id": "P344",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_refuses_a_real_withheld_path_in_either_snapshot[a folder after]"
+  ]
+ },
+ {
+  "id": "P345",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_refuses_a_real_withheld_path_in_either_snapshot[a link after]"
+  ]
+ },
+ {
+  "id": "P346",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_refuses_a_real_withheld_path_in_process"
+  ]
+ },
+ {
+  "id": "P347",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_accepts_a_path_that_only_looks_like_the_synthetic_folder[inside a folder]"
+  ]
+ },
+ {
+  "id": "P348",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_accepts_a_path_that_only_looks_like_the_synthetic_folder[a longer first name]"
+  ]
+ },
+ {
+  "id": "P349",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_accepts_a_path_that_only_looks_like_the_synthetic_folder[a file of that name]"
+  ]
+ },
+ {
+  "id": "P350",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_accepts_a_path_that_only_looks_like_the_synthetic_folder[under .git/]"
+  ]
+ },
+ {
+  "id": "P351",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[the hash is not in the record]"
+  ]
+ },
+ {
+  "id": "P352",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[the hash is in the working copy only]"
+  ]
+ },
+ {
+  "id": "P353",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[the hash is on the Decisions line]"
+  ]
+ },
+ {
+  "id": "P354",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[the hash is in the title]"
+  ]
+ },
+ {
+  "id": "P355",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[the hash is in section 1]"
+  ]
+ },
+ {
+  "id": "P356",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[the hash is on a later Status line]"
+  ]
+ },
+ {
+  "id": "P357",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[key.json changed after its hash was committed]"
+  ]
+ },
+ {
+  "id": "P358",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[key.json is missing]"
+  ]
+ },
+ {
+  "id": "P359",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[key.json is not JSON]"
+  ]
+ },
+ {
+  "id": "P360",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[key.json is a list]"
+  ]
+ },
+ {
+  "id": "P361",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[key.json has no items]"
+  ]
+ },
+ {
+  "id": "P362",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[items is not a list]"
+  ]
+ },
+ {
+  "id": "P363",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[an item has no id]"
+  ]
+ },
+ {
+  "id": "P364",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[an item has no position]"
+  ]
+ },
+ {
+  "id": "P365",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[an item has no attempt]"
+  ]
+ },
+ {
+  "id": "P366",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_before_the_commitment_is_committed[an item is not an object]"
+  ]
+ },
+ {
+  "id": "P367",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_accepts_the_commitment_at_either_end_of_the_status_line[last line of the status]"
+  ]
+ },
+ {
+  "id": "P368",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_accepts_the_commitment_at_either_end_of_the_status_line[first line of the status]"
+  ]
+ },
+ {
+  "id": "P369",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_reads_the_commitment_at_head_so_a_changed_working_copy_does_not_matter"
+  ]
+ },
+ {
+  "id": "P370",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_refuses_a_key_committed_and_then_hidden_by_a_later_commit"
+  ]
+ },
+ {
+  "id": "P371",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_on_an_uncommitted_change_under_analysis_or_the_schedule[a modified file under analysis/]"
+  ]
+ },
+ {
+  "id": "P372",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_on_an_uncommitted_change_under_analysis_or_the_schedule[a staged change under analysis/]"
+  ]
+ },
+ {
+  "id": "P373",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_on_an_uncommitted_change_under_analysis_or_the_schedule[an untracked file under analysis/]"
+  ]
+ },
+ {
+  "id": "P374",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_on_an_uncommitted_change_under_analysis_or_the_schedule[a staged new file under analysis/]"
+  ]
+ },
+ {
+  "id": "P375",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_on_an_uncommitted_change_under_analysis_or_the_schedule[a nested untracked file under analysis/]"
+  ]
+ },
+ {
+  "id": "P376",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_on_an_uncommitted_change_under_analysis_or_the_schedule[a modified schedule]"
+  ]
+ },
+ {
+  "id": "P377",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_on_an_uncommitted_change_under_analysis_or_the_schedule[a pycache beside an untracked file]"
+  ]
+ },
+ {
+  "id": "P378",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_in_a_repository_with_no_commit_in_process"
+  ]
+ },
+ {
+  "id": "P379",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_on_an_uncommitted_change_in_process"
+  ]
+ },
+ {
+  "id": "P380",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_accepts_an_uncommitted_change_outside_analysis_and_the_schedule"
+  ]
+ },
+ {
+  "id": "P381",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_when_a_record_of_the_repository_is_unreadable[case.provenance.json]"
+  ]
+ },
+ {
+  "id": "P382",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_when_a_record_of_the_repository_is_unreadable[rule-lines.txt]"
+  ]
+ },
+ {
+  "id": "P383",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_when_a_record_of_the_repository_is_unreadable[announcement.txt]"
+  ]
+ },
+ {
+  "id": "P384",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_key_root_out_of_place[the key root inside the repository]"
+  ]
+ },
+ {
+  "id": "P385",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_key_root_out_of_place[the key root is the repository]"
+  ]
+ },
+ {
+  "id": "P386",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_key_root_out_of_place[the key root inside the kept root]"
+  ]
+ },
+ {
+  "id": "P387",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_key_root_out_of_place[the key root inside the results root]"
+  ]
+ },
+ {
+  "id": "P388",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_key_root_out_of_place[the key root inside the review root]"
+  ]
+ },
+ {
+  "id": "P389",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_key_root_out_of_place[the key root is the review root]"
+  ]
+ },
+ {
+  "id": "P390",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_review_root_out_of_place[the review root inside the repository]"
+  ]
+ },
+ {
+  "id": "P391",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_review_root_out_of_place[the review root is the repository]"
+  ]
+ },
+ {
+  "id": "P392",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_review_root_out_of_place[the review root inside the kept root]"
+  ]
+ },
+ {
+  "id": "P393",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_review_root_out_of_place[the review root inside the results root]"
+  ]
+ },
+ {
+  "id": "P394",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_review_root_out_of_place[the review root inside the key root]"
+  ]
+ },
+ {
+  "id": "P395",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_review_root_out_of_place[the review root is the key root]"
+  ]
+ },
+ {
+  "id": "P396",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_review_root_that_is_a_link_into_the_repository"
+  ]
+ },
+ {
+  "id": "P397",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_with_a_key_root_in_process"
+  ]
+ },
+ {
+  "id": "P398",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_accepts_roots_that_only_look_alike"
+  ]
+ },
+ {
+  "id": "P399",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_when_the_pass1_folder_exists_even_empty"
+  ]
+ },
+ {
+  "id": "P400",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_when_the_pass1_folder_holds_a_file"
+  ]
+ },
+ {
+  "id": "P401",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_refused_when_pass1_exists_in_process"
+  ]
+ },
+ {
+  "id": "P402",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_is_not_refused_for_other_files_in_the_review_root"
+  ]
+ },
+ {
+  "id": "P403",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_prints_only_a_refusal_on_stderr_and_nothing_on_stdout"
+  ]
+ }
+]

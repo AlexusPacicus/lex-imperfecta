@@ -1212,3 +1212,97 @@ when the record changed; its worktrees were removed. The log is kept outside the
 | 2, 7 (refusals) | 14 | 81 | every refusal exits 2, writes nothing, prints nothing on stdout and names no row, block, condition, key or seed: 20 draws, 18 lines, 12 rows not ended, a block that is not an integer, 5 indexes and 6 missing columns, an existing `key.json` (also a dangling link, a second run) | exit 0 where 2; `DID NOT RAISE Refused` |
 | 7 (R2, select) | 6 | 15 | an uncommitted change under `analysis/` or the schedule (modified, staged, added, nested, beside a pycache), no commit; accepted: a change outside them, a pycache, a changed working copy of the record | exit 0 where 2; `DID NOT RAISE Refused`; `key.json` not written |
 | 7 (R1, select) | 7 | 19 | a key root inside or equal to the repository, kept root, results root or review root, a link, a `..` path; a review root inside or equal to those or the key root; look-alike roots accepted | exit 0 where 2; `DID NOT RAISE Refused`; `key.json` not written |
+
+## analysis/tests, the review packages (build --pass 1)
+
+Tests of `specs/review_packages.md` for the `build --pass 1` command: R5, R6, R7, R8 and the detail of `build --pass 1` (items 1-8), I1,
+I2, verification checks 3, 4, 5 and 6, and the part of check 7 that concerns `build --pass 1` (refused before the key's commitment is in
+the status line at HEAD; R1 and R2 as they apply to it), written before the implementation by a blind subagent (Sonnet) from the record,
+the skeleton `analysis/review_packages.py` (`af4a843`), the formats of `analysis/score.py`'s outputs, `harness.snapshot`'s format and
+`FIXED.md`'s hash. `draw` and `select` are not retested; check 9 (the pilot) is out of scope. Each test builds, under `tmp_path`, a
+temporary git repository holding copies of `analysis/review_packages.py`, `analysis/score.py`, `protocol/schedule.csv` and
+`specs/review_packages.md`, a synthetic `case/`, `conditions/` (kit, four templates with `CLAUDE.md` and `.claude/settings.json`,
+`rule-lines.txt`, `announcement.txt`) and `case.provenance.json`, committed; synthetic kept attempts (`run.json`, both snapshots
+consistent with S1 and `work/`, `stream.jsonl`, `work/`, and files the package must never carry: `claude.stderr`, the write record, the
+sandbox log, the client's record); a synthetic score folder (`score.json`, `staging.csv`, `collection.csv`, `tests.csv`, `outputs/`,
+and files the package must never carry); and a `key.json` whose SHA-256 is written into the status line of the temporary record and
+committed (or not, or elsewhere, where a test needs the refusal). The command line runs with `HOME` moved to a temporary folder. Every
+sentinel that must not reach a package starts with `ZZ`. A rich world of four items (an ordinary one with a changed kept test file;
+one with uncollected and unparsable tests outside `tests/`, a protected candidate in round 0, a changed `silabas/` and a changed start
+file collected at the start; one with a `.py` under `.claude/` and one under `.data/`; one with condition markers in a comment, a
+string, a name, an output and a path, a stream with two result events, and a file that is not UTF-8) is built and run once per session;
+a second world has five items (a suspended score, a missing score folder, a missing stream, a final file whose bytes differ from the
+snapshot, a link and a missing file); the others are built by the test that uses them. Expected packages, flags, form and masking come
+from an independent reference in `pass1_builders.py` (`ref_item` and the `r_*` functions), written from the record's words and never by
+calling the module. The guard checks that the record's texts (R2 command 3, R5-R8, the eight items of the detail, I1, I2, checks 3-6 and
+the part of check 7, D5) are the record's, that the skeleton's constants and the columns of `score.py`'s outputs equal the values
+copied, and that the references tell wrong readings from the record's (comments not masked, the home folder masked before the work
+folder, R6 numbering reversed, a manifest sorted by path parts, no marker by accident in the three items without any).
+
+**Red.** Against the skeleton, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_pass1.py -q -p no:cacheprovider`
+gives 302 failed, 1 passed on 16 December 2026 (303 collected, 132 test functions). By reason: 120 `pass1/form.csv` or `manifest-1.json`
+not written (the command line and `build_pass1` write nothing); 104 a helper returns an empty value (`is_withheld`, `is_py`,
+`snapshot_entries`, `differing_py`, `r6_files`, `inventory`, `silabas_hash`, `termination`, `collection_initial`, the projections,
+`outcomes`, `mask_identity`, `marker_list`, `scan_markers`, `check_commitment`); 51 exit 0 where 2 is expected (the command line's
+refusals); 27 `DID NOT RAISE Refused` (`build_pass1`, `check_commitment`, `snapshot_entries`). None on an ImportError, NameError,
+AttributeError, TypeError, KeyError or fixture error. Sampled node ids run alone give the same. `analysis/tests/test_spec_packages.py`
+and `test_spec_select.py` still give 155 and 292 passed. The guard passes; its red is shown on a copy of the record with "`n` from 1
+in the order of the real paths" changed to "`n` from 0 in the order of the real paths" (`LEX_SPEC=<copy>`: `AssertionError`).
+`red_green_pass1.json` lists the ids (P101 the guard, P102 to P403). Tests that would pass on an output the skeleton does not write
+(an absence of a file, a column or a marker) first assert that the command ran and wrote `form.csv` and `manifest-1.json`.
+
+Left untested: a multi-line string holding a marker (the line a flag records); two markers that overlap; a marker in a file name of the
+package other than in the inventories; an attempt folder missing or `run.json` or a snapshot unparsable (R8's "evidence cannot be
+read" is tested for a missing stream, a missing score folder, a suspended score and a final file whose bytes cannot be used); a
+`score.json` that does not parse; a staging row that names an output missing from `outputs/`; a `silabas/` with no file; a link under
+`silabas/`; `--runs` or `--score` given as relative paths or through links; `index.csv` not read (the kept root has none); that the
+build reads nothing outside the files item 1 lists; the user's name by itself (only the home folder's path, as detail 4 says); the
+`HOME` variable (only the password database's home, in the command line); the wording of messages beyond naming no item, row, block,
+condition or seed; the order of rows of `flags-1.csv` and `incidents.csv` (compared as sets); the `file` column of a flag other than
+`suspected disclosure` and `possible loss of blinding`; the value of `initial_collection_incomplete` when `collection.csv` is
+unavailable; Python 3.12's tokenizer (a file that does not tokenize is one that raises `TokenError` in 3.11.6).
+
+Record readings the tests fix: a flag's `file` is the path inside the item's folder (`files/final/tests/test_a.py`,
+`collection_final/outputs/<sha>.txt`, `termination.json`), and for a possible loss of blinding the synthetic path `_withheld_/<n>.py`;
+`line` counts from 1 in the file as written, the header of a CSV included; `marker` is compared with case ignored; the counts line's
+`flags` is the number of rows of `flags-1.csv` (one per marker occurrence, per R6 file, per incomplete item and per file not masked),
+and `unavailable` is the number of unavailable files or of items with one (both are accepted when several kinds meet; exactly 1 for one
+unavailable file); an unavailable file is named in `evidence.md` under a heading `Unavailable` and in `incidents.csv`'s `file` by its
+package path (or its real tail path, `tests/test_a.py`; a withheld one by its synthetic path), with a non-empty `cause`; a suspended
+score and a missing score folder give the same files unavailable (`collection_final/`, `outcomes.csv` and `collection_initial.json`'s
+`changed_start_files`), and `collection_initial.json` is still written without that key; a staging row with no `output_sha256` (the
+protected candidate of round 0) names no output; `paths.json` holds `{}` or no entry for an item without R6 files; `flags-1.csv`,
+`incidents.csv` and `paths.json` are written, with their header, even when empty; `form.csv` is ordered by position, not by id or by
+key order, and `manifest-1.json` lists every file under `pass1/` but `form.csv`, as `<id>/<path>`; a path of a snapshot that is the
+folder key `_withheld_/` begins `_withheld_/` and is refused, while `sub/_withheld_/x`, `_withheld_x/x`, a file named `_withheld_` and
+`.git/_withheld_/x` are not; only the root `CLAUDE.md` and the three folders at the root are withheld (`sub/CLAUDE.md`,
+`src/.git/x`, `.claude-extra/` and `.data2/` are not); a file with `existed` `yes` whose path is that of a kept test id is not a
+changed start file even when it differs; `evidence.md` carries the score's commit and its Python and pytest versions, the names
+`collection_final/`, `outcomes.csv`, `collection_initial.json`, `inventory_initial.csv`, `inventory_final.csv`, `files/`,
+`silabas.json` and `termination.json`, the number of R6 files, the words "outside" (with "tests/") and "hint", the word "incomplete"
+when the initial collection is, and the paths (not the markers or the lines) of the files with a flag.
+
+| Check | Functions | Cases | Catches | Red against the skeleton |
+|---|---|---|---|---|
+| guard | 1 | 1 | the record's texts of R2, R5-R8, the detail, I1, I2, checks 3-6 and 7 (build), D5; the skeleton's constants and the columns of `score.py`'s outputs; the references telling wrong readings of masking, R6 numbering and hashes | passes; red on a broken copy (`LEX_SPEC`) |
+| 3, 4 (detail 2, withheld, py) | 3 | 41 | `is_withheld` (exact names, relative to `work/`, folders with or without the final slash), `is_py` (case ignored) | `False` |
+| 3, 4 (detail 3, snapshots) | 4 | 9 | `snapshot_entries` (final slash dropped, refusals), `differing_py` (absent, type, hash, not mode or size) | empty value; `DID NOT RAISE Refused` |
+| 4 (R6, detail 2-3) | 5 | 5 | `r6_files` (differ or named, withheld, order of the real paths, upper case), `inventory` (sorted, links, folders without hash, withheld left out but R6 at its synthetic path) | empty value |
+| 3 (detail 3, hashes and records) | 11 | 15 | `silabas_hash` (manifest of the files, sorted by path, folders and other names left out, None without a hash), `termination` (last result, none, lines skipped, nothing else), `collection_initial` (changed start files, the kept files left out, incomplete, no rows) | empty value |
+| 3 (R5, projections) | 4 | 10 | `project_status`, `project_staging`, `project_collection`, `outcomes` (collected only, no fallback-only row) | empty value |
+| 5 (R7, detail 4) | 10 | 23 | `mask_identity` (both work folders and links, the key, the home folder by the setup, R6 last, work before home), `marker_list`, `scan_markers` (comment masked, string and name kept and flagged, case, lines, a file that does not tokenize, a file that is not `.py`) | empty value |
+| 7 (detail 1, commitment) | 4 | 20 | `check_commitment`: the hash at either end of the status line, at HEAD; refused when not in the record, in the working copy only, on the `Decisions:` line, in the title, section 1, a later `Status:` line, a changed, missing, non-JSON or listless key.json, an item without `id`, `position` or `attempt` | empty value; `DID NOT RAISE Refused` |
+| 3 (rich world, files) | 8 | 38 | the exact files of each of four packages, every file against the reference (inventories, `files/`, `silabas.json`, `termination.json`, `collection_initial.json`, `collection_final/`, `outcomes.csv`), `form.csv`, `manifest-1.json`, the printed lines, JSON and CSV formats, I1 | output not written |
+| 3, I2 (rich world) | 7 | 7 | no sentinel of a file never carried, no withheld path, column, key, seed, row, block, condition, study commit, time or date, no real path of the attempt, no link | output not written |
+| 3 (rich world, values) | 8 | 8 | explicit inventories, files before and after, `silabas.json` changed or not, termination for each stream, the changed start files, projected statuses, outputs named by staging, outcomes | output not written |
+| 3 (evidence.md) | 7 | 19 | the score's commit and versions, no condition, study commit, row, block, key or time, the shared dependencies and raw files, no unavailable file listed, the R6 declaration, the incomplete collection, the files with a flag without marker or line | output not written |
+| 4 (R6, rich world) | 4 | 4 | `_withheld_/1.py` and `_withheld_/2.py` with the real bytes outside `tests/`, node ids and output lines renamed in every file, the private map, the possible loss of blinding in the key root | output not written |
+| 5 (R7, rich world) | 11 | 14 | a marker in a comment masked (the file still compiles), in a string, a name, a CSV, an output and `termination.json` kept and flagged with file, line, marker and field, every flag the reference finds and no other, a file not UTF-8 copied and flagged, the incomplete collection flagged, no flag for a clean item, identities masked | output not written |
+| 6 (R8) | 13 | 14 | a suspended score and a missing score folder keep the item and list the unavailable files with no cause and nothing saying `suspended`; incidents in the key root; no item dropped or replaced; a missing stream; a final file whose bytes differ, a link or a missing file unavailable; the other items whole; one unavailable file counts one | output not written |
+| 3, 6 (small worlds) | 7 | 7 | empty key-root files with their headers, the form by position, an item with no `.py` change, an unchanged named `.py`, a deleted `.py`, `CLAUDE.md` and `.claude/settings.json` absent even by name | output not written |
+| 4 (real `_withheld_/` path) | 3 | 12 | refused: a file, a folder key, a link, before or after; accepted: `sub/_withheld_/x`, `_withheld_x/x`, a file named `_withheld_`, `.git/_withheld_/x` | exit 0 where 2; `DID NOT RAISE Refused`; output not written |
+| 7 (R2) | 9 | 33 | refused before the commitment is committed (16 ways) and on an uncommitted change under `analysis/` or the schedule (7 ways, no commit, in process) or a record of the repository unreadable (3); accepted: a change outside them, a pycache, either end of the status line, a changed working copy of the record | exit 0 where 2; `DID NOT RAISE Refused`; output not written |
+| 7 (R1, output exists) | 11 | 21 | a key root or review root inside or equal to the repository, kept root, results root or each other, a link; `pass1/` existing, even empty or holding a file; other files in the review root accepted; look-alike roots accepted; a second run refused | exit 0 where 2; `DID NOT RAISE Refused`; output not written |
+| in process | 3 | 3 | `build_pass1` returns the manifest, its hash and the counts; `main` prints the hash and the counts line and returns 0, or 2 on a refusal | output not written |
+
+Green: not yet. Proof: not yet.
