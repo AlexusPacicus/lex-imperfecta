@@ -1,7 +1,10 @@
 # The human review packages (Normative Specification)
 
 Status: revised 15 December 2026 with the author's P1–P4, before any attempt of the schedule was
-scored or classified and before the index was read. No code yet; the draw is not frozen.
+scored or classified and before the index was read. `draw` implemented (red `9b3bced`, green
+`d40fc11`); the other commands not yet. Draw frozen 16 December 2026 at `626ee54`, Python 3.11.6:
+`draw.json` SHA-256 `67df114f7b821dfdc415718b9a08c9f1509a9937964c58a346748bbb112a09f4`, schedule
+SHA-256 `357217ddbab9da8d1cea4a4e8de12c7d89a27bf12370180095d1cbcc235edbbd`. No key yet.
 Decisions: D1–D7 proposed by Claude and P1–P4 by the author, 15 December 2026; D1–D7 approved as far
 as they agree with P1–P4.
 Review: phase 2 of the code before its first use on an attempt of the schedule
@@ -60,8 +63,8 @@ runs, the initial collection from the case's frozen record.
   prints only the SHA-256 of `draw.json`, which is committed in this record's status line before
   `select` runs. A schedule whose conditions are not exactly the four, each with 20 distinct rows,
   is refused. So is one that is not UTF-8 CSV with the columns `row`, `block`, `position` and
-  `condition`, or whose row ids are not written as integers. Source: §10, "chosen with seed 20261206"; `specs/human_review.md`, "Freeze all
-  four permutations before checking validity".
+  `condition`, or whose row ids are not written as integers. Source: §10, "chosen with seed
+  20261206"; `specs/human_review.md`, "Freeze all four permutations before checking validity".
 - R4. **Selection, order and key** (P1, D1, D2). Per condition, the first four of its permutation;
   a row whose index outcome is terminal and not valid is replaced by the next of the same
   permutation not yet used, in order; a row whose attempt has not ended stops the command. The
