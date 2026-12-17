@@ -48,6 +48,7 @@ import argparse
 import ast
 import csv
 import datetime
+import errno
 import hashlib
 import importlib.util
 import io
@@ -1099,12 +1100,21 @@ def read_form(path: Path) -> list[dict]:
 
 
 def package_files(folder: Path) -> dict[str, bytes]:
-    """R10 detail 5: {"<id>/<path>": bytes} of every file under `folder` (`<review root>/pass<n>/`)
-    but its `form.csv`, paths in POSIX form."""
+    """R10 details 5 and 8: {"<id>/<path>": bytes} of every file under `folder` (`<review root>/pass<n>/`)
+    but its `form.csv`, paths in POSIX form. OSError when a folder cannot be listed or a file read,
+    or when anything under `folder`, a folder or `form.csv` included, is a link (never followed)."""
+    def fail(error: OSError) -> None:
+        raise error
+
     folder = Path(folder)
     out = {}
-    for top, dirs, names in os.walk(folder, followlinks=False):
+    for top, dirs, names in os.walk(folder, followlinks=False, onerror=fail):
         dirs.sort()
+        for name in sorted(dirs) + sorted(names):
+            path = Path(top) / name
+            if path.is_symlink():
+                raise OSError(errno.ELOOP, "a link under the pass folder is not followed",
+                              path.relative_to(folder).as_posix())
         for name in sorted(names):
             path = Path(top) / name
             rel = path.relative_to(folder).as_posix()
