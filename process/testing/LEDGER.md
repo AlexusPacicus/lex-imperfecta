@@ -1428,3 +1428,30 @@ manifest, the package's files), not which file. No refactor.
 analysis/tests` exits 0 on 17 December 2026: the 394 red ids fail at the base and pass at the final commit, each alone; the
 guard passes at both; the full suite (2340 tests) passes at the final commit. The log is kept outside the repository. This
 repository has no CI. `lock` has not been run on any form of the study.
+
+## analysis/tests, the review packages (lock regression: links and a form that cannot be made read-only)
+
+The two behaviours of `lock` detail 8 that the green of `lock` declared untested: "A link under `pass<n>/` is not followed: the
+package cannot be read and the lock is refused" and "When the form cannot be made read-only, `lock-<n>.json` is removed and the
+lock refused". Asked by the author on 17 December 2026. Not blind: written by the main session from the record, in
+`analysis/tests/test_spec_lock_regression.py`, on the worlds of `lock_builders.LockWorld` (synthetic, under `tmp_path`). Links: a
+package file, an item folder and the form each replaced by a link to an identical copy outside the pass folders; a dangling link
+and a link to a folder (with a file, and empty) added inside an item; a link in pass 2's package, and one replacing a file of
+locked pass 1 (`lock --pass 2` refused); `lock_holds` once a link replaces a package file, an item folder or the form after a
+lock. Each refusal writes nothing and changes no file, link or mode, the form's target included, and says the package "cannot be
+read". A form that cannot be made read-only: `os.chmod` replaced, for the form's path only, by one that raises PermissionError;
+`lock` refuses, removes `lock-<n>.json` (the key root holds only what it held), keeps lock 1 in pass 2; `main` exits 2 with
+nothing on stdout; a later lock, with `chmod` working again, succeeds.
+
+**Red.** Against `bf386b1`'s code, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_lock_regression.py -q
+-p no:cacheprovider` gives 5 failed, 11 passed on 17 December 2026 (16 collected). The five are defects of the green of `lock`:
+a link to a folder inside an item, with a file or empty, is neither followed nor listed by `os.walk`, so the lock succeeds
+(2, DID NOT RAISE); an item folder replaced by a link is refused, but for its files missing, not because the package cannot be
+read (1, the message lacks "cannot be read"); the form replaced by a link is followed, by `lock` (the lock succeeds and the
+target is made read-only) and by `lock_holds` (it holds) (2, DID NOT RAISE). The eleven that pass are guards in
+`red_green_lock_regression.json`: the record's two sentences (`LEX_SPEC=<copy>` with "is removed and the lock refused" changed
+to "is kept and the lock refused": `AssertionError`), and ten behaviours the code already had, each shown red on a mutant of
+`lock` in the working copy, restored afterwards: `package_files` following links (`os.walk(followlinks=True)` and
+`read_bytes`) turns red the file link, the link in pass 2, the link in locked pass 1 and `lock_holds` after a file or a folder
+link; `package_files` skipping links turns red the dangling link; `lock` keeping `lock-<n>.json` after a failed chmod turns red
+the four chmod tests. LR01 to LR11 guards, LR12 to LR16 red.

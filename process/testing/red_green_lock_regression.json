@@ -1,0 +1,114 @@
+[
+ {
+  "id": "LR01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "LR02",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_a_package_file_replaced_by_a_link_to_an_identical_copy_is_refused"
+  ]
+ },
+ {
+  "id": "LR03",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_a_dangling_link_in_an_item_folder_is_refused"
+  ]
+ },
+ {
+  "id": "LR04",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_pass_2_with_a_link_in_its_package_is_refused_and_lock_1_is_kept"
+  ]
+ },
+ {
+  "id": "LR05",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_lock_holds_refuses_once_a_link_replaces_what_was_locked[a package file]"
+  ]
+ },
+ {
+  "id": "LR06",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_lock_holds_refuses_once_a_link_replaces_what_was_locked[an item folder]"
+  ]
+ },
+ {
+  "id": "LR07",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_pass_2_refuses_when_a_link_replaced_a_file_of_locked_pass_1"
+  ]
+ },
+ {
+  "id": "LR08",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_a_form_that_cannot_be_made_read_only_removes_the_lock_and_refuses"
+  ]
+ },
+ {
+  "id": "LR09",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_pass_2_with_a_form_that_cannot_be_made_read_only_keeps_lock_1_and_leaves_no_lock_2"
+  ]
+ },
+ {
+  "id": "LR10",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_the_command_exits_2_with_nothing_on_stdout_when_the_form_cannot_be_made_read_only"
+  ]
+ },
+ {
+  "id": "LR11",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_after_a_failed_chmod_a_later_lock_succeeds"
+  ]
+ },
+ {
+  "id": "LR12",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_an_item_folder_replaced_by_a_link_to_an_identical_copy_is_refused"
+  ]
+ },
+ {
+  "id": "LR13",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_a_link_to_a_folder_added_inside_an_item_is_refused"
+  ]
+ },
+ {
+  "id": "LR14",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_an_empty_folder_linked_inside_an_item_is_refused"
+  ]
+ },
+ {
+  "id": "LR15",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_the_form_replaced_by_a_link_to_an_identical_copy_is_refused_and_its_target_keeps_its_mode"
+  ]
+ },
+ {
+  "id": "LR16",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_lock_regression.py::test_lock_regression_lock_holds_refuses_once_a_link_replaces_what_was_locked[the form]"
+  ]
+ }
+]
