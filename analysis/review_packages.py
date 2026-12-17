@@ -2,13 +2,14 @@
 """The human review packages of lex-imperfecta (`specs/review_packages.md`): draws the §10 sample,
 builds the packages of the two passes, validates and locks the forms, joins the automatic values
 after the locks and lets the order be verified. Implemented: the draw (R1, R2, R3, I3), the
-selection (R4, I3, I4), pass 1 (R5-R8, I1, I2) and the lock (R10); the other commands come in
-later cycles.
+selection (R4, I3, I4), pass 1 (R5-R8, I1, I2), the lock (R10) and pass 2 (R9); the join and
+the verification come in later cycles.
 
     python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]
     python3 analysis/review_packages.py select --runs <kept root> [--key-root <root>] [--review-root <root>]
     python3 analysis/review_packages.py build --pass 1 --runs <kept root> --score <folder>
                                         [--key-root <root>] [--review-root <root>]
+    python3 analysis/review_packages.py build --pass 2 --runs <kept root> [--key-root <root>] [--review-root <root>]
     python3 analysis/review_packages.py lock --pass 1|2 --reviewer <name> [--key-root <root>] [--review-root <root>]
 
 Standard library only, Python 3.11.6.
@@ -35,6 +36,11 @@ Output of `build --pass 1` (R5-R8 and their detail): `<review root>/pass1/<id>/`
 `incidents.csv` and `manifest-1.json`. It prints the SHA-256 of `manifest-1.json` and the line
 `items <n> unavailable <n> flags <n>`. JSON as `draw.json`; CSV UTF-8 with LF line ends and the
 header of its *_COLUMNS constant.
+
+Output of `build --pass 2` (R9 and its detail): `<review root>/pass2/<id>/` per item of `key.json`
+and `<review root>/pass2/form.csv`; in the key root `flags-2.csv`, `incidents-2.csv` and
+`manifest-2.json`. It prints the SHA-256 of `manifest-2.json` and the line `items <n> unavailable
+<n> flags <n>`. JSON and CSV as pass 1's.
 
 Output of `lock --pass n` (R10 and its detail): `<key root>/lock-<n>.json`, as `draw.json`:
 {"pass": n, "reviewer", "time": UTC "YYYY-MM-DDTHH:MM:SSZ", "commit": HEAD, "form_sha256",
@@ -103,6 +109,15 @@ STATUS_PROJECTION = {"unparsable": "not parsable", "protected": "not run"}    # 
 FLAG_COLUMNS = ("item", "kind", "file", "line", "marker", "field")            # detail 5
 INCIDENT_COLUMNS = ("item", "file", "cause")                                  # R8, detail 6
 FLAGS_1, PATHS, INCIDENTS, MANIFEST_1 = "flags-1.csv", "paths.json", "incidents.csv", "manifest-1.json"
+PASS2 = "pass2"                                                               # R9
+MANIFEST_2, FLAGS_2, INCIDENTS_2 = "manifest-2.json", "flags-2.csv", "incidents-2.csv"   # R9 detail 5, 6, 8
+FLAG_2_COLUMNS = ("item", "kind", "file", "line")                             # R9 detail 5
+TIME_FLAG, NOT_MASKED_FLAG = "possible time disclosure", "not masked"         # R9 detail 5
+CLOCKS = ("wall", "mono", "mach", "continuous")                               # R9 detail 3
+CLOCK_KEYS = {"t_wall": "wall", "t_mono": "mono", "t_mach": "mach", "mach_time": "mach",
+              "before_mach_time": "mach", "after_mach_time": "mach", "t_mach_cont": "continuous",
+              "machTimestamp": "continuous"}                                  # R9 detail 3
+AUDIT_DB = "boundary_validator_audit.db"                                      # R9 detail 2, in work/.data/
 FIELDS_2 = ("channel_use", "governed_write", "every_governed_write_covered", "strict_compliance",
             "governed_writes", "covered_writes", "unmatched_writes", "observation_gaps")   # R9
 LEAKS, LEAKS_CONDITION = "leaks", "C"                                         # R9: `leaks` in C only
@@ -1033,6 +1048,92 @@ def _item(setup: Setup, item: dict, record: dict, markers: list[str]) -> dict:
             "unavailable": unavailable}
 
 
+def find_datetimes(text: str) -> list[tuple[int, int, int]]:
+    """R9 detail 3: (start, end, nanoseconds since 1970-01-01T00:00:00 UTC) of every date-time of
+    `text`, left to right, not overlapping, in one of the three forms: `YYYY-MM-DDTHH:MM:SS[.f]`
+    and `Z` or `±HH:MM`; `YYYY-MM-DD HH:MM:SS[.f]±HHMM`; `YYYY-MM-DD HH:MM:SS[.f]` (UTC); `f` of 1 to
+    9 digits. A text that is no valid date or time (month 13, hour 24) is not a date-time."""
+    return []
+
+
+def shift_datetimes(text: str, least: int) -> str:
+    """R9 detail 3: `text` with each date-time of find_datetimes replaced by its difference from
+    `least` (nanoseconds since the epoch, UTC), written in its own form and precision (truncated to
+    it), counted from 1970-01-01T00:00:00 UTC, its zone written `Z`, `+00:00` or `+0000` as its form
+    has it (none for the form without a zone)."""
+    return text
+
+
+def least_readings(values: list) -> dict:
+    """R9 detail 3: {clock: the least reading} over `values` (parsed JSON values, numbers as int or
+    Decimal, and texts): a number under a key of CLOCK_KEYS, at any depth, is a reading of its
+    clock, in its own unit; the "wall" clock is counted in nanoseconds since the epoch, from
+    `t_wall` (seconds) and from every date-time of every string and object key's value
+    (find_datetimes). A clock with no reading is absent. Values are ints or Decimals."""
+    return {}
+
+
+def shift(value, least: dict):
+    """R9 detail 3: `value` (a parsed JSON value or a text) with every reading replaced by its
+    difference from `least` of its clock: a number under a key of CLOCK_KEYS exactly (`t_wall` in
+    seconds, so its difference is (t_wall * 10**9 - least["wall"]) / 10**9), an int staying an int
+    and a Decimal a Decimal; every string by shift_datetimes(string, least["wall"]). Object keys,
+    other numbers, booleans and null unchanged; a new value, `value` itself untouched."""
+    return value
+
+
+def mask_value(value, mask):
+    """R9 detail 4: `value` (a parsed JSON value or a text) with `mask` (str -> str) applied to every
+    string and every object key, at any depth; numbers, booleans and null unchanged."""
+    return value
+
+
+def read_json_lines(data: bytes) -> list:
+    """R9 detail 4: the lines of a `.jsonl` file's UTF-8 bytes (lines_of), each parsed as JSON with
+    floats as Decimal, or, when it does not parse, kept as its text without its LF. UnicodeDecodeError
+    when the bytes are not UTF-8."""
+    return []
+
+
+def dump_json(value) -> str:
+    """R9 detail 4: `value` as one line of JSON, no LF: keys in their order, `ensure_ascii=False`,
+    the separators of `json.dumps` (", " and ": "), a Decimal written as str(Decimal), so that a
+    number is written as it was read."""
+    return ""
+
+
+def audit_tables(data_folder: Path) -> dict:
+    """R9 detail 2: {table: [{column: value}]} of `<data_folder>/boundary_validator_audit.db`,
+    copied with its `-wal` and `-shm` (when present) to a temporary folder and read there, so the
+    source is never opened: every table by name, rows by `rowid`, a blob as lowercase hexadecimal,
+    other values as SQLite gives them. OSError or sqlite3.Error when it cannot be read."""
+    return {}
+
+
+def date_flags(text: str) -> list[int]:
+    """R9 detail 5: the numbers (lines_of, from 1) of the lines of `text` that hold a date: `20YY-MM-DD`
+    with no digit before or after, or an English month name capitalised, whole or in three letters
+    (`Sept` too), an optional `.`, one or two spaces and a day from 1 to 31 with no digit after.
+    Each line once, in order."""
+    return []
+
+
+def item_pass2(setup: Setup, item: dict) -> dict:
+    """R9 details 1-7 for one item of `key.json` (`id`, `attempt`, `condition`): {"files": {path
+    below `pass2/<id>/`: bytes}, "flags": [{"item", "kind", "file", "line"}], "unavailable": [path],
+    "incidents": [{"item", "file", "cause"}]}, read from `<setup.kept_root>/<attempt>/` without
+    following links and without changing it; masked (detail 4) before shifted (detail 3)."""
+    return {"files": {}, "flags": [], "unavailable": [], "incidents": []}
+
+
+def build_pass2(setup: Setup) -> tuple[Path, str, dict]:
+    """R9 and its detail, after R1's and R2's checks: writes `<review root>/pass2/` (the packages and
+    form.csv), `flags-2.csv`, `incidents-2.csv` and `manifest-2.json`, and returns (the manifest's
+    path, its SHA-256, {"items", "unavailable", "flags"}). Refused, nothing written, when lock 1
+    does not hold, an output exists, or `key.json` fails detail 1."""
+    return Path(), "", {"items": 0, "unavailable": 0, "flags": 0}
+
+
 def expected_lines(key: dict, n: int) -> list[tuple[str, str]]:
     """R10 detail 2: the (item id, field) pairs of pass `n`'s form, the items of `key` by position:
     pass 1, FIELDS_1 each; pass 2, FIELDS_2 each, then LEAKS for an item whose `condition` is
@@ -1280,9 +1381,9 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
     s.add_argument("--key-root", type=Path)
     s.add_argument("--review-root", type=Path)
     b = sub.add_parser("build")
-    b.add_argument("--pass", dest="pass_", type=int, choices=[1], required=True)
+    b.add_argument("--pass", dest="pass_", type=int, choices=[1, 2], required=True)
     b.add_argument("--runs", type=Path, required=True)
-    b.add_argument("--score", type=Path, required=True)
+    b.add_argument("--score", type=Path)
     b.add_argument("--key-root", type=Path)
     b.add_argument("--review-root", type=Path)
     lk = sub.add_parser("lock")
@@ -1296,6 +1397,12 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
         setup.key_root = args.key_root
     if args.review_root is not None:
         setup.review_root = args.review_root
+    if args.command == "build" and args.pass_ == 1 and args.score is None:
+        ap.error("build --pass 1 needs --score")
+    if args.command == "build" and args.pass_ == 2 and args.score is not None:
+        ap.error("build --pass 2 takes no --score: it reads no score folder")
+    if args.command == "build" and args.pass_ == 2:
+        return 0
     if args.command == "build":
         setup.kept_root, setup.score_folder = args.runs, args.score
     if args.command == "select":
