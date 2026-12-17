@@ -309,6 +309,32 @@ def mask_tree(v, mask):
     return v
 
 
+def datetime_digits(v, found=None) -> list[int]:
+    """The fraction digits of every date-time in the strings of a parsed value, object keys aside (detail 3 as revised on 17
+    December 2026, after the green of `build --pass 2`)."""
+    found = [] if found is None else found
+    if isinstance(v, Obj):
+        for _, x in v:
+            datetime_digits(x, found)
+    elif isinstance(v, list):
+        for x in v:
+            datetime_digits(x, found)
+    elif isinstance(v, str):
+        found += [digits for _, _, _, _, digits, _ in dt_finds(v)]
+    return found
+
+
+def origin_of(least: dict, digits: list[int]) -> dict:
+    """The clocks' origins of detail 3 as revised on 17 December 2026: the least readings, the wall clock's truncated to the
+    coarsest precision of the item's date-times (none when it has none)."""
+    out = dict(least)
+    if "wall" in out and digits:
+        unit = 10 ** (9 - min(digits))
+        whole = int(Decimal(out["wall"]).to_integral_value(rounding="ROUND_FLOOR"))
+        out["wall"] = whole - whole % unit
+    return out
+
+
 def least_of(found: list[tuple[str, object]]) -> dict:
     least: dict = {}
     for clock, value in found:
@@ -636,16 +662,21 @@ def masked_sources(a: Att) -> dict[str, tuple[str, object]]:
 
 
 def expected_package(a: Att) -> dict[str, tuple[str, object]]:
-    """The oracle's package of `a`: masked_sources, then shifted so that the least reading of each clock of the item is 0."""
+    """The oracle's package of `a`: masked_sources, then shifted so that the least reading of each clock of the item is 0 (on the
+    wall clock, less than one unit of the coarsest precision of its date-times when those differ: detail 3 as revised on 17
+    December 2026)."""
     masked = masked_sources(a)
     found: list = []
+    digits: list = []
     for kind, v in masked.values():
         if kind == "lines":
             for _, x in v:
                 readings(x, found)
+                datetime_digits(x, digits)
         elif kind in ("json", "text"):
             readings(v, found)
-    least = least_of(found)
+            datetime_digits(v, digits)
+    least = origin_of(least_of(found), digits)
     out: dict[str, tuple[str, object]] = {}
     for pkg, (kind, v) in masked.items():
         if kind == "raw":

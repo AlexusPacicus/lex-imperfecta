@@ -508,8 +508,9 @@ def test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_
         assert i["cause"] not in text
     for pkg, data in res["files"].items():
         assert b"ZZ" not in data, f"{pkg} holds a sentinel"
-    # the shift still has a least reading of 0 per clock over what remains
-    found = []
+    # the shift still has a least reading of 0 per clock over what remains; on the wall clock, less than one unit of the coarsest
+    # precision of the remaining date-times when those differ (detail 3 as revised on 17 December 2026)
+    found, digits = [], []
     for pkg, data in res["files"].items():
         if pkg in ("condition.txt", "evidence.md"):
             continue
@@ -520,12 +521,17 @@ def test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_
         if pkg.endswith(".jsonl"):
             for _, v in P.parse_lines(data):
                 P.readings(v, found)
+                P.datetime_digits(v, digits)
         elif pkg.endswith(".json"):
             P.readings(P.parse(text_), found)
+            P.datetime_digits(P.parse(text_), digits)
         else:
             P.readings(text_, found)
+            P.datetime_digits(text_, digits)
     least = P.least_of(found)
-    assert least and all(v == 0 for v in least.values()), least
+    assert least and all(v == 0 for clock, v in least.items() if clock != "wall"), least
+    unit = 10 ** (9 - min(digits)) if digits else 1
+    assert 0 <= least["wall"] < unit and (least["wall"] == 0 or len(set(digits)) > 1), (least, sorted(set(digits)))
 
 
 # ============================================================================================== build_pass2 (the rich world)

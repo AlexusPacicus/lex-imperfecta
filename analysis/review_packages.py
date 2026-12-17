@@ -72,7 +72,7 @@ import tempfile
 import sys
 import tokenize
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import ROUND_FLOOR, Decimal
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -1057,16 +1057,18 @@ def find_datetimes(text: str) -> list[tuple[int, int, int]]:
     `text`, left to right, not overlapping, in one of the three forms: `YYYY-MM-DDTHH:MM:SS[.f]`
     and `Z` or `±HH:MM`; `YYYY-MM-DD HH:MM:SS[.f]±HHMM`; `YYYY-MM-DD HH:MM:SS[.f]` (UTC); `f` of 1 to
     9 digits. A text that is no valid date or time (month 13, hour 24) is not a date-time."""
-    out = []
+    return [(found.start(), found.end(), ns) for found, _, ns in _datetime_matches(text)]
+
+
+def _datetime_matches(text: str):
+    """(match, its groups, nanoseconds) of every date-time of `text`, as find_datetimes finds them."""
     for found in _DATETIME.finditer(text):
         g = found.groupdict()
-        form = _datetime_form(g)
-        if form is None:
+        if _datetime_form(g) is None:
             continue
         ns = _datetime_ns(g)
         if ns is not None:
-            out.append((found.start(), found.end(), ns))
-    return out
+            yield found, g, ns
 
 
 _DATETIME = re.compile(
@@ -1110,12 +1112,8 @@ def shift_datetimes(text: str, least: int) -> str:
     it), counted from 1970-01-01T00:00:00 UTC, its zone written `Z`, `+00:00` or `+0000` as its form
     has it (none for the form without a zone)."""
     pieces, last = [], 0
-    for found in _DATETIME.finditer(text):
-        g = found.groupdict()
+    for found, g, ns in _datetime_matches(text):
         form = _datetime_form(g)
-        ns = _datetime_ns(g) if form is not None else None
-        if ns is None:
-            continue
         seconds, fraction = divmod(ns - least, 10**9)
         days, rest = divmod(seconds, 86400)
         day = _EPOCH + datetime.timedelta(days=days)
@@ -1170,7 +1168,27 @@ def shift_origins(values: list) -> dict:
     10**(9 - d) nanoseconds, d the fewest fraction digits of such a date-time (0 when one has none),
     so that shift_datetimes truncates no date-time. When `values` hold no date-time, the wall clock's
     origin is its least reading exactly; the other clocks' origins are their least readings."""
-    return {}
+    origins = least_readings(values)
+    fewest = []
+
+    def walk(value) -> None:
+        if isinstance(value, dict):
+            for inner in value.values():
+                walk(inner)
+        elif isinstance(value, list):
+            for inner in value:
+                walk(inner)
+        elif isinstance(value, str):
+            fewest.extend(len(g["f"] or "") for _, g, _ in _datetime_matches(value))
+
+    for value in values:
+        walk(value)
+    if "wall" in origins and fewest:
+        unit = 10 ** (9 - min(fewest))
+        least = origins["wall"]
+        whole = int(least.to_integral_value(rounding=ROUND_FLOOR)) if isinstance(least, Decimal) else least
+        origins["wall"] = whole - whole % unit
+    return origins
 
 
 def _is_reading(value) -> bool:
@@ -1383,7 +1401,7 @@ def item_pass2(setup: Setup, item: dict) -> dict:
             values += [v for _, v in content]
         elif kind in ("json", "text"):
             values.append(content)
-    least = least_readings(values)
+    least = shift_origins(values)
     files, flags = {"condition.txt": (condition + "\n").encode("utf-8")}, []
     for name, (kind, content, final) in sorted(docs.items()):
         if kind == "bytes":
@@ -1479,7 +1497,8 @@ def _evidence_2(condition: str, names: list[str], unavailable: list[str], flags:
         "snapshots of the work folder before and after the session; `window.json`, the timebase and the times of the "
         "attempt's steps; in C, `data/`, the audit database exported and the other files of `.data/`.", "",
         "Times: the four clocks (wall, mono, mach and continuous) are shifted so that this item's least reading of "
-        "each is 0; order and durations within the item are kept. `window.json`'s timebase converts mach and "
+        "each is 0, or, on the wall clock when the item's date-times are written in different precisions, less than one "
+        "unit of the coarsest, so that none is truncated; order and durations within the item are kept. `window.json`'s timebase converts mach and "
         "continuous ticks to seconds.", "",
         "Masking: the key, the attempt's paths and the user are masked as in pass 1 (`<item>`, `<work>`, "
         "`/Users/<user>`), so a masked text and its hash may differ from the original. No withheld path is hidden "
