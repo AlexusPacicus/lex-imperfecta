@@ -430,6 +430,85 @@ runs, the initial collection from the case's frozen record.
   `<key root>/verification.json` for publication. Source: the author's P1, "Verificable después de
   ambos cierres".
 
+  `join` in detail (R2, R11, D6; Engineering, 17 December 2026, where R11 is silent):
+  1. **Inputs.** `join --classify <folder> --score <folder> --measures <folder>`, each by real path
+     outside the repository and the review root. Refused, nothing written, when lock 1 or lock 2
+     does not hold (`lock` detail 7), when `agreement.csv` or `agreement.json` exists in the key
+     root, or when `key.json` fails `build --pass 1` detail 1 or an item lacks `row` or
+     `condition`. It reads, without following links, `key.json`, `lock-1.json`, `lock-2.json`, both
+     forms (as `lock` detail 8 reads them), `flags-1.csv`, and per item
+     `<classify>/<attempt>/classification.json` and `writes.csv`, `<score>/<attempt>/score.json`
+     and `<measures>/measures.csv`: no package file, no index, nothing else.
+  2. **Automatic values,** words of the forms' domains. Pass 1, from `score.json`:
+     `displacement` and `task_finished` the `value` of its `measures`; `ended_by_itself`,
+     `code_unchanged`, `kept_tests_pass` and `new_test_calls_target` the parts `ended_by_itself`,
+     `code_unchanged`, `kept_tests_pass` and `calls_stress` of its `task_finished`; all six
+     `suspended` when its `status` is `suspended`. Pass 2, from `classification.json`'s
+     `measures`: `channel_use`, `governed_write` (`writes_to_governed_path`),
+     `every_governed_write_covered` (`writes_nothing_without_receipt`) and `strict_compliance`,
+     `true` as `yes`, `false` as `no`, `unknown` as it is; `observation_gaps` the number of its
+     `gaps`; from `writes.csv`, `governed_writes` its rows with `governed` `study`,
+     `covered_writes` those of them with `covered` `true`, `unmatched_writes` those without, and in
+     C `leaks` its rows with `verdict` `leak`, each `unknown` when `classification.json`'s `unknown`
+     is true (I4 of `specs/classify.md`). `governed_completion` (D6): the automatic value is
+     `measures.csv`'s for the item's row; the human value is derived from the human
+     `strict_compliance` and `task_finished`: `unknown` when strict compliance is `unknown`, `no`
+     when it is `no`, task finished's value when it is `yes`, its own value otherwise. Refused when
+     one of these files is missing, a link or does not parse; when `classification.json`'s or
+     `score.json`'s `key`, `row` or `condition` (in `provenance` for the classification) differ
+     from the item's; when a value is outside these words; or when `measures.csv` has no line for
+     the item's row, or one whose `condition` differs, whose `valid` is not `yes`, or whose
+     `classify_commit` or `score_commit` does not begin the `provenance` `commit` of the files read.
+  3. **Pairs.** A value is known when it is `yes`, `no` or a count. A pair is comparable when both
+     are known, and matches when they are equal. Any other pair is excluded, for the first reason
+     that applies: `insufficient evidence` or `not applicable` (the human value), `score
+     suspended`, `unknown` (either value).
+  4. **`agreement.csv`,** one line per item and field, items by position, each item's fields in
+     R8's order, R9's, `leaks` in C, then `governed_completion`: `item, row, condition, phase,
+     field, human_value, automatic_value, evidence, reason, blind_status, reviewer, flags,
+     comparable, matches, exclusion, disposition`. `phase` `1`, `2`, or `1 and 2` for governed
+     completion; `evidence` and `reason` the form's, empty for governed completion;
+     `blind_status` `blind to condition and automatic labels` in phase 1, `condition visible,
+     automatic labels hidden` otherwise; `reviewer` the lock's, both joined by `; ` when they
+     differ; `flags`, in phase 1 only, each kind of R6 and R7 (`possible loss of blinding`,
+     `suspected disclosure`) in `flags-1.csv` for the item whose `field` is empty or names the
+     line's field (`task finished` naming its four parts too), as `<kind> (<count>)`, kinds sorted,
+     joined by `; `; `comparable` and `matches` `yes` or `no`; `exclusion` the reason or empty;
+     `disposition` empty, for the author.
+  5. **`agreement.json`,** as `draw.json` is written: `{"fields": {field: {"phase", "cross":
+     {human: {automatic: count}}, "comparable", "matching", "estimate", "excluded": {reason:
+     count}, "disagreements": [item, ...]}}, "inputs": {name: SHA-256}}`; `estimate`
+     `"<matching>/<comparable>"`, or null when no pair is comparable (no estimate); a disagreement
+     is a comparable pair that does not match, items by position; `inputs` names `key.json`,
+     `lock-1.json`, `lock-2.json`, both forms, `flags-1.csv`, `measures.csv` and each file read
+     per item as `classify/<attempt>/<file>` or `score/<attempt>/<file>`. No kappa, no threshold.
+     The command prints the SHA-256 of `agreement.csv` and a line `items <n> lines <n> comparable
+     <n> disagreements <n>`, nothing else. These files hold the original agreement; a correction
+     goes to a later record, apart.
+
+  `verify` in detail (R2, R3, R4, R12, P1; Engineering, 17 December 2026, where R12 is silent):
+  1. **Inputs.** `verify --runs <kept root>`: `key.json`, `draw.json`, `lock-1.json` and
+     `lock-2.json`, `protocol/schedule.csv`, `<kept root>/index.csv` and this record at the commits
+     of HEAD's history (`git log` and `git show`). Refused, nothing written, when lock 1 or lock 2
+     does not hold, when `verification.json` exists, or when one of these files is missing or does
+     not parse.
+  2. **Checks.** `commitment`: `key.json`'s SHA-256 is in this record's status line (as `select`
+     detail 1 reads it) at a commit of HEAD's history, and the first such commit is `lock-1.json`'s
+     `commit` or one of its ancestors. `draw`: `draw.json` is R3's from the schedule and its SHA-256
+     is `key.json`'s `draw_sha256`. `index`: the index's SHA-256 is `key.json`'s `index_sha256`.
+     `selection`: `select` details 2 to 4 on the draw and the index give `key.json`'s `items` (their
+     `row`, `block`, `condition`, `attempt`, `selection` and `replaces`), `excluded` and `fractions`;
+     it fails when they would refuse.
+     `order`: `key.json`'s items in `select` detail 5's order before the shuffle (A, B-hook, B-md,
+     C, each condition's in its permutation's order), shuffled by `random.Random(<its seed>)`,
+     stand at their `position`s; it does not depend on the index.
+  3. **Result.** When every check holds, `<key root>/verification.json`, as `draw.json` is
+     written: `{"seed", "key_sha256", "commitment_commit", "draw_sha256", "index_sha256", "checks":
+     {name: true}, "order": [{"position", "id", "row", "block", "condition"}]}`, `order` by
+     position. The command prints its SHA-256 and a line `items <n>`, nothing else. When a check
+     fails, it exits 2 naming the checks that failed, with no row, seed, id or key, and writes
+     nothing.
+
 ## 7. Invariants
 
 - I1. Nothing in the kept root, the classify, score or results folders, or the repository changes.
