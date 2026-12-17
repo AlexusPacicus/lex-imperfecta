@@ -1,0 +1,233 @@
+[
+ {
+  "id": "SR01",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "SR02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_the_authors_case_has_a_whole_second_origin"
+  ]
+ },
+ {
+  "id": "SR03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_the_authors_case_keeps_order_precision_and_exact_differences"
+  ]
+ },
+ {
+  "id": "SR04",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_the_authors_case_in_three_strings_of_a_json_value"
+  ]
+ },
+ {
+  "id": "SR05",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_one_precision_keeps_the_least_reading_at_0"
+  ]
+ },
+ {
+  "id": "SR06",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_the_coarsest_precision_is_the_fewest_fraction_digits_over_the_three_forms"
+  ]
+ },
+ {
+  "id": "SR07",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_a_date_time_without_fraction_makes_the_origin_a_whole_second"
+  ]
+ },
+ {
+  "id": "SR08",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_t_wall_finer_than_every_date_time"
+  ]
+ },
+ {
+  "id": "SR09",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_no_date_time_leaves_the_wall_origin_at_the_least_reading"
+  ]
+ },
+ {
+  "id": "SR10",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_date_times_in_object_keys_are_aside"
+  ]
+ },
+ {
+  "id": "SR11",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_the_other_clocks_keep_their_least_readings"
+  ]
+ },
+ {
+  "id": "SR12",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_the_origin_is_never_after_the_least_reading"
+  ]
+ },
+ {
+  "id": "SR13",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[0]"
+  ]
+ },
+ {
+  "id": "SR14",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[1]"
+  ]
+ },
+ {
+  "id": "SR15",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[2]"
+  ]
+ },
+ {
+  "id": "SR16",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[3]"
+  ]
+ },
+ {
+  "id": "SR17",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[4]"
+  ]
+ },
+ {
+  "id": "SR18",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[5]"
+  ]
+ },
+ {
+  "id": "SR19",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[6]"
+  ]
+ },
+ {
+  "id": "SR20",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[7]"
+  ]
+ },
+ {
+  "id": "SR21",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[8]"
+  ]
+ },
+ {
+  "id": "SR22",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[9]"
+  ]
+ },
+ {
+  "id": "SR23",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[10]"
+  ]
+ },
+ {
+  "id": "SR24",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[11]"
+  ]
+ },
+ {
+  "id": "SR25",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[12]"
+  ]
+ },
+ {
+  "id": "SR26",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[13]"
+  ]
+ },
+ {
+  "id": "SR27",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[14]"
+  ]
+ },
+ {
+  "id": "SR28",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[15]"
+  ]
+ },
+ {
+  "id": "SR29",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[16]"
+  ]
+ },
+ {
+  "id": "SR30",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[17]"
+  ]
+ },
+ {
+  "id": "SR31",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[18]"
+  ]
+ },
+ {
+  "id": "SR32",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differences[19]"
+  ]
+ },
+ {
+  "id": "SR33",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_an_item_with_the_authors_case_keeps_its_order"
+  ]
+ }
+]

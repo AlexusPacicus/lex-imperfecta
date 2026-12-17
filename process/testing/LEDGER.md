@@ -1559,3 +1559,26 @@ a database in rollback-journal mode. No refactor. The 1400 tests of the module's
 analysis/tests` exits 0 on 17 December 2026, run alone on the machine: the 189 red ids fail at the base and pass at the final
 commit, each alone; the 2 guards pass at both; the full suite (2547 tests) passes at the final commit. The log is kept outside
 the repository. This repository has no CI. `build --pass 2` has not been run on any attempt of the study or of the pilot.
+
+## analysis/tests, the review packages (shift regression: mixed precisions)
+
+The order the shift of `build --pass 2` lost when an item's date-times are written in different precisions: from the least of
+`2026-01-01T00:00:00.500Z`, `2026-01-01T00:00:00.900Z` and `2026-01-01T00:00:01Z` the third was truncated to
+`1970-01-01T00:00:00Z`, before the second. Reported by the author on 17 December 2026, with the request to review the record,
+since a date-time's precision and exact differences may not both be kept. They can, with an origin other than the least reading:
+the record (`1ab5a0f`, R9 and detail 3) takes the wall clock's origin as the least reading truncated to the coarsest precision a
+date-time of the item is written in; what is given up, when precisions differ, is the least reading of 0. Skeleton `9ec38b6`:
+`shift_origins`, returning `{}`. Not blind: written by the main session from the record, in
+`analysis/tests/test_spec_shift_regression.py`, on synthetic values and one synthetic world (`pass2_builders`, under `tmp_path`):
+the author's case as a text and in three strings of a JSON value; one precision (origin the least reading); the coarsest of 9, 6
+and 3 digits over the three forms; a date-time with no fraction (a whole second); a `t_wall` finer than every date-time; no
+date-time (origin the least reading exactly, none for no reading); date-times in object keys aside; the other clocks' origins
+their least readings; the origin never after the least reading and less than a second before it; twenty seeded draws of twelve
+date-times of 0 to 9 digits whose shift must keep each one's length and every difference exactly; item A of a `build --pass 2`
+world with its sandbox log replaced by the author's case 1.5, 1.1 and 1.0 s before its base, through `item_pass2`.
+
+**Red.** Against `9ec38b6`, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_shift_regression.py -q -p
+no:cacheprovider` gives 32 failed, 1 passed on 17 December 2026 (33 collected). Each fails in its own assertion: `shift_origins`
+gives `{}`, so a text keeps its 2026 date-times; the item writes the sandbox log as `.000Z`, `.400Z`, `00:00:00Z`, the defect
+itself. The one that passes is the guard of the record's new sentences (`LEX_SPEC=<copy>` with "that reading truncated to the
+coarsest" changed to "that reading rounded to the coarsest": `AssertionError`). SR01 guard, SR02 to SR33 red.
