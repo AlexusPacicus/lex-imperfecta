@@ -1,0 +1,1976 @@
+[
+ {
+  "id": "VF001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "VF002",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_returns_the_path_the_digest_and_the_count"
+  ]
+ },
+ {
+  "id": "VF003",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_json_is_exactly_what_the_record_says"
+  ]
+ },
+ {
+  "id": "VF004",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_json_is_written_as_draw_json_is"
+  ]
+ },
+ {
+  "id": "VF005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_json_has_exactly_the_keys_of_the_record"
+  ]
+ },
+ {
+  "id": "VF006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_seed_is_the_private_seed_of_the_key"
+  ]
+ },
+ {
+  "id": "VF007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_hashes_are_those_of_the_files_read"
+  ]
+ },
+ {
+  "id": "VF008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_commitment_commit_is_the_commit_that_holds_the_commitment"
+  ]
+ },
+ {
+  "id": "VF009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_are_the_five_names_all_true"
+  ]
+ },
+ {
+  "id": "VF010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_order_is_by_position_with_the_five_keys_and_no_more"
+  ]
+ },
+ {
+  "id": "VF011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_order_gives_no_attempt_selection_or_replacement"
+  ]
+ },
+ {
+  "id": "VF012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_order_is_the_independent_shuffle_of_the_selection"
+  ]
+ },
+ {
+  "id": "VF013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_order_is_by_position_whatever_the_order_of_the_keys_items"
+  ]
+ },
+ {
+  "id": "VF014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_json_is_the_function_and_the_command_line_alike"
+  ]
+ },
+ {
+  "id": "VF015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_cli_prints_its_hash_and_the_count_and_nothing_else"
+  ]
+ },
+ {
+  "id": "VF016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_cli_never_prints_the_seed_an_id_an_attempt_key_a_row_or_a_block"
+  ]
+ },
+ {
+  "id": "VF017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_main_in_process_prints_the_hash_and_the_count"
+  ]
+ },
+ {
+  "id": "VF018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_main_in_process_counts_the_items_of_a_short_selection"
+  ]
+ },
+ {
+  "id": "VF019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_i1_function_adds_only_verification_json_to_the_key_root"
+  ]
+ },
+ {
+  "id": "VF020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_i1_command_adds_only_verification_json_to_the_key_root"
+  ]
+ },
+ {
+  "id": "VF021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_i1_the_review_root_forms_stay_read_only_and_the_index_stays_as_it_was"
+  ]
+ },
+ {
+  "id": "VF022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_i3_the_same_inputs_give_the_same_verification_json"
+  ]
+ },
+ {
+  "id": "VF023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[every row valid]"
+  ]
+ },
+ {
+  "id": "VF024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[an invalid primary replaced]"
+  ]
+ },
+ {
+  "id": "VF025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[two invalid primaries replaced in order]"
+  ]
+ },
+ {
+  "id": "VF026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[an invalid reserve row replaces nothing]"
+  ]
+ },
+ {
+  "id": "VF027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[all four primaries invalid]"
+  ]
+ },
+ {
+  "id": "VF028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[a deep reserve with invalid rows]"
+  ]
+ },
+ {
+  "id": "VF029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[invalid rows in every condition]"
+  ]
+ },
+ {
+  "id": "VF030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[rows with several attempts]"
+  ]
+ },
+ {
+  "id": "VF031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[a cut short third attempt is terminal]"
+  ]
+ },
+ {
+  "id": "VF032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[a condition with three valid rows]"
+  ]
+ },
+ {
+  "id": "VF033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[shortfalls of one to four]"
+  ]
+ },
+ {
+  "id": "VF034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[rows after the fourth taken are not examined]"
+  ]
+ },
+ {
+  "id": "VF035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_for_every_scenario_of_the_selection[rows after a replacement are not examined]"
+  ]
+ },
+ {
+  "id": "VF036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_holds_when_lock_1_records_the_commit_of_the_commitment_itself"
+  ]
+ },
+ {
+  "id": "VF037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_finds_the_digest_as_a_whole_word_next_to_punctuation[full stop]"
+  ]
+ },
+ {
+  "id": "VF038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_finds_the_digest_as_a_whole_word_next_to_punctuation[backticks]"
+  ]
+ },
+ {
+  "id": "VF039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_finds_the_digest_as_a_whole_word_next_to_punctuation[comma]"
+  ]
+ },
+ {
+  "id": "VF040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_finds_the_digest_as_a_whole_word_next_to_punctuation[brackets]"
+  ]
+ },
+ {
+  "id": "VF041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_takes_the_first_commit_that_held_the_commitment_even_when_it_was_removed_or_repeated[removed]"
+  ]
+ },
+ {
+  "id": "VF042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_takes_the_first_commit_that_held_the_commitment_even_when_it_was_removed_or_repeated[removed and re-added]"
+  ]
+ },
+ {
+  "id": "VF043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_ignores_a_pycache_that_is_not_committed"
+  ]
+ },
+ {
+  "id": "VF044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_a_draw_older_than_head_still_holds"
+  ]
+ },
+ {
+  "id": "VF045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the key changed after its commitment (a field no check reads)]"
+  ]
+ },
+ {
+  "id": "VF046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the key given a trailing space after its commitment]"
+  ]
+ },
+ {
+  "id": "VF047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the key given one line more after its commitment]"
+  ]
+ },
+ {
+  "id": "VF048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the commitment committed only after lock 1's commit]"
+  ]
+ },
+ {
+  "id": "VF049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[lock 1's commit on a branch that does not descend from the commitment]"
+  ]
+ },
+ {
+  "id": "VF050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the commitment committed on a branch that is not in HEAD's history]"
+  ]
+ },
+ {
+  "id": "VF051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the commitment written in the record but not committed]"
+  ]
+ },
+ {
+  "id": "VF052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the commitment never written in the record]"
+  ]
+ },
+ {
+  "id": "VF053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the commitment in the title of the record]"
+  ]
+ },
+ {
+  "id": "VF054",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the commitment on the Decisions line]"
+  ]
+ },
+ {
+  "id": "VF055",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the commitment in section 1]"
+  ]
+ },
+ {
+  "id": "VF056",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the commitment on a later Status line]"
+  ]
+ },
+ {
+  "id": "VF057",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the commitment as the end of a longer word]"
+  ]
+ },
+ {
+  "id": "VF058",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the commitment as the end of a longer word (before)]"
+  ]
+ },
+ {
+  "id": "VF059",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[a shortened commitment]"
+  ]
+ },
+ {
+  "id": "VF060",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the draw's seed changed]"
+  ]
+ },
+ {
+  "id": "VF061",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the draw's schedule hash changed]"
+  ]
+ },
+ {
+  "id": "VF062",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[two places of a reserve swapped in the draw]"
+  ]
+ },
+ {
+  "id": "VF063",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the draw rewritten with another indent (its hash is not the key's)]"
+  ]
+ },
+ {
+  "id": "VF064",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the draw given a trailing line (its hash is not the key's)]"
+  ]
+ },
+ {
+  "id": "VF065",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the key's draw hash changed]"
+  ]
+ },
+ {
+  "id": "VF066",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[a pilot line added to the index]"
+  ]
+ },
+ {
+  "id": "VF067",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the index with CRLF line ends]"
+  ]
+ },
+ {
+  "id": "VF068",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the key's index hash changed]"
+  ]
+ },
+ {
+  "id": "VF069",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the attempt of an item changed in the key]"
+  ]
+ },
+ {
+  "id": "VF070",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the attempt of the last item changed in the key]"
+  ]
+ },
+ {
+  "id": "VF071",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an item's selection changed in the key]"
+  ]
+ },
+ {
+  "id": "VF072",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an item's replaces changed in the key]"
+  ]
+ },
+ {
+  "id": "VF073",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an item's block changed in the key]"
+  ]
+ },
+ {
+  "id": "VF074",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[a fraction changed in the key]"
+  ]
+ },
+ {
+  "id": "VF075",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the selected count of a fraction changed in the key]"
+  ]
+ },
+ {
+  "id": "VF076",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an excluded row's outcomes changed in the key]"
+  ]
+ },
+ {
+  "id": "VF077",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an excluded row dropped from the key]"
+  ]
+ },
+ {
+  "id": "VF078",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an excluded row added to the key]"
+  ]
+ },
+ {
+  "id": "VF079",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[two excluded rows in another order in the key]"
+  ]
+ },
+ {
+  "id": "VF080",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[another attempt for a taken row in the index]"
+  ]
+ },
+ {
+  "id": "VF081",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[another replacement: a primary failed in the index]"
+  ]
+ },
+ {
+  "id": "VF082",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an excluded row with other outcomes in the index]"
+  ]
+ },
+ {
+  "id": "VF083",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[a condition with three valid rows in the index]"
+  ]
+ },
+ {
+  "id": "VF084",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: a line whose row is outside the schedule (above)]"
+  ]
+ },
+ {
+  "id": "VF085",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: a line whose row is outside the schedule (below)]"
+  ]
+ },
+ {
+  "id": "VF086",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: a block that differs]"
+  ]
+ },
+ {
+  "id": "VF087",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: an empty block]"
+  ]
+ },
+ {
+  "id": "VF088",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: a position that differs]"
+  ]
+ },
+ {
+  "id": "VF089",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: a condition that differs]"
+  ]
+ },
+ {
+  "id": "VF090",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: an unknown condition]"
+  ]
+ },
+ {
+  "id": "VF091",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: a condition in lower case]"
+  ]
+ },
+ {
+  "id": "VF092",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: an empty key]"
+  ]
+ },
+ {
+  "id": "VF093",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: an empty key on a second row]"
+  ]
+ },
+ {
+  "id": "VF094",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: a key repeated across two rows]"
+  ]
+ },
+ {
+  "id": "VF095",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: a key repeated inside a row]"
+  ]
+ },
+ {
+  "id": "VF096",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: four lines for a row]"
+  ]
+ },
+ {
+  "id": "VF097",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: four lines for a row, one valid]"
+  ]
+ },
+ {
+  "id": "VF098",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: four lines for a row of the reserve]"
+  ]
+ },
+ {
+  "id": "VF099",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: two valid lines for a row]"
+  ]
+ },
+ {
+  "id": "VF100",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: two valid lines of three for a row]"
+  ]
+ },
+ {
+  "id": "VF101",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would refuse: two valid lines for a row of C]"
+  ]
+ },
+ {
+  "id": "VF102",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would stop on: a primary running]"
+  ]
+ },
+ {
+  "id": "VF103",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would stop on: a primary with no line]"
+  ]
+ },
+ {
+  "id": "VF104",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would stop on: a primary with two failures]"
+  ]
+ },
+ {
+  "id": "VF105",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would stop on: a primary with a failure and a cut short attempt]"
+  ]
+ },
+ {
+  "id": "VF106",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would stop on: a primary cut short alone]"
+  ]
+ },
+ {
+  "id": "VF107",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would stop on: a valid primary with a running line]"
+  ]
+ },
+ {
+  "id": "VF108",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would stop on: a primary whose third attempt is running]"
+  ]
+ },
+ {
+  "id": "VF109",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would stop on: a primary with a failure and a running attempt]"
+  ]
+ },
+ {
+  "id": "VF110",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would stop on: a reserve row running]"
+  ]
+ },
+ {
+  "id": "VF111",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would stop on: a reserve row with no line]"
+  ]
+ },
+ {
+  "id": "VF112",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would stop on: the last row of a condition short of valid rows running]"
+  ]
+ },
+ {
+  "id": "VF113",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an index select would stop on: a running row reached because the condition is short]"
+  ]
+ },
+ {
+  "id": "VF114",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[two positions swapped in the key]"
+  ]
+ },
+ {
+  "id": "VF115",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[another private seed in the key]"
+  ]
+ },
+ {
+  "id": "VF116",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an order of presentation that is wrong: public seed 20261206]"
+  ]
+ },
+ {
+  "id": "VF117",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an order of presentation that is wrong: seed read as a number]"
+  ]
+ },
+ {
+  "id": "VF118",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an order of presentation that is wrong: no shuffle]"
+  ]
+ },
+ {
+  "id": "VF119",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an order of presentation that is wrong: sample instead of shuffle]"
+  ]
+ },
+ {
+  "id": "VF120",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an order of presentation that is wrong: taken in reverse]"
+  ]
+ },
+ {
+  "id": "VF121",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[an order of presentation that is wrong: taken sorted by row]"
+  ]
+ },
+ {
+  "id": "VF122",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the key changed and a pilot line added]"
+  ]
+ },
+ {
+  "id": "VF123",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[the draw's seed and the key's seed]"
+  ]
+ },
+ {
+  "id": "VF124",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[another attempt in the index that the key does not follow]"
+  ]
+ },
+ {
+  "id": "VF125",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_naming_only_the_checks_that_failed[every check fails at once]"
+  ]
+ },
+ {
+  "id": "VF126",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the key changed after its commitment (a field no check reads)]"
+  ]
+ },
+ {
+  "id": "VF127",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the key given a trailing space after its commitment]"
+  ]
+ },
+ {
+  "id": "VF128",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the key given one line more after its commitment]"
+  ]
+ },
+ {
+  "id": "VF129",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the commitment committed only after lock 1's commit]"
+  ]
+ },
+ {
+  "id": "VF130",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[lock 1's commit on a branch that does not descend from the commitment]"
+  ]
+ },
+ {
+  "id": "VF131",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the commitment committed on a branch that is not in HEAD's history]"
+  ]
+ },
+ {
+  "id": "VF132",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the commitment written in the record but not committed]"
+  ]
+ },
+ {
+  "id": "VF133",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the commitment never written in the record]"
+  ]
+ },
+ {
+  "id": "VF134",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the commitment in the title of the record]"
+  ]
+ },
+ {
+  "id": "VF135",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the commitment on the Decisions line]"
+  ]
+ },
+ {
+  "id": "VF136",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the commitment in section 1]"
+  ]
+ },
+ {
+  "id": "VF137",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the commitment on a later Status line]"
+  ]
+ },
+ {
+  "id": "VF138",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the commitment as the end of a longer word]"
+  ]
+ },
+ {
+  "id": "VF139",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the commitment as the end of a longer word (before)]"
+  ]
+ },
+ {
+  "id": "VF140",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[a shortened commitment]"
+  ]
+ },
+ {
+  "id": "VF141",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the draw's seed changed]"
+  ]
+ },
+ {
+  "id": "VF142",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the draw's schedule hash changed]"
+  ]
+ },
+ {
+  "id": "VF143",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[two places of a reserve swapped in the draw]"
+  ]
+ },
+ {
+  "id": "VF144",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the draw rewritten with another indent (its hash is not the key's)]"
+  ]
+ },
+ {
+  "id": "VF145",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the draw given a trailing line (its hash is not the key's)]"
+  ]
+ },
+ {
+  "id": "VF146",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the key's draw hash changed]"
+  ]
+ },
+ {
+  "id": "VF147",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[a pilot line added to the index]"
+  ]
+ },
+ {
+  "id": "VF148",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the index with CRLF line ends]"
+  ]
+ },
+ {
+  "id": "VF149",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the key's index hash changed]"
+  ]
+ },
+ {
+  "id": "VF150",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the attempt of an item changed in the key]"
+  ]
+ },
+ {
+  "id": "VF151",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the attempt of the last item changed in the key]"
+  ]
+ },
+ {
+  "id": "VF152",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an item's selection changed in the key]"
+  ]
+ },
+ {
+  "id": "VF153",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an item's replaces changed in the key]"
+  ]
+ },
+ {
+  "id": "VF154",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an item's block changed in the key]"
+  ]
+ },
+ {
+  "id": "VF155",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[a fraction changed in the key]"
+  ]
+ },
+ {
+  "id": "VF156",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the selected count of a fraction changed in the key]"
+  ]
+ },
+ {
+  "id": "VF157",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an excluded row's outcomes changed in the key]"
+  ]
+ },
+ {
+  "id": "VF158",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an excluded row dropped from the key]"
+  ]
+ },
+ {
+  "id": "VF159",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an excluded row added to the key]"
+  ]
+ },
+ {
+  "id": "VF160",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[two excluded rows in another order in the key]"
+  ]
+ },
+ {
+  "id": "VF161",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[another attempt for a taken row in the index]"
+  ]
+ },
+ {
+  "id": "VF162",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[another replacement: a primary failed in the index]"
+  ]
+ },
+ {
+  "id": "VF163",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an excluded row with other outcomes in the index]"
+  ]
+ },
+ {
+  "id": "VF164",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[a condition with three valid rows in the index]"
+  ]
+ },
+ {
+  "id": "VF165",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: a line whose row is outside the schedule (above)]"
+  ]
+ },
+ {
+  "id": "VF166",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: a line whose row is outside the schedule (below)]"
+  ]
+ },
+ {
+  "id": "VF167",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: a block that differs]"
+  ]
+ },
+ {
+  "id": "VF168",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: an empty block]"
+  ]
+ },
+ {
+  "id": "VF169",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: a position that differs]"
+  ]
+ },
+ {
+  "id": "VF170",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: a condition that differs]"
+  ]
+ },
+ {
+  "id": "VF171",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: an unknown condition]"
+  ]
+ },
+ {
+  "id": "VF172",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: a condition in lower case]"
+  ]
+ },
+ {
+  "id": "VF173",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: an empty key]"
+  ]
+ },
+ {
+  "id": "VF174",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: an empty key on a second row]"
+  ]
+ },
+ {
+  "id": "VF175",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: a key repeated across two rows]"
+  ]
+ },
+ {
+  "id": "VF176",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: a key repeated inside a row]"
+  ]
+ },
+ {
+  "id": "VF177",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: four lines for a row]"
+  ]
+ },
+ {
+  "id": "VF178",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: four lines for a row, one valid]"
+  ]
+ },
+ {
+  "id": "VF179",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: four lines for a row of the reserve]"
+  ]
+ },
+ {
+  "id": "VF180",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: two valid lines for a row]"
+  ]
+ },
+ {
+  "id": "VF181",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: two valid lines of three for a row]"
+  ]
+ },
+ {
+  "id": "VF182",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would refuse: two valid lines for a row of C]"
+  ]
+ },
+ {
+  "id": "VF183",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would stop on: a primary running]"
+  ]
+ },
+ {
+  "id": "VF184",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would stop on: a primary with no line]"
+  ]
+ },
+ {
+  "id": "VF185",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would stop on: a primary with two failures]"
+  ]
+ },
+ {
+  "id": "VF186",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would stop on: a primary with a failure and a cut short attempt]"
+  ]
+ },
+ {
+  "id": "VF187",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would stop on: a primary cut short alone]"
+  ]
+ },
+ {
+  "id": "VF188",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would stop on: a valid primary with a running line]"
+  ]
+ },
+ {
+  "id": "VF189",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would stop on: a primary whose third attempt is running]"
+  ]
+ },
+ {
+  "id": "VF190",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would stop on: a primary with a failure and a running attempt]"
+  ]
+ },
+ {
+  "id": "VF191",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would stop on: a reserve row running]"
+  ]
+ },
+ {
+  "id": "VF192",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would stop on: a reserve row with no line]"
+  ]
+ },
+ {
+  "id": "VF193",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would stop on: the last row of a condition short of valid rows running]"
+  ]
+ },
+ {
+  "id": "VF194",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an index select would stop on: a running row reached because the condition is short]"
+  ]
+ },
+ {
+  "id": "VF195",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[two positions swapped in the key]"
+  ]
+ },
+ {
+  "id": "VF196",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[another private seed in the key]"
+  ]
+ },
+ {
+  "id": "VF197",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an order of presentation that is wrong: public seed 20261206]"
+  ]
+ },
+ {
+  "id": "VF198",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an order of presentation that is wrong: seed read as a number]"
+  ]
+ },
+ {
+  "id": "VF199",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an order of presentation that is wrong: no shuffle]"
+  ]
+ },
+ {
+  "id": "VF200",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an order of presentation that is wrong: sample instead of shuffle]"
+  ]
+ },
+ {
+  "id": "VF201",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an order of presentation that is wrong: taken in reverse]"
+  ]
+ },
+ {
+  "id": "VF202",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[an order of presentation that is wrong: taken sorted by row]"
+  ]
+ },
+ {
+  "id": "VF203",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the key changed and a pilot line added]"
+  ]
+ },
+ {
+  "id": "VF204",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[the draw's seed and the key's seed]"
+  ]
+ },
+ {
+  "id": "VF205",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[another attempt in the index that the key does not follow]"
+  ]
+ },
+ {
+  "id": "VF206",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_returns_each_name_with_its_boolean[every check fails at once]"
+  ]
+ },
+ {
+  "id": "VF207",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_all_hold_and_names_are_the_five"
+  ]
+ },
+ {
+  "id": "VF208",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_judges_the_commitment_against_the_lock_1_commit_it_is_given"
+  ]
+ },
+ {
+  "id": "VF209",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_judges_the_key_by_the_bytes_it_is_given"
+  ]
+ },
+ {
+  "id": "VF210",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_judges_the_draw_and_the_index_by_the_bytes_it_is_given"
+  ]
+ },
+ {
+  "id": "VF211",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_order_does_not_read_the_index"
+  ]
+ },
+ {
+  "id": "VF212",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_order_fails_for_a_wrong_key_whatever_the_index"
+  ]
+ },
+ {
+  "id": "VF213",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verification_checks_a_selection_that_would_refuse_is_a_failed_check_not_an_error"
+  ]
+ },
+ {
+  "id": "VF214",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_is_the_first_commit_that_holds_the_digest_in_the_status_line"
+  ]
+ },
+ {
+  "id": "VF215",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_is_none_when_no_commit_holds_the_digest"
+  ]
+ },
+ {
+  "id": "VF216",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_is_none_for_a_digest_that_is_in_no_record_at_all"
+  ]
+ },
+ {
+  "id": "VF217",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_a_digest_only_in_a_later_commit_is_found_there"
+  ]
+ },
+ {
+  "id": "VF218",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_a_digest_removed_again_later_is_still_found_at_its_first_commit"
+  ]
+ },
+ {
+  "id": "VF219",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_a_digest_removed_and_put_back_is_found_at_its_first_commit"
+  ]
+ },
+ {
+  "id": "VF220",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_a_digest_that_stays_in_every_later_commit_is_found_at_the_first"
+  ]
+ },
+ {
+  "id": "VF221",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_a_digest_that_is_part_of_a_longer_word_is_not_found"
+  ]
+ },
+ {
+  "id": "VF222",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_a_digest_next_to_punctuation_is_found[parens]"
+  ]
+ },
+ {
+  "id": "VF223",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_a_digest_next_to_punctuation_is_found[backticks]"
+  ]
+ },
+ {
+  "id": "VF224",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_a_digest_next_to_punctuation_is_found[comma]"
+  ]
+ },
+ {
+  "id": "VF225",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_a_digest_next_to_punctuation_is_found[brackets]"
+  ]
+ },
+ {
+  "id": "VF226",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_a_digest_next_to_punctuation_is_found[stop]"
+  ]
+ },
+ {
+  "id": "VF227",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_a_digest_outside_the_status_line_is_not_found"
+  ]
+ },
+ {
+  "id": "VF228",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_reads_the_record_at_each_commit_even_where_there_is_none"
+  ]
+ },
+ {
+  "id": "VF229",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_first_commitment_only_walks_the_history_of_head"
+  ]
+ },
+ {
+  "id": "VF230",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[lock 1 missing]"
+  ]
+ },
+ {
+  "id": "VF231",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[lock 1 not JSON]"
+  ]
+ },
+ {
+  "id": "VF232",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[lock 1 not an object]"
+  ]
+ },
+ {
+  "id": "VF233",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[form 1 changed after its lock]"
+  ]
+ },
+ {
+  "id": "VF234",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[form 1 given a trailing line after its lock]"
+  ]
+ },
+ {
+  "id": "VF235",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[a package file of pass 1 changed]"
+  ]
+ },
+ {
+  "id": "VF236",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[a file added to pass 1]"
+  ]
+ },
+ {
+  "id": "VF237",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[a file of pass 1 removed]"
+  ]
+ },
+ {
+  "id": "VF238",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[manifest 1 changed]"
+  ]
+ },
+ {
+  "id": "VF239",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[form 1 missing]"
+  ]
+ },
+ {
+  "id": "VF240",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[lock 2 missing]"
+  ]
+ },
+ {
+  "id": "VF241",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[lock 2 not JSON]"
+  ]
+ },
+ {
+  "id": "VF242",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[lock 2 not an object]"
+  ]
+ },
+ {
+  "id": "VF243",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[form 2 changed after its lock]"
+  ]
+ },
+ {
+  "id": "VF244",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[form 2 given a trailing line after its lock]"
+  ]
+ },
+ {
+  "id": "VF245",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[a package file of pass 2 changed]"
+  ]
+ },
+ {
+  "id": "VF246",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[a file added to pass 2]"
+  ]
+ },
+ {
+  "id": "VF247",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[a file of pass 2 removed]"
+  ]
+ },
+ {
+  "id": "VF248",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[manifest 2 changed]"
+  ]
+ },
+ {
+  "id": "VF249",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_lock_that_does_not_hold[form 2 missing]"
+  ]
+ },
+ {
+  "id": "VF250",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_is_refused_before_both_passes_are_locked[lock 1 never written]"
+  ]
+ },
+ {
+  "id": "VF251",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_is_refused_before_both_passes_are_locked[lock 2 never written]"
+  ]
+ },
+ {
+  "id": "VF252",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_is_refused_before_both_passes_are_locked[neither lock written]"
+  ]
+ },
+ {
+  "id": "VF253",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_input_that_is_missing_or_does_not_parse[key.json missing]"
+  ]
+ },
+ {
+  "id": "VF254",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_input_that_is_missing_or_does_not_parse[key.json not JSON]"
+  ]
+ },
+ {
+  "id": "VF255",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_input_that_is_missing_or_does_not_parse[key.json not UTF-8]"
+  ]
+ },
+ {
+  "id": "VF256",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_input_that_is_missing_or_does_not_parse[key.json empty]"
+  ]
+ },
+ {
+  "id": "VF257",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_input_that_is_missing_or_does_not_parse[draw.json missing]"
+  ]
+ },
+ {
+  "id": "VF258",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_input_that_is_missing_or_does_not_parse[draw.json not JSON]"
+  ]
+ },
+ {
+  "id": "VF259",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_input_that_is_missing_or_does_not_parse[draw.json not UTF-8]"
+  ]
+ },
+ {
+  "id": "VF260",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_input_that_is_missing_or_does_not_parse[index.csv missing]"
+  ]
+ },
+ {
+  "id": "VF261",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_input_that_is_missing_or_does_not_parse[index.csv not UTF-8]"
+  ]
+ },
+ {
+  "id": "VF262",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_input_that_is_missing_or_does_not_parse[index.csv without the outcome column]"
+  ]
+ },
+ {
+  "id": "VF263",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_input_that_is_missing_or_does_not_parse[index.csv empty]"
+  ]
+ },
+ {
+  "id": "VF264",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_output_that_exists[verification.json]"
+  ]
+ },
+ {
+  "id": "VF265",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_output_that_exists[link:verification.json]"
+  ]
+ },
+ {
+  "id": "VF266",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_an_output_that_exists_keeps_its_bytes"
+  ]
+ },
+ {
+  "id": "VF267",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_uncommitted_change[an untracked file under analysis]"
+  ]
+ },
+ {
+  "id": "VF268",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_uncommitted_change[a modified file under analysis]"
+  ]
+ },
+ {
+  "id": "VF269",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_uncommitted_change[a staged file under analysis]"
+  ]
+ },
+ {
+  "id": "VF270",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_an_uncommitted_change[a modified schedule]"
+  ]
+ },
+ {
+  "id": "VF271",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_root_out_of_place[the key root inside the repository]"
+  ]
+ },
+ {
+  "id": "VF272",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_root_out_of_place[the review root inside the repository]"
+  ]
+ },
+ {
+  "id": "VF273",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_root_out_of_place[the key root inside the kept root]"
+  ]
+ },
+ {
+  "id": "VF274",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_root_out_of_place[the review root inside the kept root]"
+  ]
+ },
+ {
+  "id": "VF275",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_root_out_of_place[the key root inside the results root]"
+  ]
+ },
+ {
+  "id": "VF276",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_root_out_of_place[the review root inside the results root]"
+  ]
+ },
+ {
+  "id": "VF277",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_root_out_of_place[the review root inside the key root]"
+  ]
+ },
+ {
+  "id": "VF278",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_root_out_of_place[the key root inside the review root]"
+  ]
+ },
+ {
+  "id": "VF279",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_root_out_of_place[the key root through a link into the repository]"
+  ]
+ },
+ {
+  "id": "VF280",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_refuses_a_root_out_of_place[the review root through a link into the kept root]"
+  ]
+ },
+ {
+  "id": "VF281",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_a_command_line_refusal_prints_nothing_to_stdout_and_writes_nothing"
+  ]
+ },
+ {
+  "id": "VF282",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_verify.py::test_verify_a_changed_key_is_detected_and_a_key_that_is_not_changed_is_not"
+  ]
+ }
+]

@@ -1695,3 +1695,87 @@ module's nine test files passed before the commit.
 analysis/tests` exits 0 on 17 December 2026, run alone on the machine: the 394 red ids fail at the base and pass at the final
 commit, each alone; the guard passes at both; the full suite (2975 tests) passes at the final commit. The log is kept outside
 the repository. This repository has no CI. `join` has not been run on any output of the study or of the pilot.
+
+## analysis/tests, the review packages (verify)
+
+The tests of `verify`, written before its implementation, from `specs/review_packages.md` (R12 and "`verify` in detail" items 1-3; R1 and R2 as they
+apply to it; `lock` detail 7 as far as `verify` refers to it; R3 and R4 as far as `verify` reproduces them; I1; I3; verification check 7) and the
+committed skeleton of `analysis/review_packages.py` (`6bd6c94`), in `analysis/tests/test_spec_verify.py` and `analysis/tests/verify_builders.py`.
+**Written by a blind Sonnet subagent from the record and the skeleton**: it read the record, the skeleton and the test helpers
+(`packages_builders.py`, `packages_data.py`, `lock_builders.py`, `pass2_builders.py`, `join_builders.py`, `conftest.py`) and nothing else (no
+implementation, no review note, no real root). Every test builds its own world under `tmp_path` (`verify_builders.make_verify_world`): a committed
+temporary study repository holding the module, the schedule with rows 4001-4080 and blocks 701-720 (so that a refusal naming a row or a block shows)
+and a copy of the record; a `draw.json` as `draw` writes it, whose SHA-256 is committed in the status line; a `key.json` as `select` writes it, made
+here from R3's permutations, R4's selection (`ref_select`) and a fixed private seed shuffled by `random.Random(seed).shuffle`, whose SHA-256 is
+committed in the status line as the commitment; later commits (lock 1's commit after the commitment, lock 2's, HEAD); a kept root with a synthetic
+`index.csv`; both passes' packages, forms and manifests with hand-written locks that hold. Every expected value comes from the record's words in
+`verify_builders.py`, never from the module; the guard checks that reference against `select` of the module on the same draw and index (same items,
+excluded and fractions, and the order as the shuffle of the module's own seed). The default world is built and run once per session and only read;
+every other world is built by the test that uses it. Covered:
+
+- `first_commitment` (unit, a history built commit by commit): the first commit of HEAD's history whose status line holds the digest as a whole word
+  (a full hash), `None` when none (paired with a positive control), a digest only in a later commit, a digest that stays, a digest removed again and
+  one removed and put back (found at its first commit), a digest as part of a longer word (before, after) not found, next to punctuation found, a
+  digest outside the status line (title, `Decisions:` line, a later `Status:` line) not found, commits before the record exists, a commit on a branch
+  that is not in HEAD's history;
+- `verification_checks` (unit): the five names with booleans, all true in a good world, `lock1_commit` read as given (the commitment's own commit and
+  a later one hold, an ancestor fails), the key, the draw and the index judged by the bytes given, `order` independent of the index (a header-only
+  index, another full index), `order` false for a wrong key whatever the index, a selection that would refuse is `False` and not an error, and every
+  variant below returning exactly its failed set;
+- `verify` on the default world: the return (path, SHA-256, `{"items": 16}`), `verification.json` byte for byte (keys sorted, two-space indent, final
+  newline), its keys, seed, three hashes, `commitment_commit` (a full hash, the commit that holds the commitment), `checks` all true, `order` by
+  position with exactly `position`, `id`, `row`, `block` and `condition` (no attempt key, row and block integers), the order as the independent
+  shuffle, a key whose items are listed by id, the function and the command line alike, thirteen scenarios of the selection (replacements,
+  exclusions, shortfalls, several attempts, rows not examined), lock 1 recording the commitment's own commit, the digest next to punctuation, a digest
+  removed or removed and put back later, a `__pycache__` under `analysis/`, a draw older than HEAD; the terminal (the SHA-256 and `items <n>`,
+  nothing else, no seed, id, attempt key, row or block), through the command line and `main`; I1 (only `verification.json` added to the key root; the
+  review root, the kept root and the repository unchanged, the forms still read-only); I3 (a second run of the same inputs gives the same bytes);
+- 81 variants, each run three ways (the function's refusal naming exactly the failed checks and no row, block, id, attempt key or seed, with nothing
+  written; the command line's exit 2 with nothing on stdout; `verification_checks` returning exactly the failed set): each of the five checks failing
+  alone (the key changed after its commitment, a trailing space or line, the commitment after lock 1's commit, lock 1 on a branch that does not
+  descend from it, the commitment on a side branch, uncommitted, absent, in the title, on the `Decisions:` line, in section 1, on a later `Status:`
+  line, as part of a longer word, shortened; the draw's seed or schedule hash changed, two places of a reserve swapped, another indent, a trailing
+  line, the key's draw hash; a pilot line, CRLF, the key's index hash; an item's attempt, selection, replaces or block, a fraction, an excluded row's
+  outcomes, one dropped, one added, two reordered, in the key, and in the index another attempt, another replacement, other outcomes of an excluded
+  row, a condition with three valid rows, the eighteen line refusals and the twelve rows not ended of `select`; two positions swapped, another seed,
+  the six wrong orders of `order_mutants`) and four combinations including every check at once;
+- 51 other refusals (exit 2, nothing on stdout, nothing written or changed, no row, block, id, attempt key or seed in the message, the function and
+  the command line both): twenty lock tamperings (a lock missing, not JSON or not an object, a form, a package file or a manifest changed after the
+  lock, a file added or removed) and three combinations of locks never written ("join and verify refused before both"), eleven inputs missing or not
+  parsing (`key.json`, `draw.json`, `index.csv`, the index without its `outcome` column), an output that exists (a file, a link) with its bytes kept,
+  an uncommitted change under `analysis/` or in the schedule (untracked, modified, staged), ten roots out of place (links included).
+
+Where the record is silent or unclear, the tests commit to a reading (to confirm at the green): the `draw` check compares `seed`, `schedule_sha256`
+and `permutations` with R3's from the schedule and the draw's SHA-256 with the key's `draw_sha256`, and never `commit` or `python` (the draw's `commit`
+is older than HEAD); the `selection` check compares `items` as a set keyed by their fields (it does not read `id` or `position`), `excluded` and
+`fractions` as lists in the record's order; a key that lists its items by id still yields `order` by position; an index that does not parse is a
+refusal of the input, and the tests name no check for it; a refusal names a check by its word (`commitment`, `draw`, `index`, `selection`, `order`),
+not as part of `draw.json` or of a path, and only the failed ones; "key" in "no row, seed, id or key" is read as the attempt key; a digest next to
+`.`, `,`, a backtick, a bracket or a parenthesis is a whole word, one next to a letter or digit is not; a digest in the status line of a commit that
+HEAD no longer holds is still found (history, not HEAD); a lock 1 whose `commit` is the commitment's own commit holds.
+
+**Red.** Against the skeleton at `6bd6c94`, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_verify.py -q -p no:cacheprovider`
+gives 281 failed, 1 passed on 17 December 2026 (282 collected, about 80 seconds). The 281 fail in their own assertion or on an output the skeleton
+does not write, checked by `--tb=line`: 133 `pytest.raises` not raising (the refusals), 81 `verification_checks` returning `{}` and 14
+`first_commitment` returning `None` for a digest that is in the history, 38 `verify` returning an empty path, 4 `verification.json` not written, the
+rest the empty counts of the terminal, the empty checks dict or the output missing from the key root. None fails on an ImportError, NameError,
+AttributeError, a TypeError from a wrong call, a KeyError, a fixture error or a SyntaxError (a first run had one KeyError on the skeleton's empty
+result, fixed by asserting the whole dict first; and one test of the variants' table that passed on the skeleton, moved into the guard). The one that
+passes is the guard, in `process/testing/red_green_verify.json` (VF001; VF002 to VF282 are red): `test_verify_data_matches_the_spec` checks nineteen
+sentences of R1, R2, R10 detail 7, R12, `verify` in detail 1-3, I1, I3 and check 7 in the record (read from `LEX_SPEC` when set, whitespace
+normalised), the constants the skeleton fixes against the record's words, that the variants cover each check alone, that the hand-written locks of the
+world hold (`lock_holds`) with the key committed after the draw and lock 1 a descendant of it, and the reference against `select` of the module. Shown
+red on a broken copy of the record in a temporary folder (deleted afterwards): with "it does not depend on the index." changed to "it depends on the
+index.", `LEX_SPEC=<copy> pytest ...::test_verify_data_matches_the_spec` fails with "the record lacks 1 text(s)". The 282 tests were also run against
+a throwaway reference implementation of `first_commitment`, `verification_checks` and `verify` kept outside the repository (282 passed), and three
+one-line mutants of it (the newest commit instead of the first, an `order` that reads the index, an `attempt` in `order`) each failed at least two tests.
+
+Left untested: a `key.json` that is JSON but not an object, or a key with fields missing or of another type (a seed of another length, positions that
+do not start at 1, an item without `row`); a `lock-1.json` without `commit`, or whose `commit` is not a commit of the repository; a repository with no
+commit, one in which git fails, a shallow history; a merge in HEAD's history (the first commit by date or by topology); a `draw.json` without
+`permutations`; a schedule that `read_schedule` refuses or whose blocks are not integers; links as `key.json`, `draw.json`, `index.csv` or the locks (the
+record says `lock` detail 7 and `join` do not follow links, not `verify`); a read-only key root or a failure while writing (nothing half-written); the
+exact words of a refusal other than the checks it names; whether a refusal names a commit hash, the record's path or `key.json` (R2 limits the terminal
+to counts, hashes and refusals; the tests only forbid rows, blocks, ids, attempt keys and the seed); `verify` run twice on the same key root (the second
+refused because `verification.json` exists, tested with a pre-existing file only); `--runs` pointing at a kept root inside the key root; and the speed of
+`verify` on the real index.
