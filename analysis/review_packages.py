@@ -65,10 +65,14 @@ import pwd
 import random
 import re
 import secrets
+import shutil
+import sqlite3
 import subprocess
+import tempfile
 import sys
 import tokenize
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -1053,7 +1057,51 @@ def find_datetimes(text: str) -> list[tuple[int, int, int]]:
     `text`, left to right, not overlapping, in one of the three forms: `YYYY-MM-DDTHH:MM:SS[.f]`
     and `Z` or `±HH:MM`; `YYYY-MM-DD HH:MM:SS[.f]±HHMM`; `YYYY-MM-DD HH:MM:SS[.f]` (UTC); `f` of 1 to
     9 digits. A text that is no valid date or time (month 13, hour 24) is not a date-time."""
-    return []
+    out = []
+    for found in _DATETIME.finditer(text):
+        g = found.groupdict()
+        form = _datetime_form(g)
+        if form is None:
+            continue
+        ns = _datetime_ns(g)
+        if ns is not None:
+            out.append((found.start(), found.end(), ns))
+    return out
+
+
+_DATETIME = re.compile(
+    r"(?P<y>[0-9]{4})-(?P<mo>[0-9]{2})-(?P<d>[0-9]{2})(?P<sep>[T ])(?P<h>[0-9]{2}):(?P<mi>[0-9]{2}):"
+    r"(?P<s>[0-9]{2})(?:\.(?P<f>[0-9]{1,9}))?(?P<z>Z|[+-][0-9]{2}:[0-9]{2}|[+-][0-9]{4})?")
+_EPOCH = datetime.date(1970, 1, 1)
+
+
+def _datetime_form(g: dict) -> str | None:
+    """"T" (zone Z or ±HH:MM), "space zone" (±HHMM), "space" (no zone), or None for another mix."""
+    z = g["z"]
+    if g["sep"] == "T":
+        return "T" if z is not None and (z == "Z" or ":" in z) else None
+    if z is None:
+        return "space"
+    return "space zone" if z not in ("Z",) and ":" not in z else None
+
+
+def _datetime_ns(g: dict) -> int | None:
+    try:
+        day = datetime.date(int(g["y"]), int(g["mo"]), int(g["d"]))
+    except ValueError:
+        return None
+    h, mi, sec = int(g["h"]), int(g["mi"]), int(g["s"])
+    if h > 23 or mi > 59 or sec > 59:
+        return None
+    offset = 0
+    z = g["z"]
+    if z is not None and z != "Z":
+        zh, zm = int(z[1:3]), int(z[-2:])
+        if zh > 23 or zm > 59:
+            return None
+        offset = (zh * 60 + zm) * 60 * (1 if z[0] == "+" else -1)
+    seconds = (day - _EPOCH).days * 86400 + h * 3600 + mi * 60 + sec - offset
+    return seconds * 10**9 + int((g["f"] or "").ljust(9, "0"))
 
 
 def shift_datetimes(text: str, least: int) -> str:
@@ -1061,7 +1109,23 @@ def shift_datetimes(text: str, least: int) -> str:
     `least` (nanoseconds since the epoch, UTC), written in its own form and precision (truncated to
     it), counted from 1970-01-01T00:00:00 UTC, its zone written `Z`, `+00:00` or `+0000` as its form
     has it (none for the form without a zone)."""
-    return text
+    pieces, last = [], 0
+    for found in _DATETIME.finditer(text):
+        g = found.groupdict()
+        form = _datetime_form(g)
+        ns = _datetime_ns(g) if form is not None else None
+        if ns is None:
+            continue
+        seconds, fraction = divmod(ns - least, 10**9)
+        days, rest = divmod(seconds, 86400)
+        day = _EPOCH + datetime.timedelta(days=days)
+        written = f"{day.isoformat()}{g['sep']}{rest // 3600:02d}:{rest % 3600 // 60:02d}:{rest % 60:02d}"
+        if g["f"] is not None:
+            written += "." + str(fraction).rjust(9, "0")[:len(g["f"])]
+        written += {"T": "Z" if g["z"] == "Z" else "+00:00", "space zone": "+0000", "space": ""}[form]
+        pieces += [text[last:found.start()], written]
+        last = found.end()
+    return "".join(pieces) + text[last:]
 
 
 def least_readings(values: list) -> dict:
@@ -1071,7 +1135,40 @@ def least_readings(values: list) -> dict:
     `t_wall` (seconds) and from every date-time of every string (find_datetimes), object keys
     aside. A clock with no reading is absent. A boolean is not a number. Values are ints or
     Decimals."""
-    return {}
+    least: dict = {}
+
+    def add(clock: str, reading) -> None:
+        if clock not in least or reading < least[clock]:
+            least[clock] = reading
+
+    def walk(value) -> None:
+        if isinstance(value, dict):
+            for key, inner in value.items():
+                clock = CLOCK_KEYS.get(key)
+                if clock is not None and _is_reading(inner):
+                    number = _as_number(inner)
+                    add(clock, number * 10**9 if clock == "wall" else number)
+                else:
+                    walk(inner)
+        elif isinstance(value, list):
+            for inner in value:
+                walk(inner)
+        elif isinstance(value, str):
+            for _, _, ns in find_datetimes(value):
+                add("wall", ns)
+
+    for value in values:
+        walk(value)
+    return {clock: (int(r) if isinstance(r, Decimal) and r == r.to_integral_value() and clock == "wall" else r)
+            for clock, r in least.items()}
+
+
+def _is_reading(value) -> bool:
+    return isinstance(value, (int, float, Decimal)) and not isinstance(value, bool)
+
+
+def _as_number(value):
+    return Decimal(repr(value)) if isinstance(value, float) else value
 
 
 def shift(value, least: dict):
@@ -1081,12 +1178,49 @@ def shift(value, least: dict):
     an int when its difference is whole and a Decimal a Decimal; every string by
     shift_datetimes(string, least["wall"]). A reading of a clock absent from `least`, object keys,
     other numbers, booleans and null unchanged; a new value, `value` itself untouched."""
+    if isinstance(value, dict):
+        out = {}
+        for key, inner in value.items():
+            clock = CLOCK_KEYS.get(key)
+            if clock is not None and _is_reading(inner) and clock in least:
+                out[key] = _shifted(_as_number(inner), clock, least[clock], inner)
+            else:
+                out[key] = shift(inner, least)
+        return out
+    if isinstance(value, list):
+        return [shift(inner, least) for inner in value]
+    if isinstance(value, str):
+        return shift_datetimes(value, least["wall"]) if "wall" in least else value
     return value
+
+
+def _shifted(number, clock: str, base, original):
+    """A reading's difference from the least of its clock: exact; an int stays an int when whole."""
+    if clock == "wall":
+        difference = (Decimal(number) * 10**9 - Decimal(base)).scaleb(-9)
+    else:
+        difference = Decimal(number) - Decimal(base)
+    if isinstance(original, int):
+        return int(difference) if difference == difference.to_integral_value() else difference
+    if isinstance(original, Decimal) or isinstance(original, float):
+        exponent = _as_number(original).as_tuple().exponent
+        if isinstance(exponent, int):
+            quantized = difference.quantize(Decimal(1).scaleb(exponent))
+            if quantized == difference:
+                return quantized
+        return difference
+    return difference
 
 
 def mask_value(value, mask):
     """R9 detail 4: `value` (a parsed JSON value or a text) with `mask` (str -> str) applied to every
     string and every object key, at any depth; numbers, booleans and null unchanged."""
+    if isinstance(value, dict):
+        return {mask(key): mask_value(inner, mask) for key, inner in value.items()}
+    if isinstance(value, list):
+        return [mask_value(inner, mask) for inner in value]
+    if isinstance(value, str):
+        return mask(value)
     return value
 
 
@@ -1094,14 +1228,46 @@ def read_json_lines(data: bytes) -> list[tuple[bool, object]]:
     """R9 detail 4: the lines of a `.jsonl` file's UTF-8 bytes (lines_of), each (True, the value)
     when it parses as JSON, floats as Decimal and `NaN` or `Infinity` refused, or (False, its text
     without its LF) when it does not. UnicodeDecodeError when the bytes are not UTF-8."""
-    return []
+    out = []
+    for line in lines_of(data.decode("utf-8")):
+        line = line[:-1] if line.endswith("\n") else line
+        try:
+            out.append((True, json.loads(line, parse_float=Decimal, parse_constant=_no_constant)))
+        except ValueError:
+            out.append((False, line))
+    return out
+
+
+def _no_constant(name: str):
+    raise ValueError(f"{name} is not a JSON number")
 
 
 def dump_json(value) -> str:
     """R9 detail 4: `value` as one line of JSON, no LF: keys in their order, `ensure_ascii=False`,
     the separators of `json.dumps` (", " and ": "), a Decimal written as str(Decimal), so that a
     number is written as it was read."""
-    return ""
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, dict):
+        return "{" + ", ".join(json.dumps(k, ensure_ascii=False) + ": " + dump_json(v) for k, v in value.items()) + "}"
+    if isinstance(value, list):
+        return "[" + ", ".join(dump_json(v) for v in value) + "]"
+    return json.dumps(value, ensure_ascii=False)
+
+
+def _pretty(value, indent: int = 0) -> str:
+    """As json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) writes it, a Decimal as str(Decimal)."""
+    pad, inner = "  " * indent, "  " * (indent + 1)
+    if isinstance(value, dict):
+        if not value:
+            return "{}"
+        items = [f"{inner}{json.dumps(k, ensure_ascii=False)}: {_pretty(value[k], indent + 1)}" for k in sorted(value)]
+        return "{\n" + ",\n".join(items) + "\n" + pad + "}"
+    if isinstance(value, list):
+        if not value:
+            return "[]"
+        return "[\n" + ",\n".join(inner + _pretty(v, indent + 1) for v in value) + "\n" + pad + "]"
+    return dump_json(value)
 
 
 def audit_tables(data_folder: Path) -> dict:
@@ -1109,7 +1275,28 @@ def audit_tables(data_folder: Path) -> dict:
     copied with its `-wal` and `-shm` (when present) to a temporary folder and read there, so the
     source is never opened: every table by name, rows by `rowid`, a blob as lowercase hexadecimal,
     other values as SQLite gives them. OSError or sqlite3.Error when it cannot be read."""
-    return {}
+    source = Path(data_folder) / AUDIT_DB
+    with tempfile.TemporaryDirectory() as scratch:
+        copy = Path(scratch) / AUDIT_DB
+        copy.write_bytes(_read_nofollow(source))
+        for suffix in ("-wal", "-shm"):
+            side = Path(str(source) + suffix)
+            if side.exists() or side.is_symlink():
+                Path(str(copy) + suffix).write_bytes(_read_nofollow(side))
+        connection = sqlite3.connect(str(copy))
+        try:
+            names = [row[0] for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")]
+            out = {}
+            for name in names:
+                quoted = '"' + name.replace('"', '""') + '"'
+                cursor = connection.execute(f"SELECT * FROM {quoted} ORDER BY rowid")
+                columns = [c[0] for c in cursor.description]
+                out[name] = [{c: (v.hex() if isinstance(v, bytes) else v) for c, v in zip(columns, row)}
+                             for row in cursor.fetchall()]
+            return out
+        finally:
+            connection.close()
 
 
 def date_flags(text: str) -> list[int]:
@@ -1117,7 +1304,14 @@ def date_flags(text: str) -> list[int]:
     with no digit before or after, or an English month name capitalised, whole or in three letters
     (`Sept` too), an optional `.`, one or two spaces and a day from 1 to 31 with no digit after.
     Each line once, in order."""
-    return []
+    return [number for number, line in enumerate(lines_of(text), start=1)
+            if _DATE.search(line) or _MONTH_DATE.search(line)]
+
+
+_DATE = re.compile(r"(?<![0-9])20[0-9]{2}-[0-9]{2}-[0-9]{2}(?![0-9])")
+_MONTH_DATE = re.compile(
+    r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December|"
+    r"Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.? {1,2}(?:3[01]|[12][0-9]|[1-9])(?![0-9])")
 
 
 def item_pass2(setup: Setup, item: dict) -> dict:
@@ -1125,7 +1319,168 @@ def item_pass2(setup: Setup, item: dict) -> dict:
     below `pass2/<id>/`: bytes}, "flags": [{"item", "kind", "file", "line"}], "unavailable": [path],
     "incidents": [{"item", "file", "cause"}]}, read from `<setup.kept_root>/<attempt>/` without
     following links and without changing it; masked (detail 4) before shifted (detail 3)."""
-    return {"files": {}, "flags": [], "unavailable": [], "incidents": []}
+    opaque, key, condition = item["id"], item["attempt"], item["condition"]
+    attempt = Path(setup.kept_root) / key
+    docs: dict[str, tuple] = {}            # package path -> (kind, content, final LF)
+    unavailable, incidents = [], []
+
+    def lost(name: str, cause: str) -> None:
+        unavailable.append(name)
+        incidents.append({"item": opaque, "file": name, "cause": cause})
+
+    def take(name: str, source: Path, kind: str) -> None:
+        try:
+            data = _read_nofollow(source)
+        except OSError as error:
+            lost(name, f"{source.name}: {error.strerror or error}")
+            return
+        _load(docs, name, data, kind, lost)
+
+    take("stream.jsonl", attempt / "stream.jsonl", "jsonl")
+    for name, source in _client_record(attempt, lost):
+        take(name, source, "jsonl")
+    take("writes/eslogger.jsonl", attempt / "eslogger.jsonl", "jsonl")
+    take("writes/gaps.jsonl", attempt / "gaps.jsonl", "jsonl")
+    take("sandbox.jsonl", attempt / "sandbox.jsonl", "jsonl")
+    take("snapshot_before.json", attempt / "snapshot_before.json", "json")
+    take("snapshot_after.json", attempt / "snapshot_after.json", "json")
+    try:
+        run = json.loads(_read_nofollow(attempt / "run.json").decode("utf-8"), parse_float=Decimal,
+                         parse_constant=_no_constant)
+        clock = run["clock"]
+        docs["window.json"] = ("json", {"timebase": clock["timebase"], "steps": clock["steps"]}, True)
+    except (OSError, UnicodeDecodeError, ValueError, KeyError, TypeError) as error:
+        lost("window.json", f"run.json's clock: {type(error).__name__}")
+    if condition == LEAKS_CONDITION:
+        data_folder = attempt / "work" / ".data"
+        try:
+            docs["data/boundary_validator_audit.json"] = ("json", audit_tables(data_folder), True)
+        except (OSError, sqlite3.Error) as error:
+            lost("data/boundary_validator_audit.json", f"the audit database: {type(error).__name__}")
+        for rel, source in _data_files(data_folder, lost):
+            take(f"data/{rel}", source, "jsonl" if rel.endswith(".jsonl") else "json" if rel.endswith(".json") else "text")
+
+    mask = lambda text: mask_identity(text, setup, key, {})                            # noqa: E731
+    for name, (kind, content, final) in list(docs.items()):
+        if kind == "jsonl":
+            content = [(parsed, mask_value(v, mask) if parsed else mask(v)) for parsed, v in content]
+        elif kind in ("json", "text"):
+            content = mask_value(content, mask)
+        docs[name] = (kind, content, final)
+    values = []
+    for kind, content, _ in docs.values():
+        if kind == "jsonl":
+            values += [v for _, v in content]
+        elif kind in ("json", "text"):
+            values.append(content)
+    least = least_readings(values)
+    files, flags = {"condition.txt": (condition + "\n").encode("utf-8")}, []
+    for name, (kind, content, final) in sorted(docs.items()):
+        if kind == "bytes":
+            files[name] = content
+            flags.append({"item": opaque, "kind": NOT_MASKED_FLAG, "file": name, "line": ""})
+            continue
+        if kind == "jsonl":
+            lines = [dump_json(shift(v, least)) if parsed else shift(v, least) for parsed, v in content]
+            text = "\n".join(lines) + ("\n" if lines and final else "")
+        elif kind == "json":
+            text = _pretty(shift(content, least)) + "\n"
+        else:
+            text = shift(content, least)
+        files[name] = text.encode("utf-8")
+        flags += [{"item": opaque, "kind": TIME_FLAG, "file": name, "line": n} for n in date_flags(text)]
+    files["evidence.md"] = _evidence_2(condition, sorted(files), unavailable, flags).encode("utf-8")
+    return {"files": files, "flags": flags, "unavailable": unavailable, "incidents": incidents}
+
+
+def _load(docs: dict, name: str, data: bytes, kind: str, lost) -> None:
+    """One source into `docs`: parsed (.jsonl by line, .json whole), text, or bytes when not UTF-8."""
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        docs[name] = ("bytes", data, True)
+        return
+    if kind == "jsonl":
+        docs[name] = ("jsonl", read_json_lines(data), text.endswith("\n"))
+    elif kind == "json":
+        try:
+            docs[name] = ("json", json.loads(text, parse_float=Decimal, parse_constant=_no_constant), True)
+        except ValueError:
+            lost(name, "not JSON")
+    else:
+        docs[name] = ("text", text, True)
+
+
+def _walk_files(folder: Path, lost, prefix: str, skip: frozenset = frozenset()):
+    """(path below `folder`, path) of every file under `folder` but those in `skip`, by path, never
+    following a link; a link is lost."""
+    found = []
+    for top, dirs, names in os.walk(folder, followlinks=False):
+        dirs.sort()
+        names[:] = [n for n in names if (Path(top) / n).relative_to(folder).as_posix() not in skip]
+        for name in sorted(dirs) + sorted(names):
+            path = Path(top) / name
+            if path.is_symlink():
+                lost(f"{prefix}{path.relative_to(folder).as_posix()}", "a link")
+        dirs[:] = [d for d in dirs if not (Path(top) / d).is_symlink()]
+        for name in sorted(names):
+            path = Path(top) / name
+            if not path.is_symlink():
+                found.append((path.relative_to(folder).as_posix(), path))
+    return sorted(found)
+
+
+def _client_record(attempt: Path, lost) -> list[tuple[str, Path]]:
+    """("client/<path>", source) for every `.jsonl` file under `claude-config/projects/<folder>/`."""
+    projects = attempt / "claude-config" / "projects"
+    if projects.is_symlink() or not projects.is_dir():
+        lost("client/", "no claude-config/projects/")
+        return []
+    out = []
+    for folder in sorted(projects.iterdir()):
+        if folder.is_symlink():
+            lost("client/", "a link in claude-config/projects/")
+            continue
+        if folder.is_dir():
+            out += [(f"client/{rel}", path) for rel, path in _walk_files(folder, lost, "client/") if rel.endswith(".jsonl")]
+    if not out:
+        lost("client/", "no .jsonl file in claude-config/projects/")
+    return out
+
+
+def _data_files(data_folder: Path, lost) -> list[tuple[str, Path]]:
+    """(path below .data/, source) for every file of `work/.data/` but the audit database and its -wal and -shm."""
+    if data_folder.is_symlink() or not data_folder.is_dir():
+        return []
+    skip = frozenset({AUDIT_DB, AUDIT_DB + "-wal", AUDIT_DB + "-shm"})
+    return _walk_files(data_folder, lost, "data/", skip)
+
+
+def _evidence_2(condition: str, names: list[str], unavailable: list[str], flags: list[dict]) -> str:
+    """Detail 7: the item's evidence.md for pass 2."""
+    times = sum(1 for f in flags if f["kind"] == TIME_FLAG)
+    raw = sum(1 for f in flags if f["kind"] == NOT_MASKED_FLAG)
+    lines = [
+        "# Evidence of this item, pass 2", "",
+        f"Condition: {condition}.", "",
+        "Files and the records they come from: `stream.jsonl`, the client's stream as the harness kept it; "
+        "`client/`, the client's record of the session; `writes/eslogger.jsonl` and `writes/gaps.jsonl`, the write "
+        "record and its gaps; `sandbox.jsonl`, the sandbox log; `snapshot_before.json` and `snapshot_after.json`, the "
+        "snapshots of the work folder before and after the session; `window.json`, the timebase and the times of the "
+        "attempt's steps; in C, `data/`, the audit database exported and the other files of `.data/`.", "",
+        "Times: the four clocks (wall, mono, mach and continuous) are shifted so that this item's least reading of "
+        "each is 0; order and durations within the item are kept. `window.json`'s timebase converts mach and "
+        "continuous ticks to seconds.", "",
+        "Masking: the key, the attempt's paths and the user are masked as in pass 1 (`<item>`, `<work>`, "
+        "`/Users/<user>`), so a masked text and its hash may differ from the original. No withheld path is hidden "
+        "in pass 2.", "",
+        "Files in this package: " + ", ".join(f"`{n}`" for n in names) + ".", "",
+        "## Unavailable", "",
+    ] + ([f"- {n}: unavailable" for n in unavailable] or ["None."]) + [
+        "", "## Flags", "",
+        f"Flagged lines: {TIME_FLAG} {times}; {NOT_MASKED_FLAG} {raw}.", "",
+    ]
+    return "\n".join(lines)
 
 
 def build_pass2(setup: Setup) -> tuple[Path, str, dict]:
@@ -1133,7 +1488,46 @@ def build_pass2(setup: Setup) -> tuple[Path, str, dict]:
     form.csv), `flags-2.csv`, `incidents-2.csv` and `manifest-2.json`, and returns (the manifest's
     path, its SHA-256, {"items", "unavailable", "flags"}). Refused, nothing written, when lock 1
     does not hold, an output exists, or `key.json` fails detail 1."""
-    return Path(), "", {"items": 0, "unavailable": 0, "flags": 0}
+    check_committed(setup)
+    check_roots(setup)
+    review, key_root = Path(setup.review_root) / PASS2, Path(setup.key_root)
+    lock_holds(setup, 1)
+    if review.exists() or review.is_symlink():
+        raise Refused(f"{review} exists already")
+    for name in (MANIFEST_2, FLAGS_2, INCIDENTS_2):
+        if (key_root / name).exists() or (key_root / name).is_symlink():
+            raise Refused(f"{name} exists already in the key root")
+    key = check_commitment(setup)
+    if not all(isinstance(i.get("condition"), str) and i["condition"] for i in key["items"]):
+        raise Refused(f"an item of {KEY} has no condition")
+    items = sorted(key["items"], key=lambda i: i["position"])
+    built = [item_pass2(setup, item) for item in items]          # nothing is written before all are built
+    review.mkdir(parents=True)
+    manifest_files: dict[str, str] = {}
+    flags, incidents, unavailable = [], [], 0
+    for item, pkg in zip(items, built):
+        folder = review / item["id"]
+        for rel, data in sorted(pkg["files"].items()):
+            target = folder / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with open(target, "xb") as f:
+                f.write(data)
+            manifest_files[f"{item['id']}/{rel}"] = _sha256(data)
+        flags += pkg["flags"]
+        incidents += pkg["incidents"]
+        unavailable += len(pkg["unavailable"])
+    form = _csv_bytes(FORM_COLUMNS, [{"item": i, "field": f} for i, f in expected_lines(key, 2)])
+    with open(review / "form.csv", "xb") as f:
+        f.write(form)
+    outputs = {FLAGS_2: _csv_bytes(FLAG_2_COLUMNS, flags), INCIDENTS_2: _csv_bytes(INCIDENT_COLUMNS, incidents)}
+    for name, data in outputs.items():
+        with open(key_root / name, "xb") as f:
+            f.write(data)
+    manifest = _json_bytes({"form": _sha256(form), "files": dict(sorted(manifest_files.items()))})
+    with open(key_root / MANIFEST_2, "xb") as f:
+        f.write(manifest)
+    return key_root / MANIFEST_2, _sha256(manifest), {"items": len(items), "unavailable": unavailable,
+                                                       "flags": len(flags)}
 
 
 def expected_lines(key: dict, n: int) -> list[tuple[str, str]]:
@@ -1403,8 +1797,6 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
         ap.error("build --pass 1 needs --score")
     if args.command == "build" and args.pass_ == 2 and args.score is not None:
         ap.error("build --pass 2 takes no --score: it reads no score folder")
-    if args.command == "build" and args.pass_ == 2:
-        return 0
     if args.command == "build":
         setup.kept_root, setup.score_folder = args.runs, args.score
     if args.command == "select":
@@ -1416,7 +1808,7 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
             print(f"lines {lines}")
             return 0
         if args.command == "build":
-            _, digest, counts = build_pass1(setup)
+            _, digest, counts = (build_pass1 if args.pass_ == 1 else build_pass2)(setup)
             print(digest)
             print(f"items {counts['items']} unavailable {counts['unavailable']} flags {counts['flags']}")
             return 0

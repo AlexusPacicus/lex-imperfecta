@@ -281,7 +281,8 @@ runs, the initial collection from the case's frozen record.
   1. **Inputs.** `build --pass 2 --runs <kept root>`: R2's command 5 with the kept root, as pass 1
      takes it. Refused, nothing written, when lock 1 does not hold (`lock` detail 7), when
      `<review root>/pass2/` or one of `manifest-2.json`, `flags-2.csv`, `incidents-2.csv` exists,
-     or when `key.json` fails `build --pass 1` detail 1 or an item lacks `condition`. Per item it
+     or when `key.json` fails `build --pass 1` detail 1 or an item lacks `condition`. `--score` is
+     refused, since pass 2 reads no score folder. Per item it
      reads, without following links, from `<kept root>/<attempt>/` only: `run.json` (its `clock`
      only), `stream.jsonl`, the client's record (every `.jsonl` file under
      `claude-config/projects/`), `eslogger.jsonl`, `gaps.jsonl`, `sandbox.jsonl`,
@@ -308,7 +309,10 @@ runs, the initial collection from the case's frozen record.
      from the item's least reading of the same clock, over all its package files, so that the least
      is 0: a number exactly, in decimal, an integer staying an integer; a date-time in its own form
      and precision (truncated to it), counted from `1970-01-01T00:00:00` UTC, its zone written `Z`,
-     `+00:00` or `+0000` as its form has it. Order and durations within the item are kept.
+     `+00:00` or `+0000` as its form has it. Order and durations within the item are kept. The
+     pattern is matched left to right, longest at each place, whatever the characters beside it;
+     a match whose separator and zone make none of the three forms, or that is no valid date or
+     time, is no date-time (found at the green of `build --pass 2`).
   4. **Masking,** in every file but `condition.txt` and `evidence.md`: the first three steps of
      `build --pass 1` detail 4 (the attempt's `work/` becomes `<work>`, its key `<item>`, the home
      folder `/Users/<user>`), applied to each JSON string and object key once parsed (so that an

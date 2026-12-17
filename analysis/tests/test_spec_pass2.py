@@ -1044,10 +1044,11 @@ REFUSAL_PARAMS = [pytest.param(k, id=k) for k in REFUSALS]
 def test_pass2_build_refuses_and_writes_nothing(tmp_path, p2_template, name):
     w = P.make_p2_world(tmp_path, p2_template, **REFUSALS[name](tmp_path.resolve()))
     before = w.state()
+    had_pass2 = (w.review / "pass2").exists()
     with pytest.raises(w.M.Refused):
         w.M.build_pass2(w.setup())
     assert w.state() == before, "a refusal changed a file"
-    assert not (w.review / "pass2").exists()
+    assert (w.review / "pass2").exists() == had_pass2
     for n in ("manifest-2.json", "flags-2.csv", "incidents-2.csv"):
         assert (w.key / n).exists() == (before["key"] is not None and n in before["key"])
 
