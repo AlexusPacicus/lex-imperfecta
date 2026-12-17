@@ -1795,3 +1795,64 @@ of the module's ten test files passed before the commit.
 analysis/tests` exits 0 on 17 December 2026, run alone on the machine: the 281 red ids fail at the base and pass at the final
 commit, each alone; the guard passes at both; the full suite (3257 tests) passes at the final commit. The log is kept outside
 the repository. This repository has no CI. `verify` has not been run on the study's key, draw or index.
+
+## analysis/tests, the review packages (R9 revision, check 9)
+
+The tests of the revision of R9 (`build --pass 2`, record of 17 December 2026, `af53c6c`: details 3, 5, 7, 9 and 10, check 7), written before its
+implementation, from `specs/review_packages.md` and the committed skeleton (`4c7b269`: contracts only), in
+`analysis/tests/test_spec_pass2_revision.py` and `analysis/tests/revision_builders.py`. **Written by a blind Sonnet subagent from the record and
+the skeleton**: it read the record, the skeleton, the existing pass 2 tests and their helpers, and nothing else (no review note, no real root).
+Every test builds its own world under `tmp_path` (the pass 2 world of `pass2_builders` with extra kept files: a snapshot entry and a client file
+holding file times shared by the four items, compact JSON strings in the stream with `resetsAt`, `utilization`, ids and epoch numbers, a non-compact
+one, allocated ids that differ by item); the expected values come from the record's words in `revision_builders.py` (an oracle of window, epoch
+numbers, dates, pseudonyms and withholding, in that order), never from the module. Covered:
+
+- unit tests with values computed by hand for `attempt_window`, `window_origins` (the wall origin truncated towards the past to the whole
+  second, in nanoseconds), `compact_json` and `compact_dump` (compact and non-compact strings, `ensure_ascii=False`), `place_text` (date-times in
+  their form and precision, zones `Z`, `+00:00`, `+0000`, epoch runs of 10 and 13 digits with a neighbouring digit, the range limits, a fraction
+  kept, compact JSON read as a value, no window, a clock absent from the window), `place` (the four clock keys, epoch numbers under other keys,
+  keys of detail 9 not read as times, ends included, an int staying an int), `mask_attempt_dates` (the day before to the day after the window,
+  the three forms, midnight and a new year, near misses), `pseudonym_maps` and `pseudonymise` (the kinds ranked apart from 1, pids from 1000 as
+  999+rank also in texts as digit runs, `msg_`/`req_` ids by code point, `bootUUID`, image UUIDs, compact JSON inside strings) and `withhold`;
+- `item_pass2`, `build_pass2` and `main build --pass 2` on the revision world: every package file against the oracle (window, then pseudonyms, then
+  dates), no absolute or shared time, original id or `utilization` left in any file, `window.json`'s first step 0 (under one second on the wall
+  clock), `<before>` and `<after>`, the dates masked and the flags that remain, the pseudonyms the same in every file of an item, the invariance of
+  check 7 between two items that differ only by shifts and offsets, `evidence.md` (detail 7), the terminal; and an item without run.json's clock
+  (every reading `<time>`, `window.json` unavailable with an incident, the others unchanged);
+- two guards: the record holds the 22 sentences the tests rely on, and the skeleton's constants are the record's values.
+
+**Changed existing tests**, because the revised record contradicts them. `pass2_builders.py`: `SPEC_TEXTS` takes the revised sentences for
+detail 3 (the old "first recorded time is 0" and "truncated to it" sentences are gone), and `expected_package` is now the oracle above (window,
+pseudonyms, withholding, dates), so every test that compares with it is red until the build follows the record (50 in `test_spec_pass2.py`).
+`test_spec_pass2.py`: `test_pass2_data_matches_the_spec` (guard, new sentences); the tail of
+`test_pass2_item_unavailable_file_...` ("least reading 0" over what remains, which the record replaces by the window; now the oracle with or
+without `window.json`); `test_pass2_build_each_clocks_least_reading_is_0_...` renamed `..._readings_inside_the_window_are_counted_from_its_start_...`
+(detail 3: a reading inside is counted from the window's start, one outside is not a number); `..._the_least_readings_sit_where_they_were_put_and_are_0`
+renamed `..._the_readings_sit_where_the_window_puts_them_and_those_outside_it_are_before_or_after` (the sandbox's first timestamp and `taken`'s `t_mono`
+are now `<before>`, `captures_start` is 0 on three clocks and 0.75 on the wall one); `..._flags_the_planted_dates_and_not_the_near_misses` (detail 5:
+"December 17 and Dec. 18" in the client's main file and `2026-12-17.log` in the write record are masked, no longer flagged; the stream's "Dec. 9"
+stays); `..._masks_escaped_paths_of_the_write_record_once_parsed` (the third path ends `logs/<date>.log`); `check_evidence` (detail 7: the first
+step, `<before>`, `<after>`, `<date>`, the pseudonyms, the rate-limit use). `test_spec_shift_regression.py`: its guard (the record's sentence on the
+coarsest precision is gone; it now checks the window's origin, the readings inside it and the first step) and
+`test_shift_regression_an_item_with_the_authors_case_keeps_its_order` (a reading before the window is `<before>`, three inside keep their order
+and are not truncated, one after is `<after>`). The unit tests of `shift_origins`, `shift`, `least_readings` and `shift_datetimes` are untouched:
+the record no longer names those helpers and they still pass; green may delete them with them.
+
+**Red.** Before the changes, at the skeleton, the two files gave 222 passed, 2 failed (the two guards of the dropped sentences). The gate
+`~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_pass2_revision.py analysis/tests/test_spec_pass2.py
+analysis/tests/test_spec_shift_regression.py -q -p no:cacheprovider` at the skeleton (`4c7b269`) on 17 December 2026 gives 279 failed, 175
+passed (454 tests): 228 new red (the new file's 230 less its 2 guards), 50 red in `test_spec_pass2.py` and 1 in `test_spec_shift_regression.py`,
+all by an assertion of their own (a result the skeleton leaves unchanged or empty), none by import, name, call or fixture error; 4 guards pass (the
+2 new and the 2 changed); the other 171 tests are the unchanged ones and pass. A control was added where a case passes by identity (the epoch
+numbers and dates that must stay) so that each test also asserts a value the skeleton does not give. Each guard was shown red with `LEX_SPEC`
+pointing at a copy of the record in a temporary folder (deleted afterwards) with one guarded sentence broken, one copy per sentence: the new guard's
+22, the changed one of `test_spec_pass2.py`'s 19 (every occurrence) and `test_spec_shift_regression.py`'s 3 failed each; the constants guard has
+no file to break and fails when a constant of the skeleton differs from the record's. The expected values were checked on a reference
+implementation of the functions and their wiring in a scratch copy of the repository, kept outside it with the tests: all 454 pass. It is
+not the implementation (green writes that, from the record) and is not kept.
+`red_green_pass2_revision.json` lists the 4 guards and the 279 red ids.
+
+Left untested: the exact bytes of numbers inside compact JSON strings (compared by value); `mask_attempt_dates` on a date-time not yet placed
+(the record puts it aside); fractions at the edge of the epoch range; a clock absent from a non-empty window beyond being `<before>`, `<after>` or
+`<time>` (the skeleton's docstring allows the three); a pid text beside digits in a whole item (only in unit tests, it would break check 7);
+the run on the study's real data, which the record leaves to check 9.

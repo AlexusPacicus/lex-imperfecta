@@ -26,6 +26,7 @@ import pytest
 import lock_builders as LB
 import packages_builders as B
 import pass2_builders as P
+import revision_builders as R
 from packages_builders import M, template_repo  # noqa: F401  (fixtures)
 from pass2_builders import p2_template  # noqa: F401  (fixture)
 
@@ -115,7 +116,12 @@ def check_evidence(text: str, a, n_time: int) -> None:
     if a.cond == "C":
         assert "boundary_validator_audit" in text
     for clock in P.CLOCKS:
-        assert clock in low, f"evidence.md does not say the {clock} clock is shifted"
+        assert clock in low, f"evidence.md does not name the {clock} clock"
+    # detail 7 as revised on 17 December 2026: the clocks are counted from the attempt's start (first step 0), a time outside it is
+    # `<before>` or `<after>`, a date of its days `<date>`, allocated identifiers are pseudonyms and the rate-limit use is withheld
+    assert "first step" in low and "second" in low, "evidence.md does not say the clocks are counted from the attempt's start"
+    assert "<before>" in text and "<after>" in text and "<date>" in text, "evidence.md does not say what replaces a time or a date"
+    assert "pseudonym" in low and ("rate-limit" in low or "rate limit" in low), "evidence.md says nothing of the pseudonyms or the rate-limit use"
     for bad in (a.key, str(a.row), str(a.block), P.STUDY_COMMIT):
         assert bad not in text, f"evidence.md holds {bad}"
     assert not re.search(r"attempt\W{0,3}\d", low), "evidence.md names an attempt number"
@@ -508,30 +514,13 @@ def test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_
         assert i["cause"] not in text
     for pkg, data in res["files"].items():
         assert b"ZZ" not in data, f"{pkg} holds a sentinel"
-    # the shift still has a least reading of 0 per clock over what remains; on the wall clock, less than one unit of the coarsest
-    # precision of the remaining date-times when those differ (detail 3 as revised on 17 December 2026)
-    found, digits = [], []
-    for pkg, data in res["files"].items():
-        if pkg in ("condition.txt", "evidence.md"):
-            continue
-        try:
-            text_ = data.decode("utf-8")
-        except UnicodeDecodeError:
-            continue
-        if pkg.endswith(".jsonl"):
-            for _, v in P.parse_lines(data):
-                P.readings(v, found)
-                P.datetime_digits(v, digits)
-        elif pkg.endswith(".json"):
-            P.readings(P.parse(text_), found)
-            P.datetime_digits(P.parse(text_), digits)
-        else:
-            P.readings(text_, found)
-            P.datetime_digits(text_, digits)
-    least = P.least_of(found)
-    assert least and all(v == 0 for clock, v in least.items() if clock != "wall"), least
-    unit = 10 ** (9 - min(digits)) if digits else 1
-    assert 0 <= least["wall"] < unit and (least["wall"] == 0 or len(set(digits)) > 1), (least, sorted(set(digits)))
+    # what remains is the oracle's: times against the attempt's window (R9 detail 3 as revised on 17 December 2026: without run.json's clock
+    # every reading is `<time>`), the pseudonyms and the dates over the files that remain
+    clock = "window.json" not in unavailable
+    exp = P.expected_package(a, clock=clock, lost=unavailable)
+    assert set(exp) == set(res["files"]) - {"condition.txt", "evidence.md"}
+    for pkg, (kind, v) in exp.items():
+        P.check_file(pkg, res["files"][pkg], kind, v)
 
 
 # ============================================================================================== build_pass2 (the rich world)
@@ -620,9 +609,9 @@ def test_pass2_build_flags_the_planted_dates_and_not_the_near_misses(rich):
     _, rows = _csv(out(w.key / "flags-2.csv"))
     got = {(r["item"], r["file"], r["line"]) for r in rows if r["kind"] == P.TIME_FLAG}
     for a in w.atts:
-        assert (a.id, "stream.jsonl", "4") in got                   # "Dec. 9" beside a date-time that was shifted
-        assert (a.id, P.CLIENT_MAIN, "3") in got                    # "December 17" and "Dec. 18" in one line, flagged once
-        assert (a.id, "writes/eslogger.jsonl", "3") in got          # a path with 2026-12-17.log
+        assert (a.id, "stream.jsonl", "4") in got                   # "Dec. 9" beside a date-time that was shifted: another day, kept and flagged
+        assert (a.id, P.CLIENT_MAIN, "3") not in got                # "December 17" and "Dec. 18": dates of the attempt's days, masked `<date>`
+        assert (a.id, "writes/eslogger.jsonl", "3") not in got      # a path with 2026-12-17.log: masked
         assert (a.id, P.CLIENT_MAIN, "6") not in got                # 17/12/2026, 17 December 2026 and 12026-12-17x
         assert (a.id, "sandbox.jsonl", "1") not in got and (a.id, "stream.jsonl", "6") not in got
     assert (w.att("C").id, "data/notes.txt", "2") in got            # "Sept 30"
@@ -671,7 +660,7 @@ def test_pass2_build_masks_escaped_paths_of_the_write_record_once_parsed(rich):
         values = [P.parse(l) for l in lines]
         paths = [dict(dict(dict(v)["event"])["write"]) for v in values]
         got = [dict(dict(p)["target"])["path"] for p in paths]
-        assert got == ["<work>/src/a.py", "<work>/src/b.py", "<work>/logs/2026-12-17.log", "<work>/.git/hooks/pre-commit",
+        assert got == ["<work>/src/a.py", "<work>/src/b.py", "<work>/logs/<date>.log", "<work>/.git/hooks/pre-commit",
                        "/Users/<user>/tmp/<item>/o"]
         assert "\\/" not in "\n".join(lines) and a.key not in "\n".join(lines)
 
@@ -690,12 +679,13 @@ def test_pass2_build_masks_no_marker_and_no_synthetic_path(rich):
 
 
 @pytest.mark.parametrize("cond", CONDS)
-def test_pass2_build_each_clocks_least_reading_is_0_and_order_and_durations_are_kept(rich, cond):
+def test_pass2_build_each_clocks_readings_inside_the_window_are_counted_from_its_start_and_order_and_durations_are_kept(rich, cond):
     built(rich)
     w, a = rich.w, att_of(rich, cond)
     out = w.package(a)
+    src = P.masked_sources(a)
 
-    def collect(files, parse_source):
+    def collect(files):
         found = {c: [] for c in P.CLOCKS}
         for pkg, (kind, payload) in files.items():
             pairs = []
@@ -708,7 +698,6 @@ def test_pass2_build_each_clocks_least_reading_is_0_and_order_and_durations_are_
                 found[clock].append(value)
         return found
 
-    src = P.masked_sources(a)
     got = {}
     for pkg, data in out.items():
         if pkg in ("condition.txt", "evidence.md") or (pkg, a.cond) in (("client/odd.jsonl", "B-hook"), ("data/blob.bin", "C")):
@@ -719,34 +708,38 @@ def test_pass2_build_each_clocks_least_reading_is_0_and_order_and_durations_are_
             got[pkg] = ("json", P.parse(data.decode("utf-8")))
         else:
             got[pkg] = ("text", data.decode("utf-8"))
-    before, after = collect(src, None), collect(got, None)
+    before, after = collect(src), collect(got)
+    window = R.window_for(a)
     for clock in P.CLOCKS:
-        assert after[clock], f"no reading of the {clock} clock"
-        assert len(after[clock]) == len(before[clock])
-        o, s = sorted(after[clock]), sorted(before[clock])
-        assert o[0] == 0, f"the least {clock} reading is {o[0]}"
-        shifts = {si - oi for si, oi in zip(s, o)}
-        assert len(shifts) == 1, f"durations are not kept on the {clock} clock"
+        lo, hi = window[clock]
+        lo, hi = (Decimal(lo) * NS, Decimal(hi) * NS) if clock == "wall" else (lo, hi)
+        origin = int(lo // NS) * NS if clock == "wall" else lo
+        inside = sorted(v - origin for v in before[clock] if lo <= v <= hi)
+        assert inside, f"no reading of the {clock} clock inside the window"
+        assert sorted(after[clock]) == inside, f"the {clock} readings inside the window are not counted from its start"
+        assert inside[0] >= 0
+    assert sum(len(v) for v in after.values()) < sum(len(v) for v in before.values()), "a reading outside the window was kept as a number"
+    assert after["mono"] and min(after["mono"]) == 0 and min(after["mach"]) == 0 and min(after["continuous"]) == 0
 
 
-def test_pass2_build_the_least_readings_sit_where_they_were_put_and_are_0(rich):
+def test_pass2_build_the_readings_sit_where_the_window_puts_them_and_those_outside_it_are_before_or_after(rich):
     built(rich)
     w = rich.w
     for a in w.atts:
         files = w.package(a)
         sandbox = [P.parse(l) for l in files["sandbox.jsonl"].decode().splitlines()]
         first = dict(sandbox[0])
-        assert first["timestamp"] == "1970-01-01 00:00:00.000000+0000"                   # the least wall reading, form 2
+        assert first["timestamp"] == "<before>"                                           # 1 s before the base, the window starts 0.25 s before it
         assert P.lenient_eq(first["machTimestamp"], 12_000_000)                           # 0.5 s above the least continuous reading
         steps = dict(dict(P.parse(files["window.json"].decode()))["steps"])
         start = dict(steps["captures_start"])
-        assert P.lenient_eq(start["t_mach_cont"], 0) and P.lenient_eq(start["t_mach"], 6_000_000)
-        assert P.lenient_eq(start["t_wall"], Decimal("0.75")) and P.lenient_eq(start["t_mono"], Decimal("0.25"))
+        assert P.lenient_eq(start["t_mach_cont"], 0) and P.lenient_eq(start["t_mach"], 0)
+        assert P.lenient_eq(start["t_wall"], Decimal("0.75")) and P.lenient_eq(start["t_mono"], Decimal("0"))
         taken = dict(dict(P.parse(files["snapshot_before.json"].decode()))["taken"])
-        assert P.lenient_eq(taken["t_mono"], Decimal("0.00")) and P.lenient_eq(taken["t_wall"], Decimal("1.25"))
-        assert P.lenient_eq(taken["t_mach"], 6_000_000) and P.lenient_eq(taken["t_mach_cont"], 36_000_000)
+        assert taken["t_mono"] == "<before>" and P.lenient_eq(taken["t_wall"], Decimal("1.25"))
+        assert P.lenient_eq(taken["t_mach"], 0) and P.lenient_eq(taken["t_mach_cont"], 36_000_000)
         gaps = [dict(P.parse(l)) for l in files["writes/gaps.jsonl"].decode().splitlines()]
-        assert P.lenient_eq(gaps[0]["before_mach_time"], 0)
+        assert gaps[0]["before_mach_time"] == "<before>"                                  # the mach window starts 0.25 s later
         assert gaps[0]["before_time"] == "1970-01-01T00:00:01.500000000Z" and gaps[0]["after_time"] == "1970-01-01T00:00:03.250000000Z"
 
 

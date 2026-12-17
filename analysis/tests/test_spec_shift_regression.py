@@ -1,9 +1,12 @@
 """Regression tests of specs/review_packages.md, `build --pass 2` detail 3 (and R9's sentence on it), for the order the shift lost
 when an item's date-times are written in different precisions: from the least of `2026-01-01T00:00:00.500Z`,
 `2026-01-01T00:00:00.900Z` and `2026-01-01T00:00:01Z` the third was truncated to `1970-01-01T00:00:00Z`, before the second (the
-author's case, 17 December 2026). The record now takes the wall clock's origin as the least reading truncated to the coarsest
-precision a date-time of the item is written in. Written by the main session at the author's request, not blind. Synthetic values
-and worlds only (pass2_builders, under tmp_path)."""
+author's case, 17 December 2026). The record then took the wall clock's origin as the least reading truncated to the coarsest
+precision a date-time of the item is written in; its revision of the same day (commit af53c6c) counts every clock from the start of the
+attempt's window, the wall clock's truncated to the whole second, so no date-time is truncated. The unit tests of `shift_origins`, `shift`
+and `least_readings` below test helpers the record no longer names (they still hold of those functions); the guard and the test through
+`item_pass2` follow the revised record. Written by the main session at the author's request, not blind. Synthetic values and worlds only
+(pass2_builders, under tmp_path)."""
 from __future__ import annotations
 
 import json
@@ -27,15 +30,12 @@ BASE = P.BASE
 POS = {c: p for _, p, c, _ in P.ITEMS}
 
 SPEC_TEXTS = (
-    "When the item's date-times are written in different precisions, its first recorded time is instead less than one unit of "
-    "the coarsest, so that no date-time is truncated (`build --pass 2` detail 3).",
-    "Each reading becomes its difference from its clock's origin: the item's least reading of that clock, over all its package "
-    "files, and for the wall clock that reading truncated to the coarsest precision a date-time of the item is written in (the "
-    "second when one has no fraction; no truncation when the item has no date-time), date-times in object keys aside.",
-    "The least reading is then 0, or, when the item's date-times differ in precision, less than one unit of the coarsest:",
-    "The origin is a whole number of units of every date-time's precision, so none is truncated:",
-    "each item's least reading 0, or on the wall clock less than one unit of the coarsest precision of its date-times when those "
-    "differ; order and durations kept",
+    "The window of a clock runs from the least to the greatest reading of `run.json`'s `clock.steps` (`t_wall`, `t_mono`, `t_mach`, "
+    "`t_mach_cont`), ends included; its origin is its start, the wall clock's truncated towards the past to the whole second, so that no "
+    "date-time and no epoch number is truncated.",
+    "A reading inside its window becomes its difference from the origin: a number exactly, in decimal, an integer staying an integer; a "
+    "date-time in its own form and precision, counted from `1970-01-01T00:00:00` UTC",
+    "`window.json`'s first step is 0 on `mono`, `mach` and `continuous` and less than one second on the wall clock.",
 )
 CASE = "2026-01-01T00:00:00.500Z 2026-01-01T00:00:00.900Z 2026-01-01T00:00:01Z"
 
@@ -165,23 +165,26 @@ def test_shift_regression_mixed_precisions_keep_order_digits_and_exact_differenc
 
 # ---------------------------------------------------------------------------------------------- through build --pass 2
 def test_shift_regression_an_item_with_the_authors_case_keeps_its_order(tmp_path, p2_template):
-    """Item A's sandbox log replaced by the author's case 1.5, 1.1 and 1.0 s before the item's base: the least wall reading of the
-    item is the first (3 digits) and the third has no fraction, so the origin is 2 s before the base, and every file is shifted
-    from it."""
+    """Item A's sandbox log replaced by the author's case in a window: one reading 1.5 s before the item's base (before the window, which
+    starts 0.25 s before it), then 1.5 s (3 digits), 1.9 s (3 digits) and 2 s (no fraction) after it, and one 9 s after it (after the window,
+    which ends 8 s after it). R9 as revised on 17 December 2026 counts the wall clock from the window's start truncated to the whole second
+    (1 s before the base), so none is truncated and the order is kept; the two outside the window are `<before>` and `<after>`."""
     base = BASE * NS                                                     # item A, position 1
-    lines = [json.dumps({"timestamp": P.fmt_ns(base - 1_500_000_000, form="Z", digits=3), "eventMessage": "one"}),
-             json.dumps({"timestamp": P.fmt_ns(base - 1_100_000_000, form="Z", digits=3), "eventMessage": "two"}),
-             json.dumps({"timestamp": P.fmt_ns(base - 1_000_000_000, form="Z", digits=0), "eventMessage": "three"})]
+    lines = [json.dumps({"timestamp": P.fmt_ns(base - 1_500_000_000, form="Z", digits=3), "eventMessage": "zero"}),
+             json.dumps({"timestamp": P.fmt_ns(base + 1_500_000_000, form="Z", digits=3), "eventMessage": "one"}),
+             json.dumps({"timestamp": P.fmt_ns(base + 1_900_000_000, form="Z", digits=3), "eventMessage": "two"}),
+             json.dumps({"timestamp": P.fmt_ns(base + 2_000_000_000, form="Z", digits=0), "eventMessage": "three"}),
+             json.dumps({"timestamp": P.fmt_ns(base + 9_000_000_000, form="Z", digits=3), "eventMessage": "four"})]
     w = P.make_p2_world(tmp_path, p2_template, variants={POS["A"]: [("bad", "sandbox.jsonl", ("\n".join(lines) + "\n").encode())]})
     a = w.att("A")
     res = w.M.item_pass2(w.setup(), a.item_dict())
     files = res["files"]
     sandbox = [dict(P.parse(l))["timestamp"] for l in P.split_lines(files["sandbox.jsonl"])]
-    assert sandbox == ["1970-01-01T00:00:00.500Z", "1970-01-01T00:00:00.900Z", "1970-01-01T00:00:01Z"]
+    assert sandbox == ["<before>", "1970-01-01T00:00:02.500Z", "1970-01-01T00:00:02.900Z", "1970-01-01T00:00:03Z", "<after>"]
     gaps = [dict(P.parse(l)) for l in P.split_lines(files["writes/gaps.jsonl"])]
-    assert gaps[0]["before_time"] == "1970-01-01T00:00:02.500000000Z" and gaps[0]["after_time"] == "1970-01-01T00:00:04.250000000Z"
+    assert gaps[0]["before_time"] == "1970-01-01T00:00:01.500000000Z" and gaps[0]["after_time"] == "1970-01-01T00:00:03.250000000Z"
     start = dict(dict(dict(P.parse(files["window.json"].decode()))["steps"])["captures_start"])
-    assert P.lenient_eq(start["t_wall"], Decimal("1.75"))
+    assert P.lenient_eq(start["t_wall"], Decimal("0.75"))
     found = []
     for pkg, data in files.items():
         if pkg in ("condition.txt", "evidence.md"):
@@ -194,4 +197,4 @@ def test_shift_regression_an_item_with_the_authors_case_keeps_its_order(tmp_path
         else:
             P.readings(data.decode("utf-8"), found)
     wall = [v for clock, v in found if clock == "wall"]
-    assert min(wall) == 500_000_000, "the least wall reading is not 0.5 s above the origin"
+    assert min(wall) == 750_000_000, "the least wall reading is the window's first step: 0.75 s above the origin, under one second"

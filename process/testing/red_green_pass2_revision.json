@@ -1,0 +1,1983 @@
+[
+ {
+  "id": "RV001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_guard_the_record_holds_the_sentences_the_tests_rely_on"
+  ]
+ },
+ {
+  "id": "RV002",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_guard_the_skeletons_constants_are_the_records_values"
+  ]
+ },
+ {
+  "id": "RV003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "RV004",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "RV005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_attempt_window_is_the_least_and_the_greatest_reading_of_each_clock"
+  ]
+ },
+ {
+  "id": "RV006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_attempt_window_does_not_depend_on_the_order_of_the_steps"
+  ]
+ },
+ {
+  "id": "RV007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_attempt_window_one_step_gives_a_window_of_one_reading"
+  ]
+ },
+ {
+  "id": "RV008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_attempt_window_a_clock_with_no_reading_is_absent"
+  ]
+ },
+ {
+  "id": "RV009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_attempt_window_skips_what_is_no_reading_a_step_that_is_no_object_a_boolean_a_text"
+  ]
+ },
+ {
+  "id": "RV010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_attempt_window_without_a_reading_is_empty_and_the_input_is_left_alone"
+  ]
+ },
+ {
+  "id": "RV011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_window_origins_each_clocks_start_and_the_wall_clocks_whole_second_in_nanoseconds"
+  ]
+ },
+ {
+  "id": "RV012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_window_origins_the_wall_origin_is_truncated_towards_the_past[a nanosecond short of the next second]"
+  ]
+ },
+ {
+  "id": "RV013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_window_origins_the_wall_origin_is_truncated_towards_the_past[a nanosecond past the second]"
+  ]
+ },
+ {
+  "id": "RV014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_window_origins_the_wall_origin_is_truncated_towards_the_past[a whole second as an int]"
+  ]
+ },
+ {
+  "id": "RV015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_window_origins_the_wall_origin_is_truncated_towards_the_past[a whole second as a Decimal]"
+  ]
+ },
+ {
+  "id": "RV016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_window_origins_the_wall_origin_is_truncated_towards_the_past[towards the past, not the nearest]"
+  ]
+ },
+ {
+  "id": "RV017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_window_origins_a_clock_absent_from_the_window_is_absent_and_an_empty_window_is_empty"
+  ]
+ },
+ {
+  "id": "RV018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_dump_separators_ensure_ascii_false_and_numbers_as_written"
+  ]
+ },
+ {
+  "id": "RV019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_reads_a_compact_object_or_array"
+  ]
+ },
+ {
+  "id": "RV020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[a space after the colon]"
+  ]
+ },
+ {
+  "id": "RV021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[a space after the comma]"
+  ]
+ },
+ {
+  "id": "RV022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[a space before]"
+  ]
+ },
+ {
+  "id": "RV023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[a final newline]"
+  ]
+ },
+ {
+  "id": "RV024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[a newline inside]"
+  ]
+ },
+ {
+  "id": "RV025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[an escape ensure_ascii=False would not write]"
+  ]
+ },
+ {
+  "id": "RV026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[an escaped slash]"
+  ]
+ },
+ {
+  "id": "RV027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[a number written another way]"
+  ]
+ },
+ {
+  "id": "RV028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[NaN]"
+  ]
+ },
+ {
+  "id": "RV029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[Infinity]"
+  ]
+ },
+ {
+  "id": "RV030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[a string]"
+  ]
+ },
+ {
+  "id": "RV031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[a number]"
+  ]
+ },
+ {
+  "id": "RV032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[a literal]"
+  ]
+ },
+ {
+  "id": "RV033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[text]"
+  ]
+ },
+ {
+  "id": "RV034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[truncated]"
+  ]
+ },
+ {
+  "id": "RV035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_is_none_for_what_is_not_a_compact_object_or_array[empty]"
+  ]
+ },
+ {
+  "id": "RV036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_compact_json_round_trips_with_compact_dump"
+  ]
+ },
+ {
+  "id": "RV037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_inside_the_window_is_counted_from_the_origin_in_its_own_form_and_precision[2026-12-17T10:00:03Z]"
+  ]
+ },
+ {
+  "id": "RV038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_inside_the_window_is_counted_from_the_origin_in_its_own_form_and_precision[2026-12-17T10:00:03.5Z]"
+  ]
+ },
+ {
+  "id": "RV039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_inside_the_window_is_counted_from_the_origin_in_its_own_form_and_precision[2026-12-17T11:00:04.25+01:00]"
+  ]
+ },
+ {
+  "id": "RV040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_inside_the_window_is_counted_from_the_origin_in_its_own_form_and_precision[2026-12-17T05:00:08-05:00]"
+  ]
+ },
+ {
+  "id": "RV041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_inside_the_window_is_counted_from_the_origin_in_its_own_form_and_precision[2026-12-17 10:00:05.123456789]"
+  ]
+ },
+ {
+  "id": "RV042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_inside_the_window_is_counted_from_the_origin_in_its_own_form_and_precision[2026-12-17 11:00:06.5+0100]"
+  ]
+ },
+ {
+  "id": "RV043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_inside_the_window_is_counted_from_the_origin_in_its_own_form_and_precision[2026-12-17 10:00:07]"
+  ]
+ },
+ {
+  "id": "RV044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_inside_the_window_is_counted_from_the_origin_in_its_own_form_and_precision[2026-12-17 10:00:09.000250+0000]"
+  ]
+ },
+ {
+  "id": "RV045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_inside_the_window_is_counted_from_the_origin_in_its_own_form_and_precision[2026-12-17T10:00:00.25Z]"
+  ]
+ },
+ {
+  "id": "RV046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_inside_the_window_is_counted_from_the_origin_in_its_own_form_and_precision[2026-12-17T10:00:10Z]"
+  ]
+ },
+ {
+  "id": "RV047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_inside_the_window_is_counted_from_the_origin_in_its_own_form_and_precision[2026-12-17 10:00:10.000000000]"
+  ]
+ },
+ {
+  "id": "RV048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_outside_the_window_is_before_or_after[2026-12-17T10:00:00Z]"
+  ]
+ },
+ {
+  "id": "RV049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_outside_the_window_is_before_or_after[2026-12-17T10:00:00.249999999Z]"
+  ]
+ },
+ {
+  "id": "RV050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_outside_the_window_is_before_or_after[2026-12-17T09:59:59.9Z]"
+  ]
+ },
+ {
+  "id": "RV051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_outside_the_window_is_before_or_after[2026-12-17T10:00:10.000000001Z]"
+  ]
+ },
+ {
+  "id": "RV052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_outside_the_window_is_before_or_after[2026-12-17T10:00:11Z]"
+  ]
+ },
+ {
+  "id": "RV053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_outside_the_window_is_before_or_after[2026-12-17T10:00:03-05:00]"
+  ]
+ },
+ {
+  "id": "RV054",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_outside_the_window_is_before_or_after[2026-11-02T08:30:00Z]"
+  ]
+ },
+ {
+  "id": "RV055",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_outside_the_window_is_before_or_after[2027-01-01 00:00:00]"
+  ]
+ },
+ {
+  "id": "RV056",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_outside_the_window_is_before_or_after[2026-12-17 11:00:00.2+0100]"
+  ]
+ },
+ {
+  "id": "RV057",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_mixed_precisions_none_is_truncated_and_order_is_kept"
+  ]
+ },
+ {
+  "id": "RV058",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_date_time_is_a_substring_whatever_the_characters_beside_it"
+  ]
+ },
+ {
+  "id": "RV059",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_what_is_no_date_time_is_left_alone[2026-13-17T10:00:00Z]"
+  ]
+ },
+ {
+  "id": "RV060",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_what_is_no_date_time_is_left_alone[2026-12-17T24:00:00Z]"
+  ]
+ },
+ {
+  "id": "RV061",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_what_is_no_date_time_is_left_alone[2026-02-30 10:00:00]"
+  ]
+ },
+ {
+  "id": "RV062",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_what_is_no_date_time_is_left_alone[2026-12-17T10:00:03]"
+  ]
+ },
+ {
+  "id": "RV063",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_what_is_no_date_time_is_left_alone[2026-12-17 10:00:03Z]"
+  ]
+ },
+ {
+  "id": "RV064",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_what_is_no_date_time_is_left_alone[2026-12-17]"
+  ]
+ },
+ {
+  "id": "RV065",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_what_is_no_date_time_is_left_alone[10:00:03Z]"
+  ]
+ },
+ {
+  "id": "RV066",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_what_is_no_date_time_is_left_alone[17/12/2026 10:00:03]"
+  ]
+ },
+ {
+  "id": "RV067",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_without_any_date_time_or_epoch_number_is_unchanged"
+  ]
+ },
+ {
+  "id": "RV068",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_inside_the_window_is_counted_in_its_own_unit_with_no_padding[started 1797501603]"
+  ]
+ },
+ {
+  "id": "RV069",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_inside_the_window_is_counted_in_its_own_unit_with_no_padding[started 1797501603.250]"
+  ]
+ },
+ {
+  "id": "RV070",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_inside_the_window_is_counted_in_its_own_unit_with_no_padding[started 1797501607 and 1797501608]"
+  ]
+ },
+ {
+  "id": "RV071",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_inside_the_window_is_counted_in_its_own_unit_with_no_padding[x.tmp.4242.1797501601234]"
+  ]
+ },
+ {
+  "id": "RV072",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_inside_the_window_is_counted_in_its_own_unit_with_no_padding[snapshot-zsh-1797501605678-abc.sh]"
+  ]
+ },
+ {
+  "id": "RV073",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_inside_the_window_is_counted_in_its_own_unit_with_no_padding[1797501603000.5]"
+  ]
+ },
+ {
+  "id": "RV074",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_inside_the_window_is_counted_in_its_own_unit_with_no_padding[t1797501603z]"
+  ]
+ },
+ {
+  "id": "RV075",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_inside_the_window_is_counted_in_its_own_unit_with_no_padding[(1797501603)]"
+  ]
+ },
+ {
+  "id": "RV076",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_inside_the_window_is_counted_in_its_own_unit_with_no_padding[1797501600250]"
+  ]
+ },
+ {
+  "id": "RV077",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_inside_the_window_is_counted_in_its_own_unit_with_no_padding[1797501610000]"
+  ]
+ },
+ {
+  "id": "RV078",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_inside_the_window_is_counted_in_its_own_unit_with_no_padding[1797501610]"
+  ]
+ },
+ {
+  "id": "RV079",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_inside_the_window_is_counted_in_its_own_unit_with_no_padding[a 1797501601 b 1797501602000 c 2026-12-1]"
+  ]
+ },
+ {
+  "id": "RV080",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_outside_the_window_is_before_or_after_and_what_follows_it_is_kept[x 1797501600]"
+  ]
+ },
+ {
+  "id": "RV081",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_outside_the_window_is_before_or_after_and_what_follows_it_is_kept[x 1797501600249]"
+  ]
+ },
+ {
+  "id": "RV082",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_outside_the_window_is_before_or_after_and_what_follows_it_is_kept[x 1797501611]"
+  ]
+ },
+ {
+  "id": "RV083",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_outside_the_window_is_before_or_after_and_what_follows_it_is_kept[x 1797501610001]"
+  ]
+ },
+ {
+  "id": "RV084",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_outside_the_window_is_before_or_after_and_what_follows_it_is_kept[x 1797503200.5]"
+  ]
+ },
+ {
+  "id": "RV085",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_outside_the_window_is_before_or_after_and_what_follows_it_is_kept[x 1793608200]"
+  ]
+ },
+ {
+  "id": "RV086",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_outside_the_window_is_before_or_after_and_what_follows_it_is_kept[x 1793608200000]"
+  ]
+ },
+ {
+  "id": "RV087",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_outside_the_window_is_before_or_after_and_what_follows_it_is_kept[limit 1577836800]"
+  ]
+ },
+ {
+  "id": "RV088",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_outside_the_window_is_before_or_after_and_what_follows_it_is_kept[limit 2114380799]"
+  ]
+ },
+ {
+  "id": "RV089",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_outside_the_window_is_before_or_after_and_what_follows_it_is_kept[limit 1577836800000]"
+  ]
+ },
+ {
+  "id": "RV090",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_an_epoch_number_outside_the_window_is_before_or_after_and_what_follows_it_is_kept[limit 2114380799000]"
+  ]
+ },
+ {
+  "id": "RV091",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[limit 1577836799]"
+  ]
+ },
+ {
+  "id": "RV092",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[limit 2114380800]"
+  ]
+ },
+ {
+  "id": "RV093",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[limit 1577836799999]"
+  ]
+ },
+ {
+  "id": "RV094",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[limit 2114380800000]"
+  ]
+ },
+ {
+  "id": "RV095",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[nine 179750160]"
+  ]
+ },
+ {
+  "id": "RV096",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[eleven 17975016031]"
+  ]
+ },
+ {
+  "id": "RV097",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[twelve 179750160312]"
+  ]
+ },
+ {
+  "id": "RV098",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[fourteen 17975016031234]"
+  ]
+ },
+ {
+  "id": "RV099",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[eleven 17975016003]"
+  ]
+ },
+ {
+  "id": "RV100",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[twelve 179750160003]"
+  ]
+ },
+ {
+  "id": "RV101",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[fourteen 17975016000003]"
+  ]
+ },
+ {
+  "id": "RV102",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[digit before 91797501603]"
+  ]
+ },
+ {
+  "id": "RV103",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[digit after 17975016037]"
+  ]
+ },
+ {
+  "id": "RV104",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[thirteen digits not a time 1797501603000]"
+  ]
+ },
+ {
+  "id": "RV105",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_number_that_is_no_epoch_number_is_unchanged[far 9999999999 and 9999999999999]"
+  ]
+ },
+ {
+  "id": "RV106",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_with_no_window_every_date_time_and_epoch_number_is_time"
+  ]
+ },
+ {
+  "id": "RV107",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_clock_absent_from_the_window_loses_its_value"
+  ]
+ },
+ {
+  "id": "RV108",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_compact_json_string_is_placed_as_its_value_and_written_back_compactly"
+  ]
+ },
+ {
+  "id": "RV109",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_json_number_inside_compact_json_becomes_the_string_outside_the_window"
+  ]
+ },
+ {
+  "id": "RV110",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_compact_json_string_with_no_window_is_time"
+  ]
+ },
+ {
+  "id": "RV111",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_text_a_json_string_that_is_not_compact_is_text"
+  ]
+ },
+ {
+  "id": "RV112",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_clock_key_inside_the_window_is_its_difference_from_the_origin"
+  ]
+ },
+ {
+  "id": "RV113",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_the_ends_of_the_window_are_inside_and_just_outside_is_not"
+  ]
+ },
+ {
+  "id": "RV114",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_t_wall_in_seconds_against_an_origin_in_nanoseconds_is_exact"
+  ]
+ },
+ {
+  "id": "RV115",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_integer_reading_over_a_whole_origin_stays_an_integer"
+  ]
+ },
+ {
+  "id": "RV116",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_clock_absent_from_the_window_loses_its_value"
+  ]
+ },
+ {
+  "id": "RV117",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_with_no_window_every_reading_is_time_and_the_other_numbers_stay"
+  ]
+ },
+ {
+  "id": "RV118",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[milliseconds as an int]"
+  ]
+ },
+ {
+  "id": "RV119",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[seconds as an int]"
+  ]
+ },
+ {
+  "id": "RV120",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[seconds with a fraction, exact]"
+  ]
+ },
+ {
+  "id": "RV121",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[milliseconds with a fraction]"
+  ]
+ },
+ {
+  "id": "RV122",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[at any depth, the start included]"
+  ]
+ },
+ {
+  "id": "RV123",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[the end included]"
+  ]
+ },
+ {
+  "id": "RV124",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[before the window: a JSON number becomes the string]"
+  ]
+ },
+ {
+  "id": "RV125",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[after the window]"
+  ]
+ },
+ {
+  "id": "RV126",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[a file time]"
+  ]
+ },
+ {
+  "id": "RV127",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[a reset]"
+  ]
+ },
+ {
+  "id": "RV128",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[the limits of the range are epoch numbers]"
+  ]
+ },
+ {
+  "id": "RV129",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[one past each limit is a number]"
+  ]
+ },
+ {
+  "id": "RV130",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[9, 11, 12 and 14 digits are numbers]"
+  ]
+ },
+ {
+  "id": "RV131",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[booleans, null and other numbers]"
+  ]
+ },
+ {
+  "id": "RV132",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_an_epoch_number_under_a_non_clock_key_is_a_wall_reading[a boolean under a time-like key]"
+  ]
+ },
+ {
+  "id": "RV133",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[pid]"
+  ]
+ },
+ {
+  "id": "RV134",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[ppid]"
+  ]
+ },
+ {
+  "id": "RV135",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[original_ppid]"
+  ]
+ },
+ {
+  "id": "RV136",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[group_id]"
+  ]
+ },
+ {
+  "id": "RV137",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[session_id]"
+  ]
+ },
+ {
+  "id": "RV138",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[processID]"
+  ]
+ },
+ {
+  "id": "RV139",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[pidversion]"
+  ]
+ },
+ {
+  "id": "RV140",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[asid]"
+  ]
+ },
+ {
+  "id": "RV141",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[thread_id]"
+  ]
+ },
+ {
+  "id": "RV142",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[threadID]"
+  ]
+ },
+ {
+  "id": "RV143",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[pipe_id]"
+  ]
+ },
+ {
+  "id": "RV144",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[activityIdentifier]"
+  ]
+ },
+ {
+  "id": "RV145",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[parentActivityIdentifier]"
+  ]
+ },
+ {
+  "id": "RV146",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[traceID]"
+  ]
+ },
+ {
+  "id": "RV147",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_number_under_a_key_of_detail_9_is_not_an_epoch_number[st_ino]"
+  ]
+ },
+ {
+  "id": "RV148",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_strings_go_through_place_text_keys_are_left_alone"
+  ]
+ },
+ {
+  "id": "RV149",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_returns_a_new_value_and_leaves_its_input_untouched"
+  ]
+ },
+ {
+  "id": "RV150",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_place_a_text_alone_is_placed_as_a_text"
+  ]
+ },
+ {
+  "id": "RV151",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[the day before, the day and the day after]"
+  ]
+ },
+ {
+  "id": "RV152",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[two days away are kept]"
+  ]
+ },
+ {
+  "id": "RV153",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[another year, month or day]"
+  ]
+ },
+ {
+  "id": "RV154",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[the 20YYMMDD form]"
+  ]
+ },
+ {
+  "id": "RV155",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[the 20YYMMDD form of another year or month]"
+  ]
+ },
+ {
+  "id": "RV156",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[the month and day form, whole and short]"
+  ]
+ },
+ {
+  "id": "RV157",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[another month or day]"
+  ]
+ },
+ {
+  "id": "RV158",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[in a sentence]"
+  ]
+ },
+ {
+  "id": "RV159",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[a year after the month and day stays]"
+  ]
+ },
+ {
+  "id": "RV160",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[a digit before or after]"
+  ]
+ },
+ {
+  "id": "RV161",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[letters and punctuation beside]"
+  ]
+ },
+ {
+  "id": "RV162",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[a day digit after, a longer word]"
+  ]
+ },
+ {
+  "id": "RV163",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[over several lines]"
+  ]
+ },
+ {
+  "id": "RV164",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[other spellings stay]"
+  ]
+ },
+ {
+  "id": "RV165",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_masks_the_days_of_the_window_and_the_day_before_and_after[empty]"
+  ]
+ },
+ {
+  "id": "RV166",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_a_window_across_midnight_and_a_new_year[the days from the day before the start to the day after the end]"
+  ]
+ },
+ {
+  "id": "RV167",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_a_window_across_midnight_and_a_new_year[the 20YYMMDD form]"
+  ]
+ },
+ {
+  "id": "RV168",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_a_window_across_midnight_and_a_new_year[the month and day form]"
+  ]
+ },
+ {
+  "id": "RV169",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_a_window_across_midnight_and_a_new_year[a year written must be the day's]"
+  ]
+ },
+ {
+  "id": "RV170",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_without_a_wall_window_the_text_is_unchanged[no window]"
+  ]
+ },
+ {
+  "id": "RV171",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_without_a_wall_window_the_text_is_unchanged[no wall clock]"
+  ]
+ },
+ {
+  "id": "RV172",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_a_date_time_placed_before_it_is_untouched_and_a_date_beside_it_is_masked"
+  ]
+ },
+ {
+  "id": "RV173",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_mask_attempt_dates_a_date_of_another_day_stays_and_is_still_flagged_by_date_flags"
+  ]
+ },
+ {
+  "id": "RV174",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_process_ids_of_1000_or_more_under_each_key_at_any_depth_ranked_from_1000"
+  ]
+ },
+ {
+  "id": "RV175",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_each_process_id_key_counts[pid]"
+  ]
+ },
+ {
+  "id": "RV176",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_each_process_id_key_counts[ppid]"
+  ]
+ },
+ {
+  "id": "RV177",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_each_process_id_key_counts[original_ppid]"
+  ]
+ },
+ {
+  "id": "RV178",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_each_process_id_key_counts[group_id]"
+  ]
+ },
+ {
+  "id": "RV179",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_each_process_id_key_counts[session_id]"
+  ]
+ },
+ {
+  "id": "RV180",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_each_process_id_key_counts[processID]"
+  ]
+ },
+ {
+  "id": "RV181",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_process_ids_are_ranked_over_all_the_values_given"
+  ]
+ },
+ {
+  "id": "RV182",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_the_counters_are_ranked_from_1_each_kind_apart_with_no_floor"
+  ]
+ },
+ {
+  "id": "RV183",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_thread_id_and_threadID_are_one_kind_and_the_two_activity_keys_are_one_kind"
+  ]
+ },
+ {
+  "id": "RV184",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_message_and_request_ids_of_20_or_more_letters_and_digits_ranked_by_code_point_across_all_values"
+  ]
+ },
+ {
+  "id": "RV185",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_an_id_of_exactly_20_characters_counts_and_one_of_19_does_not"
+  ]
+ },
+ {
+  "id": "RV186",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_boot_and_image_uuids"
+  ]
+ },
+ {
+  "id": "RV187",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_read_compact_json_strings_as_their_values"
+  ]
+ },
+ {
+  "id": "RV188",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonym_maps_with_nothing_to_rank_is_empty_and_the_input_is_left_alone"
+  ]
+ },
+ {
+  "id": "RV189",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonymise_numbers_under_the_keys_and_process_ids_in_texts"
+  ]
+ },
+ {
+  "id": "RV190",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonymise_a_process_id_under_1000_stays_in_numbers_and_texts"
+  ]
+ },
+ {
+  "id": "RV191",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonymise_every_counter_kind_by_its_key"
+  ]
+ },
+ {
+  "id": "RV192",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonymise_message_and_request_ids_boot_and_image_uuids_wherever_they_occur"
+  ]
+ },
+ {
+  "id": "RV193",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonymise_a_compact_json_string_is_handled_as_its_value_and_written_back_compactly"
+  ]
+ },
+ {
+  "id": "RV194",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonymise_a_json_string_that_is_not_compact_is_a_text"
+  ]
+ },
+ {
+  "id": "RV195",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonymise_object_keys_are_unchanged_and_the_value_is_new"
+  ]
+ },
+ {
+  "id": "RV196",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_pseudonymise_the_maps_of_pseudonym_maps_chain"
+  ]
+ },
+ {
+  "id": "RV197",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_withhold_the_value_of_every_utilization_key_at_any_depth"
+  ]
+ },
+ {
+  "id": "RV198",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_withhold_inside_compact_json_strings_written_back_compactly"
+  ]
+ },
+ {
+  "id": "RV199",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_withhold_a_value_with_no_utilization_is_equal_to_itself_and_is_new"
+  ]
+ },
+ {
+  "id": "RV200",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_each_package_file_is_the_oracles_window_pseudonyms_and_dates[A]"
+  ]
+ },
+ {
+  "id": "RV201",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_each_package_file_is_the_oracles_window_pseudonyms_and_dates[B-md]"
+  ]
+ },
+ {
+  "id": "RV202",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_each_package_file_is_the_oracles_window_pseudonyms_and_dates[B-hook]"
+  ]
+ },
+ {
+  "id": "RV203",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_each_package_file_is_the_oracles_window_pseudonyms_and_dates[C]"
+  ]
+ },
+ {
+  "id": "RV204",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_item_pass2_files_flags_and_incidents_are_the_oracles[A]"
+  ]
+ },
+ {
+  "id": "RV205",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_item_pass2_files_flags_and_incidents_are_the_oracles[B-md]"
+  ]
+ },
+ {
+  "id": "RV206",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_item_pass2_files_flags_and_incidents_are_the_oracles[B-hook]"
+  ]
+ },
+ {
+  "id": "RV207",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_item_pass2_files_flags_and_incidents_are_the_oracles[C]"
+  ]
+ },
+ {
+  "id": "RV208",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_no_absolute_time_no_shared_time_no_original_id_and_no_utilization_in_any_package_file[A]"
+  ]
+ },
+ {
+  "id": "RV209",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_no_absolute_time_no_shared_time_no_original_id_and_no_utilization_in_any_package_file[B-md]"
+  ]
+ },
+ {
+  "id": "RV210",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_no_absolute_time_no_shared_time_no_original_id_and_no_utilization_in_any_package_file[B-hook]"
+  ]
+ },
+ {
+  "id": "RV211",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_no_absolute_time_no_shared_time_no_original_id_and_no_utilization_in_any_package_file[C]"
+  ]
+ },
+ {
+  "id": "RV212",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_window_json_is_counted_from_the_window_first_step_0_and_under_a_second_on_the_wall_clock[A]"
+  ]
+ },
+ {
+  "id": "RV213",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_window_json_is_counted_from_the_window_first_step_0_and_under_a_second_on_the_wall_clock[B-md]"
+  ]
+ },
+ {
+  "id": "RV214",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_window_json_is_counted_from_the_window_first_step_0_and_under_a_second_on_the_wall_clock[B-hook]"
+  ]
+ },
+ {
+  "id": "RV215",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_window_json_is_counted_from_the_window_first_step_0_and_under_a_second_on_the_wall_clock[C]"
+  ]
+ },
+ {
+  "id": "RV216",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_readings_before_the_window_are_before_and_a_reading_at_its_start_is_0"
+  ]
+ },
+ {
+  "id": "RV217",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_the_stream_raw_strings_a_compact_one_is_placed_as_json_and_a_loose_one_as_text"
+  ]
+ },
+ {
+  "id": "RV218",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_epoch_numbers_in_client_keys_in_raw_and_in_file_names_are_shifted"
+  ]
+ },
+ {
+  "id": "RV219",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_pseudonyms_are_consistent_across_the_files_of_an_item"
+  ]
+ },
+ {
+  "id": "RV220",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_utilization_is_withheld_wherever_it_is"
+  ]
+ },
+ {
+  "id": "RV221",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_the_dates_of_the_attempts_days_are_masked_and_the_others_kept_and_flagged"
+  ]
+ },
+ {
+  "id": "RV222",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_flags_count_only_the_dates_left_after_the_mask"
+  ]
+ },
+ {
+  "id": "RV223",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_two_attempts_that_differ_only_by_a_shift_and_an_offset_of_the_ids_give_the_same_package_files"
+  ]
+ },
+ {
+  "id": "RV224",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_a_shared_time_is_before_or_after_in_every_attempt_not_a_time_that_places_it"
+  ]
+ },
+ {
+  "id": "RV225",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_evidence_md_says_what_detail_7_says[A]"
+  ]
+ },
+ {
+  "id": "RV226",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_evidence_md_says_what_detail_7_says[B-md]"
+  ]
+ },
+ {
+  "id": "RV227",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_evidence_md_says_what_detail_7_says[B-hook]"
+  ]
+ },
+ {
+  "id": "RV228",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_evidence_md_says_what_detail_7_says[C]"
+  ]
+ },
+ {
+  "id": "RV229",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_command_build_pass_2_writes_the_oracles_files_and_prints_the_counts"
+  ]
+ },
+ {
+  "id": "RV230",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_without_the_clock_window_json_is_unavailable_with_an_incident_and_the_item_keeps_its_place"
+  ]
+ },
+ {
+  "id": "RV231",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_without_the_clock_every_reading_is_time_and_no_date_is_masked"
+  ]
+ },
+ {
+  "id": "RV232",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_without_the_clock_the_other_items_are_unchanged_and_the_flags_count_the_dates_not_masked"
+  ]
+ },
+ {
+  "id": "RV233",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_has_exactly_the_files_of_the_record_each_as_the_oracle_expects[A]"
+  ]
+ },
+ {
+  "id": "RV234",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_has_exactly_the_files_of_the_record_each_as_the_oracle_expects[B-md]"
+  ]
+ },
+ {
+  "id": "RV235",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_has_exactly_the_files_of_the_record_each_as_the_oracle_expects[B-hook]"
+  ]
+ },
+ {
+  "id": "RV236",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_has_exactly_the_files_of_the_record_each_as_the_oracle_expects[C]"
+  ]
+ },
+ {
+  "id": "RV237",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_flags_nothing_unavailable_and_no_incident[A]"
+  ]
+ },
+ {
+  "id": "RV238",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_flags_nothing_unavailable_and_no_incident[B-md]"
+  ]
+ },
+ {
+  "id": "RV239",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_flags_nothing_unavailable_and_no_incident[B-hook]"
+  ]
+ },
+ {
+  "id": "RV240",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_flags_nothing_unavailable_and_no_incident[C]"
+  ]
+ },
+ {
+  "id": "RV241",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_evidence_md[A]"
+  ]
+ },
+ {
+  "id": "RV242",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_evidence_md[B-md]"
+  ]
+ },
+ {
+  "id": "RV243",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_evidence_md[B-hook]"
+  ]
+ },
+ {
+  "id": "RV244",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_evidence_md[C]"
+  ]
+ },
+ {
+  "id": "RV245",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[missing stream]"
+  ]
+ },
+ {
+  "id": "RV246",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[missing eslogger]"
+  ]
+ },
+ {
+  "id": "RV247",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[missing gaps]"
+  ]
+ },
+ {
+  "id": "RV248",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[missing sandbox]"
+  ]
+ },
+ {
+  "id": "RV249",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[missing snapshot before]"
+  ]
+ },
+ {
+  "id": "RV250",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[link in place of the stream]"
+  ]
+ },
+ {
+  "id": "RV251",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[link in place of the sandbox log]"
+  ]
+ },
+ {
+  "id": "RV252",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[link in place of a snapshot]"
+  ]
+ },
+ {
+  "id": "RV253",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[link in place of a client file]"
+  ]
+ },
+ {
+  "id": "RV254",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[unparsable snapshot]"
+  ]
+ },
+ {
+  "id": "RV255",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[run.json with no clock]"
+  ]
+ },
+ {
+  "id": "RV256",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[unparsable run.json]"
+  ]
+ },
+ {
+  "id": "RV257",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[missing run.json]"
+  ]
+ },
+ {
+  "id": "RV258",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[C without its database]"
+  ]
+ },
+ {
+  "id": "RV259",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[C with an unreadable database]"
+  ]
+ },
+ {
+  "id": "RV260",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[link in place of the database]"
+  ]
+ },
+ {
+  "id": "RV261",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident[link in place of a data file]"
+  ]
+ },
+ {
+  "id": "RV262",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_returns_the_manifest_path_its_sha256_and_the_counts"
+  ]
+ },
+ {
+  "id": "RV263",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_item_files_are_the_oracles[A]"
+  ]
+ },
+ {
+  "id": "RV264",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_item_files_are_the_oracles[B-md]"
+  ]
+ },
+ {
+  "id": "RV265",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_item_files_are_the_oracles[B-hook]"
+  ]
+ },
+ {
+  "id": "RV266",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_item_files_are_the_oracles[C]"
+  ]
+ },
+ {
+  "id": "RV267",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_flags_csv"
+  ]
+ },
+ {
+  "id": "RV268",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_flags_the_planted_dates_and_not_the_near_misses"
+  ]
+ },
+ {
+  "id": "RV269",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_masks_escaped_paths_of_the_write_record_once_parsed"
+  ]
+ },
+ {
+  "id": "RV270",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_each_clocks_readings_inside_the_window_are_counted_from_its_start_and_order_and_durations_are_kept[A]"
+  ]
+ },
+ {
+  "id": "RV271",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_each_clocks_readings_inside_the_window_are_counted_from_its_start_and_order_and_durations_are_kept[B-md]"
+  ]
+ },
+ {
+  "id": "RV272",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_each_clocks_readings_inside_the_window_are_counted_from_its_start_and_order_and_durations_are_kept[B-hook]"
+  ]
+ },
+ {
+  "id": "RV273",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_each_clocks_readings_inside_the_window_are_counted_from_its_start_and_order_and_durations_are_kept[C]"
+  ]
+ },
+ {
+  "id": "RV274",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_the_readings_sit_where_the_window_puts_them_and_those_outside_it_are_before_or_after"
+  ]
+ },
+ {
+  "id": "RV275",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_evidence_md_on_disk[A]"
+  ]
+ },
+ {
+  "id": "RV276",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_evidence_md_on_disk[B-md]"
+  ]
+ },
+ {
+  "id": "RV277",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_evidence_md_on_disk[B-hook]"
+  ]
+ },
+ {
+  "id": "RV278",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_evidence_md_on_disk[C]"
+  ]
+ },
+ {
+  "id": "RV279",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_masks_a_kept_root_written_through_a_link_as_written_and_as_real_path"
+  ]
+ },
+ {
+  "id": "RV280",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_with_conditions_in_another_order_follows_the_key"
+  ]
+ },
+ {
+  "id": "RV281",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_command_prints_the_manifests_sha256_and_the_counts_and_nothing_else"
+  ]
+ },
+ {
+  "id": "RV282",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_command_with_the_kept_root_through_a_link"
+  ]
+ },
+ {
+  "id": "RV283",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_shift_regression.py::test_shift_regression_an_item_with_the_authors_case_keeps_its_order"
+  ]
+ }
+]

@@ -58,7 +58,8 @@ NS = 10 ** 9
 
 # texts of the record, copied whole (whitespace is normalised before the comparison): R9 and its detail 1-8
 SPEC_TEXTS = (
-    "Wall-clock times are shifted so that the item's first recorded time is 0, keeping order and durations within the item.",
+    "Times are counted from the attempt's own start, so that order and durations within the item are kept and nothing places the item "
+    "in the schedule: a time inside the attempt's window is shifted, one outside it is replaced, a date of the attempt's days is masked",
     "Never: `classification.json`, any classify CSV, `score.json`, the tables.",
     "The form (columns as R8) lists `channel_use`, `governed_write`, `every_governed_write_covered`, `strict_compliance`, "
     "`governed_writes`, `covered_writes`, `unmatched_writes`, `observation_gaps` and, in C, `leaks` (paths and evidence).",
@@ -75,8 +76,8 @@ SPEC_TEXTS = (
     "A number under one of those keys, at any depth of a JSON value, is a reading of its clock.",
     "`YYYY-MM-DDTHH:MM:SS[.f]` followed by `Z` or `±HH:MM`; `YYYY-MM-DD HH:MM:SS[.f]±HHMM`; `YYYY-MM-DD HH:MM:SS[.f]` with no zone, "
     "read as UTC (SQLite's `datetime('now')`); `f` of 1 to 9 digits.",
-    "a date-time in its own form and precision (truncated to it), counted from `1970-01-01T00:00:00` UTC, its zone written `Z`, "
-    "`+00:00` or `+0000` as its form has it.",
+    "a date-time in its own form and precision, counted from `1970-01-01T00:00:00` UTC, its zone written `Z`, "
+    "`+00:00` or `+0000` as its form has it;",
     "applied to each JSON string and object key once parsed (so that an escaped `\\/` is read as `/`) and to text that does not "
     "parse. No synthetic path and no marker is masked in pass 2: the condition is visible. Masking comes before the times.",
     "A date in another spelling is kept, not masked: evidence is preserved and flagged",
@@ -613,6 +614,7 @@ def pkg_map(a: Att) -> dict[str, tuple[str, str]]:
          CLIENT_MAIN: (f"{proj}/{SESSION}.jsonl", "lines"), CLIENT_SUB: (f"{proj}/{SESSION}/subagents/agent-1.jsonl", "lines")}
     if a.cond == "B-hook":
         m["client/odd.jsonl"] = (f"{proj}/odd.jsonl", "raw")
+    m.update(getattr(a, "extra_pkg", {}))                       # the revision world's files (revision_builders.py)
     if a.cond == "C":
         m["data/boundary_validator_audit.json"] = (f"work/.data/{AUDIT_DB}", "audit")
         m["data/notes.txt"] = ("work/.data/notes.txt", "text")
@@ -661,31 +663,17 @@ def masked_sources(a: Att) -> dict[str, tuple[str, object]]:
     return masked
 
 
-def expected_package(a: Att) -> dict[str, tuple[str, object]]:
-    """The oracle's package of `a`: masked_sources, then shifted so that the least reading of each clock of the item is 0 (on the
-    wall clock, less than one unit of the coarsest precision of its date-times when those differ: detail 3 as revised on 17
-    December 2026)."""
+def expected_package(a: Att, clock: bool = True, lost=()) -> dict[str, tuple[str, object]]:
+    """The oracle's package of `a` (R9 as revised on 17 December 2026): masked_sources, then, in the record's order, the pseudonyms (detail 9),
+    the withheld values (detail 10), the times placed against the attempt's window (detail 3: inside it counted from its start, outside it
+    `<before>` or `<after>`) and the dates of the attempt's days masked (detail 5). Without `run.json`'s clock (`clock` False) the window is
+    empty (every reading `<time>`, no date masked) and `window.json` is left out; the package files in `lost` are left out, from the pseudonyms
+    too. The work is revision_builders.finish."""
+    import revision_builders as R
     masked = masked_sources(a)
-    found: list = []
-    digits: list = []
-    for kind, v in masked.values():
-        if kind == "lines":
-            for _, x in v:
-                readings(x, found)
-                datetime_digits(x, digits)
-        elif kind in ("json", "text"):
-            readings(v, found)
-            datetime_digits(v, digits)
-    least = origin_of(least_of(found), digits)
-    out: dict[str, tuple[str, object]] = {}
-    for pkg, (kind, v) in masked.items():
-        if kind == "raw":
-            out[pkg] = (kind, v)
-        elif kind == "lines":
-            out[pkg] = (kind, [(ok, shift_tree(x, least)) for ok, x in v])
-        else:
-            out[pkg] = (kind, shift_tree(v, least))
-    return out
+    if not clock:
+        lost = tuple(lost) + ("window.json",)
+    return R.finish(masked, R.window_for(a) if clock else {}, lost=lost)
 
 
 def expected_text(kind: str, v) -> str:
