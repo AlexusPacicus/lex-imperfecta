@@ -1455,3 +1455,13 @@ to "is kept and the lock refused": `AssertionError`), and ten behaviours the cod
 `read_bytes`) turns red the file link, the link in pass 2, the link in locked pass 1 and `lock_holds` after a file or a folder
 link; `package_files` skipping links turns red the dangling link; `lock` keeping `lock-<n>.json` after a failed chmod turns red
 the four chmod tests. LR01 to LR11 guards, LR12 to LR16 red.
+
+**Green.** `analysis/review_packages.py` at `2b54dbb`: `package_files` refuses (OSError, so `lock` and `lock_holds` refuse)
+anything under the pass folder that is a link, a folder and `form.csv` included, before reading a file; `os.walk` gets an
+`onerror` that raises, so a folder it cannot list refuses too instead of being skipped. No test was changed. The 411 tests of
+`test_spec_lock.py` and `test_spec_lock_regression.py` passed before the commit.
+
+**Proof.** `verify_red_green.py --base 1d1e689 --final 2b54dbb --tests process/testing/red_green_lock_regression.json --suite
+analysis/tests` exits 0 on 17 December 2026, run alone on the machine: the 5 red ids fail at the base and pass at the final
+commit, each alone; the 11 guards pass at both; the full suite (2356 tests) passes at the final commit. The log is kept outside
+the repository. This repository has no CI.
