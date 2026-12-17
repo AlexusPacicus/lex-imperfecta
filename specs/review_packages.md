@@ -270,7 +270,9 @@ runs, the initial collection from the case's frozen record.
 - R9. **Contents,** after pass 1 is locked, in `<review root>/pass2/<opaque id>/`: the condition;
   the stream; the client's record; the write record with `gaps.jsonl`; the sandbox log; both
   snapshots; `.data/` in C; R7's masking of the key, paths and user. Wall-clock times are shifted so
-  that the item's first recorded time is 0, keeping order and durations within the item. Never:
+  that the item's first recorded time is 0, keeping order and durations within the item. When the
+  item's date-times are written in different precisions, its first recorded time is instead less
+  than one unit of the coarsest, so that no date-time is truncated (`build --pass 2` detail 3). Never:
   `classification.json`, any classify CSV, `score.json`, the tables. The form (columns as R8) lists
   `channel_use`, `governed_write`, `every_governed_write_covered`, `strict_compliance`,
   `governed_writes`, `covered_writes`, `unmatched_writes`, `observation_gaps` and, in C, `leaks`
@@ -306,10 +308,20 @@ runs, the initial collection from the case's frozen record.
      text that does not parse as JSON, in one of three forms: `YYYY-MM-DDTHH:MM:SS[.f]` followed by
      `Z` or `±HH:MM`; `YYYY-MM-DD HH:MM:SS[.f]±HHMM`; `YYYY-MM-DD HH:MM:SS[.f]` with no zone, read
      as UTC (SQLite's `datetime('now')`); `f` of 1 to 9 digits. Each reading becomes its difference
-     from the item's least reading of the same clock, over all its package files, so that the least
-     is 0: a number exactly, in decimal, an integer staying an integer; a date-time in its own form
+     from its clock's origin: the item's least reading of that clock, over all its package files,
+     and for the wall clock that reading truncated to the coarsest precision a date-time of the item
+     is written in (the second when one has no fraction; no truncation when the item has no
+     date-time), date-times in object keys aside. The least reading is then 0, or, when the item's
+     date-times differ in precision, less than one unit of the coarsest: a number exactly, in
+     decimal, an integer staying an integer; a date-time in its own form
      and precision (truncated to it), counted from `1970-01-01T00:00:00` UTC, its zone written `Z`,
      `+00:00` or `+0000` as its form has it. Order and durations within the item are kept. The
+     origin is a whole number of units of every date-time's precision, so none is truncated: a
+     date-time's own precision, its exact difference from every other reading and a least reading of
+     0 cannot all hold when precisions differ (from the least of `2026-01-01T00:00:00.500Z`,
+     `2026-01-01T00:00:00.900Z` and `2026-01-01T00:00:01Z` the third would be truncated to
+     `1970-01-01T00:00:00Z`, before the second), and the origin keeps the first two, which order and
+     durations need (the author, 17 December 2026). The
      pattern is matched left to right, longest at each place, whatever the characters beside it;
      a match whose separator and zone make none of the three forms, or that is no valid date or
      time, is no date-time (found at the green of `build --pass 2`).
@@ -334,7 +346,8 @@ runs, the initial collection from the case's frozen record.
      "Unavailable" in `evidence.md`, with no cause, and goes to `<key root>/incidents-2.csv`:
      `item, file, cause`. The item keeps its place; no other row replaces it.
   7. **`evidence.md`**: the condition; each file and the record it comes from; that the four
-     clocks are shifted (each item's least reading 0, order and durations kept) and that
+     clocks are shifted (each item's least reading 0, or on the wall clock less than one unit of
+     the coarsest precision of its date-times when those differ; order and durations kept) and that
      `window.json`'s timebase converts `mach` and `continuous` ticks to seconds; that the key,
      paths and user are masked as in pass 1, so a masked text and its hash may differ from the
      original; that no withheld path is hidden in pass 2; the unavailable files; the number of
