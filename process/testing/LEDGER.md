@@ -1856,3 +1856,33 @@ Left untested: the exact bytes of numbers inside compact JSON strings (compared 
 (the record puts it aside); fractions at the edge of the epoch range; a clock absent from a non-empty window beyond being `<before>`, `<after>` or
 `<time>` (the skeleton's docstring allows the three); a pid text beside digits in a whole item (only in unit tests, it would break check 7);
 the run on the study's real data, which the record leaves to check 9.
+
+**Green.** `44d75ae` (implementation `3b061fb`, then the empty-value fix below): `attempt_window`, `window_origins`, `compact_json`,
+`compact_dump`, `place_text`, `place`, `mask_attempt_dates`, `pseudonym_maps`, `pseudonymise`, `withhold` written from the record, and
+`item_pass2` wired in the record's order (mask, withhold, pseudonyms, place, dates of the attempt's days, flags); `evidence.md` says detail
+7's new words. No test changed. `least_readings`, `shift_origins` and `shift` are kept for their regression tests, their docstrings saying
+`build --pass 2` no longer calls them. Before the commit the module's test files gave 2340 passed.
+
+**Proof.** `process/testing/verify_red_green.py --base ed2adfd --final 44d75ae --tests process/testing/red_green_pass2_revision.json
+--suite analysis/tests`, 17 December 2026: exit 0, every red failing at the base and passing at the final, the 4 guards passing at both, the
+full suite passing at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-pass2rev-1-44d75ae.txt`. There is no CI.
+
+## analysis/tests, the review packages (empty pseudonym value, check 9's second run)
+
+Check 9's second run on the pilot copies, at `3b061fb`, found a `bootUUID` of "" in the sandbox log: taken as an identifier, its pseudonym
+was written between every two characters of every text. The record's detail 9 gains "An empty `bootUUID` or image value is no identifier
+and stays". `test_spec_pseudonym_regression.py` (written by the main session from the record, not blind, as the shift regression): a guard
+of the two sentences (PR01) and 3 red (PR02-PR04: an empty boot or image value is in no map; texts stay whole beside one; a real boot value
+beside an empty one is still replaced wherever it occurs).
+
+**Red.** `dc7c0d9`: the 3 fail by their own assertions (the map holds "" and the texts are broken), the guard passes; the guard was shown
+red with `LEX_SPEC` on a copy of the record whose sentence says "is an identifier". The first version of the red commit put the sentence
+inside a sentence `test_spec_pass2_revision.py`'s guard holds whole; it was moved after it and the local commit amended before green.
+
+**Green.** `44d75ae`: `pseudonym_maps` skips an empty boot or image value; the record's line rewrapped (whitespace only). No test changed.
+
+**Proof.** `process/testing/verify_red_green.py --base dc7c0d9 --final 44d75ae --tests process/testing/red_green_pseudonym_regression.json
+--suite analysis/tests`, 17 December 2026: exit 0. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-pseudoreg-1-44d75ae.txt`.
+
+Check 9's second run at `44d75ae` found no disclosure (record outside the repository:
+`~/Documents/NGI/lex-imperfecta-review/evidence/check9-2-44d75ae.md`).
