@@ -1172,7 +1172,8 @@ def shift_datetimes(text: str, least: int) -> str:
 
 
 def least_readings(values: list) -> dict:
-    """R9 detail 3: {clock: the least reading} over `values` (parsed JSON values, numbers as int or
+    """First version of R9 detail 3, until 17 December 2026: build --pass 2 no longer calls it (place does);
+    kept for its regression tests. R9 detail 3: {clock: the least reading} over `values` (parsed JSON values, numbers as int or
     Decimal, and texts): a number under a key of CLOCK_KEYS, at any depth, is a reading of its
     clock, in its own unit; the "wall" clock is counted in nanoseconds since the epoch, from
     `t_wall` (seconds) and from every date-time of every string (find_datetimes), object keys
@@ -1207,7 +1208,8 @@ def least_readings(values: list) -> dict:
 
 
 def shift_origins(values: list) -> dict:
-    """R9 detail 3: {clock: origin} over `values` (as least_readings takes them): least_readings(values),
+    """First version of R9 detail 3, until 17 December 2026: build --pass 2 no longer calls it (place does);
+    kept for its regression tests. R9 detail 3: {clock: origin} over `values` (as least_readings takes them): least_readings(values),
     but the wall clock's least reading truncated (towards the past) to the coarsest precision a
     date-time of `values` is written in, date-times in object keys aside: a whole multiple of
     10**(9 - d) nanoseconds, d the fewest fraction digits of such a date-time (0 when one has none),
@@ -1245,7 +1247,8 @@ def _as_number(value):
 
 
 def shift(value, least: dict):
-    """R9 detail 3: `value` (a parsed JSON value or a text) with every reading replaced by its
+    """First version of R9 detail 3, until 17 December 2026: build --pass 2 no longer calls it (place does);
+    kept for its regression tests. R9 detail 3: `value` (a parsed JSON value or a text) with every reading replaced by its
     difference from `least` of its clock: a number under a key of CLOCK_KEYS exactly (`t_wall` in
     seconds, so its difference is (t_wall * 10**9 - least["wall"]) / 10**9, exact), an int staying
     an int when its difference is whole and a Decimal a Decimal; every string by
@@ -1392,25 +1395,53 @@ def attempt_window(steps: dict) -> dict:
     int or Decimal): for each clock of WINDOW_KEYS with a reading in some step, its least and greatest reading
     over the steps, in its own unit (`t_wall` in seconds). A step value that is no object, and a reading that is
     no number (a boolean is not one), is skipped. {} when no clock has a reading."""
-    return {}
+    window: dict = {}
+    if not isinstance(steps, dict):
+        return window
+    for key, clock in WINDOW_KEYS.items():
+        found = [_as_number(step[key]) for step in steps.values()
+                 if isinstance(step, dict) and key in step and _is_reading(step[key])]
+        if found:
+            window[clock] = (min(found), max(found))
+    return window
 
 
 def window_origins(window: dict) -> dict:
     """R9 detail 3: {clock: origin} of `window` (attempt_window): each clock's start; the wall clock's in
     nanoseconds since the epoch, truncated towards the past to the whole second (an int)."""
-    return {}
+    origins = {}
+    for clock, (start, _) in window.items():
+        if clock == "wall":
+            origins[clock] = int(Decimal(start).to_integral_value(rounding=ROUND_FLOOR)) * 10**9
+        else:
+            origins[clock] = start
+    return origins
 
 
 def compact_json(text: str):
     """R9 detail 3: the value of `text` (floats as Decimal, `NaN` and `Infinity` refused) when it is a JSON object
     or array written compactly: it parses and compact_dump(value) == text, byte for byte; else None."""
-    return None
+    if not isinstance(text, str) or text[:1] not in ("{", "["):
+        return None
+    try:
+        value = json.loads(text, parse_float=Decimal, parse_constant=_no_constant)
+    except (ValueError, RecursionError):
+        return None
+    if not isinstance(value, (dict, list)):
+        return None
+    return value if compact_dump(value) == text else None
 
 
 def compact_dump(value) -> str:
     """R9 detail 3: `value` written as `json.dumps(value, separators=(",", ":"), ensure_ascii=False)` writes it, a
     Decimal as str(Decimal)."""
-    return ""
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, dict):
+        return "{" + ",".join(json.dumps(k, ensure_ascii=False) + ":" + compact_dump(v) for k, v in value.items()) + "}"
+    if isinstance(value, list):
+        return "[" + ",".join(compact_dump(v) for v in value) + "]"
+    return json.dumps(value, ensure_ascii=False)
 
 
 def place_text(text: str, origins: dict, window: dict) -> str:
@@ -1420,7 +1451,28 @@ def place_text(text: str, origins: dict, window: dict) -> str:
     its own form and precision as shift_datetimes writes it; an epoch number in its own unit as an integer with
     no padding, what follows it kept), outside it by BEFORE or AFTER. With `window` empty, each by NO_WINDOW. A
     text that is compact JSON (compact_json) is placed as that value (place) and written back by compact_dump."""
-    return text
+    inner = compact_json(text)
+    if inner is not None:
+        return compact_dump(place(inner, origins, window))
+    spans = []
+    for found, _, ns in _datetime_matches(text):
+        spans.append((found.start(), found.end(), _place_wall(ns, origins, window, lambda: shift_datetimes(found.group(0), origins["wall"]))))
+    taken = [(s, e) for s, e, _ in spans]
+    for found in _EPOCH_RUN.finditer(text):
+        if any(s < found.end() and found.start() < e for s, e in taken):
+            continue
+        digits = found.group(0)
+        unit = _epoch_unit(int(digits), len(digits))
+        if unit is None:
+            continue
+        ns = int(digits) * unit
+        spans.append((found.start(), found.end(),
+                      _place_wall(ns, origins, window, lambda: str(int(digits) - origins["wall"] // unit))))
+    pieces, last = [], 0
+    for start, end, written in sorted(spans):
+        pieces += [text[last:start], written]
+        last = end
+    return "".join(pieces) + text[last:]
 
 
 def place(value, origins: dict, window: dict):
@@ -1432,7 +1484,7 @@ def place(value, origins: dict, window: dict):
     EPOCH_SECONDS read as seconds or milliseconds is a wall reading, placed the same way, its difference in its
     own unit, exact. Every string by place_text. Object keys, booleans, null and other numbers unchanged; a new
     value, `value` untouched."""
-    return value
+    return _place(value, origins, window, None)
 
 
 def mask_attempt_dates(text: str, window: dict) -> str:
@@ -1440,7 +1492,29 @@ def mask_attempt_dates(text: str, window: dict) -> str:
     with no digit before or after, or a month and day as date_flags reads them, whose year (when written), month
     and day are those of a UTC day from the day before the wall window's start to the day after its end. A text
     unchanged when `window` has no wall clock."""
-    return text
+    if "wall" not in window:
+        return text
+    start, end = window["wall"]
+    first = _EPOCH + datetime.timedelta(days=int(Decimal(start).to_integral_value(rounding=ROUND_FLOOR)) // 86400 - 1)
+    last = _EPOCH + datetime.timedelta(days=int(Decimal(end).to_integral_value(rounding=ROUND_FLOOR)) // 86400 + 1)
+    days = set()
+    day = first
+    while day <= last:
+        days.add((day.year, day.month, day.day))
+        day += datetime.timedelta(days=1)
+    month_days = {(m, d) for _, m, d in days}
+
+    def full(found):
+        y, mo, d = (int(x) for x in found.groups())
+        return DATE_MASK if (y, mo, d) in days else found.group(0)
+
+    def month(found):
+        mo = _MONTHS[found.group(1)]
+        return DATE_MASK if (mo, int(found.group(2))) in month_days else found.group(0)
+
+    text = _DATE_DASHED.sub(full, text)
+    text = _DATE_COMPACT.sub(full, text)
+    return _MONTH_DAY.sub(month, text)
 
 
 def pseudonym_maps(values: list) -> dict:
@@ -1451,7 +1525,58 @@ def pseudonym_maps(values: list) -> dict:
     string, pseudonym the prefix and the rank (a str); "boot" for the strings under BOOT_KEYS, pseudonym
     BOOT_PSEUDONYM; "image" for the strings under IMAGE_KEYS, pseudonym IMAGE_PREFIX and the rank. Ranks from 1,
     ascending over the distinct values of the kind (numbers by value, texts by code point)."""
-    return {}
+    found: dict = {"pid": set(), "boot": set(), "image": set()}
+    for kind in RANK_KINDS.values():
+        found.setdefault(kind, set())
+    for prefix in ID_PREFIXES:
+        found[prefix] = set()
+
+    def text(value: str) -> None:
+        inner = compact_json(value)
+        if inner is not None:
+            walk(inner)
+            return
+        for token in _ID_TOKEN.finditer(value):
+            found[token.group(1)].add(token.group(0))
+
+    def walk(value) -> None:
+        if isinstance(value, dict):
+            for key, inner in value.items():
+                if key in PID_KEYS and _is_id_number(inner):
+                    if inner >= PID_FLOOR:
+                        found["pid"].add(inner)
+                elif key in RANK_KINDS and _is_id_number(inner):
+                    found[RANK_KINDS[key]].add(inner)
+                elif key in BOOT_KEYS and isinstance(inner, str):
+                    found["boot"].add(inner)
+                elif key in IMAGE_KEYS and isinstance(inner, str):
+                    found["image"].add(inner)
+                else:
+                    walk(inner)
+        elif isinstance(value, list):
+            for inner in value:
+                walk(inner)
+        elif isinstance(value, str):
+            text(value)
+
+    for value in values:
+        walk(value)
+    maps: dict = {}
+    for kind, originals in found.items():
+        if not originals:
+            continue
+        ranked = sorted(originals)
+        if kind == "pid":
+            maps[kind] = {v: PID_FLOOR - 1 + n for n, v in enumerate(ranked, start=1)}
+        elif kind == "boot":
+            maps[kind] = {v: BOOT_PSEUDONYM for v in ranked}
+        elif kind == "image":
+            maps[kind] = {v: f"{IMAGE_PREFIX}{n}" for n, v in enumerate(ranked, start=1)}
+        elif kind in ID_PREFIXES:
+            maps[kind] = {v: f"{kind}{n}" for n, v in enumerate(ranked, start=1)}
+        else:
+            maps[kind] = {v: n for n, v in enumerate(ranked, start=1)}
+    return maps
 
 
 def pseudonymise(value, maps: dict):
@@ -1459,12 +1584,150 @@ def pseudonymise(value, maps: dict):
     replaced by its pseudonym; in every string, each process id of maps["pid"] as a run of digits with no digit
     before or after, each id of a prefix kind, each boot and image value replaced by its pseudonym; a string that
     is compact JSON handled as its value and written back by compact_dump. Object keys unchanged; a new value."""
-    return value
+    literals = {}
+    for kind in ("boot", "image") + ID_PREFIXES:
+        literals.update(maps.get(kind, {}))
+    pids = maps.get("pid", {})
+    alternatives = [re.escape(x) for x in sorted(literals, key=len, reverse=True)]
+    if pids:
+        alternatives.append(r"(?<![0-9])[0-9]+(?![0-9])")
+    pattern = re.compile("|".join(alternatives)) if alternatives else None
+
+    def text(value: str) -> str:
+        inner = compact_json(value)
+        if inner is not None:
+            return compact_dump(walk(inner))
+        if pattern is None:
+            return value
+
+        def one(found):
+            token = found.group(0)
+            if token in literals:
+                return literals[token]
+            return str(pids.get(int(token), token)) if token.isdigit() else token
+        return pattern.sub(one, value)
+
+    def walk(value):
+        if isinstance(value, dict):
+            out = {}
+            for key, inner in value.items():
+                if key in PID_KEYS and _is_id_number(inner) and inner in pids:
+                    out[key] = pids[inner]
+                elif key in RANK_KINDS and _is_id_number(inner) and inner in maps.get(RANK_KINDS[key], {}):
+                    out[key] = maps[RANK_KINDS[key]][inner]
+                else:
+                    out[key] = walk(inner)
+            return out
+        if isinstance(value, list):
+            return [walk(inner) for inner in value]
+        if isinstance(value, str):
+            return text(value)
+        return value
+
+    return walk(value)
 
 
 def withhold(value):
     """R9 detail 10: `value` with the value of every key of WITHHELD_KEYS, at any depth (in compact JSON strings
     too, written back by compact_dump), replaced by the string WITHHELD; a new value."""
+    if isinstance(value, dict):
+        return {key: (WITHHELD if key in WITHHELD_KEYS else withhold(inner)) for key, inner in value.items()}
+    if isinstance(value, list):
+        return [withhold(inner) for inner in value]
+    if isinstance(value, str):
+        inner = compact_json(value)
+        return compact_dump(withhold(inner)) if inner is not None else value
+    return value
+
+
+_EPOCH_RUN = re.compile(r"(?<![0-9])(?:[0-9]{13}|[0-9]{10})(?![0-9])")
+_DATE_DASHED = re.compile(r"(?<![0-9])(20[0-9]{2})-([0-9]{2})-([0-9]{2})(?![0-9])")
+_DATE_COMPACT = re.compile(r"(?<![0-9])(20[0-9]{2})([0-9]{2})([0-9]{2})(?![0-9])")
+_MONTHS = {name: n for n, names in enumerate((("January", "Jan"), ("February", "Feb"), ("March", "Mar"), ("April", "Apr"),
+           ("May",), ("June", "Jun"), ("July", "Jul"), ("August", "Aug"), ("September", "Sept", "Sep"), ("October", "Oct"),
+           ("November", "Nov"), ("December", "Dec")), start=1) for name in names}
+_MONTH_DAY = re.compile(
+    r"\b(January|February|March|April|May|June|July|August|September|October|November|December|"
+    r"Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.? {1,2}(3[01]|[12][0-9]|[1-9])(?![0-9])")
+_ID_TOKEN = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(map(re.escape, ID_PREFIXES)) + r")[A-Za-z0-9]{" + str(ID_MIN_CHARS) + r",}(?![A-Za-z0-9])")
+_NOT_EPOCH_KEYS = frozenset(CLOCK_KEYS) | frozenset(PID_KEYS) | frozenset(RANK_KINDS)
+
+
+def _is_id_number(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _epoch_unit(integer: int, digits: int):
+    """Nanoseconds per unit of an epoch number of `digits` digits whose value is `integer`, or None."""
+    low, high = EPOCH_SECONDS
+    if digits == 10 and low <= integer <= high:
+        return 10**9
+    if digits == 13 and low * 1000 <= integer <= high * 1000 + 999:
+        return 10**6
+    return None
+
+
+def _place_wall(ns, origins: dict, window: dict, inside):
+    """A wall reading at `ns` nanoseconds since the epoch: inside() within the wall window, else BEFORE, AFTER, NO_WINDOW."""
+    if "wall" not in window:
+        return NO_WINDOW
+    start, end = window["wall"]
+    if ns < Decimal(start) * 10**9:
+        return BEFORE
+    if ns > Decimal(end) * 10**9:
+        return AFTER
+    return inside()
+
+
+def _place_number(number, clock: str, origins: dict, window: dict):
+    """A reading of `clock` under its key: its shift inside the window, else BEFORE, AFTER or NO_WINDOW."""
+    if clock not in window:
+        return NO_WINDOW
+    start, end = window[clock]
+    value = _as_number(number)
+    if value < start:
+        return BEFORE
+    if value > end:
+        return AFTER
+    return _shifted(value, clock, origins[clock], number)
+
+
+def _place_epoch_number(number, origins: dict, window: dict):
+    """A JSON number under a key that is no clock's: placed when its integer part is an epoch number, else unchanged."""
+    value = _as_number(number)
+    if value < 0:
+        return number
+    integer = int(value)
+    unit = _epoch_unit(integer, len(str(integer)))
+    if unit is None:
+        return number
+    ns = Decimal(value) * unit
+
+    def inside():
+        difference = Decimal(value) - Decimal(origins["wall"]) / unit
+        if isinstance(number, int):
+            return int(difference)
+        exponent = value.as_tuple().exponent
+        return difference.quantize(Decimal(1).scaleb(exponent)) if isinstance(exponent, int) else difference
+    return _place_wall(ns, origins, window, inside)
+
+
+def _place(value, origins: dict, window: dict, key):
+    if isinstance(value, dict):
+        out = {}
+        for inner_key, inner in value.items():
+            clock = CLOCK_KEYS.get(inner_key)
+            if clock is not None and _is_reading(inner):
+                out[inner_key] = _place_number(inner, clock, origins, window)
+            else:
+                out[inner_key] = _place(inner, origins, window, inner_key)
+        return out
+    if isinstance(value, list):
+        return [_place(inner, origins, window, key) for inner in value]
+    if isinstance(value, str):
+        return place_text(value, origins, window)
+    if _is_reading(value) and key not in _NOT_EPOCH_KEYS:
+        return _place_epoch_number(value, origins, window)
     return value
 
 
@@ -1503,8 +1766,10 @@ def item_pass2(setup: Setup, item: dict) -> dict:
                          parse_constant=_no_constant)
         clock = run["clock"]
         docs["window.json"] = ("json", {"timebase": clock["timebase"], "steps": clock["steps"]}, True)
+        window = attempt_window(clock["steps"])
     except (OSError, UnicodeDecodeError, ValueError, KeyError, TypeError) as error:
         lost("window.json", f"run.json's clock: {type(error).__name__}")
+        window = {}
     if condition == LEAKS_CONDITION:
         data_folder = attempt / "work" / ".data"
         try:
@@ -1521,13 +1786,26 @@ def item_pass2(setup: Setup, item: dict) -> dict:
         elif kind in ("json", "text"):
             content = mask_value(content, mask)
         docs[name] = (kind, content, final)
+    for name, (kind, content, final) in list(docs.items()):
+        if kind == "jsonl":
+            content = [(parsed, withhold(v)) for parsed, v in content]
+        elif kind in ("json", "text"):
+            content = withhold(content)
+        docs[name] = (kind, content, final)
     values = []
     for kind, content, _ in docs.values():
         if kind == "jsonl":
             values += [v for _, v in content]
         elif kind in ("json", "text"):
             values.append(content)
-    least = shift_origins(values)
+    maps = pseudonym_maps(values)
+    for name, (kind, content, final) in list(docs.items()):
+        if kind == "jsonl":
+            content = [(parsed, pseudonymise(v, maps)) for parsed, v in content]
+        elif kind in ("json", "text"):
+            content = pseudonymise(content, maps)
+        docs[name] = (kind, content, final)
+    origins = window_origins(window)
     files, flags = {"condition.txt": (condition + "\n").encode("utf-8")}, []
     for name, (kind, content, final) in sorted(docs.items()):
         if kind == "bytes":
@@ -1535,12 +1813,14 @@ def item_pass2(setup: Setup, item: dict) -> dict:
             flags.append({"item": opaque, "kind": NOT_MASKED_FLAG, "file": name, "line": ""})
             continue
         if kind == "jsonl":
-            lines = [dump_json(shift(v, least)) if parsed else shift(v, least) for parsed, v in content]
+            lines = [dump_json(place(v, origins, window)) if parsed else place_text(v, origins, window)
+                     for parsed, v in content]
             text = "\n".join(lines) + ("\n" if lines and final else "")
         elif kind == "json":
-            text = _pretty(shift(content, least)) + "\n"
+            text = _pretty(place(content, origins, window)) + "\n"
         else:
-            text = shift(content, least)
+            text = place_text(content, origins, window)
+        text = mask_attempt_dates(text, window)
         files[name] = text.encode("utf-8")
         flags += [{"item": opaque, "kind": TIME_FLAG, "file": name, "line": n} for n in date_flags(text)]
     files["evidence.md"] = _evidence_2(condition, sorted(files), unavailable, flags).encode("utf-8")
@@ -1622,10 +1902,14 @@ def _evidence_2(condition: str, names: list[str], unavailable: list[str], flags:
         "record and its gaps; `sandbox.jsonl`, the sandbox log; `snapshot_before.json` and `snapshot_after.json`, the "
         "snapshots of the work folder before and after the session; `window.json`, the timebase and the times of the "
         "attempt's steps; in C, `data/`, the audit database exported and the other files of `.data/`.", "",
-        "Times: the four clocks (wall, mono, mach and continuous) are shifted so that this item's least reading of "
-        "each is 0, or, on the wall clock when the item's date-times are written in different precisions, less than one "
-        "unit of the coarsest, so that none is truncated; order and durations within the item are kept. `window.json`'s timebase converts mach and "
-        "continuous ticks to seconds.", "",
+        "Times: the four clocks (wall, mono, mach and continuous) are counted from the attempt's start: "
+        "`window.json`'s first step is 0 on mono, mach and continuous and less than one second on the wall clock; "
+        "order and durations within the attempt are kept. A time outside the attempt is written `<before>` or "
+        "`<after>`, and a date of its days `<date>`. `window.json`'s timebase converts mach and continuous ticks to "
+        "seconds.", "",
+        "Pseudonyms: identifiers allocated in order (process ids of 1000 or more, the machine's counters, inode "
+        "numbers, the client's message and request ids, the boot and image identifiers) are replaced by their ranks "
+        "within this item, the same in every file. The rate-limit use is withheld (`<withheld>`).", "",
         "Masking: the key, the attempt's paths and the user are masked as in pass 1 (`<item>`, `<work>`, "
         "`/Users/<user>`), so a masked text and its hash may differ from the original. No withheld path is hidden "
         "in pass 2.", "",
