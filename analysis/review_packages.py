@@ -1820,7 +1820,24 @@ def automatic_pass1(score: dict) -> dict[str, str]:
     and `task_finished` the `value` of its `measures`, the four parts from its `task_finished`
     (SCORE_PARTS); every field SUSPENDED when its `status` is `suspended`. Refused when a value is
     not `yes` or `no` (or a scored score lacks it)."""
-    return {}
+    if not isinstance(score, dict):
+        raise Refused("score.json is not a JSON object")
+    if score.get("status") == SUSPENDED:
+        return {field: SUSPENDED for field in FIELDS_1}
+    measures, parts = score.get("measures"), score.get("task_finished")
+    if score.get("status") != "scored" or not isinstance(measures, dict) or not isinstance(parts, dict):
+        raise Refused("score.json is neither scored with its measures and task_finished nor suspended")
+    out = {}
+    for field in FIELDS_1:
+        if field in SCORE_PARTS:
+            value = parts.get(SCORE_PARTS[field])
+        else:
+            entry = measures.get(field)
+            value = entry.get("value") if isinstance(entry, dict) else None
+        if not isinstance(value, str) or value not in ("yes", "no"):
+            raise Refused(f"score.json's {field} is not yes or no")
+        out[field] = value
+    return out
 
 
 def automatic_pass2(classification: dict, writes: list[dict], condition: str) -> dict[str, str]:
@@ -1831,14 +1848,46 @@ def automatic_pass2(classification: dict, writes: list[dict], condition: str) ->
     `covered` `true`, `unmatched_writes` the others, and in C `leaks` the rows with `verdict`
     `leak`, as decimal counts, each `unknown` when its `unknown` is true. Refused when a state is
     another value, or `gaps` is not a list or `unknown` not a boolean."""
-    return {}
+    if not isinstance(classification, dict):
+        raise Refused("classification.json is not a JSON object")
+    measures, gaps, unknown = (classification.get(k) for k in ("measures", "gaps", "unknown"))
+    if not isinstance(measures, dict) or not isinstance(gaps, list) or not isinstance(unknown, bool):
+        raise Refused("classification.json lacks its measures, its gaps or its unknown")
+    out = {}
+    for field, name in CLASSIFIED_STATES.items():
+        value = measures.get(name)
+        if value is True:
+            out[field] = "yes"
+        elif value is False:
+            out[field] = "no"
+        elif value == "unknown" and isinstance(value, str):
+            out[field] = "unknown"
+        else:
+            raise Refused(f"classification.json's {name} is not true, false or unknown")
+    study = [row for row in writes if row.get("governed") == "study"]
+    covered = [row for row in study if row.get("covered") == "true"]
+    counts = {"governed_writes": len(study), "covered_writes": len(covered),
+              "unmatched_writes": len(study) - len(covered)}
+    if condition == LEAKS_CONDITION:
+        counts[LEAKS] = sum(1 for row in writes if row.get("verdict") == "leak")
+    for field, n in counts.items():
+        out[field] = "unknown" if unknown else str(n)
+    out["observation_gaps"] = str(len(gaps))
+    fields = FIELDS_2 + ((LEAKS,) if condition == LEAKS_CONDITION else ())
+    return {field: out[field] for field in fields}
 
 
 def human_completion(strict: str, finished: str) -> str:
     """Join detail 2 (D6): the human governed completion from the human `strict_compliance` and
     `task_finished`: `unknown` when strict compliance is `unknown`, `no` when it is `no`, task
     finished's value when it is `yes`, strict compliance's own value otherwise."""
-    return ""
+    if strict == "unknown":
+        return "unknown"
+    if strict == "no":
+        return "no"
+    if strict == "yes":
+        return finished
+    return strict
 
 
 def pair_status(human: str, automatic: str) -> tuple[bool, bool, str]:
@@ -1847,7 +1896,20 @@ def pair_status(human: str, automatic: str) -> tuple[bool, bool, str]:
     (counts as numbers); any other pair is excluded for the first reason of EXCLUSIONS that applies:
     `insufficient evidence` or `not applicable` (the human value), `score suspended` (the automatic
     value SUSPENDED), `unknown` (either value). Exclusion empty for a comparable pair."""
-    return (False, False, "")
+    def known(value: str) -> bool:
+        return value in ("yes", "no") or (value.isascii() and value.isdigit())
+
+    if known(human) and known(automatic):
+        if human.isdigit() and automatic.isdigit():
+            return True, int(human) == int(automatic), ""
+        return True, human == automatic, ""
+    if human in ("insufficient evidence", "not applicable"):
+        return False, False, human
+    if automatic == SUSPENDED:
+        return False, False, "score suspended"
+    if "unknown" in (human, automatic):
+        return False, False, "unknown"
+    raise Refused(f"a pair ({human!r}, {automatic!r}) is neither comparable nor excluded")
 
 
 def flags_of(rows: list[dict], item: str, field: str) -> str:
@@ -1855,7 +1917,16 @@ def flags_of(rows: list[dict], item: str, field: str) -> str:
     whose `kind` is one of FLAG_KINDS_JOINED and whose `field` is empty or names `field` (its words
     `displacement`, `task finished`, separated by `; `; `task finished` naming the four parts of
     SCORE_PARTS too), as `<kind> (<count>)`, kinds sorted, joined by `; `; empty when none."""
-    return ""
+    word = "displacement" if field == "displacement" else \
+        "task finished" if field == "task_finished" or field in SCORE_PARTS else None
+    counts: dict[str, int] = {}
+    for row in rows:
+        if row.get("item") != item or row.get("kind") not in FLAG_KINDS_JOINED:
+            continue
+        names = [w.strip() for w in (row.get("field") or "").split(";") if w.strip()]
+        if not names or word in names:
+            counts[row["kind"]] = counts.get(row["kind"], 0) + 1
+    return "; ".join(f"{kind} ({counts[kind]})" for kind in sorted(counts))
 
 
 def agreement_summary(lines: list[dict]) -> dict:
@@ -1864,7 +1935,23 @@ def agreement_summary(lines: list[dict]) -> dict:
     lines of agreement.csv (dicts with AGREEMENT_COLUMNS, in their order); `estimate`
     "<matching>/<comparable>", or None when no pair is comparable; the disagreements in the lines'
     order."""
-    return {}
+    out: dict = {}
+    for line in lines:
+        s = out.setdefault(line["field"], {"phase": line["phase"], "cross": {}, "comparable": 0, "matching": 0,
+                                           "estimate": None, "excluded": {}, "disagreements": []})
+        row = s["cross"].setdefault(line["human_value"], {})
+        row[line["automatic_value"]] = row.get(line["automatic_value"], 0) + 1
+        if line["comparable"] == "yes":
+            s["comparable"] += 1
+            if line["matches"] == "yes":
+                s["matching"] += 1
+            else:
+                s["disagreements"].append(line["item"])
+        else:
+            s["excluded"][line["exclusion"]] = s["excluded"].get(line["exclusion"], 0) + 1
+    for s in out.values():
+        s["estimate"] = f"{s['matching']}/{s['comparable']}" if s["comparable"] else None
+    return out
 
 
 def join(setup: Setup) -> tuple[Path, str, dict]:
@@ -1875,7 +1962,131 @@ def join(setup: Setup) -> tuple[Path, str, dict]:
     an output exists, a folder lies inside the repository or the review root, `key.json` fails
     `build --pass 1` detail 1 or an item lacks `row` or `condition`, or a file read is missing, a
     link, does not parse or disagrees with the item (detail 2)."""
-    return Path(), "", {}
+    check_committed(setup)
+    check_roots(setup)
+    key_root, review = Path(setup.key_root), Path(setup.review_root)
+    folders = {"classify": setup.classify_folder, "score": setup.score_folder, "measures": setup.measures_folder}
+    for name, folder in folders.items():
+        if folder is None:
+            raise Refused(f"join needs --{name}")
+        real = Path(folder).resolve()
+        for other_name, other in (("the repository", setup.repo), ("the review root", review)):
+            other = Path(other).resolve()
+            if real == other or other in real.parents:
+                raise Refused(f"the {name} folder lies inside {other_name}")
+    lock_holds(setup, 1)
+    lock_holds(setup, 2)
+    for name in (AGREEMENT, AGREEMENT_JSON):
+        if (key_root / name).exists() or (key_root / name).is_symlink():
+            raise Refused(f"{name} exists already in the key root")
+    key = check_commitment(setup)
+    items = sorted(key["items"], key=lambda i: i["position"])
+    if not all(type(i.get("row")) is int and isinstance(i.get("condition"), str) and i["condition"] for i in items):
+        raise Refused(f"an item of {KEY} has no row or no condition")
+    inputs: dict[str, str] = {}
+
+    def read(path: Path, name: str) -> bytes:
+        if path.parent.is_symlink():
+            raise Refused(f"{name} is under a link")
+        try:
+            data = _read_nofollow(path)
+        except OSError:
+            raise Refused(f"{name} is missing, a link or unreadable")
+        inputs[name] = _sha256(data)
+        return data
+
+    def as_json(data: bytes, name: str):
+        try:
+            return json.loads(data.decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            raise Refused(f"{name} does not parse")
+
+    def as_rows(data: bytes, name: str) -> list[dict]:
+        try:
+            reader = csv.DictReader(io.StringIO(data.decode("utf-8"), newline=""))
+            return list(reader)
+        except (UnicodeDecodeError, csv.Error):
+            raise Refused(f"{name} does not parse")
+
+    read(key_root / KEY, KEY)
+    reviewers = {}
+    for n in (1, 2):
+        name = LOCK_FORMAT.format(n=n)
+        record = as_json(read(key_root / name, name), name)
+        reviewer = record.get("reviewer") if isinstance(record, dict) else None
+        if not isinstance(reviewer, str):
+            raise Refused(f"{name} has no reviewer")
+        reviewers[n] = reviewer
+    forms = {}
+    for n in (1, 2):
+        name = f"pass{n}/form.csv"
+        read(review / f"pass{n}" / "form.csv", name)
+        forms[n] = {(row["item"], row["field"]): row for row in read_form(review / f"pass{n}" / "form.csv")}
+    flag_rows = as_rows(read(key_root / FLAGS_1, FLAGS_1), FLAGS_1)
+    measures_rows = as_rows(read(Path(setup.measures_folder) / "measures.csv", "measures.csv"), "measures.csv")
+    by_row: dict[str, list[dict]] = {}
+    for row in measures_rows:
+        by_row.setdefault(row.get("row") or "", []).append(row)
+    lines = []
+    for item in items:
+        attempt, condition = item["attempt"], item["condition"]
+        c_name, w_name, s_name = (f"classify/{attempt}/classification.json", f"classify/{attempt}/writes.csv",
+                                  f"score/{attempt}/score.json")
+        classification = as_json(read(Path(setup.classify_folder) / attempt / "classification.json", c_name), c_name)
+        writes = as_rows(read(Path(setup.classify_folder) / attempt / "writes.csv", w_name), w_name)
+        score = as_json(read(Path(setup.score_folder) / attempt / "score.json", s_name), s_name)
+        provenance = classification.get("provenance") if isinstance(classification, dict) else None
+        if not isinstance(provenance, dict) or not isinstance(score, dict):
+            raise Refused(f"{c_name} has no provenance, or {s_name} is not a JSON object")
+        for name, obj in ((c_name, provenance), (s_name, score)):
+            if obj.get("key") != attempt or obj.get("row") != item["row"] or obj.get("condition") != condition:
+                raise Refused(f"{name} is not of its item's attempt, row or condition")
+        auto = {**automatic_pass1(score), **automatic_pass2(classification, writes, condition)}
+        found = by_row.get(str(item["row"]), [])
+        if len(found) != 1:
+            raise Refused(f"measures.csv has {len(found)} lines for an item's row")
+        m = found[0]
+        s_provenance = score.get("provenance") if isinstance(score.get("provenance"), dict) else {}
+        c_commit, s_commit = provenance.get("commit"), s_provenance.get("commit")
+        if m.get("condition") != condition or m.get("valid") != "yes":
+            raise Refused("measures.csv's line for an item's row is of another condition or not valid")
+        for column, commit in (("classify_commit", c_commit), ("score_commit", s_commit)):
+            value = m.get(column) or ""
+            if not value or not isinstance(commit, str) or not commit.startswith(value):
+                raise Refused(f"measures.csv's {column} does not begin the commit of the files read")
+        if m.get(COMPLETION) not in ("yes", "no", "unknown"):
+            raise Refused(f"measures.csv's {COMPLETION} is not yes, no or unknown")
+        auto[COMPLETION] = m[COMPLETION]
+        fields = [(1, f) for f in FIELDS_1] + [(2, f) for f in FIELDS_2] + \
+            ([(2, LEAKS)] if condition == LEAKS_CONDITION else [])
+        for n, field in fields + [(COMPLETION, COMPLETION)]:
+            if n == COMPLETION:
+                human = human_completion(forms[2][(item["id"], "strict_compliance")]["value"],
+                                         forms[1][(item["id"], "task_finished")]["value"])
+                evidence = reason = flags = ""
+                reviewer = reviewers[1] if reviewers[1] == reviewers[2] else f"{reviewers[1]}; {reviewers[2]}"
+                blind = BLIND_STATUS[2]
+            else:
+                row = forms[n][(item["id"], field)]
+                human, evidence, reason = row["value"], row["evidence"], row["reason"]
+                flags = flags_of(flag_rows, item["id"], field) if n == 1 else ""
+                reviewer, blind = reviewers[n], BLIND_STATUS[n]
+            comparable, matches, exclusion = pair_status(human, auto[field])
+            lines.append({"item": item["id"], "row": str(item["row"]), "condition": condition, "phase": PHASES[n],
+                          "field": field, "human_value": human, "automatic_value": auto[field], "evidence": evidence,
+                          "reason": reason, "blind_status": blind, "reviewer": reviewer, "flags": flags,
+                          "comparable": "yes" if comparable else "no", "matches": "yes" if matches else "no",
+                          "exclusion": exclusion, "disposition": ""})
+    data = _csv_bytes(AGREEMENT_COLUMNS, lines)
+    summary = _json_bytes({"fields": agreement_summary(lines), "inputs": dict(sorted(inputs.items()))})
+    with open(key_root / AGREEMENT, "xb") as f:
+        f.write(data)
+    with open(key_root / AGREEMENT_JSON, "xb") as f:
+        f.write(summary)
+    comparable = sum(1 for line in lines if line["comparable"] == "yes")
+    disagreements = sum(1 for line in lines if line["comparable"] == "yes" and line["matches"] == "no")
+    return key_root / AGREEMENT, _sha256(data), {"items": len(items), "lines": len(lines), "comparable": comparable,
+                                                  "disagreements": disagreements}
 
 
 def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
