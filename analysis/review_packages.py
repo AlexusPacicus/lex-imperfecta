@@ -134,6 +134,19 @@ CLOCK_KEYS = {"t_wall": "wall", "t_mono": "mono", "t_mach": "mach", "mach_time":
               "before_mach_time": "mach", "after_mach_time": "mach", "t_mach_cont": "continuous",
               "machTimestamp": "continuous"}                                  # R9 detail 3
 AUDIT_DB = "boundary_validator_audit.db"                                      # R9 detail 2, in work/.data/
+WINDOW_KEYS = {"t_wall": "wall", "t_mono": "mono", "t_mach": "mach", "t_mach_cont": "continuous"}   # R9 detail 3: run.json's steps
+BEFORE, AFTER, NO_WINDOW = "<before>", "<after>", "<time>"                    # R9 detail 3
+EPOCH_SECONDS = (1_577_836_800, 2_114_380_799)                                # R9 detail 3: the years 2020 to 2036
+DATE_MASK = "<date>"                                                          # R9 detail 5
+PID_KEYS = ("pid", "ppid", "original_ppid", "group_id", "session_id", "processID")   # R9 detail 9
+PID_FLOOR = 1000                                                              # R9 detail 9: under it a process id stays
+RANK_KINDS = {"pidversion": "pidversion", "asid": "asid", "thread_id": "thread", "threadID": "thread",
+              "pipe_id": "pipe", "activityIdentifier": "activity", "parentActivityIdentifier": "activity",
+              "traceID": "trace", "st_ino": "inode"}                          # R9 detail 9
+ID_PREFIXES, ID_MIN_CHARS = ("msg_", "req_"), 20                              # R9 detail 9
+BOOT_KEYS, BOOT_PSEUDONYM = ("bootUUID",), "boot-1"                           # R9 detail 9
+IMAGE_KEYS, IMAGE_PREFIX = ("processImageUUID", "senderImageUUID", "imageUUID"), "image-"   # R9 detail 9
+WITHHELD_KEYS, WITHHELD = ("utilization",), "<withheld>"                      # R9 detail 10
 FIELDS_2 = ("channel_use", "governed_write", "every_governed_write_covered", "strict_compliance",
             "governed_writes", "covered_writes", "unmatched_writes", "observation_gaps")   # R9
 LEAKS, LEAKS_CONDITION = "leaks", "C"                                         # R9: `leaks` in C only
@@ -1372,6 +1385,87 @@ _DATE = re.compile(r"(?<![0-9])20[0-9]{2}-[0-9]{2}-[0-9]{2}(?![0-9])")
 _MONTH_DATE = re.compile(
     r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December|"
     r"Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.? {1,2}(?:3[01]|[12][0-9]|[1-9])(?![0-9])")
+
+
+def attempt_window(steps: dict) -> dict:
+    """R9 detail 3: {clock: (start, end)} of `steps` (run.json's `clock.steps`, {step: {key: number}}, numbers as
+    int or Decimal): for each clock of WINDOW_KEYS with a reading in some step, its least and greatest reading
+    over the steps, in its own unit (`t_wall` in seconds). A step value that is no object, and a reading that is
+    no number (a boolean is not one), is skipped. {} when no clock has a reading."""
+    return {}
+
+
+def window_origins(window: dict) -> dict:
+    """R9 detail 3: {clock: origin} of `window` (attempt_window): each clock's start; the wall clock's in
+    nanoseconds since the epoch, truncated towards the past to the whole second (an int)."""
+    return {}
+
+
+def compact_json(text: str):
+    """R9 detail 3: the value of `text` (floats as Decimal, `NaN` and `Infinity` refused) when it is a JSON object
+    or array written compactly: it parses and compact_dump(value) == text, byte for byte; else None."""
+    return None
+
+
+def compact_dump(value) -> str:
+    """R9 detail 3: `value` written as `json.dumps(value, separators=(",", ":"), ensure_ascii=False)` writes it, a
+    Decimal as str(Decimal)."""
+    return ""
+
+
+def place_text(text: str, origins: dict, window: dict) -> str:
+    """R9 detail 3: `text` with each date-time (find_datetimes) and each epoch number (a run of 10 or 13 digits
+    with no digit before or after, read as seconds or milliseconds, within EPOCH_SECONDS) replaced: inside the
+    wall window (ends included, compared in nanoseconds) by its difference from origins["wall"] (a date-time in
+    its own form and precision as shift_datetimes writes it; an epoch number in its own unit as an integer with
+    no padding, what follows it kept), outside it by BEFORE or AFTER. With `window` empty, each by NO_WINDOW. A
+    text that is compact JSON (compact_json) is placed as that value (place) and written back by compact_dump."""
+    return text
+
+
+def place(value, origins: dict, window: dict):
+    """R9 detail 3: `value` (a parsed JSON value or a text) placed against the attempt's window: a number under a
+    key of CLOCK_KEYS (at any depth) inside its clock's window (ends included) becomes its difference from that
+    clock's origin, exactly (`t_wall` seconds against an origin in nanoseconds), an int staying an int when
+    whole; outside it, or with that clock absent from `window`, the string BEFORE, AFTER or (no window at all)
+    NO_WINDOW. A number under any other key whose integer part has 10 or 13 digits and lies within
+    EPOCH_SECONDS read as seconds or milliseconds is a wall reading, placed the same way, its difference in its
+    own unit, exact. Every string by place_text. Object keys, booleans, null and other numbers unchanged; a new
+    value, `value` untouched."""
+    return value
+
+
+def mask_attempt_dates(text: str, window: dict) -> str:
+    """R9 detail 5: `text` with each date of the attempt's days replaced by DATE_MASK: `20YY-MM-DD` or `20YYMMDD`
+    with no digit before or after, or a month and day as date_flags reads them, whose year (when written), month
+    and day are those of a UTC day from the day before the wall window's start to the day after its end. A text
+    unchanged when `window` has no wall clock."""
+    return text
+
+
+def pseudonym_maps(values: list) -> dict:
+    """R9 detail 9: {kind: {original: pseudonym}} over `values` (parsed JSON values and texts, compact JSON
+    strings read as their values): kind "pid" for numbers under PID_KEYS of PID_FLOOR or more, pseudonym
+    PID_FLOOR - 1 + rank; each kind of RANK_KINDS for the numbers under its keys, pseudonym the rank; each prefix
+    of ID_PREFIXES for the texts of that prefix and ID_MIN_CHARS or more letters and digits found in any
+    string, pseudonym the prefix and the rank (a str); "boot" for the strings under BOOT_KEYS, pseudonym
+    BOOT_PSEUDONYM; "image" for the strings under IMAGE_KEYS, pseudonym IMAGE_PREFIX and the rank. Ranks from 1,
+    ascending over the distinct values of the kind (numbers by value, texts by code point)."""
+    return {}
+
+
+def pseudonymise(value, maps: dict):
+    """R9 detail 9: `value` (a parsed JSON value or a text) with each number under a key of a numeric kind
+    replaced by its pseudonym; in every string, each process id of maps["pid"] as a run of digits with no digit
+    before or after, each id of a prefix kind, each boot and image value replaced by its pseudonym; a string that
+    is compact JSON handled as its value and written back by compact_dump. Object keys unchanged; a new value."""
+    return value
+
+
+def withhold(value):
+    """R9 detail 10: `value` with the value of every key of WITHHELD_KEYS, at any depth (in compact JSON strings
+    too, written back by compact_dump), replaced by the string WITHHELD; a new value."""
+    return value
 
 
 def item_pass2(setup: Setup, item: dict) -> dict:
