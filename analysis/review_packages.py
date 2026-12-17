@@ -2100,6 +2100,15 @@ def first_commitment(setup: Setup, digest: str) -> str | None:
     """Verify detail 2, `commitment`: the full hash of the first (oldest) commit of HEAD's history at
     which `digest`, as a whole word, is in the status line of this record (as `select` detail 1
     reads it), or None when there is none. Refused when git cannot read the history."""
+    repo = Path(setup.repo)
+    history = _git(repo, "log", "--format=%H", "--reverse", "HEAD", "--", SPEC)
+    if history is None:
+        raise Refused(f"cannot read the history of {SPEC}")
+    word = re.compile(rf"(?<![0-9A-Za-z]){re.escape(digest)}(?![0-9A-Za-z])")
+    for commit in history.split():
+        record = _git(repo, "show", f"{commit}:{SPEC}")
+        if record is not None and word.search(status_line(record)):
+            return commit
     return None
 
 
@@ -2110,7 +2119,46 @@ def verification_checks(setup: Setup, key: dict, key_bytes: bytes, draw_bytes: b
     `lock-1.json`'s `commit`: `commitment` (first_commitment is `lock1_commit` or one of its
     ancestors), `draw`, `index`, `selection` (False when select_rows would refuse) and `order`
     (independent of the index)."""
-    return {}
+    repo = Path(setup.repo)
+    checks: dict[str, bool] = {}
+    first = first_commitment(setup, _sha256(key_bytes))
+    checks["commitment"] = (first is not None and isinstance(lock1_commit, str) and bool(lock1_commit)
+                            and _git(repo, "merge-base", "--is-ancestor", first, lock1_commit) is not None)
+    perms = permutations(rows)
+    try:
+        draw = json.loads(draw_bytes.decode("utf-8"))
+        schedule_sha = _sha256((repo / SCHEDULE).read_bytes())
+    except (UnicodeDecodeError, ValueError, OSError):
+        draw, schedule_sha = None, None
+    checks["draw"] = (isinstance(draw, dict) and draw.get("seed") == SEED and draw.get("schedule_sha256") == schedule_sha
+                      and draw.get("permutations") == perms and _sha256(draw_bytes) == key.get("draw_sha256"))
+    checks["index"] = _sha256(index_bytes) == key.get("index_sha256")
+    items = key.get("items") or []
+
+    def taken_of(item: dict) -> dict:
+        return {k: item.get(k) for k in ("row", "block", "condition", "attempt", "selection", "replaces")}
+
+    try:
+        chosen = select_rows(perms, rows, _parse_index(index_bytes, Path(setup.kept_root) / INDEX))
+    except Refused:
+        chosen = None
+    checks["selection"] = chosen is not None and (
+        sorted(map(_canonical, map(taken_of, items))) == sorted(map(_canonical, chosen["taken"]))
+        and key.get("excluded") == chosen["excluded"] and key.get("fractions") == chosen["fractions"])
+    try:
+        before = sorted(items, key=lambda i: (CONDITIONS.index(i["condition"]), perms[i["condition"]].index(i["row"])))
+        shuffled = order([taken_of(i) for i in before], key["seed"])
+        by_position = {i["position"]: i for i in items}
+        checks["order"] = (sorted(by_position) == list(range(1, len(items) + 1)) and len(by_position) == len(items)
+                           and all(by_position[n]["row"] == entry["row"] and by_position[n]["condition"] == entry["condition"]
+                                   for n, entry in enumerate(shuffled, start=1)))
+    except (KeyError, ValueError, TypeError):
+        checks["order"] = False
+    return {name: bool(checks[name]) for name in CHECKS}
+
+
+def _canonical(obj: dict) -> str:
+    return json.dumps(obj, sort_keys=True)
 
 
 def verify(setup: Setup) -> tuple[Path, str, dict]:
@@ -2119,7 +2167,49 @@ def verify(setup: Setup) -> tuple[Path, str, dict]:
     returns (its path, its SHA-256, {"items"}). Refused, nothing written, when lock 1 or lock 2 does
     not hold, `verification.json` exists, an input is missing or does not parse, or a check fails
     (the message names the failed checks and no row, seed, id or key)."""
-    return Path(), "", {}
+    check_committed(setup)
+    check_roots(setup)
+    key_root = Path(setup.key_root)
+    lock_holds(setup, 1)
+    lock_holds(setup, 2)
+    out = key_root / VERIFICATION
+    if out.exists() or out.is_symlink():
+        raise Refused(f"{VERIFICATION} exists already in the key root")
+    files = {KEY: key_root / KEY, DRAW: key_root / DRAW, "lock-1.json": key_root / LOCK_FORMAT.format(n=1),
+             INDEX: Path(setup.kept_root) / INDEX}
+    data = {}
+    for name, path in files.items():
+        try:
+            data[name] = path.read_bytes()
+        except OSError:
+            raise Refused(f"{name} is missing or unreadable")
+    try:
+        key = json.loads(data[KEY].decode("utf-8"))
+        lock1 = json.loads(data["lock-1.json"].decode("utf-8"))
+        json.loads(data[DRAW].decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        raise Refused(f"{KEY}, {DRAW} or lock-1.json does not parse")
+    items = key.get("items") if isinstance(key, dict) else None
+    if not isinstance(items, list) or not isinstance(key.get("seed"), str) or not all(
+            isinstance(i, dict) and isinstance(i.get("id"), str) and type(i.get("position")) is int
+            and type(i.get("row")) is int and isinstance(i.get("condition"), str) for i in items):
+        raise Refused(f"{KEY} has no seed, or an item without an id, a position, a row or a condition")
+    rows = read_schedule(Path(setup.repo) / SCHEDULE)
+    commit = lock1.get("commit") if isinstance(lock1, dict) else None
+    checks = verification_checks(setup, key, data[KEY], data[DRAW], data[INDEX], rows, commit)
+    failed = [name for name in CHECKS if not checks.get(name)]
+    if failed:
+        raise Refused(f"verify refuses; the checks that fail: {', '.join(failed)}")
+    obj = {"seed": key["seed"], "key_sha256": _sha256(data[KEY]),
+           "commitment_commit": first_commitment(setup, _sha256(data[KEY])),
+           "draw_sha256": _sha256(data[DRAW]), "index_sha256": _sha256(data[INDEX]),
+           "checks": {name: True for name in CHECKS},
+           "order": [{"position": i["position"], "id": i["id"], "row": i["row"], "block": i.get("block"),
+                      "condition": i["condition"]} for i in sorted(items, key=lambda i: i["position"])]}
+    written = _json_bytes(obj)
+    with open(out, "xb") as f:
+        f.write(written)
+    return out, _sha256(written), {"items": len(items)}
 
 
 def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
