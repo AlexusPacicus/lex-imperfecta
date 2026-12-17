@@ -1465,3 +1465,79 @@ anything under the pass folder that is a link, a folder and `form.csv` included,
 analysis/tests` exits 0 on 17 December 2026, run alone on the machine: the 5 red ids fail at the base and pass at the final
 commit, each alone; the 11 guards pass at both; the full suite (2356 tests) passes at the final commit. The log is kept outside
 the repository. This repository has no CI.
+
+## analysis/tests, the review packages (build --pass 2)
+
+The tests of `build --pass 2`, written before its implementation, from `specs/review_packages.md` (R9 and "`build --pass 2` in
+detail" items 1-8; R1 and R2 as they apply to it; I1; `lock` detail 7 and `build --pass 1` details 1, 4 and 9 as far as pass 2 refers to
+them; verification check 7, and the spirit of checks 3, 5 and 6 for pass 2) and the committed skeleton of `analysis/review_packages.py`
+(`cccc81d`), in `analysis/tests/test_spec_pass2.py` and `analysis/tests/pass2_builders.py`. **Written by a blind Sonnet subagent from the
+record and the skeleton**: it read the record, the skeleton, `specs/harness.md` R7, R9, R11 and R15 (the shapes of the kept records), the
+test helpers and the last LEDGER section, and nothing else (no implementation, no other test, no real root). Every test builds its own
+world under `tmp_path` (`pass2_builders.make_p2_world`): a committed temporary study repository whose record's status line holds
+`key.json`'s SHA-256, a key root and a review root outside it, a `key.json` of four items (A, B-md, B-hook, C; listed by id, not by
+position), a pass 1 package with its form, `manifest-1.json` and a hand-written `lock-1.json` that holds, and a kept root with one
+synthetic attempt per item (`run.json` with a `clock`, a stream whose `raw` is a JSON text, the client's record with a nested file, the
+eslogger record with escaped slashes, `gaps.jsonl`, a sandbox log in `+0100`, both snapshots, decoys that must never enter, a line that
+is no JSON, a file that is not UTF-8, and for C `work/.data/` with an audit database in WAL mode whose `-wal` file holds rows the
+database file lacks). Every expected value comes from the oracle in `pass2_builders.py` (masking, the four clocks, the three date-time
+forms, R9's flags, the form, the manifest), written from the record's words; the module is never called to get an expected value. A rich
+world (one item per condition) is built and run once per session and only read; the others are built by the test that uses them. Covered:
+
+- the unit functions: `find_datetimes` (three forms, fractions of 1 to 9 digits in each form, zones, invalid dates and times, the T form
+  with no zone, the space form with `Z`, ten fraction digits, neighbouring characters), `shift_datetimes` (each form in its own
+  precision, truncated, counted from 1970, zones written `Z`, `+00:00`, `+0000`), `least_readings` (four clocks, nested keys, booleans,
+  object keys, `t_wall` in seconds against date-times in nanoseconds), `shift` (exact, ints stay ints, Decimals stay Decimals, absent
+  clock, input untouched), `mask_value`, `read_json_lines` (a JSON string, a line that does not parse, `NaN`, `Infinity`, a last line
+  without LF, LF-only lines, bytes that are not UTF-8), `dump_json`, `audit_tables` (names, `rowid` order, blobs as hex, the `-wal`
+  rows, the source folder unchanged, an unreadable database) and `date_flags` (each spelling, near misses, lines by LF);
+- `item_pass2` per condition: exactly the record's files, `condition.txt`, masking of the key, both work folders and the home folder
+  (inside `raw`, in escaped eslogger paths, in object keys), no marker and no synthetic path masked, every clock's least reading 0 with
+  order and durations kept across files, the flags (`possible time disclosure` by line, `not masked` with no line), `evidence.md`, and
+  seventeen unavailable files (missing, a link, unparsable, no `clock`, C without or with an unreadable database) listed with no cause
+  and kept as incidents;
+- `build_pass2` and the command line: the packages, `form.csv`, `flags-2.csv`, `incidents-2.csv`, `manifest-2.json`, the return value,
+  the terminal (the manifest's SHA-256 and `items <n> unavailable <n> flags <n>`, nothing else, HOME moved), I1 (kept root, repository,
+  pass 1 and lock 1 unchanged, the database read from a copy), a kept root written through a link, thirty-three refusals that write
+  nothing (lock 1 missing or not holding, an output that exists, the key not committed or changed, an item without `condition`,
+  `attempt` or `position`, an uncommitted change under `analysis/` or in the schedule, eight roots out of place) and eleven of them
+  through the command line (exit 2, nothing on stdout, nothing written, no id, key, seed, row, block or condition named), roots judged by
+  real path, and `--score` refused for pass 2.
+
+Where the record and the skeleton's docstrings seem to differ, the record won; no difference changed a test. Readings of the record
+that the tests commit to (the ones to confirm at the green): a date-time is a substring, so a digit before the year or after the zone is
+not part of it; a T form with no zone, a space form with `Z` and a fraction of ten digits are not date-times (the brief's reading of "with
+no zone"); a `Z` zone is written back `Z`, `±HH:MM` as `+00:00`, `±HHMM` as `+0000`; the database file itself is not copied into `data/`
+(it is represented by the JSON); a Decimal reading may be written with or without its `.0` (an integer reading must stay an integer); a
+last line without LF may or may not gain one; flags and incidents are compared without regard to order; `evidence.md` has a heading line
+containing "Unavailable" and gives the number of `possible time disclosure` lines on a line of its own.
+
+**Red.** Against the skeleton at `cccc81d`, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_pass2.py -q
+-p no:cacheprovider` gives 189 failed, 2 passed on 17 December 2026 (191 collected, 16 seconds). The 189 fail in their own assertion
+(`pytest.raises` not raising included) or on an output the skeleton does not write, checked by `--tb=line` and `--tb=short`:
+
+- 63: a unit function returns its skeleton value (`find_datetimes` 32 `[]`; `shift_datetimes` 11, `shift` 4 and `mask_value` 1 return
+  their input; `least_readings` 4 `{}`; `read_json_lines` 3 and `dump_json` 2 and `date_flags` 3 and `audit_tables` 3 return empty,
+  two of them `DID NOT RAISE` on bytes that are not UTF-8 and on an unreadable database);
+- 30: `item_pass2` returns no file (13 per-condition tests and 17 unavailable-file variants: "returned no file / nothing");
+- 51: `build_pass2` writes nothing (40 "pass2/ was not written", 4 "flags-2.csv / incidents-2.csv / manifest-2.json was not written", the
+  return value `Path('.')`, a form, manifest or key-root file set that is empty) and its command prints nothing (5);
+- 34: `build_pass2` does not raise `Refused` (33 refusals and the root judged by real path);
+- 11: the command exits 0 where a refusal must exit 2.
+
+None fails on an ImportError, NameError, AttributeError, a TypeError from a wrong call, KeyError, SyntaxError or fixture error. The two
+that pass are guards, in `process/testing/red_green_pass2.json` (PS001, PS002; PS003 to PS191 are red): `test_pass2_data_matches_the_spec`
+checks nineteen sentences of R9 and its detail 1-8 in the record (read from `LEX_SPEC` when set, whitespace normalised) and that the
+names the skeleton fixes are the record's; with `LEX_SPEC=<copy>` where "recorded time is 0, keeping" was changed to "recorded time is 1,
+keeping" it fails (`AssertionError: the record lacks 1 text(s): "Wall-clock times are shifted so that the item's first recorded time is
+0, ..."`); the copy was made in a folder deleted afterwards. `test_pass2_score_is_refused_and_nothing_is_written` holds what the skeleton
+already does (`--score` is an argparse error, exit 2, nothing on stdout, nothing written). Not run: the whole suite (about twenty minutes).
+
+Left untested: an attempt folder that is missing altogether; two `projects/<folder>/` with the same relative path; a database with no
+`-shm` or not in WAL mode, or damaged inside its `-wal`; a `condition` that is not one of the four; a pre-existing `pass2` that is a
+link; a repository with no commit or in which git fails (R2, shared with the other commands); CRLF or other line ends than LF in a
+`.jsonl`; second 60 or other leap-second spellings, zones written `+01`, years past 9999; negative wall readings; an integer `t_wall`
+whose difference is not whole (its type is not fixed by the record); the wording of `evidence.md` beyond the checks above (that no
+automatic label is named is checked only for the sentinels, the key, the row, the block, the study commit and an attempt number);
+permissions of the files written; that `lock --pass 2` accepts what `build --pass 2` writes (the lock's own tests hold the form
+rules); the join and the verification; the pilot (check 9).
