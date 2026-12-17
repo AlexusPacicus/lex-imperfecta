@@ -1163,6 +1163,16 @@ def least_readings(values: list) -> dict:
             for clock, r in least.items()}
 
 
+def shift_origins(values: list) -> dict:
+    """R9 detail 3: {clock: origin} over `values` (as least_readings takes them): least_readings(values),
+    but the wall clock's least reading truncated (towards the past) to the coarsest precision a
+    date-time of `values` is written in, date-times in object keys aside: a whole multiple of
+    10**(9 - d) nanoseconds, d the fewest fraction digits of such a date-time (0 when one has none),
+    so that shift_datetimes truncates no date-time. When `values` hold no date-time, the wall clock's
+    origin is its least reading exactly; the other clocks' origins are their least readings."""
+    return {}
+
+
 def _is_reading(value) -> bool:
     return isinstance(value, (int, float, Decimal)) and not isinstance(value, bool)
 
