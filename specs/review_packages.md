@@ -390,8 +390,8 @@ runs, the initial collection from the case's frozen record.
      among the item's texts of that prefix in ascending order (the client writes them in time
      order). The values of `bootUUID` become `boot-1`, and those of `processImageUUID`,
      `senderImageUUID` and `imageUUID`, one kind, `image-` and their rank, wherever they occur.
-     Pseudonyms are taken after masking and before the times. An empty `bootUUID` or image value is no identifier and stays
-     (found at check 9's second run, 17 December 2026).
+     Pseudonyms are taken after masking and before the times. An empty `bootUUID` or image value is no
+     identifier and stays (found at check 9's second run, 17 December 2026).
   10. **Needed and withheld.** Pass 2 judges channel use, governed writes and their coverage,
      strict compliance, the counts, the observation gaps and, in C, the leaks: it needs each
      event's kind, path, process and its parent, the order and durations within the attempt, the

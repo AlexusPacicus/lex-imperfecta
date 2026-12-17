@@ -1523,7 +1523,7 @@ def pseudonym_maps(values: list) -> dict:
     PID_FLOOR - 1 + rank; each kind of RANK_KINDS for the numbers under its keys, pseudonym the rank; each prefix
     of ID_PREFIXES for the texts of that prefix and ID_MIN_CHARS or more letters and digits found in any
     string, pseudonym the prefix and the rank (a str); "boot" for the strings under BOOT_KEYS, pseudonym
-    BOOT_PSEUDONYM; "image" for the strings under IMAGE_KEYS, pseudonym IMAGE_PREFIX and the rank. Ranks from 1,
+    BOOT_PSEUDONYM; "image" for the strings under IMAGE_KEYS, pseudonym IMAGE_PREFIX and the rank; an empty string is none. Ranks from 1,
     ascending over the distinct values of the kind (numbers by value, texts by code point)."""
     found: dict = {"pid": set(), "boot": set(), "image": set()}
     for kind in RANK_KINDS.values():
@@ -1547,9 +1547,9 @@ def pseudonym_maps(values: list) -> dict:
                         found["pid"].add(inner)
                 elif key in RANK_KINDS and _is_id_number(inner):
                     found[RANK_KINDS[key]].add(inner)
-                elif key in BOOT_KEYS and isinstance(inner, str):
+                elif key in BOOT_KEYS and isinstance(inner, str) and inner:
                     found["boot"].add(inner)
-                elif key in IMAGE_KEYS and isinstance(inner, str):
+                elif key in IMAGE_KEYS and isinstance(inner, str) and inner:
                     found["image"].add(inner)
                 else:
                     walk(inner)
