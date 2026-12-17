@@ -1541,3 +1541,21 @@ whose difference is not whole (its type is not fixed by the record); the wording
 automatic label is named is checked only for the sentinels, the key, the row, the block, the study commit and an attempt number);
 permissions of the files written; that `lock --pass 2` accepts what `build --pass 2` writes (the lock's own tests hold the form
 rules); the join and the verification; the pilot (check 9).
+
+**Green.** `analysis/review_packages.py`, written by the main session from the record and the skeleton, at `3a3fe29` (drafted
+before the red was read, applied after the red commit). The first green run gave 19 failed, 172 passed. Three causes were the
+code's: `evidence.md` named the unavailable files in a sentence, not under a heading as pass 1's does (16; now `## Unavailable`,
+then `## Flags`); a link in place of the audit database was reported twice, as the database and as a file of `.data/` (1);
+date-times were matched only with no digit beside them, where detail 3 says "a substring" (1): the pattern is now matched left
+to right whatever the characters beside it, a match that makes none of the three forms is no date-time, and the record says so
+in a sentence added at the end of item 3. One test was changed, in the green commit:
+`test_pass2_build_refuses_and_writes_nothing[pass2 exists]` created `pass2/` and then asserted that it did not exist after the
+refusal; it now asserts that the refusal leaves it as it was, which the state comparison before it already required. Against
+the skeleton its 33 variants still fail. Behaviour the record did not name, added to item 1: `--score` is refused for pass 2.
+Untested: a client record with no `.jsonl` file (listed unavailable as `client/`), a link inside `claude-config/projects/`,
+a database in rollback-journal mode. No refactor. The 1400 tests of the module's seven test files passed before the commit.
+
+**Proof.** `verify_red_green.py --base 05c3735 --final 3a3fe29 --tests process/testing/red_green_pass2.json --suite
+analysis/tests` exits 0 on 17 December 2026, run alone on the machine: the 189 red ids fail at the base and pass at the final
+commit, each alone; the 2 guards pass at both; the full suite (2547 tests) passes at the final commit. The log is kept outside
+the repository. This repository has no CI. `build --pass 2` has not been run on any attempt of the study or of the pilot.
