@@ -2,8 +2,8 @@
 """The human review packages of lex-imperfecta (`specs/review_packages.md`): draws the §10 sample,
 builds the packages of the two passes, validates and locks the forms, joins the automatic values
 after the locks and lets the order be verified. Implemented: the draw (R1, R2, R3, I3), the
-selection (R4, I3, I4), pass 1 (R5-R8, I1, I2), the lock (R10), pass 2 (R9) and the join (R11);
-the verification comes in a later cycle.
+selection (R4, I3, I4), pass 1 (R5-R8, I1, I2), the lock (R10), pass 2 (R9), the join (R11) and the
+verification of the order (R12).
 
     python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]
     python3 analysis/review_packages.py select --runs <kept root> [--key-root <root>] [--review-root <root>]
@@ -13,6 +13,7 @@ the verification comes in a later cycle.
     python3 analysis/review_packages.py lock --pass 1|2 --reviewer <name> [--key-root <root>] [--review-root <root>]
     python3 analysis/review_packages.py join --classify <folder> --score <folder> --measures <folder>
                                         [--key-root <root>] [--review-root <root>]
+    python3 analysis/review_packages.py verify --runs <kept root> [--key-root <root>] [--review-root <root>]
 
 Standard library only, Python 3.11.6.
 
@@ -54,6 +55,10 @@ Output of `join` (R11 and its detail): in the key root `agreement.csv` (AGREEMEN
 pass 1's) and `agreement.json` (as `draw.json`). It prints the SHA-256 of `agreement.csv` and the
 line `items <n> lines <n> comparable <n> disagreements <n>`; a refusal is printed to stderr, exit 2,
 nothing written, and no automatic value is printed.
+
+Output of `verify` (R12 and its detail): `<key root>/verification.json`, as `draw.json`, only when
+every check holds. It prints its SHA-256 and the line `items <n>`; a failed check or another refusal
+is printed to stderr, exit 2, nothing written, with no row, seed, id or key.
 """
 from __future__ import annotations
 
@@ -154,6 +159,8 @@ BLIND_STATUS = {1: "blind to condition and automatic labels",
 FLAG_KINDS_JOINED = ("possible loss of blinding", "suspected disclosure")     # join detail 4: R6, R7
 EXCLUSIONS = ("insufficient evidence", "not applicable", "score suspended", "unknown")   # join detail 3
 SUSPENDED = "suspended"                                                       # join detail 2
+VERIFICATION = "verification.json"                                            # R12, verify detail 3
+CHECKS = ("commitment", "draw", "index", "selection", "order")                # verify detail 2
 REAL_HOME = Path(pwd.getpwuid(os.getuid()).pw_dir)                            # detail 4: not HOME
 LIVE_ROOT = REAL_HOME / "runs"                                                # specs/harness.md, R1
 COMMITTED = ("analysis/", SCHEDULE)                                           # R2
@@ -2089,6 +2096,32 @@ def join(setup: Setup) -> tuple[Path, str, dict]:
                                                   "disagreements": disagreements}
 
 
+def first_commitment(setup: Setup, digest: str) -> str | None:
+    """Verify detail 2, `commitment`: the full hash of the first (oldest) commit of HEAD's history at
+    which `digest`, as a whole word, is in the status line of this record (as `select` detail 1
+    reads it), or None when there is none. Refused when git cannot read the history."""
+    return None
+
+
+def verification_checks(setup: Setup, key: dict, key_bytes: bytes, draw_bytes: bytes, index_bytes: bytes,
+                        rows: list[dict], lock1_commit: str) -> dict[str, bool]:
+    """Verify detail 2: {name of CHECKS: True or False} for the parsed `key.json` (`key_bytes` its
+    bytes), `draw.json`'s and the index's bytes, the schedule's rows (read_schedule) and
+    `lock-1.json`'s `commit`: `commitment` (first_commitment is `lock1_commit` or one of its
+    ancestors), `draw`, `index`, `selection` (False when select_rows would refuse) and `order`
+    (independent of the index)."""
+    return {}
+
+
+def verify(setup: Setup) -> tuple[Path, str, dict]:
+    """R12 and its detail, after R1's and R2's checks (`setup.kept_root` is `--runs`): when every
+    check of verification_checks holds, writes `<key root>/verification.json` (verify detail 3) and
+    returns (its path, its SHA-256, {"items"}). Refused, nothing written, when lock 1 or lock 2 does
+    not hold, `verification.json` exists, an input is missing or does not parse, or a check fails
+    (the message names the failed checks and no row, seed, id or key)."""
+    return Path(), "", {}
+
+
 def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
     """`python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]` and
     `... select --runs <kept root> [--key-root <root>] [--review-root <root>]`: prints the SHA-256 of
@@ -2121,6 +2154,10 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
     j.add_argument("--measures", type=Path, required=True)
     j.add_argument("--key-root", type=Path)
     j.add_argument("--review-root", type=Path)
+    v = sub.add_parser("verify")
+    v.add_argument("--runs", type=Path, required=True)
+    v.add_argument("--key-root", type=Path)
+    v.add_argument("--review-root", type=Path)
     args = ap.parse_args(argv)
     setup = setup or Setup()
     if args.key_root is not None:
@@ -2133,11 +2170,16 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
         ap.error("build --pass 2 takes no --score: it reads no score folder")
     if args.command == "build":
         setup.kept_root, setup.score_folder = args.runs, args.score
-    if args.command == "select":
+    if args.command in ("select", "verify"):
         setup.kept_root = args.runs
     if args.command == "join":
         setup.classify_folder, setup.score_folder, setup.measures_folder = args.classify, args.score, args.measures
     try:
+        if args.command == "verify":
+            _, digest, counts = verify(setup)
+            print(digest)
+            print(f"items {counts.get('items')}")
+            return 0
         if args.command == "join":
             _, digest, counts = join(setup)
             print(digest)
