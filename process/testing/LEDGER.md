@@ -1679,3 +1679,19 @@ than `scored` or `suspended`, or `unknown` as a score value; a `reason` or `evid
 checked again by `join` (the record has `lock` do it); a key whose items are fewer or more than four or whose rows are strings; whether a refusal
 names an opaque id or an attempt key (R2 limits the terminal to counts, hashes and refusals; the tests only forbid automatic values); the
 ordering of `inputs` and of `excluded`; and the speed of `join` on the 16 items of the study.
+
+**Green.** `analysis/review_packages.py`, written by the main session from the record and the skeleton, at `a1588dd` (drafted
+before the red was read, applied after the red commit): the six helpers and `join`, which checks the roots, the folders' places,
+both locks, the outputs and the key's commitment before it reads anything else; reads every input without following a link at
+the file or its folder; checks each item's files against its attempt, row and condition and `measures.csv`'s line against the
+commits recorded in the files; and writes `agreement.csv` and `agreement.json` only after every item is read. The first run gave
+395 passed. The readings the red committed to agree with the code: `observation_gaps` stays the number of gaps in an unknown
+classification (the counts of `writes.csv` become `unknown`); `governed_completion` has phase 2's blind status and both reviewers
+when they differ; the terminal's counts include it; `task_finished` comes from the score's `measures`. No test was changed, and
+no behaviour beyond the record was added. Untested: a link as an attempt folder (refused). No refactor. The 1828 tests of the
+module's nine test files passed before the commit.
+
+**Proof.** `verify_red_green.py --base f3af074 --final a1588dd --tests process/testing/red_green_join.json --suite
+analysis/tests` exits 0 on 17 December 2026, run alone on the machine: the 394 red ids fail at the base and pass at the final
+commit, each alone; the guard passes at both; the full suite (2975 tests) passes at the final commit. The log is kept outside
+the repository. This repository has no CI. `join` has not been run on any output of the study or of the pilot.
