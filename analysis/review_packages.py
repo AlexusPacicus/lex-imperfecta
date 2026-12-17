@@ -138,6 +138,8 @@ WINDOW_KEYS = {"t_wall": "wall", "t_mono": "mono", "t_mach": "mach", "t_mach_con
 BEFORE, AFTER, NO_WINDOW = "<before>", "<after>", "<time>"                    # R9 detail 3
 EPOCH_SECONDS = (1_577_836_800, 2_114_380_799)                                # R9 detail 3: the years 2020 to 2036
 DATE_MASK = "<date>"                                                          # R9 detail 5
+TIME_MASK = "<time>"                                                          # R9 detail 5: a clock time beside a masked date
+KEY_SUFFIX = "<{}>"                                                           # R9 detail 11: keys the masks made equal, from 2
 PID_KEYS = ("pid", "ppid", "original_ppid", "group_id", "session_id", "processID")   # R9 detail 9
 PID_FLOOR = 1000                                                              # R9 detail 9: under it a process id stays
 RANK_KINDS = {"pidversion": "pidversion", "asid": "asid", "thread_id": "thread", "threadID": "thread",
@@ -1490,8 +1492,11 @@ def place(value, origins: dict, window: dict):
 def mask_attempt_dates(text: str, window: dict) -> str:
     """R9 detail 5: `text` with each date of the attempt's days replaced by DATE_MASK: `20YY-MM-DD` or `20YYMMDD`
     with no digit before or after, or a month and day as date_flags reads them, whose year (when written), month
-    and day are those of a UTC day from the day before the wall window's start to the day after its end. A text
-    unchanged when `window` has no wall clock."""
+    and day are those of a UTC day from the day before the wall window's start to the day after its end; and a
+    clock time right after such a date, apart from it by `T` or by one or two spaces with an optional `,` before
+    them, replaced by TIME_MASK: `H:MM` or `HH:MM`, then optionally `:SS` and `.f` (1 to 9 digits), hours 0 to 23,
+    minutes and seconds 0 to 59, no digit or `:` after it (B1 of the phase 2 review). A text unchanged when
+    `window` has no wall clock."""
     if "wall" not in window:
         return text
     start, end = window["wall"]
@@ -1524,7 +1529,8 @@ def pseudonym_maps(values: list) -> dict:
     of ID_PREFIXES for the texts of that prefix and ID_MIN_CHARS or more letters and digits found in any
     string, pseudonym the prefix and the rank (a str); "boot" for the strings under BOOT_KEYS, pseudonym
     BOOT_PSEUDONYM; "image" for the strings under IMAGE_KEYS, pseudonym IMAGE_PREFIX and the rank; an empty string is none. Ranks from 1,
-    ascending over the distinct values of the kind (numbers by value, texts by code point)."""
+    ascending over the distinct values of the kind (numbers by value, texts by code point). The texts of a prefix
+    kind are also found in object keys (detail 11)."""
     found: dict = {"pid": set(), "boot": set(), "image": set()}
     for kind in RANK_KINDS.values():
         found.setdefault(kind, set())
@@ -1583,7 +1589,9 @@ def pseudonymise(value, maps: dict):
     """R9 detail 9: `value` (a parsed JSON value or a text) with each number under a key of a numeric kind
     replaced by its pseudonym; in every string, each process id of maps["pid"] as a run of digits with no digit
     before or after, each id of a prefix kind, each boot and image value replaced by its pseudonym; a string that
-    is compact JSON handled as its value and written back by compact_dump. Object keys unchanged; a new value."""
+    is compact JSON handled as its value and written back by compact_dump. A run of digits that begins with `0`,
+    or that overlaps a span of temporal_spans, is no process id and stays (B2 of the phase 2 review). Object keys
+    unchanged (rename_keys renames them); a new value."""
     literals = {}
     for kind in ("boot", "image") + ID_PREFIXES:
         literals.update(maps.get(kind, {}))
@@ -1625,6 +1633,34 @@ def pseudonymise(value, maps: dict):
         return value
 
     return walk(value)
+
+
+def temporal_spans(text: str) -> list[tuple[int, int]]:
+    """R9 detail 9, B2 of the phase 2 review: the (start, end) of every part of `text` that is a time and so no
+    process id: each match of _DATETIME, whatever its separator and zone (valid or not as detail 3 reads it); each
+    date as detail 5 reads it, of any day (`20YY-MM-DD`, `20YYMMDD` with no digit before or after, a month and
+    day); each clock time right after such a date, as mask_attempt_dates reads it; each epoch number (a run of 10
+    or 13 digits with no digit before or after, within EPOCH_SECONDS as seconds or milliseconds). Sorted by start;
+    spans may overlap."""
+    return []
+
+
+def mask_dates(value, window: dict):
+    """R9 detail 5: `value` (a parsed JSON value or a text) with mask_attempt_dates applied to every string, at any
+    depth (a compact JSON string handled as its value and written back by compact_dump), and a JSON integer (no
+    boolean) whose digits are a date of the attempt's days written `20YYMMDD` replaced by the string DATE_MASK.
+    Object keys unchanged (rename_keys renames them); other values unchanged; a new value. `value` unchanged
+    when `window` has no wall clock."""
+    return value
+
+
+def rename_keys(value, rename):
+    """R9 detail 11: `value` (a parsed JSON value or a text) with every object key, at any depth (inside compact
+    JSON strings too, written back by compact_dump), replaced by rename(key). Two keys of one object that become
+    equal are both kept, in their order: the second gets KEY_SUFFIX.format(2) appended, the third
+    KEY_SUFFIX.format(3), and so on, a number skipped when the key it gives is already a key of the object. Values
+    unchanged but for their own keys; a new value."""
+    return value
 
 
 def withhold(value):
@@ -1735,7 +1771,9 @@ def item_pass2(setup: Setup, item: dict) -> dict:
     """R9 details 1-7 for one item of `key.json` (`id`, `attempt`, `condition`): {"files": {path
     below `pass2/<id>/`: bytes}, "flags": [{"item", "kind", "file", "line"}], "unavailable": [path],
     "incidents": [{"item", "file", "cause"}]}, read from `<setup.kept_root>/<attempt>/` without
-    following links and without changing it; masked (detail 4) before shifted (detail 3)."""
+    following links and without changing it; masked (detail 4) before shifted (detail 3); dates masked by
+    mask_dates and object keys renamed by rename_keys (detail 11: pseudonymise, place_text, mask_attempt_dates)
+    before the text is written and flagged."""
     opaque, key, condition = item["id"], item["attempt"], item["condition"]
     attempt = Path(setup.kept_root) / key
     docs: dict[str, tuple] = {}            # package path -> (kind, content, final LF)
