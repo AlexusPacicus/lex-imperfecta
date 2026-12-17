@@ -1,0 +1,6 @@
+[
+ {"id": "PR01", "expectation": "guard", "nodeids": ["analysis/tests/test_spec_pseudonym_regression.py::test_pseudonym_regression_data_matches_the_spec"]},
+ {"id": "PR02", "expectation": "red", "nodeids": ["analysis/tests/test_spec_pseudonym_regression.py::test_pseudonym_regression_an_empty_boot_or_image_value_is_no_identifier"]},
+ {"id": "PR03", "expectation": "red", "nodeids": ["analysis/tests/test_spec_pseudonym_regression.py::test_pseudonym_regression_texts_stay_whole_beside_an_empty_value"]},
+ {"id": "PR04", "expectation": "red", "nodeids": ["analysis/tests/test_spec_pseudonym_regression.py::test_pseudonym_regression_a_real_boot_value_beside_an_empty_one_is_replaced_wherever_it_occurs"]}
+]
