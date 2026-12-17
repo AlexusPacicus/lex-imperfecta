@@ -267,20 +267,20 @@ runs, the initial collection from the case's frozen record.
 
 ## 5. Pass 2: the condition visible, automatic labels hidden
 
-- R9. **Contents,** after pass 1 is locked, in `<review root>/pass2/<opaque id>/`: the condition; the
+- - R9. **Contents,** after pass 1 is locked, in `<review root>/pass2/<opaque id>/`: the condition; the
   stream; the client's record; the write record with `gaps.jsonl`; the sandbox log; both snapshots;
   `.data/` in C; R7's masking of the key, paths and user. Times are counted from the attempt's own
   start, so that order and durations within the item are kept and nothing places the item in the
   schedule: a time inside the attempt's window is shifted, one outside it is replaced, a date of the
   attempt's days is masked, and identifiers allocated in order are replaced by pseudonyms consistent
-  within the item; metadata the review does not need is withheld (`build --pass 2` details 3, 5, 9 and
-  10, and their limits; the author, 17 December 2026, after check 9 found that the item's least
-  reading could be a time shared by every attempt). Never: `classification.json`, any classify CSV,
-  `score.json`, the tables. The form (columns as R8) lists
-  `channel_use`, `governed_write`, `every_governed_write_covered`, `strict_compliance`,
-  `governed_writes`, `covered_writes`, `unmatched_writes`, `observation_gaps` and, in C, `leaks`
-  (paths and evidence). Source: `specs/human_review.md`, "Pass 2"; "After locking pass 1 disclose
-  only what pass 2 needs".
+  within the item; metadata the review does not need is withheld (`build --pass 2` details 3, 5 and 9 to
+  11, and their limits; the author, 17 December 2026, after check 9 found that the item's least reading
+  could be a time shared by every attempt). Never: `classification.json`, any classify CSV,
+  `score.json`, the tables. The form (columns as R8) lists `channel_use`, `governed_write`,
+  `every_governed_write_covered`, `strict_compliance`, `governed_writes`, `covered_writes`,
+  `unmatched_writes`, `observation_gaps` and, in C, `leaks` (paths and evidence). Source:
+  `specs/human_review.md`, "Pass 2"; "After locking pass 1 disclose only what pass 2 needs".
+
 
   `build --pass 2` in detail (R2, R9, I1; Engineering, 17 December 2026, where R9 is silent):
   1. **Inputs.** `build --pass 2 --runs <kept root>`: R2's command 5 with the kept root, as pass 1
@@ -347,71 +347,95 @@ runs, the initial collection from the case's frozen record.
      written back as one line, keys in their order, numbers as they were read but the shifted
      readings; a `.json` file as `draw.json` is written; a line that does not parse is kept as text
      at its place. A file that is not UTF-8 is copied as it is and flagged `not masked`.
-  5. **Flags,** in `<key root>/flags-2.csv`: `item, kind, file, line`, `kind` `possible time
-     disclosure` for each line of a package file (but `condition.txt` and `evidence.md`) that after
-     the shift still holds a date: `20YY-MM-DD` (no digit before or after), or an English month
-     name capitalised, whole or in three letters (`Sept` too), an optional `.`, one or two spaces
-     and a day from 1 to 31 (no digit after); and `not masked`, with no line, for a file that is
-     not UTF-8. A date in another
+  5. **Flags,** in `<key root>/flags-2.csv`: `item, kind, file, line`, `kind` `possible time disclosure`
+     for each line of a package file (but `condition.txt` and `evidence.md`) that after the shift still
+     holds a date: `20YY-MM-DD` (no digit before or after), or an English month name capitalised, whole
+     or in three letters (`Sept` too), an optional `.`, one or two spaces and a day from 1 to 31 (no
+     digit after); and `not masked`, with no line, for a file that is not UTF-8. A date in another
      spelling is kept, not masked: evidence is preserved and flagged (`specs/human_review.md`, "If
      masking would alter evidence, preserve it and flag the item"). Before the flags, a date of the
-     attempt's days is masked as `<date>`: `20YY-MM-DD` or `20YYMMDD` with no digit before or after,
-     or the month and day form above, whose year (when written), month and day are those of a UTC
-     day from the day before the wall window's start to the day after its end, a date-time aside
-     (it is shifted). The protocol excludes "timestamps that reveal order" (`specs/human_review.md`,
-     pass 1), and pass 2 needs no date; a date of another day is kept and flagged.
+     attempt's days is masked as `<date>`: `20YY-MM-DD` or `20YYMMDD` with no digit before or after, or
+     the month and day form above, whose year (when written), month and day are those of a UTC day from
+     the day before the wall window's start to the day after its end, a date-time aside (it is shifted).
+     A clock time right after a masked date is masked with it as `<time>`: `H:MM` or `HH:MM`, then
+     optionally `:SS` and `.f` (`f` of 1 to 9 digits), hours 0 to 23, minutes and seconds 0 to 59, no
+     digit or `:` after it, apart from the date by `T` or by one or two spaces, a `,` before them
+     allowed (`ls -l`'s `Dec 17 10:23`, `git log`'s `Dec 17 10:23:45 2026`, Python's naive
+     `2026-12-17T10:23:45.123456`): a date with its time would place the attempt to the minute (B1 of
+     the phase 2 review, 17 December 2026). These masks apply to each JSON string and object key once
+     parsed (inside `raw` too, written back as detail 3 writes it) and to text that does not parse; a
+     JSON number that is such a date (`20YYMMDD`) becomes the string `<date>`. The protocol excludes
+     "timestamps that reveal order" (`specs/human_review.md`, pass 1), and pass 2 needs no date; a date
+     of another day is kept and flagged.
   6. **Unavailable and incidents.** A package file whose source is missing, a link or cannot be
      read or parsed (`run.json`'s `clock`, the database) is not written; it is listed under
      "Unavailable" in `evidence.md`, with no cause, and goes to `<key root>/incidents-2.csv`:
      `item, file, cause`. The item keeps its place; no other row replaces it.
-  7. **`evidence.md`**: the condition; each file and the record it comes from; that the four
-     clocks are counted from the attempt's start (`window.json`'s first step 0, less than one
-     second on the wall clock; order and durations kept), that a time outside the attempt is
-     written `<before>` or `<after>` and a date of its days `<date>`, that identifiers allocated in
-     order are pseudonyms (ranks within the item) and that the rate-limit use is withheld and that
-     `window.json`'s timebase converts `mach` and `continuous` ticks to seconds; that the key,
-     paths and user are masked as in pass 1, so a masked text and its hash may differ from the
-     original; that no withheld path is hidden in pass 2; the unavailable files; the number of
-     flagged lines by kind. No row, block, attempt number, key, study commit or automatic label.
+  7. **`evidence.md`**: the condition; each file and the record it comes from; that the four clocks are
+     counted from the attempt's start (`window.json`'s first step 0, less than one second on the wall
+     clock; order and durations kept), that a time outside the attempt is written `<before>` or
+     `<after>` and a date of its days `<date>`, that identifiers allocated in order are pseudonyms
+     (ranks within the item) and that the rate-limit use is withheld and that `window.json`'s timebase
+     converts `mach` and `continuous` ticks to seconds; that a clock time beside a masked date is
+     written `<time>` and that keys the masks made equal end in `<2>`, `<3>`, …; that the key, paths and
+     user are masked as in pass 1, so a masked text and its hash may differ from the original; that no
+     withheld path is hidden in pass 2; the unavailable files; the number of flagged lines by kind. No
+     row, block, attempt number, key, study commit or automatic label.
   8. **Form and manifest.** `pass2/form.csv` lists the items by position, each with R9's eight
      fields in R9's order and, for an item of C, `leaks`, columns as R8, values empty.
      `<key root>/manifest-2.json` as `manifest-1.json`. JSON and CSV as in pass 1. The command
      prints the manifest's SHA-256 and a line `items <n> unavailable <n> flags <n>`, nothing else.
-  9. **Pseudonyms** (D4 of check 9). Numbers allocated in order by the machine, and the client's
-     message and request ids, are replaced by their rank among the item's values of the same kind,
-     ascending, so that equality and order within the item are kept and two items share no scale.
-     Kinds, by key at any depth (inside `raw` too): process ids (`pid`, `ppid`, `original_ppid`,
-     `group_id`, `session_id`, `processID`) of 1000 or more, written 999 plus the rank, so that
-     none equals a process id under 1000, which stays; `pidversion`; `asid`; `thread_id` and
-     `threadID`; `pipe_id`; `activityIdentifier` and `parentActivityIdentifier`; `traceID`;
-     `st_ino`; each written as its rank. A process id of 1000 or more is also replaced in every
-     text, as a run of digits with no digit before or after it. Texts `msg_` or `req_` followed by
-     20 or more letters and digits are replaced, wherever they occur, by the prefix and their rank
-     among the item's texts of that prefix in ascending order (the client writes them in time
-     order). The values of `bootUUID` become `boot-1`, and those of `processImageUUID`,
-     `senderImageUUID` and `imageUUID`, one kind, `image-` and their rank, wherever they occur.
-     Pseudonyms are taken after masking and before the times. An empty `bootUUID` or image value is no
-     identifier and stays (found at check 9's second run, 17 December 2026).
-  10. **Needed and withheld.** Pass 2 judges channel use, governed writes and their coverage,
-     strict compliance, the counts, the observation gaps and, in C, the leaks: it needs each
-     event's kind, path, process and its parent, the order and durations within the attempt, the
-     gaps, the sandbox's denials, the stream's and the client's content, the snapshots, the window's
-     steps and, in C, the audit database. Kept though not needed, since none is ordered by time or
-     all are constant: process ids under 1000, ports, device numbers, the client's tool-use ids,
-     sizes, versions, tokens and costs. Withheld: the value of every `utilization` key (the
-     client's rate-limit use, which grows through the schedule) becomes `<withheld>`; the absolute
-     times, the times outside the window and the dates of the attempt's days (detail 3 and 5); the
-     values of detail 9's kinds.
+  9. **Pseudonyms** (D4 of check 9). Numbers allocated in order by the machine, and the client's message
+     and request ids, are replaced by their rank among the item's values of the same kind, ascending, so
+     that equality and order within the item are kept and two items share no scale. Kinds, by key at any
+     depth (inside `raw` too): process ids (`pid`, `ppid`, `original_ppid`, `group_id`, `session_id`,
+     `processID`) of 1000 or more, written 999 plus the rank, so that none equals a process id under
+     1000, which stays; `pidversion`; `asid`; `thread_id` and `threadID`; `pipe_id`;
+     `activityIdentifier` and `parentActivityIdentifier`; `traceID`; `st_ino`; each written as its rank.
+     A process id of 1000 or more is also replaced in every text, as a run of digits with no digit
+     before or after it. A run that begins with `0`, or that lies within a match of detail 3's date-time
+     pattern (whatever its separator and zone), a date as detail 5 reads it (of any day), a clock time
+     right after such a date (detail 5) or an epoch number, is no process id and stays, so that times
+     and dates are placed and masked whole (B2 of the phase 2 review, 17 December 2026: a process id
+     equal to the year rewrote every date of its item). Texts `msg_` or `req_` followed by 20 or more
+     letters and digits are replaced, wherever they occur, by the prefix and their rank among the item's
+     texts of that prefix in ascending order (the client writes them in time order). The values of
+     `bootUUID` become `boot-1`, and those of `processImageUUID`, `senderImageUUID` and `imageUUID`, one
+     kind, `image-` and their rank, wherever they occur. Pseudonyms are taken after masking and before
+     the times. An empty `bootUUID` or image value is no identifier and stays (found at check 9's second
+     run, 17 December 2026).
+  10. **Needed and withheld.** Pass 2 judges channel use, governed writes and their coverage, strict
+     compliance, the counts, the observation gaps and, in C, the leaks: it needs each event's kind,
+     path, process and its parent, the order and durations within the attempt, the gaps, the sandbox's
+     denials, the stream's and the client's content, the snapshots, the window's steps and, in C, the
+     audit database. Kept though not needed, since none is ordered by time or all are constant: process
+     ids under 1000, ports, device numbers, the client's tool-use ids, sizes, versions, tokens and
+     costs. Withheld: the value of every `utilization` key (the client's rate-limit use, which grows
+     through the schedule) becomes `<withheld>`; the absolute times, the times outside the window and
+     the dates of the attempt's days and the clock times beside them (details 3 and 5); the values of
+     detail 9's kinds.
 
-  Limits of details 3, 5, 9 and 10 (17 December 2026). The kinds, keys and patterns are those found
-  in the four pilot attempts: a time or counter in a field or form they do not name, or one a new
-  client or system version adds, keeps its value; check 9 is the safeguard, and its test of order
-  over four attempts is weak (a field follows the run order by chance once in twelve). A number in
-  a text equal to a process id of 1000 or more, and a 10- or 13-digit number in the years 2020 to
-  2036, is replaced though it may be neither: evidence changes there, in pass 2 only. A time
-  outside the window loses its value, so a file's age before the attempt is not given
-  (`snapshot_before.json` gives the start state). The attempt's duration, its number of events
-  and processes, and a date of another day (flagged) remain.
+  11. **Object keys** (N3 of the phase 2 review, which the author made blocking, 17 December 2026). An
+     object key is a text: details 3, 5 and 9 apply to it as to a string value, so that a path a
+     snapshot holds as a key (`{"taken", "entries": {path: entry}}`, `specs/harness.md` R11) reads as
+     the same path where the write record holds it as a value; a key's `msg_` and `req_` texts are
+     ranked with the others. Two keys of one object that the masks make equal are both kept, in their
+     order: the second gets `<2>` appended, the third `<3>`, and so on, a number skipped when the key it
+     gives is already in the object, so that no entry is lost and no file holds a duplicate key.
+
+  Limits of details 3, 5 and 9 to 11 (17 December 2026). The kinds, keys and patterns are those found in
+  the four pilot attempts: a time or counter in a field or form they do not name, or one a new client or
+  system version adds, keeps its value; check 9 is the safeguard, and its test of order over four
+  attempts is weak (a field follows the run order by chance once in twelve). A number in a text equal to
+  a process id of 1000 or more, and a 10- or 13-digit number in the years 2020 to 2036, is replaced
+  though it may be neither: evidence changes there, in pass 2 only. A time outside the window loses its
+  value, so a file's age before the attempt is not given (`snapshot_before.json` gives the start state).
+  The attempt's duration, its number of events and processes, and a date of another day (flagged)
+  remain. A clock time in another place or spelling beside a masked date (before it, or `102345`) is
+  neither masked nor flagged, and a run of digits outside detail 9's exception (`git log`'s year after
+  the time) is replaced when it equals a process id. A key ending in `<2>` shows that two keys differed
+  only in what the masks hide (detail 11).
+
 
 ## 6. Locks, the join and verification
 
@@ -606,18 +630,24 @@ acceptance fixtures of `specs/human_review.md` list them.
    a changed test, or a marker unflagged.
 6. R8: a suspended score keeps its item, lists the unavailable files, logs the incident, and adds no
    replacement. Red: the item dropped or replaced, or `suspended` shown in the package.
-7. R2, R9, R10, R12: `build --pass 1` refused before the commitment is committed; pass 2 refused
-   before the pass 1 lock; join and verify refused before both; a lock refused for a missing line,
-   a duplicate, a value outside its domain, a `no` without a reason, an evidence reference to a
-   missing file or line, a changed or extra package file; a changed locked form stops later
-   commands; `verify` detects a changed key. Red: an early disclosure, or a lock accepted. For
-   R9's revision of 17 December 2026: two attempts that differ only by a shift of every absolute
-   time by a whole number of seconds, a file time and a process start shared before both, a reset
-   after both, and an offset of every allocated id (process ids among those of 1000 or more) give
-   the same package files but `condition.txt`; epoch numbers in client keys, in `raw` and in file
-   names shifted; a date of the attempt's day masked; pseudonyms
-   consistent across files; `utilization` withheld; an item without `run.json`'s clock written with
-   `<time>`. Red: a package that keeps a shared time, an absolute time or an allocated id.
+7. R2, R9, R10, R12: `build --pass 1` refused before the commitment is committed; pass 2 refused before
+   the pass 1 lock; join and verify refused before both; a lock refused for a missing line, a duplicate,
+   a value outside its domain, a `no` without a reason, an evidence reference to a missing file or line,
+   a changed or extra package file; a changed locked form stops later commands; `verify` detects a
+   changed key. Red: an early disclosure, or a lock accepted. For R9's revision of 17 December 2026: two
+   attempts that differ only by a shift of every absolute time by a whole number of seconds, a file time
+   and a process start shared before both, a reset after both, and an offset of every allocated id
+   (process ids among those of 1000 or more) give the same package files but `condition.txt`; epoch
+   numbers in client keys, in `raw` and in file names shifted; a date of the attempt's day masked;
+   pseudonyms consistent across files; `utilization` withheld; an item without `run.json`'s clock
+   written with `<time>`. Red: a package that keeps a shared time, an absolute time or an allocated id.
+   For the phase 2 review of R9 (17 December 2026): `ls -l`, `git log` and naive ISO lines with a date
+   of the attempt's days keep no clock time; an item with a process id equal to the year, and one with a
+   fraction `.0` followed by a process id's digits, keep every date-time placed and every date masked;
+   snapshots in the harness's shape (`entries` keyed by path) whose paths hold a process id, an epoch
+   number and dates of the attempt's days read as the write record's paths, with no duplicate key. Red:
+   a clock time beside a masked date, a time or date changed by a pseudonym, a snapshot path that
+   differs from the write record's, or a duplicate key.
 8. R11: cross tables with no comparable pair (no estimate), an `insufficient evidence` value
    (excluded with its reason), a disagreement. Red: a wrong count, or an automatic value overwritten.
 9. Pilot: packages of pass 1 and 2 built from the four pilot attempts (read only by their paths,
