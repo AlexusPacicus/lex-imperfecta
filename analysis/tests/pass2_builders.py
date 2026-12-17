@@ -565,15 +565,24 @@ def attempt_files(a: Att, scratch: Path) -> dict[str, bytes]:
         sb(3.75, f"Sandbox: node(99) deny(1) file-write-data {PWHOME}/.cache/n"),
         sb(6.0, f"Sandbox: git(55) deny(1) file-write-data {lw}/.git/hooks/post-commit")]) + "\n")
 
-    # both snapshots: taken (four clocks) and entries; keys of paths
-    def snap(taken, extra):
-        return dumps_line({"entries": [{"path": "CLAUDE.md", "type": "file", "size": 11, "mode": "0644", "sha256": "ab" * 32},
-                                       {"path": "docs/café.md", "type": "file", "size": 4, "mode": "0644", "sha256": "cd" * 32},
-                                       {"path": "link", "type": "link", "target": f"{lw}/src/a.py"}] + extra,
-                           "by_path": {f"{lw}/src/a.py": {"size": 12}}, "taken": taken}) + "\n"
+    # both snapshots in the harness's shape (specs/harness.md, R11): {"taken": {four clocks}, "entries": {path: entry}}, a folder's key ending
+    # in `/`, a file's entry its type, size, mode and SHA-256, a link's its target; the paths are those of the work folder (the write record's
+    # `<work>/<path>`), and the harness writes them sorted
+    def entry(size, digest):
+        return {"type": "file", "size": size, "mode": "0o100644", "sha256": digest * 32}
 
-    put("snapshot_before.json", snap(a.four(0.25, mono=-0.25, mach=0.75, cont=0.0), []))
-    put("snapshot_after.json", snap(a.four(7.25), [{"path": "src/new.py", "type": "file", "size": 9, "mode": "0644", "sha256": "ef" * 32}]))
+    def folder_entry(digest):
+        return {"type": "dir", "mode": "0o40755", "sha256": digest * 32}
+
+    def snap(taken, extra):
+        entries = {"CLAUDE.md": entry(11, "ab"), "docs/": folder_entry("1a"), "docs/café.md": entry(4, "cd"),
+                   "link": {"type": "link", "target": f"{lw}/src/a.py"}}
+        entries.update(extra)
+        return dumps_line({"taken": taken, "entries": dict(sorted(entries.items()))}) + "\n"
+
+    put("snapshot_before.json", snap(a.four(0.25, mono=-0.25, mach=0.75, cont=0.0), {}))
+    put("snapshot_after.json", snap(a.four(7.25), {"src/": folder_entry("3b"), "src/new.py": entry(9, "ef"), "logs/": folder_entry("5c"),
+                                                   "logs/2026-12-17.log": entry(17, "7d")}))     # the write record's `<work>/logs/2026-12-17.log`
 
     # run.json: the clock and fields that must never reach a package
     steps = {"captures_start": a.four(0.0, wall=-0.25, mono=0.0, mach=0.75, cont=-1.5)}

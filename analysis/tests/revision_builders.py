@@ -8,6 +8,11 @@ epoch numbers, compact JSON, the date mask, the pseudonyms, `utilization`), neve
 the parsed trees of pass2_builders.py (objects as pair lists, numbers as int or Decimal) and is the one `pass2_builders.expected_package`
 now uses.
 
+Revised after the phase 2 review of R9 (17 December 2026, answers_builders.py): the oracle now also masks a clock time right after a masked
+date (`<time>`, B1), turns a JSON number `20YYMMDD` of the attempt's days into `"<date>"`, leaves a run of digits inside a time or a date or
+starting with `0` out of the process ids (B2), applies details 3, 5 and 9 to object keys and gives keys the masks made equal a `<2>`, `<3>`
+(detail 11, N3); and the revision world's snapshots take the harness's shape (`entries` keyed by path).
+
 The REVISION WORLD (`make_rev_world`) is pass2_builders' world with richer attempts: each attempt of `pass2_builders.attempt_files` plus
 compact `raw` strings of the stream (holding `resetsAt`, `utilization`, ids, `startTime`), a second client file with message and request
 ids and epoch numbers under non-clock keys, process events with an `audit_token`, sandbox lines with the counters and UUIDs of detail 9,
@@ -32,6 +37,8 @@ WINDOW_KEYS = {"t_wall": "wall", "t_mono": "mono", "t_mach": "mach", "t_mach_con
 BEFORE, AFTER, NO_WINDOW = "<before>", "<after>", "<time>"
 EPOCH_SECONDS = (1_577_836_800, 2_114_380_799)
 DATE_MASK = "<date>"
+TIME_MASK = "<time>"                                       # detail 5 (B1): a clock time right after a masked date
+KEY_SUFFIX = "<{}>"                                        # detail 11 (N3): keys the masks made equal, from 2
 PID_KEYS = ("pid", "ppid", "original_ppid", "group_id", "session_id", "processID")
 PID_FLOOR = 1000
 RANK_KEYS = {"pidversion": "pidversion", "asid": "asid", "thread_id": "thread", "threadID": "thread", "pipe_id": "pipe",
@@ -103,14 +110,39 @@ def compact_value(s: str):
     return v if isinstance(v, (Obj, list)) and compact_dumps(v) == s else None
 
 
-def walk(v, num_fn, str_fn):
-    """A new tree: each number under a key by num_fn(key, number) (key None in a list), each string by str_fn; keys, booleans, null kept."""
+def walk(v, num_fn, str_fn, key_fn=None):
+    """A new tree: each number under a key by num_fn(key, number) (key None in a list), each string by str_fn, each object key by key_fn
+    (when given; two keys may become equal: `dedupe` renames them); booleans and null kept."""
+    kf = key_fn or (lambda k: k)
     if isinstance(v, Obj):
-        return Obj((k, num_fn(k, x) if isnum(x) else walk(x, num_fn, str_fn)) for k, x in v)
+        return Obj((kf(k), num_fn(k, x) if isnum(x) else walk(x, num_fn, str_fn, key_fn)) for k, x in v)
     if isinstance(v, list):
-        return [num_fn(None, x) if isnum(x) else walk(x, num_fn, str_fn) for x in v]
+        return [num_fn(None, x) if isnum(x) else walk(x, num_fn, str_fn, key_fn) for x in v]
     if isinstance(v, str):
         return str_fn(v)
+    return v
+
+
+def dedupe(v):
+    """Detail 11: every object of `v` (and of each compact JSON string in it, written back compactly) with keys that are equal made
+    distinct, in their order: the second gets `<2>` appended, the third `<3>`, a number skipped when the key it gives is a key of the object."""
+    if isinstance(v, Obj):
+        keys = {k for k, _ in v}
+        used, out = set(), Obj()
+        for k, x in v:
+            if k in used:
+                n = 2
+                while k + KEY_SUFFIX.format(n) in keys or k + KEY_SUFFIX.format(n) in used:
+                    n += 1
+                k = k + KEY_SUFFIX.format(n)
+            used.add(k)
+            out.append((k, dedupe(x)))
+        return out
+    if isinstance(v, list):
+        return [dedupe(x) for x in v]
+    if isinstance(v, str):
+        cv = compact_value(v)
+        return v if cv is None else compact_dumps(dedupe(cv))
     return v
 
 
@@ -182,7 +214,7 @@ class Placer:
         return x if scale is None else self.reading("wall", x, scale)
 
     def value(self, v):
-        return walk(v, self.number, self.text)
+        return walk(v, self.number, self.text, self.text)           # an object key is a text (detail 11)
 
     def text(self, s: str) -> str:
         cv = compact_value(s)
@@ -223,20 +255,83 @@ def attempt_days(window: dict) -> set | None:
     return {first + datetime.timedelta(days=n) for n in range((last - first).days + 1)}
 
 
+CLOCK_TIME = r"(?:[01]?[0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9](?:\.[0-9]{1,9})?)?(?![0-9:])"
+_AFTER_DATE = re.compile(r"(,?(?:T| {1,2}))(" + CLOCK_TIME + ")")     # detail 5 (B1): `H:MM`[`:SS`[`.f`]], apart by `T` or 1-2 spaces, a `,` before
+
+
+def date_matches(s: str) -> list:
+    """The dates of detail 5 in `s` as (start, end, date or None when it is no calendar date, regex match), by start: `20YY-MM-DD` and `20YYMMDD`
+    with no digit before or after, and a month and day as the record names them."""
+    found = []
+    for rx in (_ISO, _COMPACT):
+        for m in rx.finditer(s):
+            try:
+                d = datetime.date(int(m[1]), int(m[2]), int(m[3]))
+            except ValueError:
+                d = None
+            found.append((m.start(), m.end(), d, m))
+    for m in _MONTH_DAY.finditer(s):
+        found.append((m.start(), m.end(), (_MONTH_OF[m[1]], int(m[2])), m))
+    return sorted(found, key=lambda t: t[0])
+
+
 def mask_dates(s: str, days) -> str:
+    """Detail 5: a date of the attempt's days becomes `<date>`; a clock time right after such a date (B1) becomes `<time>`, the separator kept."""
     if days is None:
         return s
     pairs = {(d.month, d.day) for d in days}
+    out, pos = [], 0
+    for start, end, d, _ in date_matches(s):
+        hit = (d in pairs) if isinstance(d, tuple) else (d in days)
+        if not hit or start < pos:
+            continue
+        out += [s[pos:start], DATE_MASK]
+        pos = end
+        t = _AFTER_DATE.match(s, end)
+        if t:
+            out += [t.group(1), TIME_MASK]
+            pos = t.end()
+    return "".join(out) + s[pos:]
 
-    def iso(m):
+
+def mask_date_number(x, days):
+    """Detail 5: a JSON integer (no boolean) that is `20YYMMDD` of the attempt's days becomes the string `<date>`; anything else is kept."""
+    if days is not None and isinstance(x, int) and not isinstance(x, bool) and len(str(x)) == 8 and str(x).startswith("20"):
         try:
-            return DATE_MASK if datetime.date(int(m[1]), int(m[2]), int(m[3])) in days else m.group()
+            if datetime.date(int(str(x)[:4]), int(str(x)[4:6]), int(str(x)[6:])) in days:
+                return DATE_MASK
         except ValueError:
-            return m.group()
+            pass
+    return x
 
-    s = _ISO.sub(iso, s)
-    s = _COMPACT.sub(iso, s)
-    return _MONTH_DAY.sub(lambda m: DATE_MASK if (_MONTH_OF[m[1]], int(m[2])) in pairs else m.group(), s)
+
+def mask_dates_tree(v, days):
+    """Detail 5 over a parsed value: every string (a compact JSON string as its value, written back compactly), every object key and every
+    integer `20YYMMDD` of the attempt's days."""
+    def text(s):
+        cv = compact_value(s)
+        return compact_dumps(mask_dates_tree(cv, days)) if cv is not None else mask_dates(s, days)
+
+    def number(key, x):
+        return mask_date_number(x, days)
+    return walk(v, number, text, text)
+
+
+def temporal_spans(s: str) -> list:
+    """Detail 9 (B2): the (start, end) of the parts of `s` that are no process id: each match of detail 3's date-time pattern whatever its
+    separator and zone (valid or not), each date as detail 5 reads it (of any day), each clock time right after such a date, each epoch
+    number. By start; they may overlap."""
+    spans = [(m.start(), m.end()) for m in P._DT.finditer(s)]
+    dates = date_matches(s)
+    spans += [(a, b) for a, b, _, _ in dates]
+    for _, end, _, _ in dates:
+        t = _AFTER_DATE.match(s, end)
+        if t:
+            spans.append((t.start(2), t.end(2)))
+    for m in _EPOCH_RUN.finditer(s):
+        if epoch_scale(int(m.group())) is not None:
+            spans.append((m.start(), m.end()))
+    return sorted(spans)
 
 
 # ------------------------------------------------------------------------------------------ detail 9: pseudonyms
@@ -248,6 +343,7 @@ def collect(values) -> dict:
     def go(v, key=None):
         if isinstance(v, Obj):
             for k, x in v:
+                ids.update(_ID_RUN.findall(k))                           # a key is a text (detail 11): its ids are ranked with the others
                 if isnum(x):
                     if k in PID_KEYS and x >= PID_FLOOR:
                         pids.add(x)
@@ -280,6 +376,8 @@ def collect(values) -> dict:
 
 
 def pseudonymise(v, maps: dict):
+    """Detail 9 over values and object keys (detail 11). A run of digits that equals a process id is replaced unless it begins with `0` or
+    lies within a time or a date of detail 9's exception (temporal_spans)."""
     pid_text = {str(p): str(q) for p, q in maps["pid"].items()}
 
     def number(key, x):
@@ -292,15 +390,21 @@ def pseudonymise(v, maps: dict):
     def text(s):
         cv = compact_value(s)
         if cv is not None:
-            return compact_dumps(walk(cv, number, text))
-        s = re.sub(r"(?<!\d)\d+(?!\d)", lambda m: pid_text.get(m.group(), m.group()), s)
+            return compact_dumps(walk(cv, number, text, text))
+        spans = temporal_spans(s)
+
+        def run(m):
+            if m.group().startswith("0") or any(a <= m.start() and m.end() <= b for a, b in spans):
+                return m.group()
+            return pid_text.get(m.group(), m.group())
+        s = re.sub(r"(?<!\d)\d+(?!\d)", run, s)
         s = _ID_RUN.sub(lambda m: maps["id"][m.group()], s)
         for table in (maps["boot"], maps["image"]):
             for original, new in table.items():
                 s = s.replace(original, new)
         return s
 
-    return walk(v, number, text)
+    return walk(v, number, text, text)
 
 
 def withhold(v):
@@ -325,7 +429,8 @@ def window_for(a) -> dict:
 
 def finish(masked: dict, window: dict, lost=()) -> dict:
     """pkg -> (kind, value) of detail 4's masked sources taken through details 9, 10, 3 and 5, in the record's order (masking, pseudonyms,
-    the withheld values, the times, the dates): `lost` package files are left out, from the pseudonyms too."""
+    the withheld values, the times, the dates), object keys as texts like string values, then detail 11's `<2>`, `<3>` for the keys the masks
+    made equal: `lost` package files are left out, from the pseudonyms too."""
     masked = {p: kv for p, kv in masked.items() if p not in lost}
     trees = []
     for kind, v in masked.values():
@@ -335,7 +440,7 @@ def finish(masked: dict, window: dict, lost=()) -> dict:
             trees.append(v)
     maps = collect(trees)
     placer, days = Placer(window), attempt_days(window)
-    done = lambda v: walk(placer.value(withhold(pseudonymise(v, maps))), lambda k, x: x, lambda s: mask_dates(s, days))
+    done = lambda v: dedupe(mask_dates_tree(placer.value(withhold(pseudonymise(v, maps))), days))
     out = {}
     for pkg, (kind, v) in masked.items():
         if kind == "raw":
@@ -423,9 +528,14 @@ def rev_extra(a, files: dict, lw: str, rw: str) -> dict:
         process(3.25, 51, pb, pc, (pb, ids.pidversion[1], ids.asid[1]), ids.ino[0])]) + "\n")
     # the snapshot: a file time older than the run, shared by every attempt, as a date-time and as an epoch number
     snap = json.loads(files["snapshot_before.json"])
-    snap["entries"].append({"path": "docs/old.md", "type": "file", "size": 3, "mode": "0644", "sha256": "ab" * 32,
-                            "mtime": SHARED_FILE_TIME, "mtimeMs": SHARED_FILE_MS})
-    put("snapshot_before.json", P.dumps_line(snap) + "\n")
+    snap["entries"]["docs/old.md"] = {"type": "file", "size": 3, "mode": "0o100644", "sha256": "ab" * 32,
+                                      "mtime": SHARED_FILE_TIME, "mtimeMs": SHARED_FILE_MS}
+    put("snapshot_before.json", P.dumps_line({**snap, "entries": dict(sorted(snap["entries"].items()))}) + "\n")
+    # the second snapshot holds, as keys, paths with a process id and an epoch number in milliseconds: the write record's, as values (below)
+    snap = json.loads(files["snapshot_after.json"])
+    snap["entries"][f"x.tmp.{pa}.{ms_of(a, 3.0)}"] = {"type": "file", "size": 5, "mode": "0o100644", "sha256": "9a" * 32}
+    snap["entries"][f"snapshot-zsh-{ms_of(a, 2.0)}-abc.sh"] = {"type": "file", "size": 6, "mode": "0o100644", "sha256": "9b" * 32}
+    put("snapshot_after.json", P.dumps_line({**snap, "entries": dict(sorted(snap["entries"].items()))}) + "\n")
     # a second client file: ids, epoch numbers under non-clock keys, a utilization, dates of the attempt's days and of other days
     folder = f"claude-config/projects/{a.folder}"
     put(f"{folder}/rev.jsonl", "\n".join([

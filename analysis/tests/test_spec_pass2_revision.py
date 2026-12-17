@@ -909,8 +909,12 @@ def test_rv_build_epoch_numbers_in_client_keys_in_raw_and_in_file_names_are_shif
         sandbox = lines_of(w, a, "sandbox.jsonl")
         assert sandbox[4]["eventMessage"] == "Sandbox: zsh(1000) deny(1) file-write-create <work>/snapshot-zsh-3000-abc.sh image image-1"
         snap = R.plain(P.parse(w.package(a)["snapshot_before.json"].decode()))
-        old = [e for e in snap["entries"] if e["path"] == "docs/old.md"][0]
+        old = snap["entries"]["docs/old.md"]
         assert old["mtime"] == BEFORE and old["mtimeMs"] == BEFORE
+        # the harness's snapshots are keyed by path (specs/harness.md, R11): a key is a text like a value (detail 11), so a process id and an
+        # epoch number in a path are the pseudonym and the shifted number that the write record's path holds (above, in `args` and the message)
+        after = R.plain(P.parse(w.package(a)["snapshot_after.json"].decode()))["entries"]
+        assert "x.tmp.1000.4000" in after and "snapshot-zsh-3000-abc.sh" in after
 
 
 def test_rv_build_pseudonyms_are_consistent_across_the_files_of_an_item(rev):

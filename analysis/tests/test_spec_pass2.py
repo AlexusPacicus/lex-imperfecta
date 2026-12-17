@@ -826,7 +826,7 @@ def test_pass2_build_numbers_are_written_as_read_and_text_is_not_ascii_escaped(r
     assert '"costUSD": 0.10,' in client[1] and "café ok" in client[1] and "\\u00e9" not in client[1]
     snap = w.package(a)["snapshot_before.json"].decode()
     assert "docs/café.md" in snap and "\\u00e9" not in snap
-    assert "  " in snap.split("\n")[1] and snap.startswith("{\n  \"by_path\"")
+    assert "  " in snap.split("\n")[1] and snap.startswith("{\n  \"entries\"")
 
 
 def test_pass2_build_changes_nothing_outside_the_outputs(rich):

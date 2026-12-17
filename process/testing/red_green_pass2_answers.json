@@ -1,0 +1,667 @@
+[
+ {
+  "id": "PA001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_guard_the_record_holds_the_sentences_the_tests_rely_on"
+  ]
+ },
+ {
+  "id": "PA002",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_guard_the_skeletons_constants_are_the_records_values"
+  ]
+ },
+ {
+  "id": "PA003",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[ls -l]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[ls -l, a padded day]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[a padded day]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[git log]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[naive ISO with microseconds]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[naive ISO with seconds]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[date, space, hours and minutes]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[a comma before the space]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[a comma and two spaces]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[two spaces]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[one digit of hours]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[hours 0 and 23, minutes and seconds 59]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[one digit of fraction]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[nine digits of fraction]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[the day before and the day after]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[the compact date, T and a time with a colon]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[the compact date and a time]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[a whole month name, a dot]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[two on a line]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[over two lines]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_clock_time_right_after_a_masked_date_is_masked_with_it[punctuation after the time]"
+  ]
+ },
+ {
+  "id": "PA004",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[a date of another day]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[another day of the month]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[two days away]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[another year]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[hour 24]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[minute 60]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[second 60]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[a digit after the minutes]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[a digit after the seconds]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[a colon after the minutes]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[one digit of minutes]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[three spaces apart]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[a tab apart]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[a line end apart]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[a time before the date]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[a time before the ISO date]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[the compact date-time, a declared limit]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[no colon]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_that_is_not_right_after_a_masked_date_is_kept[a time with no date]"
+  ]
+ },
+ {
+  "id": "PA005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_beside_a_date_of_another_day_stays_and_the_line_is_still_flagged_by_date_flags[Nov  2 08:30-flagged0]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_beside_a_date_of_another_day_stays_and_the_line_is_still_flagged_by_date_flags[Dec 5 10:23-flagged1]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_beside_a_date_of_another_day_stays_and_the_line_is_still_flagged_by_date_flags[2026-12-19 10:23-flagged2]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_time_beside_a_date_of_another_day_stays_and_the_line_is_still_flagged_by_date_flags[20261101 08:30-flagged3]"
+  ]
+ },
+ {
+  "id": "PA006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_line_holds_no_flag_after_masking_and_a_line_of_another_day_still_does"
+  ]
+ },
+ {
+  "id": "PA007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_without_a_wall_window_a_time_is_unchanged_too[no window]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_without_a_wall_window_a_time_is_unchanged_too[no wall clock]"
+  ]
+ },
+ {
+  "id": "PA008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_attempt_dates_a_placed_date_time_is_no_date_of_the_attempt_and_keeps_its_time"
+  ]
+ },
+ {
+  "id": "PA009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_strings_at_any_depth_and_a_text"
+  ]
+ },
+ {
+  "id": "PA010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_object_keys_are_unchanged"
+  ]
+ },
+ {
+  "id": "PA011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_compact_raw_string_is_read_as_its_value_and_written_back_compactly"
+  ]
+ },
+ {
+  "id": "PA012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_string_that_is_not_compact_json_is_text"
+  ]
+ },
+ {
+  "id": "PA013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_json_integer_that_is_a_date_of_the_attempts_days_becomes_the_string[the day]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_json_integer_that_is_a_date_of_the_attempts_days_becomes_the_string[the day before]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_json_integer_that_is_a_date_of_the_attempts_days_becomes_the_string[the day after]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_json_integer_that_is_a_date_of_the_attempts_days_becomes_the_string[two days before]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_json_integer_that_is_a_date_of_the_attempts_days_becomes_the_string[two days after]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_json_integer_that_is_a_date_of_the_attempts_days_becomes_the_string[another year]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_json_integer_that_is_a_date_of_the_attempts_days_becomes_the_string[another month]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_json_integer_that_is_a_date_of_the_attempts_days_becomes_the_string[no date]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_json_integer_that_is_a_date_of_the_attempts_days_becomes_the_string[nine digits]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_json_integer_that_is_a_date_of_the_attempts_days_becomes_the_string[seven digits]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_json_integer_that_is_a_date_of_the_attempts_days_becomes_the_string[zero]"
+  ]
+ },
+ {
+  "id": "PA014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_a_boolean_a_decimal_a_null_and_other_numbers_are_kept"
+  ]
+ },
+ {
+  "id": "PA015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_without_a_wall_window_the_value_is_unchanged[no window]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_without_a_wall_window_the_value_is_unchanged[no wall clock]"
+  ]
+ },
+ {
+  "id": "PA016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_mask_dates_returns_a_new_value_and_leaves_its_input_untouched"
+  ]
+ },
+ {
+  "id": "PA017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_time_match_of_any_form_valid_or_not[2026-12-17T10:23:45Z]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_time_match_of_any_form_valid_or_not[2026-12-17T10:23:45.123456+01:00]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_time_match_of_any_form_valid_or_not[2026-12-17 10:23:45+0100]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_time_match_of_any_form_valid_or_not[2026-12-17 10:23:45.5]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_time_match_of_any_form_valid_or_not[2026-12-17T10:23:45.123456]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_time_match_of_any_form_valid_or_not[2026-12-17 10:23:45Z]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_time_match_of_any_form_valid_or_not[2026-13-45T25:61:61Z]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_time_match_of_any_form_valid_or_not[2026-02-30 10:00:00]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_time_match_of_any_form_valid_or_not[2026-12-17T10:23:45-0100]"
+  ]
+ },
+ {
+  "id": "PA018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_of_any_day_in_the_three_spellings[2026-12-17]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_of_any_day_in_the_three_spellings[2026-11-02]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_of_any_day_in_the_three_spellings[2031-05-06]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_of_any_day_in_the_three_spellings[20261102]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_of_any_day_in_the_three_spellings[20261217]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_of_any_day_in_the_three_spellings[Dec 17]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_of_any_day_in_the_three_spellings[Nov  2]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_of_any_day_in_the_three_spellings[Sept 30]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_of_any_day_in_the_three_spellings[December 5]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_of_any_day_in_the_three_spellings[Dec. 9]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_of_any_day_in_the_three_spellings[May 3]"
+  ]
+ },
+ {
+  "id": "PA019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_with_a_digit_before_or_after_is_no_date[12026-12-17]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_with_a_digit_before_or_after_is_no_date[2026-12-170]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_with_a_digit_before_or_after_is_no_date[202612170]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_with_a_digit_before_or_after_is_no_date[x2026-12-170]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_date_with_a_digit_before_or_after_is_no_date[120261217]"
+  ]
+ },
+ {
+  "id": "PA020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_clock_time_right_after_a_date_of_any_day[Dec 17- -10:23:45.1234]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_clock_time_right_after_a_date_of_any_day[Nov  2- -08:30]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_clock_time_right_after_a_date_of_any_day[2026-11-02- -08:30]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_clock_time_right_after_a_date_of_any_day[Dec 17-, -10:23]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_clock_time_right_after_a_date_of_any_day[20261102-T-08:30]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_clock_time_right_after_a_date_of_any_day[Dec 17-  -9:05:07]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_clock_time_right_after_a_date_of_any_day[Sept 30- -23:59:59.999999999]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_clock_time_right_after_a_date_of_any_day[2025-01-01- -00:00]"
+  ]
+ },
+ {
+  "id": "PA021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_time_that_is_not_right_after_a_date_is_no_span[Dec 17- -24:00]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_time_that_is_not_right_after_a_date_is_no_span[Dec 17- -10:60]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_time_that_is_not_right_after_a_date_is_no_span[Dec 17-   -10:23]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_time_that_is_not_right_after_a_date_is_no_span[Dec 17-\\t-10:23]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_time_that_is_not_right_after_a_date_is_no_span[2026-11-02- -1023]"
+  ]
+ },
+ {
+  "id": "PA022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_time_before_a_date_or_alone_is_no_span"
+  ]
+ },
+ {
+  "id": "PA023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_the_year_after_a_time_is_no_span_a_declared_limit"
+  ]
+ },
+ {
+  "id": "PA024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_an_epoch_number_of_10_or_13_digits_in_the_years_2020_to_2036[1797501600]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_an_epoch_number_of_10_or_13_digits_in_the_years_2020_to_2036[1797501600123]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_an_epoch_number_of_10_or_13_digits_in_the_years_2020_to_2036[1577836800]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_an_epoch_number_of_10_or_13_digits_in_the_years_2020_to_2036[2114380799]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_an_epoch_number_of_10_or_13_digits_in_the_years_2020_to_2036[1577836800000]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_an_epoch_number_of_10_or_13_digits_in_the_years_2020_to_2036[2114380799999]"
+  ]
+ },
+ {
+  "id": "PA025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_run_that_is_no_epoch_number_is_no_span[1500000000]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_run_that_is_no_epoch_number_is_no_span[3000000000]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_run_that_is_no_epoch_number_is_no_span[1577836799]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_run_that_is_no_epoch_number_is_no_span[2114380800]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_run_that_is_no_epoch_number_is_no_span[17975016001]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_run_that_is_no_epoch_number_is_no_span[179750160]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_run_that_is_no_epoch_number_is_no_span[179750160012]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_run_that_is_no_epoch_number_is_no_span[17975016001234]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_run_that_is_no_epoch_number_is_no_span[11797501600]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_run_that_is_no_epoch_number_is_no_span[1797501600123456]"
+  ]
+ },
+ {
+  "id": "PA026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_an_epoch_number_followed_by_a_fraction"
+  ]
+ },
+ {
+  "id": "PA027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_a_text_with_none_gives_no_span"
+  ]
+ },
+ {
+  "id": "PA028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_temporal_spans_are_sorted_by_start_whatever_the_kinds_and_their_order"
+  ]
+ },
+ {
+  "id": "PA029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_a_process_id_equal_to_the_year_leaves_every_date_time_a_date_and_a_time_whole"
+  ]
+ },
+ {
+  "id": "PA030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_python3_pid_in_a_sandbox_message_is_still_replaced"
+  ]
+ },
+ {
+  "id": "PA031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_a_fraction_beside_a_process_id_s_digits_is_no_process_id[2026-12-17T10:00:05.042424Z]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_a_fraction_beside_a_process_id_s_digits_is_no_process_id[2026-12-17T10:00:05.42424Z]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_a_fraction_beside_a_process_id_s_digits_is_no_process_id[2026-12-17T10:00:05.42424]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_a_fraction_beside_a_process_id_s_digits_is_no_process_id[2026-12-17 10:00:05.42424+0100]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_a_fraction_beside_a_process_id_s_digits_is_no_process_id[2026-12-17 10:00:05.42424]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_a_fraction_beside_a_process_id_s_digits_is_no_process_id[2026-12-17T10:00:05.042424]"
+  ]
+ },
+ {
+  "id": "PA032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_a_run_that_begins_with_0_is_no_process_id_and_one_without_it_is"
+  ]
+ },
+ {
+  "id": "PA033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_a_date_of_any_day_in_the_three_spellings_stays"
+  ]
+ },
+ {
+  "id": "PA034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_a_clock_time_right_after_a_date_stays_and_one_after_nothing_does_not"
+  ]
+ },
+ {
+  "id": "PA035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_an_epoch_number_stays_and_a_run_that_is_none_is_replaced"
+  ]
+ },
+ {
+  "id": "PA036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_the_year_after_a_time_is_replaced_a_declared_limit"
+  ]
+ },
+ {
+  "id": "PA037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_a_compact_json_string_keeps_its_dates_and_replaces_its_pids"
+  ]
+ },
+ {
+  "id": "PA038",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonymise_still_leaves_object_keys_to_rename_keys"
+  ]
+ },
+ {
+  "id": "PA039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonym_maps_a_msg_id_found_only_in_a_key_is_ranked_with_the_others"
+  ]
+ },
+ {
+  "id": "PA040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonym_maps_the_ids_of_keys_and_values_are_ranked_together_by_code_point"
+  ]
+ },
+ {
+  "id": "PA041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonym_maps_a_key_inside_a_compact_json_string_counts"
+  ]
+ },
+ {
+  "id": "PA042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_pseudonym_maps_a_key_of_19_characters_is_no_id_and_the_digits_of_a_key_are_no_process_id"
+  ]
+ },
+ {
+  "id": "PA043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_rename_keys_every_key_at_any_depth_and_the_values_unchanged"
+  ]
+ },
+ {
+  "id": "PA044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_rename_keys_inside_compact_json_strings_written_back_compactly"
+  ]
+ },
+ {
+  "id": "PA045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_rename_keys_a_string_that_is_not_compact_json_is_text_and_keeps_its_keys"
+  ]
+ },
+ {
+  "id": "PA046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_rename_keys_keys_made_equal_are_kept_in_order_the_second_gets_2_the_third_3"
+  ]
+ },
+ {
+  "id": "PA047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_rename_keys_a_number_is_skipped_when_the_key_it_gives_is_already_in_the_object"
+  ]
+ },
+ {
+  "id": "PA048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_rename_keys_collisions_in_nested_objects_and_in_compact_json_strings"
+  ]
+ },
+ {
+  "id": "PA049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_rename_keys_values_that_are_not_objects_are_unchanged_and_a_text_value_is_not_a_key"
+  ]
+ },
+ {
+  "id": "PA050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_rename_keys_returns_a_new_value_and_leaves_its_input_untouched"
+  ]
+ },
+ {
+  "id": "PA051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_each_package_file_is_the_oracles_keys_times_dates_and_pseudonyms[A]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_each_package_file_is_the_oracles_keys_times_dates_and_pseudonyms[B-md]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_each_package_file_is_the_oracles_keys_times_dates_and_pseudonyms[B-hook]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_each_package_file_is_the_oracles_keys_times_dates_and_pseudonyms[C]"
+  ]
+ },
+ {
+  "id": "PA052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_item_pass2_files_flags_and_incidents_are_the_oracles[A]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_item_pass2_files_flags_and_incidents_are_the_oracles[B-md]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_item_pass2_files_flags_and_incidents_are_the_oracles[B-hook]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_item_pass2_files_flags_and_incidents_are_the_oracles[C]"
+  ]
+ },
+ {
+  "id": "PA053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_ls_git_log_naive_iso_and_other_lines_with_a_date_of_the_attempts_days_keep_no_clock_time"
+  ]
+ },
+ {
+  "id": "PA054",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_the_flags_follow_the_dates_left_after_masking_the_lines_of_the_attempts_days_hold_none"
+  ]
+ },
+ {
+  "id": "PA055",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_a_snapshot_key_is_the_text_the_write_record_holds_as_a_value_each_by_its_own_masks"
+  ]
+ },
+ {
+  "id": "PA056",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_keys_the_masks_made_equal_keep_their_order_the_second_ends_in_2_and_the_third_in_3"
+  ]
+ },
+ {
+  "id": "PA057",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_no_json_file_of_the_package_holds_a_duplicate_key"
+  ]
+ },
+ {
+  "id": "PA058",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_a_key_that_holds_a_process_id_an_epoch_number_or_a_date_is_not_left_as_it_was"
+  ]
+ },
+ {
+  "id": "PA059",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_a_msg_id_that_only_a_key_holds_is_ranked_with_the_ones_the_values_hold"
+  ]
+ },
+ {
+  "id": "PA060",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_evidence_md_says_what_detail_7_now_says[A]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_evidence_md_says_what_detail_7_now_says[B-md]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_evidence_md_says_what_detail_7_now_says[B-hook]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_evidence_md_says_what_detail_7_now_says[C]"
+  ]
+ },
+ {
+  "id": "PA061",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_build_two_attempts_that_differ_only_by_a_shift_and_an_offset_of_the_ids_give_the_same_package_files_with_these_features"
+  ]
+ },
+ {
+  "id": "PA062",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_command_build_pass_2_writes_the_oracles_files_for_the_answers_world"
+  ]
+ },
+ {
+  "id": "PA063",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_without_the_clock_keys_with_an_epoch_number_are_time_and_the_ones_made_equal_get_a_suffix_and_no_date_is_masked"
+  ]
+ },
+ {
+  "id": "PA064",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_b2_build_each_package_file_is_the_oracles_with_a_process_id_equal_to_the_year[A]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_b2_build_each_package_file_is_the_oracles_with_a_process_id_equal_to_the_year[B-md]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_b2_build_each_package_file_is_the_oracles_with_a_process_id_equal_to_the_year[B-hook]",
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_b2_build_each_package_file_is_the_oracles_with_a_process_id_equal_to_the_year[C]"
+  ]
+ },
+ {
+  "id": "PA065",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_b2_build_every_date_time_stays_placed_every_date_of_the_attempt_is_masked_and_another_day_is_kept_and_flagged"
+  ]
+ },
+ {
+  "id": "PA066",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_b2_build_a_fraction_beside_a_process_ids_digits_python3_2026_and_04242_are_as_the_record_says"
+  ]
+ },
+ {
+  "id": "PA067",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_b2_build_the_snapshot_keys_with_a_date_and_a_process_id_read_as_the_write_records_paths"
+  ]
+ },
+ {
+  "id": "PA068",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_answers.py::test_pa_b2_build_the_git_log_year_after_a_time_is_replaced_by_the_process_id_a_declared_limit"
+  ]
+ },
+ {
+  "id": "PA069",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2.py::test_pass2_build_numbers_are_written_as_read_and_text_is_not_ascii_escaped"
+  ]
+ },
+ {
+  "id": "PA070",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_each_package_file_is_the_oracles_window_pseudonyms_and_dates[A]",
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_each_package_file_is_the_oracles_window_pseudonyms_and_dates[B-md]",
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_each_package_file_is_the_oracles_window_pseudonyms_and_dates[B-hook]",
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_each_package_file_is_the_oracles_window_pseudonyms_and_dates[C]"
+  ]
+ },
+ {
+  "id": "PA071",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_item_pass2_files_flags_and_incidents_are_the_oracles[A]",
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_item_pass2_files_flags_and_incidents_are_the_oracles[B-md]",
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_item_pass2_files_flags_and_incidents_are_the_oracles[B-hook]",
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_item_pass2_files_flags_and_incidents_are_the_oracles[C]"
+  ]
+ },
+ {
+  "id": "PA072",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_no_absolute_time_no_shared_time_no_original_id_and_no_utilization_in_any_package_file[A]",
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_no_absolute_time_no_shared_time_no_original_id_and_no_utilization_in_any_package_file[B-md]",
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_no_absolute_time_no_shared_time_no_original_id_and_no_utilization_in_any_package_file[B-hook]",
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_no_absolute_time_no_shared_time_no_original_id_and_no_utilization_in_any_package_file[C]"
+  ]
+ },
+ {
+  "id": "PA073",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_epoch_numbers_in_client_keys_in_raw_and_in_file_names_are_shifted"
+  ]
+ },
+ {
+  "id": "PA074",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_build_two_attempts_that_differ_only_by_a_shift_and_an_offset_of_the_ids_give_the_same_package_files"
+  ]
+ },
+ {
+  "id": "PA075",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_command_build_pass_2_writes_the_oracles_files_and_prints_the_counts"
+  ]
+ },
+ {
+  "id": "PA076",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_without_the_clock_every_reading_is_time_and_no_date_is_masked"
+  ]
+ },
+ {
+  "id": "PA077",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass2_revision.py::test_rv_without_the_clock_the_other_items_are_unchanged_and_the_flags_count_the_dates_not_masked"
+  ]
+ }
+]

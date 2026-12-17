@@ -1886,3 +1886,45 @@ inside a sentence `test_spec_pass2_revision.py`'s guard holds whole; it was move
 
 Check 9's second run at `44d75ae` found no disclosure (record outside the repository:
 `~/Documents/NGI/lex-imperfecta-review/evidence/check9-2-44d75ae.md`).
+
+## analysis/tests, the review packages (answers to the phase 2 review of R9)
+
+The phase 2 review of R9 (17 December 2026) made three points blocking, and `specs/review_packages.md` (`1dfafd5`) was revised: B1 (a clock
+time right after a masked date is `<time>`; the masks reach every JSON string and object key, inside `raw` too, and a JSON number
+`20YYMMDD` of the attempt's days becomes `"<date>"`), B2 (a digit run that begins with `0`, or lies within a date-time, a date or an epoch
+number, is no process id and stays) and N3 (object keys are texts; keys made equal get `<2>`, `<3>`, ...; a `msg_`/`req_` id found only in
+a key is ranked). `test_spec_pass2_answers.py` (185 tests, helpers in `answers_builders.py`, written blind by a Sonnet subagent from the
+record) covers: the new `temporal_spans`, `mask_dates` and `rename_keys` and the changed `mask_attempt_dates`, `pseudonym_maps` and
+`pseudonymise` as units (every separator, zone and spelling of a time beside a date, the attempt's days and the neighbours kept; spans and
+their gaps; the `0` and span exceptions; keys in the maps; `<2>` and `<3>` and the literal key that already exists); and `build --pass 2`
+end to end on three worlds (one with B1 lines in a compact `raw` and in non-JSON text, keys with a pid, an epoch number and a date, and a
+key-only `msg_` id; one with process ids equal to the year, `04242` and fractions; one without the clock): each file equals the oracle,
+no duplicate key, no absolute marker, snapshot keys match the write records' paths, flags follow the dates left, `evidence.md` says
+`<time>` and `<2>`, `<3>`, check 7's two packages agree, and the command prints the counts. The oracle (`revision_builders.py`) follows the
+record: pseudonyms for keys and values, places, dates and `<time>`, then `<2>`.
+
+Existing tests changed: the snapshots of the builders now take the harness shape (`{"taken", "entries"}`, folder keys end in `/`; R11),
+so `test_pass2_build_numbers_are_written_as_read_and_text_is_not_ascii_escaped` reads `{"entries"` where it read `{"by_path"` (passes at the
+skeleton); `test_rv_build_epoch_numbers_in_client_keys_in_raw_and_in_file_names_are_shifted` reads `entries["docs/old.md"]` and also asks
+that the keys `x.tmp.1000.4000` and `snapshot-zsh-3000-abc.sh` of the after snapshot are shifted (red). Sixteen more tests of
+`test_spec_pass2_revision.py` are unchanged but compare with the oracle, which now follows the record (pid and epoch keys, `<time>`): they
+are red at the skeleton for that reason (RV build files x4, item_pass2 x4, no absolute time x4, two attempts differing by a shift, the
+command, and the two without-the-clock tests). All 77 entries are in `process/testing/red_green_pass2_answers.json`.
+
+**Red.** Skeleton `6b1c18c` plus the working tree, 18 December 2026, from the repository root, one reused folder:
+`~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_pass2_answers.py analysis/tests/test_spec_pass2.py
+analysis/tests/test_spec_pass2_revision.py analysis/tests/test_spec_shift_regression.py analysis/tests/test_spec_pseudonym_regression.py -q
+-p no:cacheprovider --basetemp=<scratch>/pt-red`: 198 failed, 445 passed. The 198 are 181 of the new file and 17 of
+`test_spec_pass2_revision.py`; every one fails by its own assertion (AssertionError or a bare assert, none an ImportError, KeyError,
+TypeError or fixture error, checked on the junit report). The 445 passing are the unchanged tests (shift and pseudonym regression
+included), `test_spec_pass2.py` whole, and 4 of the new file: the two guards, plus two that hold at the skeleton by nature
+(`pseudonymise` still leaves object keys to `rename_keys`; flags follow the dates left after masking, a day of the attempt holding none).
+Against a scratch reference implementation written from the record (copy of the repository outside it, deleted afterwards), the same five
+files give 643 passed, so no oracle error is left. The new file's record guard was shown red on 14 copies of the record, one per guarded
+sentence, each with a word of it changed (`LEX_SPEC=<copy>`): 14 of 14 failed, the unbroken record passes. The skeleton-constants guard
+reads no file. The two guards that hold at the skeleton by nature read no sentence of the record and were not shown red on a broken copy.
+
+Left untested: a comma right before a time with no space (`Dec 17,10:23`); a time with `.f` but no seconds; more than nine fraction
+digits; a digit run that only overlaps a span; a literal `K<2>` key that comes after a colliding `K`; keys made equal by detail 4's own
+masks (the existing `mask_value` would drop one); a number `20YYMMDD` that is no valid date; the exact words of the `evidence.md`
+sentence (read loosely: `<time>`, `<2>`, `<3>` on lines that name a clock or date and a key).
