@@ -1928,3 +1928,14 @@ Left untested: a comma right before a time with no space (`Dec 17,10:23`); a tim
 digits; a digit run that only overlaps a span; a literal `K<2>` key that comes after a colliding `K`; keys made equal by detail 4's own
 masks (the existing `mask_value` would drop one); a number `20YYMMDD` that is no valid date; the exact words of the `evidence.md`
 sentence (read loosely: `<time>`, `<2>`, `<3>` on lines that name a clock or date and a key).
+
+**Green.** `d344962`: `mask_attempt_dates` masks a clock time right after a masked date as `<time>`; `temporal_spans`, `mask_dates` and
+`rename_keys` written from the record; `pseudonymise` leaves a run of digits that begins with `0` or overlaps a temporal span;
+`pseudonym_maps` ranks `msg_` and `req_` ids found in keys; `item_pass2` places each value, masks its dates on the parsed value and renames
+its keys (pseudonyms, place, dates) before writing, no longer masking the written text whole; `evidence.md` says detail 7's new words. No
+test changed. Before the commit the module's test files gave 2529 passed.
+
+**Proof.** `process/testing/verify_red_green.py --base 9f06a11 --final d344962 --tests process/testing/red_green_pass2_answers.json
+--suite analysis/tests`, 18 December 2026: exit 0, the 72 red failing at the base and passing at the final, the 5 guards passing at both,
+the full suite passing at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-pass2answers-1-d344962.txt`. There is no
+CI.
