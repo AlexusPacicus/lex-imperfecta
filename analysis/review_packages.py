@@ -1499,6 +1499,31 @@ def mask_attempt_dates(text: str, window: dict) -> str:
     `window` has no wall clock."""
     if "wall" not in window:
         return text
+    days = _attempt_days(window)
+    month_days = {(m, d) for _, m, d in days}
+    spans = []
+    for found in _date_matches(text):
+        if found.re is _MONTH_DAY:
+            masked = (_MONTHS[found.group(1)], int(found.group(2))) in month_days
+        else:
+            masked = tuple(int(x) for x in found.groups()) in days
+        if not masked:
+            continue
+        spans.append((found.start(), found.end(), DATE_MASK))
+        clock = _CLOCK_AFTER.match(text, found.end())
+        if clock is not None:
+            spans.append((clock.start(1), clock.end(1), TIME_MASK))
+    pieces, last = [], 0
+    for start, end, written in sorted(spans):
+        if start < last:
+            continue
+        pieces += [text[last:start], written]
+        last = end
+    return "".join(pieces) + text[last:]
+
+
+def _attempt_days(window: dict) -> set:
+    """(year, month, day) of each UTC day from the day before the wall window's start to the day after its end."""
     start, end = window["wall"]
     first = _EPOCH + datetime.timedelta(days=int(Decimal(start).to_integral_value(rounding=ROUND_FLOOR)) // 86400 - 1)
     last = _EPOCH + datetime.timedelta(days=int(Decimal(end).to_integral_value(rounding=ROUND_FLOOR)) // 86400 + 1)
@@ -1507,19 +1532,13 @@ def mask_attempt_dates(text: str, window: dict) -> str:
     while day <= last:
         days.add((day.year, day.month, day.day))
         day += datetime.timedelta(days=1)
-    month_days = {(m, d) for _, m, d in days}
+    return days
 
-    def full(found):
-        y, mo, d = (int(x) for x in found.groups())
-        return DATE_MASK if (y, mo, d) in days else found.group(0)
 
-    def month(found):
-        mo = _MONTHS[found.group(1)]
-        return DATE_MASK if (mo, int(found.group(2))) in month_days else found.group(0)
-
-    text = _DATE_DASHED.sub(full, text)
-    text = _DATE_COMPACT.sub(full, text)
-    return _MONTH_DAY.sub(month, text)
+def _date_matches(text: str) -> list:
+    """Every date of detail 5's three spellings in `text`, of any day, by start (they cannot overlap)."""
+    return sorted((m for pattern in (_DATE_DASHED, _DATE_COMPACT, _MONTH_DAY) for m in pattern.finditer(text)),
+                  key=lambda m: m.start())
 
 
 def pseudonym_maps(values: list) -> dict:
@@ -1548,6 +1567,8 @@ def pseudonym_maps(values: list) -> dict:
     def walk(value) -> None:
         if isinstance(value, dict):
             for key, inner in value.items():
+                for token in _ID_TOKEN.finditer(key):
+                    found[token.group(1)].add(token.group(0))
                 if key in PID_KEYS and _is_id_number(inner):
                     if inner >= PID_FLOOR:
                         found["pid"].add(inner)
@@ -1607,12 +1628,17 @@ def pseudonymise(value, maps: dict):
             return compact_dump(walk(inner))
         if pattern is None:
             return value
+        spans = temporal_spans(value) if pids else []
 
         def one(found):
             token = found.group(0)
             if token in literals:
                 return literals[token]
-            return str(pids.get(int(token), token)) if token.isdigit() else token
+            if not token.isdigit() or token[0] == "0":
+                return token
+            if any(s < found.end() and found.start() < e for s, e in spans):
+                return token
+            return str(pids.get(int(token), token))
         return pattern.sub(one, value)
 
     def walk(value):
@@ -1642,7 +1668,17 @@ def temporal_spans(text: str) -> list[tuple[int, int]]:
     day); each clock time right after such a date, as mask_attempt_dates reads it; each epoch number (a run of 10
     or 13 digits with no digit before or after, within EPOCH_SECONDS as seconds or milliseconds). Sorted by start;
     spans may overlap."""
-    return []
+    spans = [(found.start(), found.end()) for found in _DATETIME.finditer(text)]
+    for found in _date_matches(text):
+        spans.append((found.start(), found.end()))
+        clock = _CLOCK_AFTER.match(text, found.end())
+        if clock is not None:
+            spans.append((clock.start(1), clock.end(1)))
+    for found in _EPOCH_RUN.finditer(text):
+        digits = found.group(0)
+        if _epoch_unit(int(digits), len(digits)) is not None:
+            spans.append((found.start(), found.end()))
+    return sorted(spans)
 
 
 def mask_dates(value, window: dict):
@@ -1651,7 +1687,24 @@ def mask_dates(value, window: dict):
     boolean) whose digits are a date of the attempt's days written `20YYMMDD` replaced by the string DATE_MASK.
     Object keys unchanged (rename_keys renames them); other values unchanged; a new value. `value` unchanged
     when `window` has no wall clock."""
-    return value
+    if "wall" not in window:
+        return value
+    days = _attempt_days(window)
+
+    def walk(value):
+        if isinstance(value, dict):
+            return {key: walk(inner) for key, inner in value.items()}
+        if isinstance(value, list):
+            return [walk(inner) for inner in value]
+        if isinstance(value, str):
+            inner = compact_json(value)
+            return compact_dump(walk(inner)) if inner is not None else mask_attempt_dates(value, window)
+        if _is_id_number(value):
+            found = _DATE_COMPACT.fullmatch(str(value))
+            if found is not None and tuple(int(x) for x in found.groups()) in days:
+                return DATE_MASK
+        return value
+    return walk(value)
 
 
 def rename_keys(value, rename):
@@ -1660,6 +1713,27 @@ def rename_keys(value, rename):
     equal are both kept, in their order: the second gets KEY_SUFFIX.format(2) appended, the third
     KEY_SUFFIX.format(3), and so on, a number skipped when the key it gives is already a key of the object. Values
     unchanged but for their own keys; a new value."""
+    if isinstance(value, dict):
+        names = [rename(key) for key in value]
+        every = set(names)
+        out, last = {}, {}
+        for name, inner in zip(names, value.values()):
+            key = name
+            if key in out:
+                n = last.get(name, 1)
+                while True:
+                    n += 1
+                    key = name + KEY_SUFFIX.format(n)
+                    if key not in out and key not in every:
+                        break
+                last[name] = n
+            out[key] = rename_keys(inner, rename)
+        return out
+    if isinstance(value, list):
+        return [rename_keys(inner, rename) for inner in value]
+    if isinstance(value, str):
+        inner = compact_json(value)
+        return compact_dump(rename_keys(inner, rename)) if inner is not None else value
     return value
 
 
@@ -1685,6 +1759,7 @@ _MONTHS = {name: n for n, names in enumerate((("January", "Jan"), ("February", "
 _MONTH_DAY = re.compile(
     r"\b(January|February|March|April|May|June|July|August|September|October|November|December|"
     r"Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.? {1,2}(3[01]|[12][0-9]|[1-9])(?![0-9])")
+_CLOCK_AFTER = re.compile(r"(?:T|,? {1,2})((?:[01]?[0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9](?:\.[0-9]{1,9})?)?)(?![0-9:])")
 _ID_TOKEN = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(map(re.escape, ID_PREFIXES)) + r")[A-Za-z0-9]{" + str(ID_MIN_CHARS) + r",}(?![A-Za-z0-9])")
 _NOT_EPOCH_KEYS = frozenset(CLOCK_KEYS) | frozenset(PID_KEYS) | frozenset(RANK_KINDS)
 
@@ -1844,6 +1919,12 @@ def item_pass2(setup: Setup, item: dict) -> dict:
             content = pseudonymise(content, maps)
         docs[name] = (kind, content, final)
     origins = window_origins(window)
+
+    def rename(key: str) -> str:
+        return mask_attempt_dates(place_text(pseudonymise(key, maps), origins, window), window)
+
+    def finish(value):
+        return rename_keys(mask_dates(place(value, origins, window), window), rename)
     files, flags = {"condition.txt": (condition + "\n").encode("utf-8")}, []
     for name, (kind, content, final) in sorted(docs.items()):
         if kind == "bytes":
@@ -1851,14 +1932,12 @@ def item_pass2(setup: Setup, item: dict) -> dict:
             flags.append({"item": opaque, "kind": NOT_MASKED_FLAG, "file": name, "line": ""})
             continue
         if kind == "jsonl":
-            lines = [dump_json(place(v, origins, window)) if parsed else place_text(v, origins, window)
-                     for parsed, v in content]
+            lines = [dump_json(finish(v)) if parsed else finish(v) for parsed, v in content]
             text = "\n".join(lines) + ("\n" if lines and final else "")
         elif kind == "json":
-            text = _pretty(place(content, origins, window)) + "\n"
+            text = _pretty(finish(content)) + "\n"
         else:
-            text = place_text(content, origins, window)
-        text = mask_attempt_dates(text, window)
+            text = finish(content)
         files[name] = text.encode("utf-8")
         flags += [{"item": opaque, "kind": TIME_FLAG, "file": name, "line": n} for n in date_flags(text)]
     files["evidence.md"] = _evidence_2(condition, sorted(files), unavailable, flags).encode("utf-8")
@@ -1943,8 +2022,10 @@ def _evidence_2(condition: str, names: list[str], unavailable: list[str], flags:
         "Times: the four clocks (wall, mono, mach and continuous) are counted from the attempt's start: "
         "`window.json`'s first step is 0 on mono, mach and continuous and less than one second on the wall clock; "
         "order and durations within the attempt are kept. A time outside the attempt is written `<before>` or "
-        "`<after>`, and a date of its days `<date>`. `window.json`'s timebase converts mach and continuous ticks to "
-        "seconds.", "",
+        "`<after>`, and a date of its days `<date>`, with a clock time right after it `<time>`. `window.json`'s timebase "
+        "converts mach and continuous ticks to seconds.", "",
+        "Keys: object keys are masked, placed and pseudonymised as the values are, so a path reads the same in every "
+        "file; keys the masks made equal end in `<2>`, `<3>`, and so on, in their order.", "",
         "Pseudonyms: identifiers allocated in order (process ids of 1000 or more, the machine's counters, inode "
         "numbers, the client's message and request ids, the boot and image identifiers) are replaced by their ranks "
         "within this item, the same in every file. The rate-limit use is withheld (`<withheld>`).", "",
