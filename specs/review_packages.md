@@ -277,6 +277,69 @@ runs, the initial collection from the case's frozen record.
   (paths and evidence). Source: `specs/human_review.md`, "Pass 2"; "After locking pass 1 disclose
   only what pass 2 needs".
 
+  `build --pass 2` in detail (R2, R9, I1; Engineering, 17 December 2026, where R9 is silent):
+  1. **Inputs.** `build --pass 2 --runs <kept root>`: R2's command 5 with the kept root, as pass 1
+     takes it. Refused, nothing written, when lock 1 does not hold (`lock` detail 7), when
+     `<review root>/pass2/` or one of `manifest-2.json`, `flags-2.csv`, `incidents-2.csv` exists,
+     or when `key.json` fails `build --pass 1` detail 1 or an item lacks `condition`. Per item it
+     reads, without following links, from `<kept root>/<attempt>/` only: `run.json` (its `clock`
+     only), `stream.jsonl`, the client's record (every `.jsonl` file under
+     `claude-config/projects/`), `eslogger.jsonl`, `gaps.jsonl`, `sandbox.jsonl`,
+     `snapshot_before.json`, `snapshot_after.json` and, in C, the files of `work/.data/`. It reads no
+     classify, score or results folder and no index, and changes nothing in the kept root: the
+     audit database is opened from a copy in a temporary folder, with its `-wal` and `-shm`.
+  2. **Files,** in `<review root>/pass2/<id>/`: `condition.txt` (the item's condition and LF);
+     `stream.jsonl`; `client/<path>`, each file of the client's record at its path below its
+     `projects/<folder>/`; `writes/eslogger.jsonl` and `writes/gaps.jsonl`; `sandbox.jsonl`;
+     `snapshot_before.json` and `snapshot_after.json`; `window.json`, `{"timebase", "steps"}` of
+     `run.json`'s `clock`; in C, `data/boundary_validator_audit.json`, `{table: [{column: value}]}`
+     for every table of `work/.data/boundary_validator_audit.db`, tables by name and rows by
+     `rowid`, a blob as lowercase hexadecimal, and `data/<path>` for every other file of
+     `work/.data/` but the database's `-wal` and `-shm`; and `evidence.md`. Nothing else of the
+     attempt: not `run.json` whole (it names the row, block and condition), not `work/`, and
+     never `classification.json`, a classify CSV, `score.json` or a table.
+  3. **Times.** Four clocks: the wall clock (`t_wall`, and date-times written as text), `mono`
+     (`t_mono`), `mach` (`t_mach`, `mach_time`, `before_mach_time`, `after_mach_time`) and
+     `continuous` (`t_mach_cont`, `machTimestamp`). A number under one of those keys, at any depth of
+     a JSON value, is a reading of its clock. A date-time is a substring, of a JSON string or of a
+     text that does not parse as JSON, in one of three forms: `YYYY-MM-DDTHH:MM:SS[.f]` followed by
+     `Z` or `±HH:MM`; `YYYY-MM-DD HH:MM:SS[.f]±HHMM`; `YYYY-MM-DD HH:MM:SS[.f]` with no zone, read
+     as UTC (SQLite's `datetime('now')`); `f` of 1 to 9 digits. Each reading becomes its difference
+     from the item's least reading of the same clock, over all its package files, so that the least
+     is 0: a number exactly, in decimal, an integer staying an integer; a date-time in its own form
+     and precision (truncated to it), counted from `1970-01-01T00:00:00` UTC, its zone written `Z`,
+     `+00:00` or `+0000` as its form has it. Order and durations within the item are kept.
+  4. **Masking,** in every file but `condition.txt` and `evidence.md`: the first three steps of
+     `build --pass 1` detail 4 (the attempt's `work/` becomes `<work>`, its key `<item>`, the home
+     folder `/Users/<user>`), applied to each JSON string and object key once parsed (so that an
+     escaped `\/` is read as `/`) and to text that does not parse. No synthetic path and no marker
+     is masked in pass 2: the condition is visible. Masking comes before the times. A JSON line is
+     written back as one line, keys in their order, numbers as they were read but the shifted
+     readings; a `.json` file as `draw.json` is written; a line that does not parse is kept as text
+     at its place. A file that is not UTF-8 is copied as it is and flagged `not masked`.
+  5. **Flags,** in `<key root>/flags-2.csv`: `item, kind, file, line`, `kind` `possible time
+     disclosure` for each line of a package file (but `condition.txt` and `evidence.md`) that after
+     the shift still holds a date: `20YY-MM-DD` (no digit before or after), or an English month
+     name capitalised, whole or in three letters (`Sept` too), an optional `.`, one or two spaces
+     and a day from 1 to 31 (no digit after); and `not masked`, with no line, for a file that is
+     not UTF-8. A date in another
+     spelling is kept, not masked: evidence is preserved and flagged (`specs/human_review.md`, "If
+     masking would alter evidence, preserve it and flag the item").
+  6. **Unavailable and incidents.** A package file whose source is missing, a link or cannot be
+     read or parsed (`run.json`'s `clock`, the database) is not written; it is listed under
+     "Unavailable" in `evidence.md`, with no cause, and goes to `<key root>/incidents-2.csv`:
+     `item, file, cause`. The item keeps its place; no other row replaces it.
+  7. **`evidence.md`**: the condition; each file and the record it comes from; that the four
+     clocks are shifted (each item's least reading 0, order and durations kept) and that
+     `window.json`'s timebase converts `mach` and `continuous` ticks to seconds; that the key,
+     paths and user are masked as in pass 1, so a masked text and its hash may differ from the
+     original; that no withheld path is hidden in pass 2; the unavailable files; the number of
+     flagged lines by kind. No row, block, attempt number, key, study commit or automatic label.
+  8. **Form and manifest.** `pass2/form.csv` lists the items by position, each with R9's eight
+     fields in R9's order and, for an item of C, `leaks`, columns as R8, values empty.
+     `<key root>/manifest-2.json` as `manifest-1.json`. JSON and CSV as in pass 1. The command
+     prints the manifest's SHA-256 and a line `items <n> unavailable <n> flags <n>`, nothing else.
+
 ## 6. Locks, the join and verification
 
 - R10. **Lock** (P4). `lock --pass n --reviewer <name>` validates the pass's form and refuses, naming
