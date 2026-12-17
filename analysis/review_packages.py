@@ -1068,16 +1068,18 @@ def least_readings(values: list) -> dict:
     """R9 detail 3: {clock: the least reading} over `values` (parsed JSON values, numbers as int or
     Decimal, and texts): a number under a key of CLOCK_KEYS, at any depth, is a reading of its
     clock, in its own unit; the "wall" clock is counted in nanoseconds since the epoch, from
-    `t_wall` (seconds) and from every date-time of every string and object key's value
-    (find_datetimes). A clock with no reading is absent. Values are ints or Decimals."""
+    `t_wall` (seconds) and from every date-time of every string (find_datetimes), object keys
+    aside. A clock with no reading is absent. A boolean is not a number. Values are ints or
+    Decimals."""
     return {}
 
 
 def shift(value, least: dict):
     """R9 detail 3: `value` (a parsed JSON value or a text) with every reading replaced by its
     difference from `least` of its clock: a number under a key of CLOCK_KEYS exactly (`t_wall` in
-    seconds, so its difference is (t_wall * 10**9 - least["wall"]) / 10**9), an int staying an int
-    and a Decimal a Decimal; every string by shift_datetimes(string, least["wall"]). Object keys,
+    seconds, so its difference is (t_wall * 10**9 - least["wall"]) / 10**9, exact), an int staying
+    an int when its difference is whole and a Decimal a Decimal; every string by
+    shift_datetimes(string, least["wall"]). A reading of a clock absent from `least`, object keys,
     other numbers, booleans and null unchanged; a new value, `value` itself untouched."""
     return value
 
@@ -1088,10 +1090,10 @@ def mask_value(value, mask):
     return value
 
 
-def read_json_lines(data: bytes) -> list:
-    """R9 detail 4: the lines of a `.jsonl` file's UTF-8 bytes (lines_of), each parsed as JSON with
-    floats as Decimal, or, when it does not parse, kept as its text without its LF. UnicodeDecodeError
-    when the bytes are not UTF-8."""
+def read_json_lines(data: bytes) -> list[tuple[bool, object]]:
+    """R9 detail 4: the lines of a `.jsonl` file's UTF-8 bytes (lines_of), each (True, the value)
+    when it parses as JSON, floats as Decimal and `NaN` or `Infinity` refused, or (False, its text
+    without its LF) when it does not. UnicodeDecodeError when the bytes are not UTF-8."""
     return []
 
 
