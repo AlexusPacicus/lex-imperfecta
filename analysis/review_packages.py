@@ -2,8 +2,8 @@
 """The human review packages of lex-imperfecta (`specs/review_packages.md`): draws the §10 sample,
 builds the packages of the two passes, validates and locks the forms, joins the automatic values
 after the locks and lets the order be verified. Implemented: the draw (R1, R2, R3, I3), the
-selection (R4, I3, I4), pass 1 (R5-R8, I1, I2), the lock (R10) and pass 2 (R9); the join and
-the verification come in later cycles.
+selection (R4, I3, I4), pass 1 (R5-R8, I1, I2), the lock (R10), pass 2 (R9) and the join (R11);
+the verification comes in a later cycle.
 
     python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]
     python3 analysis/review_packages.py select --runs <kept root> [--key-root <root>] [--review-root <root>]
@@ -11,6 +11,8 @@ the verification come in later cycles.
                                         [--key-root <root>] [--review-root <root>]
     python3 analysis/review_packages.py build --pass 2 --runs <kept root> [--key-root <root>] [--review-root <root>]
     python3 analysis/review_packages.py lock --pass 1|2 --reviewer <name> [--key-root <root>] [--review-root <root>]
+    python3 analysis/review_packages.py join --classify <folder> --score <folder> --measures <folder>
+                                        [--key-root <root>] [--review-root <root>]
 
 Standard library only, Python 3.11.6.
 
@@ -47,6 +49,11 @@ Output of `lock --pass n` (R10 and its detail): `<key root>/lock-<n>.json`, as `
 "manifest_sha256", "files": {"<id>/<path>": SHA-256}, "lines": the form's lines but its header};
 `<review root>/pass<n>/form.csv` becomes read-only (0o444). It prints the SHA-256 of
 `lock-<n>.json` and the line `lines <n>`; a refusal names every failure, exit 2, nothing written.
+
+Output of `join` (R11 and its detail): in the key root `agreement.csv` (AGREEMENT_COLUMNS, CSV as
+pass 1's) and `agreement.json` (as `draw.json`). It prints the SHA-256 of `agreement.csv` and the
+line `items <n> lines <n> comparable <n> disagreements <n>`; a refusal is printed to stderr, exit 2,
+nothing written, and no automatic value is printed.
 """
 from __future__ import annotations
 
@@ -131,6 +138,22 @@ STATE_VALUES = ("yes", "no", "unknown", "not applicable", "insufficient evidence
 COUNT_WORDS = ("unknown", "not applicable", "insufficient evidence")          # R10 detail 3
 LOCK_FORMAT, MANIFEST_FORMAT = "lock-{n}.json", "manifest-{n}.json"           # R10
 READ_ONLY = 0o444                                                             # R10 detail 6
+AGREEMENT, AGREEMENT_JSON = "agreement.csv", "agreement.json"                  # R11, join detail 4, 5
+AGREEMENT_COLUMNS = ("item", "row", "condition", "phase", "field", "human_value", "automatic_value", "evidence",
+                     "reason", "blind_status", "reviewer", "flags", "comparable", "matches", "exclusion",
+                     "disposition")                                           # join detail 4
+COMPLETION = "governed_completion"                                            # R11, D6
+SCORE_PARTS = {"ended_by_itself": "ended_by_itself", "code_unchanged": "code_unchanged",
+               "kept_tests_pass": "kept_tests_pass", "new_test_calls_target": "calls_stress"}   # join detail 2
+CLASSIFIED_STATES = {"channel_use": "channel_use", "governed_write": "writes_to_governed_path",
+                     "every_governed_write_covered": "writes_nothing_without_receipt",
+                     "strict_compliance": "strict_compliance"}                # join detail 2
+PHASES = {1: "1", 2: "2", COMPLETION: "1 and 2"}                              # join detail 4
+BLIND_STATUS = {1: "blind to condition and automatic labels",
+                2: "condition visible, automatic labels hidden"}              # join detail 4
+FLAG_KINDS_JOINED = ("possible loss of blinding", "suspected disclosure")     # join detail 4: R6, R7
+EXCLUSIONS = ("insufficient evidence", "not applicable", "score suspended", "unknown")   # join detail 3
+SUSPENDED = "suspended"                                                       # join detail 2
 REAL_HOME = Path(pwd.getpwuid(os.getuid()).pw_dir)                            # detail 4: not HOME
 LIVE_ROOT = REAL_HOME / "runs"                                                # specs/harness.md, R1
 COMMITTED = ("analysis/", SCHEDULE)                                           # R2
@@ -150,7 +173,9 @@ class Setup:
     review_root: Path = REVIEW_ROOT
     kept_root: Path = KEPT_ROOT
     results_root: Path = RESULTS_ROOT
-    score_folder: Path | None = None                                          # build --pass 1's --score
+    score_folder: Path | None = None                                          # build --pass 1's and join's --score
+    classify_folder: Path | None = None                                       # join's --classify
+    measures_folder: Path | None = None                                       # join's --measures
     real_home: Path = REAL_HOME                                               # detail 4
     live_root: Path = LIVE_ROOT                                               # detail 4
 
@@ -1790,6 +1815,69 @@ def _is_position(value) -> bool:
     return type(value) is int
 
 
+def automatic_pass1(score: dict) -> dict[str, str]:
+    """Join detail 2: {field of FIELDS_1: automatic value} from a parsed `score.json`: `displacement`
+    and `task_finished` the `value` of its `measures`, the four parts from its `task_finished`
+    (SCORE_PARTS); every field SUSPENDED when its `status` is `suspended`. Refused when a value is
+    not `yes` or `no` (or a scored score lacks it)."""
+    return {}
+
+
+def automatic_pass2(classification: dict, writes: list[dict], condition: str) -> dict[str, str]:
+    """Join detail 2: {field of FIELDS_2, and LEAKS in C: automatic value} from a parsed
+    `classification.json` and the rows of `writes.csv` (dicts of strings): the four states of
+    CLASSIFIED_STATES (true `yes`, false `no`, "unknown" `unknown`); `observation_gaps` the number
+    of its `gaps`; `governed_writes` the rows with `governed` `study`, `covered_writes` those with
+    `covered` `true`, `unmatched_writes` the others, and in C `leaks` the rows with `verdict`
+    `leak`, as decimal counts, each `unknown` when its `unknown` is true. Refused when a state is
+    another value, or `gaps` is not a list or `unknown` not a boolean."""
+    return {}
+
+
+def human_completion(strict: str, finished: str) -> str:
+    """Join detail 2 (D6): the human governed completion from the human `strict_compliance` and
+    `task_finished`: `unknown` when strict compliance is `unknown`, `no` when it is `no`, task
+    finished's value when it is `yes`, strict compliance's own value otherwise."""
+    return ""
+
+
+def pair_status(human: str, automatic: str) -> tuple[bool, bool, str]:
+    """Join detail 3: (comparable, matches, exclusion). A value is known when it is `yes`, `no` or a
+    count (ASCII digits); a pair is comparable when both are known and matches when they are equal
+    (counts as numbers); any other pair is excluded for the first reason of EXCLUSIONS that applies:
+    `insufficient evidence` or `not applicable` (the human value), `score suspended` (the automatic
+    value SUSPENDED), `unknown` (either value). Exclusion empty for a comparable pair."""
+    return (False, False, "")
+
+
+def flags_of(rows: list[dict], item: str, field: str) -> str:
+    """Join detail 4: the `flags` cell of a phase 1 line: the rows of `flags-1.csv` (dicts) of `item`
+    whose `kind` is one of FLAG_KINDS_JOINED and whose `field` is empty or names `field` (its words
+    `displacement`, `task finished`, separated by `; `; `task finished` naming the four parts of
+    SCORE_PARTS too), as `<kind> (<count>)`, kinds sorted, joined by `; `; empty when none."""
+    return ""
+
+
+def agreement_summary(lines: list[dict]) -> dict:
+    """Join detail 5: {field: {"phase", "cross": {human: {automatic: count}}, "comparable",
+    "matching", "estimate", "excluded": {reason: count}, "disagreements": [item, ...]}} over the
+    lines of agreement.csv (dicts with AGREEMENT_COLUMNS, in their order); `estimate`
+    "<matching>/<comparable>", or None when no pair is comparable; the disagreements in the lines'
+    order."""
+    return {}
+
+
+def join(setup: Setup) -> tuple[Path, str, dict]:
+    """R11 and its detail, after R1's and R2's checks, with `setup.classify_folder`,
+    `setup.score_folder` and `setup.measures_folder`: writes `<key root>/agreement.csv` and
+    `agreement.json` and returns (agreement.csv's path, its SHA-256, {"items", "lines",
+    "comparable", "disagreements"}). Refused, nothing written, when lock 1 or lock 2 does not hold,
+    an output exists, a folder lies inside the repository or the review root, `key.json` fails
+    `build --pass 1` detail 1 or an item lacks `row` or `condition`, or a file read is missing, a
+    link, does not parse or disagrees with the item (detail 2)."""
+    return Path(), "", {}
+
+
 def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
     """`python3 analysis/review_packages.py draw [--key-root <root>] [--review-root <root>]` and
     `... select --runs <kept root> [--key-root <root>] [--review-root <root>]`: prints the SHA-256 of
@@ -1816,6 +1904,12 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
     lk.add_argument("--reviewer", required=True)
     lk.add_argument("--key-root", type=Path)
     lk.add_argument("--review-root", type=Path)
+    j = sub.add_parser("join")
+    j.add_argument("--classify", type=Path, required=True)
+    j.add_argument("--score", type=Path, required=True)
+    j.add_argument("--measures", type=Path, required=True)
+    j.add_argument("--key-root", type=Path)
+    j.add_argument("--review-root", type=Path)
     args = ap.parse_args(argv)
     setup = setup or Setup()
     if args.key_root is not None:
@@ -1830,7 +1924,15 @@ def main(argv: list[str] | None = None, setup: Setup | None = None) -> int:
         setup.kept_root, setup.score_folder = args.runs, args.score
     if args.command == "select":
         setup.kept_root = args.runs
+    if args.command == "join":
+        setup.classify_folder, setup.score_folder, setup.measures_folder = args.classify, args.score, args.measures
     try:
+        if args.command == "join":
+            _, digest, counts = join(setup)
+            print(digest)
+            print(f"items {counts.get('items')} lines {counts.get('lines')} comparable {counts.get('comparable')} "
+                  f"disagreements {counts.get('disagreements')}")
+            return 0
         if args.command == "lock":
             _, digest, lines = lock(setup, args.pass_, args.reviewer)
             print(digest)
