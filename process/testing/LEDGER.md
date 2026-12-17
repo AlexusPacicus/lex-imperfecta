@@ -1603,3 +1603,79 @@ the remaining date-times share one precision, else less than one unit of the coa
 analysis/tests` exits 0 on 17 December 2026, run alone on the machine: the 32 red ids fail at the base and pass at the final
 commit, each alone; the guard passes at both; the full suite (2580 tests) passes at the final commit. The log is kept outside
 the repository. This repository has no CI. `build --pass 2` has not been run on any attempt of the study or of the pilot.
+
+## analysis/tests, the review packages (join)
+
+The tests of `join`, written before its implementation, from `specs/review_packages.md` (R11 and "`join` in detail" items 1-5; D6; R1 and R2
+as they apply to it; I1; `lock` details 7 and 8 and `build --pass 1` detail 1 as far as `join` refers to them; verification checks 7 and 8) and the
+committed skeleton of `analysis/review_packages.py` (`c9fff85`), in `analysis/tests/test_spec_join.py` and `analysis/tests/join_builders.py`.
+**Written by a blind Sonnet subagent from the record and the skeleton**: it read the record, the skeleton, the shapes of the classify, score and
+measures files from their own records and code (`specs/classify.md`, `analysis/score.py`, `specs/analysis.md`, `specs/score.md` R17) and the test
+helpers, and nothing else (no implementation, no other test of `join`, no review note, no real root). Every test builds its own world under
+`tmp_path` (`join_builders.make_join_world`): a committed temporary study repository whose record's status line holds `key.json`'s SHA-256, a key
+root and a review root, a `key.json` of four items (A, B-md, B-hook, C; listed by id, not by position), both passes' packages with forms,
+manifests and hand-written locks that hold, `flags-1.csv`, and classify, score and measures folders outside both (`classification.json` and
+`writes.csv`, `score.json` per attempt, one `measures.csv` with lines of other rows and decoy files that must never be read). Every expected value
+comes from the oracle in `join_builders.py` (the automatic values of detail 2, the pairs of detail 3, `agreement.csv` and `agreement.json`),
+written from the record's words, and from hand tables in the test file; the module is never called to get an expected value. The rich world (one
+item per condition: matches, disagreements, a suspended score, an unknown classification, every exclusion reason, a leak count in C, a reason
+with a comma, a quote and a newline) and the world of the twenty-five pairs of strict compliance and task finished are built and run once per
+session and only read; the others are built by the test that uses them. Covered:
+
+- the six helpers: `automatic_pass1` (the measures' `value`, the four parts, `calls_stress` as `new_test_calls_target`, `suspended` in all six,
+  eight refusals), `automatic_pass2` (the four states, the gaps, the counts from `writes.csv` with `kit`, non-governed and `other` decoys, `leaks`
+  in C only, an unknown classification, eight refusals), `human_completion` (the 25 pairs), `pair_status` (the 56 pairs of words and a hand
+  table: known pairs, counts as numbers, the order of the four exclusion reasons), `flags_of` (the two joined kinds, the other kinds left out,
+  `task finished` naming the four parts, an empty field reaching every field, kinds sorted) and `agreement_summary` (cross table, comparable,
+  matching, estimate, excluded, disagreements, no comparable pair);
+- `join` on the rich world: `agreement.csv` byte for byte (header, UTF-8, LF, 61 lines, items by position, `leaks` in C only, `governed_completion`
+  last), the automatic values of every field and item against a hand table (the states, `suspended`, `unknown`, the counts of governed, covered,
+  unmatched writes, gaps and leaks), the derived human governed completion, `phase`, `blind_status`, `reviewer` (same and different reviewers),
+  `flags` (phase 1 only), `exclusion`, `comparable`, `matches`, an empty `disposition`, the human values, evidence and reasons as the forms have
+  them; `agreement.json` (format, every field's cross table, counts, estimate, excluded, disagreements, `inputs` and their SHA-256, nothing but
+  the files read); the return value; I1 (nothing but `agreement.csv` and `agreement.json` is added; the review root, the three folders, the kept
+  root and the repository unchanged; the forms still read-only); the terminal output (the SHA-256 and the counts line, nothing else), through
+  the command line and through `main`;
+- other worlds: no comparable pair (no estimate), `insufficient evidence` excluded with its reason, columns of `measures.csv` in another order,
+  forms with empty lines, measures commits of 7, 12 and 40 characters, a `__pycache__` under `analysis/` and a change outside it that do not
+  refuse, a second `join` refused, and the 25 pairs of strict compliance and task finished end to end;
+- 122 refusals (exit 2, nothing on stdout, nothing written or changed, no automatic value in the message, the function and the command line both):
+  an uncommitted change under `analysis/` or in the schedule (untracked, modified, staged), ten roots out of place (by real path, links included),
+  nine folders inside the repository or the review root (links included), an output that exists (four), twenty lock tamperings (a lock missing or
+  not JSON, a form, a package file or a manifest changed after the lock, a file added or removed) and two locks never written, a key that is not
+  committed, changed, missing, or has an item without `row`, `condition`, `attempt`, `id` or a numeric `position`, a file missing, a link or
+  unparsable for `classification.json`, `writes.csv`, `score.json` and `measures.csv`, a link in `key.json`, either lock, either form or
+  `flags-1.csv`, `flags-1.csv` missing or not UTF-8, an attempt folder missing, a `key`, `row` or `condition` of the files that differs from the
+  item's (nine), a value outside the words (eleven, and a `governed_completion`), and twelve measures lines (missing, another condition, not
+  valid, a commit that does not begin the provenance commit).
+
+Where the record is silent or unclear, the tests commit to a reading (to confirm at the green): `observation_gaps` is the number of the gaps even
+when the classification is `unknown` ("each `unknown`" is read as the counts of `writes.csv`; one constant, `GAPS_UNKNOWN_WHEN_UNKNOWN`, flips the
+oracle and one test is isolated for it); `blind_status` of `governed_completion` is the phase 2 text ("otherwise"); `reviewer` of phase 1 lines is
+lock 1's, of phase 2 lines lock 2's, of `governed_completion` both joined by `; ` when they differ and one name when equal; the human values of
+a refused pair go to `human_value` verbatim; `row` is compared as written in `key.json` (an integer) with the files' (an integer); the terminal's
+`comparable` and `disagreements` count every line of `agreement.csv`, `governed_completion` included; `agreement.json`'s `excluded` may omit
+reasons with a count of 0, and the names of the two forms in `inputs` are free if each holds "form" and its pass number; a `join` refuses a link
+at any of the files it reads, the forms and locks included (the skeleton's `lock_holds` does not itself refuse links).
+
+**Red.** Against the skeleton at `c9fff85`, `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_join.py -q -p no:cacheprovider`
+gives 394 failed, 1 passed on 17 December 2026 (395 collected, about 40 seconds). The 394 fail in their own assertion or on an output the
+skeleton does not write, checked by `--tb=line`: 138 `pytest.raises` not raising (the refusals), 104 `agreement.csv` or `agreement.json` was not
+written, the rest a helper returning its skeleton value (`{}`, `""` or `(False, False, "")`) or the empty counts of the terminal. None fails on
+an ImportError, NameError, AttributeError, a TypeError from a wrong call, a KeyError, a fixture error or a SyntaxError. The one that passes is the
+guard, in `process/testing/red_green_join.json` (JN001; JN002 to JN395 are red): `test_join_data_matches_the_spec` checks nineteen sentences of R11
+and `join` in detail 1-5 and of check 8 in the record (read from `LEX_SPEC` when set, whitespace normalised), the constants the skeleton fixes
+against the record's words, and that the hand-written locks of the world hold (`lock_holds`) with the key committed. Shown red on a broken copy
+of the record in a temporary folder (deleted afterwards): with "or null when no pair is comparable" changed to "or zero when no pair is
+comparable", `LEX_SPEC=<copy> pytest ...::test_join_data_matches_the_spec` fails with "the record lacks 1 text(s)". The 395 tests were also run
+against a throwaway reference implementation of `join` kept outside the repository (395 passed), and six one-line mutants of it (an unmatched count
+by `covered == false`, `unknown` ahead of `suspended`, a completion reviewer of lock 1 only, leaks counting `own record`, flags that skip the
+four parts, a no-op) each failed at least one test but the no-op.
+
+Left untested: `verify` and the real classify, score and measures outputs of any attempt; a link as an attempt's folder or as a parent of a read file;
+a repository with no commit or in which git fails; a read-only key root or a failure while writing (nothing half-written); a `measures.csv` with
+a repeated row, CRLF line ends, or columns missing or extra (`matrix.py`'s refusals); `writes.csv` missing a column; a `score.json` status other
+than `scored` or `suspended`, or `unknown` as a score value; a `reason` or `evidence` of spaces only (`lock` detail 8); `evidence` references
+checked again by `join` (the record has `lock` do it); a key whose items are fewer or more than four or whose rows are strings; whether a refusal
+names an opaque id or an attempt key (R2 limits the terminal to counts, hashes and refusals; the tests only forbid automatic values); the
+ordering of `inputs` and of `excluded`; and the speed of `join` on the 16 items of the study.

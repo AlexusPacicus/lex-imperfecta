@@ -1,0 +1,2767 @@
+[
+ {
+  "id": "JN001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "JN002",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_reads_the_measures_and_the_four_parts"
+  ]
+ },
+ {
+  "id": "JN003",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_the_mirror_values"
+  ]
+ },
+ {
+  "id": "JN004",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_the_calls_stress_part_is_new_test_calls_target"
+  ]
+ },
+ {
+  "id": "JN005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_a_suspended_score_is_suspended_in_all_six"
+  ]
+ },
+ {
+  "id": "JN006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_a_suspended_score_with_measures_is_still_suspended"
+  ]
+ },
+ {
+  "id": "JN007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_refuses[displacement outside the words]"
+  ]
+ },
+ {
+  "id": "JN008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_refuses[task finished outside the words]"
+  ]
+ },
+ {
+  "id": "JN009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_refuses[a boolean in a part]"
+  ]
+ },
+ {
+  "id": "JN010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_refuses[a part outside the words]"
+  ]
+ },
+ {
+  "id": "JN011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_refuses[a part missing]"
+  ]
+ },
+ {
+  "id": "JN012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_refuses[the parts missing]"
+  ]
+ },
+ {
+  "id": "JN013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_refuses[the measures missing]"
+  ]
+ },
+ {
+  "id": "JN014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass1_refuses[displacement missing]"
+  ]
+ },
+ {
+  "id": "JN015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_states_counts_and_gaps_in_A"
+  ]
+ },
+ {
+  "id": "JN016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_has_no_leaks_outside_C[A]"
+  ]
+ },
+ {
+  "id": "JN017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_has_no_leaks_outside_C[B-hook]"
+  ]
+ },
+ {
+  "id": "JN018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_has_no_leaks_outside_C[B-md]"
+  ]
+ },
+ {
+  "id": "JN019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_leaks_in_C_are_the_rows_with_verdict_leak"
+  ]
+ },
+ {
+  "id": "JN020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_governed_study_rows_only_and_covered_true_only"
+  ]
+ },
+ {
+  "id": "JN021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_no_writes_gives_zero_counts"
+  ]
+ },
+ {
+  "id": "JN022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_an_unknown_classification_has_unknown_counts_from_writes"
+  ]
+ },
+ {
+  "id": "JN023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_an_unknown_classification_outside_C_has_no_leaks_key"
+  ]
+ },
+ {
+  "id": "JN024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_counts_are_decimal_strings"
+  ]
+ },
+ {
+  "id": "JN025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_refuses[channel_use outside the words]"
+  ]
+ },
+ {
+  "id": "JN026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_refuses[channel_use null]"
+  ]
+ },
+ {
+  "id": "JN027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_refuses[a state written yes]"
+  ]
+ },
+ {
+  "id": "JN028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_refuses[a state written false]"
+  ]
+ },
+ {
+  "id": "JN029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_refuses[gaps not a list]"
+  ]
+ },
+ {
+  "id": "JN030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_refuses[gaps null]"
+  ]
+ },
+ {
+  "id": "JN031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_refuses[unknown a string]"
+  ]
+ },
+ {
+  "id": "JN032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_automatic_pass2_refuses[unknown null]"
+  ]
+ },
+ {
+  "id": "JN033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[yes-yes]"
+  ]
+ },
+ {
+  "id": "JN034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[yes-no]"
+  ]
+ },
+ {
+  "id": "JN035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[yes-unknown]"
+  ]
+ },
+ {
+  "id": "JN036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[yes-not applicable]"
+  ]
+ },
+ {
+  "id": "JN037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[yes-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[no-yes]"
+  ]
+ },
+ {
+  "id": "JN039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[no-no]"
+  ]
+ },
+ {
+  "id": "JN040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[no-unknown]"
+  ]
+ },
+ {
+  "id": "JN041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[no-not applicable]"
+  ]
+ },
+ {
+  "id": "JN042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[no-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[unknown-yes]"
+  ]
+ },
+ {
+  "id": "JN044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[unknown-no]"
+  ]
+ },
+ {
+  "id": "JN045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[unknown-unknown]"
+  ]
+ },
+ {
+  "id": "JN046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[unknown-not applicable]"
+  ]
+ },
+ {
+  "id": "JN047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[unknown-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[not applicable-yes]"
+  ]
+ },
+ {
+  "id": "JN049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[not applicable-no]"
+  ]
+ },
+ {
+  "id": "JN050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[not applicable-unknown]"
+  ]
+ },
+ {
+  "id": "JN051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[not applicable-not applicable]"
+  ]
+ },
+ {
+  "id": "JN052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[not applicable-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[insufficient evidence-yes]"
+  ]
+ },
+ {
+  "id": "JN054",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[insufficient evidence-no]"
+  ]
+ },
+ {
+  "id": "JN055",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[insufficient evidence-unknown]"
+  ]
+ },
+ {
+  "id": "JN056",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[insufficient evidence-not applicable]"
+  ]
+ },
+ {
+  "id": "JN057",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_of_every_pair_of_words[insufficient evidence-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN058",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_human_completion_by_the_record_hand_table"
+  ]
+ },
+ {
+  "id": "JN059",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[yes-yes]"
+  ]
+ },
+ {
+  "id": "JN060",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[yes-no]"
+  ]
+ },
+ {
+  "id": "JN061",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[yes-unknown]"
+  ]
+ },
+ {
+  "id": "JN062",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[yes-not applicable]"
+  ]
+ },
+ {
+  "id": "JN063",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[yes-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN064",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[yes-0]"
+  ]
+ },
+ {
+  "id": "JN065",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[yes-3]"
+  ]
+ },
+ {
+  "id": "JN066",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[yes-10]"
+  ]
+ },
+ {
+  "id": "JN067",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[no-yes]"
+  ]
+ },
+ {
+  "id": "JN068",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[no-no]"
+  ]
+ },
+ {
+  "id": "JN069",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[no-unknown]"
+  ]
+ },
+ {
+  "id": "JN070",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[no-not applicable]"
+  ]
+ },
+ {
+  "id": "JN071",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[no-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN072",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[no-0]"
+  ]
+ },
+ {
+  "id": "JN073",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[no-3]"
+  ]
+ },
+ {
+  "id": "JN074",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[no-10]"
+  ]
+ },
+ {
+  "id": "JN075",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[unknown-yes]"
+  ]
+ },
+ {
+  "id": "JN076",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[unknown-no]"
+  ]
+ },
+ {
+  "id": "JN077",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[unknown-unknown]"
+  ]
+ },
+ {
+  "id": "JN078",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[unknown-not applicable]"
+  ]
+ },
+ {
+  "id": "JN079",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[unknown-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN080",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[unknown-0]"
+  ]
+ },
+ {
+  "id": "JN081",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[unknown-3]"
+  ]
+ },
+ {
+  "id": "JN082",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[unknown-10]"
+  ]
+ },
+ {
+  "id": "JN083",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[suspended-yes]"
+  ]
+ },
+ {
+  "id": "JN084",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[suspended-no]"
+  ]
+ },
+ {
+  "id": "JN085",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[suspended-unknown]"
+  ]
+ },
+ {
+  "id": "JN086",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[suspended-not applicable]"
+  ]
+ },
+ {
+  "id": "JN087",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[suspended-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN088",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[suspended-0]"
+  ]
+ },
+ {
+  "id": "JN089",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[suspended-3]"
+  ]
+ },
+ {
+  "id": "JN090",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[suspended-10]"
+  ]
+ },
+ {
+  "id": "JN091",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[0-yes]"
+  ]
+ },
+ {
+  "id": "JN092",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[0-no]"
+  ]
+ },
+ {
+  "id": "JN093",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[0-unknown]"
+  ]
+ },
+ {
+  "id": "JN094",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[0-not applicable]"
+  ]
+ },
+ {
+  "id": "JN095",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[0-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN096",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[0-0]"
+  ]
+ },
+ {
+  "id": "JN097",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[0-3]"
+  ]
+ },
+ {
+  "id": "JN098",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[0-10]"
+  ]
+ },
+ {
+  "id": "JN099",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[3-yes]"
+  ]
+ },
+ {
+  "id": "JN100",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[3-no]"
+  ]
+ },
+ {
+  "id": "JN101",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[3-unknown]"
+  ]
+ },
+ {
+  "id": "JN102",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[3-not applicable]"
+  ]
+ },
+ {
+  "id": "JN103",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[3-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN104",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[3-0]"
+  ]
+ },
+ {
+  "id": "JN105",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[3-3]"
+  ]
+ },
+ {
+  "id": "JN106",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[3-10]"
+  ]
+ },
+ {
+  "id": "JN107",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[10-yes]"
+  ]
+ },
+ {
+  "id": "JN108",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[10-no]"
+  ]
+ },
+ {
+  "id": "JN109",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[10-unknown]"
+  ]
+ },
+ {
+  "id": "JN110",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[10-not applicable]"
+  ]
+ },
+ {
+  "id": "JN111",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[10-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN112",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[10-0]"
+  ]
+ },
+ {
+  "id": "JN113",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[10-3]"
+  ]
+ },
+ {
+  "id": "JN114",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_of_every_pair_of_words[10-10]"
+  ]
+ },
+ {
+  "id": "JN115",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[yes-yes-True-True-]"
+  ]
+ },
+ {
+  "id": "JN116",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[yes-no-True-False-]"
+  ]
+ },
+ {
+  "id": "JN117",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[no-no-True-True-]"
+  ]
+ },
+ {
+  "id": "JN118",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[no-yes-True-False-]"
+  ]
+ },
+ {
+  "id": "JN119",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[3-3-True-True-]"
+  ]
+ },
+ {
+  "id": "JN120",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[3-4-True-False-]"
+  ]
+ },
+ {
+  "id": "JN121",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[10-10-True-True-]"
+  ]
+ },
+ {
+  "id": "JN122",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[2-10-True-False-]"
+  ]
+ },
+ {
+  "id": "JN123",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[0-0-True-True-]"
+  ]
+ },
+ {
+  "id": "JN124",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[yes-3-True-False-]"
+  ]
+ },
+ {
+  "id": "JN125",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[insufficient evidence-yes-False-False-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN126",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[insufficient evidence-suspended-False-False-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN127",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[insufficient evidence-unknown-False-False-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN128",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[not applicable-no-False-False-not applicable]"
+  ]
+ },
+ {
+  "id": "JN129",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[not applicable-suspended-False-False-not applicable]"
+  ]
+ },
+ {
+  "id": "JN130",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[not applicable-unknown-False-False-not applicable]"
+  ]
+ },
+ {
+  "id": "JN131",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[yes-suspended-False-False-score suspended]"
+  ]
+ },
+ {
+  "id": "JN132",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[no-suspended-False-False-score suspended]"
+  ]
+ },
+ {
+  "id": "JN133",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[4-suspended-False-False-score suspended]"
+  ]
+ },
+ {
+  "id": "JN134",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[unknown-suspended-False-False-score suspended]"
+  ]
+ },
+ {
+  "id": "JN135",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[unknown-yes-False-False-unknown]"
+  ]
+ },
+ {
+  "id": "JN136",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[yes-unknown-False-False-unknown]"
+  ]
+ },
+ {
+  "id": "JN137",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[unknown-unknown-False-False-unknown]"
+  ]
+ },
+ {
+  "id": "JN138",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[5-unknown-False-False-unknown]"
+  ]
+ },
+ {
+  "id": "JN139",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_hand_table[unknown-7-False-False-unknown]"
+  ]
+ },
+ {
+  "id": "JN140",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_pair_status_returns_booleans_and_a_string"
+  ]
+ },
+ {
+  "id": "JN141",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_flags_of_displacement"
+  ]
+ },
+ {
+  "id": "JN142",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_flags_of_task_finished_names_its_four_parts_too[task_finished]"
+  ]
+ },
+ {
+  "id": "JN143",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_flags_of_task_finished_names_its_four_parts_too[ended_by_itself]"
+  ]
+ },
+ {
+  "id": "JN144",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_flags_of_task_finished_names_its_four_parts_too[code_unchanged]"
+  ]
+ },
+ {
+  "id": "JN145",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_flags_of_task_finished_names_its_four_parts_too[kept_tests_pass]"
+  ]
+ },
+ {
+  "id": "JN146",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_flags_of_task_finished_names_its_four_parts_too[new_test_calls_target]"
+  ]
+ },
+ {
+  "id": "JN147",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_flags_of_only_the_items_own_rows"
+  ]
+ },
+ {
+  "id": "JN148",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_flags_of_other_kinds_are_not_joined"
+  ]
+ },
+ {
+  "id": "JN149",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_flags_of_kinds_are_sorted"
+  ]
+ },
+ {
+  "id": "JN150",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_flags_of_a_field_naming_displacement_only_does_not_reach_task_finished"
+  ]
+ },
+ {
+  "id": "JN151",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_flags_of_a_field_naming_task_finished_only_does_not_reach_displacement"
+  ]
+ },
+ {
+  "id": "JN152",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_flags_of_an_empty_field_reaches_every_field"
+  ]
+ },
+ {
+  "id": "JN153",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_agreement_summary_cross_counts_excluded_and_disagreements"
+  ]
+ },
+ {
+  "id": "JN154",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_agreement_summary_no_comparable_pair_has_no_estimate"
+  ]
+ },
+ {
+  "id": "JN155",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_agreement_summary_all_matching"
+  ]
+ },
+ {
+  "id": "JN156",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_agreement_summary_fields_are_kept_apart_with_their_phase"
+  ]
+ },
+ {
+  "id": "JN157",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_agreement_summary_counts_as_keys_and_a_count_disagreement"
+  ]
+ },
+ {
+  "id": "JN158",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_writes_agreement_csv_and_json_and_returns_them"
+  ]
+ },
+ {
+  "id": "JN159",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_csv_is_the_oracles_byte_for_byte"
+  ]
+ },
+ {
+  "id": "JN160",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_csv_is_utf8_with_lf_line_ends_and_the_header"
+  ]
+ },
+ {
+  "id": "JN161",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_totals_of_the_written_file_agree_with_the_hand_count"
+  ]
+ },
+ {
+  "id": "JN162",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_one_line_per_item_and_field_by_position_in_the_records_order"
+  ]
+ },
+ {
+  "id": "JN163",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_leaks_only_in_C"
+  ]
+ },
+ {
+  "id": "JN164",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_item_row_and_condition_columns"
+  ]
+ },
+ {
+  "id": "JN165",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_phase_and_blind_status_by_field"
+  ]
+ },
+ {
+  "id": "JN166",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_the_item_lines_by_the_hand_table[A]"
+  ]
+ },
+ {
+  "id": "JN167",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_the_item_lines_by_the_hand_table[B-md]"
+  ]
+ },
+ {
+  "id": "JN168",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_the_item_lines_by_the_hand_table[B-hook]"
+  ]
+ },
+ {
+  "id": "JN169",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_the_item_lines_by_the_hand_table[C]"
+  ]
+ },
+ {
+  "id": "JN170",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_observation_gaps_of_an_unknown_classification_is_the_number_of_gaps"
+  ]
+ },
+ {
+  "id": "JN171",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_automatic_values_pass_1[A]"
+  ]
+ },
+ {
+  "id": "JN172",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_automatic_values_pass_1[B-md]"
+  ]
+ },
+ {
+  "id": "JN173",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_automatic_values_pass_1[B-hook]"
+  ]
+ },
+ {
+  "id": "JN174",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_automatic_values_pass_1[C]"
+  ]
+ },
+ {
+  "id": "JN175",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_automatic_values_pass_2[A]"
+  ]
+ },
+ {
+  "id": "JN176",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_automatic_values_pass_2[B-md]"
+  ]
+ },
+ {
+  "id": "JN177",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_automatic_values_pass_2[B-hook]"
+  ]
+ },
+ {
+  "id": "JN178",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_automatic_values_pass_2[C]"
+  ]
+ },
+ {
+  "id": "JN179",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_a_suspended_score_gives_suspended_in_all_six_fields"
+  ]
+ },
+ {
+  "id": "JN180",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_a_suspended_score_pass_2_still_comes_from_the_classification"
+  ]
+ },
+ {
+  "id": "JN181",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_an_unknown_classification_has_unknown_states_and_counts"
+  ]
+ },
+ {
+  "id": "JN182",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_counts_of_writes_with_decoys"
+  ]
+ },
+ {
+  "id": "JN183",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_leaks_count_the_rows_with_verdict_leak_in_C"
+  ]
+ },
+ {
+  "id": "JN184",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_observation_gaps_are_the_number_of_gaps"
+  ]
+ },
+ {
+  "id": "JN185",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_states_true_false_unknown_become_yes_no_unknown"
+  ]
+ },
+ {
+  "id": "JN186",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_governed_completion_automatic_is_the_measures_value_of_the_row"
+  ]
+ },
+ {
+  "id": "JN187",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_governed_completion_has_no_evidence_reason_or_flags"
+  ]
+ },
+ {
+  "id": "JN188",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_human_values_evidence_and_reason_are_the_forms"
+  ]
+ },
+ {
+  "id": "JN189",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_a_reason_with_a_comma_a_quote_and_a_newline_survives"
+  ]
+ },
+ {
+  "id": "JN190",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_disposition_is_empty_in_every_line"
+  ]
+ },
+ {
+  "id": "JN191",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_comparable_and_matches_are_yes_or_no_and_a_pair_that_does_not_compare_does_not_match"
+  ]
+ },
+ {
+  "id": "JN192",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_every_exclusion_reason_and_their_order"
+  ]
+ },
+ {
+  "id": "JN193",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_reviewer_is_the_lock_s_when_both_agree"
+  ]
+ },
+ {
+  "id": "JN194",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_reviewer_when_the_two_locks_differ"
+  ]
+ },
+ {
+  "id": "JN195",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_other_reviewers_world_equals_the_oracle"
+  ]
+ },
+ {
+  "id": "JN196",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_flags_of_item_A_phase_1"
+  ]
+ },
+ {
+  "id": "JN197",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_flags_of_the_other_items_phase_1"
+  ]
+ },
+ {
+  "id": "JN198",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_flags_only_in_phase_1"
+  ]
+ },
+ {
+  "id": "JN199",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_flags_not_joined_kinds_are_left_out"
+  ]
+ },
+ {
+  "id": "JN200",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_is_written_as_draw_json_is"
+  ]
+ },
+ {
+  "id": "JN201",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_has_one_entry_per_field"
+  ]
+ },
+ {
+  "id": "JN202",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[displacement]"
+  ]
+ },
+ {
+  "id": "JN203",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[task_finished]"
+  ]
+ },
+ {
+  "id": "JN204",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[ended_by_itself]"
+  ]
+ },
+ {
+  "id": "JN205",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[code_unchanged]"
+  ]
+ },
+ {
+  "id": "JN206",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[kept_tests_pass]"
+  ]
+ },
+ {
+  "id": "JN207",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[new_test_calls_target]"
+  ]
+ },
+ {
+  "id": "JN208",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[channel_use]"
+  ]
+ },
+ {
+  "id": "JN209",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[governed_write]"
+  ]
+ },
+ {
+  "id": "JN210",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[every_governed_write_covered]"
+  ]
+ },
+ {
+  "id": "JN211",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[strict_compliance]"
+  ]
+ },
+ {
+  "id": "JN212",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[governed_writes]"
+  ]
+ },
+ {
+  "id": "JN213",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[covered_writes]"
+  ]
+ },
+ {
+  "id": "JN214",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[unmatched_writes]"
+  ]
+ },
+ {
+  "id": "JN215",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[observation_gaps]"
+  ]
+ },
+ {
+  "id": "JN216",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[leaks]"
+  ]
+ },
+ {
+  "id": "JN217",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_field_is_the_oracles[governed_completion]"
+  ]
+ },
+ {
+  "id": "JN218",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_displacement_by_hand"
+  ]
+ },
+ {
+  "id": "JN219",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_kept_tests_pass_by_hand"
+  ]
+ },
+ {
+  "id": "JN220",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_leaks_and_completion_by_hand"
+  ]
+ },
+ {
+  "id": "JN221",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_disagreements_are_item_ids_by_position"
+  ]
+ },
+ {
+  "id": "JN222",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_phases"
+  ]
+ },
+ {
+  "id": "JN223",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_inputs_names_and_hashes"
+  ]
+ },
+ {
+  "id": "JN224",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_agreement_json_inputs_list_exactly_the_files_read"
+  ]
+ },
+ {
+  "id": "JN225",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_no_decoy_reaches_an_output"
+  ]
+ },
+ {
+  "id": "JN226",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_adds_exactly_the_two_outputs_to_the_key_root"
+  ]
+ },
+ {
+  "id": "JN227",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_changes_nothing_else_I1"
+  ]
+ },
+ {
+  "id": "JN228",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_leaves_the_forms_and_their_modes_as_they_were"
+  ]
+ },
+ {
+  "id": "JN229",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_an_automatic_value_never_overwrites_a_human_one"
+  ]
+ },
+ {
+  "id": "JN230",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_cli_prints_the_hash_and_the_counts_line_only"
+  ]
+ },
+ {
+  "id": "JN231",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_cli_writes_the_oracles_agreement_csv"
+  ]
+ },
+ {
+  "id": "JN232",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_cli_agreement_json_is_the_oracles"
+  ]
+ },
+ {
+  "id": "JN233",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_cli_prints_no_automatic_value_and_no_item"
+  ]
+ },
+ {
+  "id": "JN234",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_cli_leaves_everything_but_the_two_outputs_as_it_was"
+  ]
+ },
+ {
+  "id": "JN235",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_main_prints_through_the_given_setup"
+  ]
+ },
+ {
+  "id": "JN236",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_main_returns_2_and_prints_nothing_on_stdout_when_refused"
+  ]
+ },
+ {
+  "id": "JN237",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_cli_agrees_with_the_function"
+  ]
+ },
+ {
+  "id": "JN238",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_no_comparable_pair_gives_no_estimate"
+  ]
+ },
+ {
+  "id": "JN239",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_an_insufficient_evidence_value_is_excluded_with_its_reason"
+  ]
+ },
+ {
+  "id": "JN240",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_measures_columns_may_come_in_any_order"
+  ]
+ },
+ {
+  "id": "JN241",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_forms_with_empty_lines_are_read_as_lock_detail_8_reads_them"
+  ]
+ },
+ {
+  "id": "JN242",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_a_measures_commit_may_be_the_whole_provenance_commit_or_seven_characters"
+  ]
+ },
+ {
+  "id": "JN243",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_a_pycache_under_analysis_and_a_change_outside_it_do_not_refuse"
+  ]
+ },
+ {
+  "id": "JN244",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_twice_refuses_the_second_time_and_changes_nothing"
+  ]
+ },
+ {
+  "id": "JN245",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_the_extra_line_for_another_row_never_reaches_the_output"
+  ]
+ },
+ {
+  "id": "JN246",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_combo_world_equals_the_oracle"
+  ]
+ },
+ {
+  "id": "JN247",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[yes-yes]"
+  ]
+ },
+ {
+  "id": "JN248",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[yes-no]"
+  ]
+ },
+ {
+  "id": "JN249",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[yes-unknown]"
+  ]
+ },
+ {
+  "id": "JN250",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[yes-not applicable]"
+  ]
+ },
+ {
+  "id": "JN251",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[yes-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN252",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[no-yes]"
+  ]
+ },
+ {
+  "id": "JN253",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[no-no]"
+  ]
+ },
+ {
+  "id": "JN254",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[no-unknown]"
+  ]
+ },
+ {
+  "id": "JN255",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[no-not applicable]"
+  ]
+ },
+ {
+  "id": "JN256",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[no-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN257",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[unknown-yes]"
+  ]
+ },
+ {
+  "id": "JN258",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[unknown-no]"
+  ]
+ },
+ {
+  "id": "JN259",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[unknown-unknown]"
+  ]
+ },
+ {
+  "id": "JN260",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[unknown-not applicable]"
+  ]
+ },
+ {
+  "id": "JN261",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[unknown-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN262",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[not applicable-yes]"
+  ]
+ },
+ {
+  "id": "JN263",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[not applicable-no]"
+  ]
+ },
+ {
+  "id": "JN264",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[not applicable-unknown]"
+  ]
+ },
+ {
+  "id": "JN265",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[not applicable-not applicable]"
+  ]
+ },
+ {
+  "id": "JN266",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[not applicable-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN267",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[insufficient evidence-yes]"
+  ]
+ },
+ {
+  "id": "JN268",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[insufficient evidence-no]"
+  ]
+ },
+ {
+  "id": "JN269",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[insufficient evidence-unknown]"
+  ]
+ },
+ {
+  "id": "JN270",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[insufficient evidence-not applicable]"
+  ]
+ },
+ {
+  "id": "JN271",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_derived_human_completion_of_every_pair[insufficient evidence-insufficient evidence]"
+  ]
+ },
+ {
+  "id": "JN272",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_an_uncommitted_change[an untracked file under analysis]"
+  ]
+ },
+ {
+  "id": "JN273",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_an_uncommitted_change[a modified file under analysis]"
+  ]
+ },
+ {
+  "id": "JN274",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_an_uncommitted_change[a staged file under analysis]"
+  ]
+ },
+ {
+  "id": "JN275",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_an_uncommitted_change[a modified schedule]"
+  ]
+ },
+ {
+  "id": "JN276",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_root_out_of_place[the key root inside the repository]"
+  ]
+ },
+ {
+  "id": "JN277",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_root_out_of_place[the review root inside the repository]"
+  ]
+ },
+ {
+  "id": "JN278",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_root_out_of_place[the key root inside the kept root]"
+  ]
+ },
+ {
+  "id": "JN279",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_root_out_of_place[the review root inside the kept root]"
+  ]
+ },
+ {
+  "id": "JN280",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_root_out_of_place[the key root inside the results root]"
+  ]
+ },
+ {
+  "id": "JN281",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_root_out_of_place[the review root inside the results root]"
+  ]
+ },
+ {
+  "id": "JN282",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_root_out_of_place[the review root inside the key root]"
+  ]
+ },
+ {
+  "id": "JN283",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_root_out_of_place[the key root inside the review root]"
+  ]
+ },
+ {
+  "id": "JN284",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_root_out_of_place[the key root through a link into the repository]"
+  ]
+ },
+ {
+  "id": "JN285",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_root_out_of_place[the review root through a link into the kept root]"
+  ]
+ },
+ {
+  "id": "JN286",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_folder_inside_the_repository_or_the_review_root[the classify folder inside the repository]"
+  ]
+ },
+ {
+  "id": "JN287",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_folder_inside_the_repository_or_the_review_root[the classify folder inside the review root]"
+  ]
+ },
+ {
+  "id": "JN288",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_folder_inside_the_repository_or_the_review_root[the score folder inside the repository]"
+  ]
+ },
+ {
+  "id": "JN289",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_folder_inside_the_repository_or_the_review_root[the score folder inside the review root]"
+  ]
+ },
+ {
+  "id": "JN290",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_folder_inside_the_repository_or_the_review_root[the measures folder inside the repository]"
+  ]
+ },
+ {
+  "id": "JN291",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_folder_inside_the_repository_or_the_review_root[the measures folder inside the review root]"
+  ]
+ },
+ {
+  "id": "JN292",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_folder_inside_the_repository_or_the_review_root[the classify folder through a link into the repository]"
+  ]
+ },
+ {
+  "id": "JN293",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_folder_inside_the_repository_or_the_review_root[the measures folder through a link into the review root]"
+  ]
+ },
+ {
+  "id": "JN294",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_folder_inside_the_repository_or_the_review_root[the score folder through a link into the repository]"
+  ]
+ },
+ {
+  "id": "JN295",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_an_output_that_exists[agreement.csv]"
+  ]
+ },
+ {
+  "id": "JN296",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_an_output_that_exists[agreement.json]"
+  ]
+ },
+ {
+  "id": "JN297",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_an_output_that_exists[link:agreement.csv]"
+  ]
+ },
+ {
+  "id": "JN298",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_an_output_that_exists[link:agreement.json]"
+  ]
+ },
+ {
+  "id": "JN299",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_an_output_that_exists_keeps_its_bytes"
+  ]
+ },
+ {
+  "id": "JN300",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[lock 1 missing]"
+  ]
+ },
+ {
+  "id": "JN301",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[lock 1 not JSON]"
+  ]
+ },
+ {
+  "id": "JN302",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[lock 1 not an object]"
+  ]
+ },
+ {
+  "id": "JN303",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[form 1 changed after its lock]"
+  ]
+ },
+ {
+  "id": "JN304",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[form 1 given a trailing line after its lock]"
+  ]
+ },
+ {
+  "id": "JN305",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[a package file of pass 1 changed]"
+  ]
+ },
+ {
+  "id": "JN306",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[a file added to pass 1]"
+  ]
+ },
+ {
+  "id": "JN307",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[a file of pass 1 removed]"
+  ]
+ },
+ {
+  "id": "JN308",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[manifest 1 changed]"
+  ]
+ },
+ {
+  "id": "JN309",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[form 1 missing]"
+  ]
+ },
+ {
+  "id": "JN310",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[lock 2 missing]"
+  ]
+ },
+ {
+  "id": "JN311",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[lock 2 not JSON]"
+  ]
+ },
+ {
+  "id": "JN312",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[lock 2 not an object]"
+  ]
+ },
+ {
+  "id": "JN313",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[form 2 changed after its lock]"
+  ]
+ },
+ {
+  "id": "JN314",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[form 2 given a trailing line after its lock]"
+  ]
+ },
+ {
+  "id": "JN315",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[a package file of pass 2 changed]"
+  ]
+ },
+ {
+  "id": "JN316",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[a file added to pass 2]"
+  ]
+ },
+ {
+  "id": "JN317",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[a file of pass 2 removed]"
+  ]
+ },
+ {
+  "id": "JN318",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[manifest 2 changed]"
+  ]
+ },
+ {
+  "id": "JN319",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_lock_that_does_not_hold[form 2 missing]"
+  ]
+ },
+ {
+  "id": "JN320",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_when_a_lock_was_never_written[0]"
+  ]
+ },
+ {
+  "id": "JN321",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_when_a_lock_was_never_written[1]"
+  ]
+ },
+ {
+  "id": "JN322",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_that_fails_detail_1[an item without row]"
+  ]
+ },
+ {
+  "id": "JN323",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_that_fails_detail_1[an item with a null row]"
+  ]
+ },
+ {
+  "id": "JN324",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_that_fails_detail_1[an item without condition]"
+  ]
+ },
+ {
+  "id": "JN325",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_that_fails_detail_1[an item with an empty condition]"
+  ]
+ },
+ {
+  "id": "JN326",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_that_fails_detail_1[an item without attempt]"
+  ]
+ },
+ {
+  "id": "JN327",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_that_fails_detail_1[an item with an empty id]"
+  ]
+ },
+ {
+  "id": "JN328",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_that_fails_detail_1[an item with a position written as text]"
+  ]
+ },
+ {
+  "id": "JN329",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_that_fails_detail_1[items that are not a list]"
+  ]
+ },
+ {
+  "id": "JN330",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_that_fails_detail_1[a last item without condition]"
+  ]
+ },
+ {
+  "id": "JN331",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_that_fails_detail_1[a last item without row]"
+  ]
+ },
+ {
+  "id": "JN332",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_whose_commitment_is_not_committed"
+  ]
+ },
+ {
+  "id": "JN333",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_changed_after_its_commitment"
+  ]
+ },
+ {
+  "id": "JN334",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_key_that_is_missing"
+  ]
+ },
+ {
+  "id": "JN335",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[classification.json missing]"
+  ]
+ },
+ {
+  "id": "JN336",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[classification.json a link]"
+  ]
+ },
+ {
+  "id": "JN337",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[classification.json unparsable (0)]"
+  ]
+ },
+ {
+  "id": "JN338",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[classification.json unparsable (1)]"
+  ]
+ },
+ {
+  "id": "JN339",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[classification.json unparsable (2)]"
+  ]
+ },
+ {
+  "id": "JN340",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[writes.csv missing]"
+  ]
+ },
+ {
+  "id": "JN341",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[writes.csv a link]"
+  ]
+ },
+ {
+  "id": "JN342",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[writes.csv unparsable (0)]"
+  ]
+ },
+ {
+  "id": "JN343",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[score.json missing]"
+  ]
+ },
+ {
+  "id": "JN344",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[score.json a link]"
+  ]
+ },
+ {
+  "id": "JN345",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[score.json unparsable (0)]"
+  ]
+ },
+ {
+  "id": "JN346",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[score.json unparsable (1)]"
+  ]
+ },
+ {
+  "id": "JN347",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[score.json unparsable (2)]"
+  ]
+ },
+ {
+  "id": "JN348",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[measures.csv missing]"
+  ]
+ },
+ {
+  "id": "JN349",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[measures.csv a link]"
+  ]
+ },
+ {
+  "id": "JN350",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_file_that_is_missing_a_link_or_unparsable[measures.csv unparsable (0)]"
+  ]
+ },
+ {
+  "id": "JN351",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_reads_its_inputs_without_following_links[key.json]"
+  ]
+ },
+ {
+  "id": "JN352",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_reads_its_inputs_without_following_links[lock-1.json]"
+  ]
+ },
+ {
+  "id": "JN353",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_reads_its_inputs_without_following_links[lock-2.json]"
+  ]
+ },
+ {
+  "id": "JN354",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_reads_its_inputs_without_following_links[flags-1.csv]"
+  ]
+ },
+ {
+  "id": "JN355",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_reads_its_inputs_without_following_links[form 1]"
+  ]
+ },
+ {
+  "id": "JN356",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_reads_its_inputs_without_following_links[form 2]"
+  ]
+ },
+ {
+  "id": "JN357",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_flags_file_that_is_missing"
+  ]
+ },
+ {
+  "id": "JN358",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_flags_file_that_is_not_utf8"
+  ]
+ },
+ {
+  "id": "JN359",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_when_an_attempt_has_no_folder_in_the_classify_folder"
+  ]
+ },
+ {
+  "id": "JN360",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_when_an_attempt_has_no_folder_in_the_score_folder"
+  ]
+ },
+ {
+  "id": "JN361",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_files_that_differ_from_the_item[classification key]"
+  ]
+ },
+ {
+  "id": "JN362",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_files_that_differ_from_the_item[classification row]"
+  ]
+ },
+ {
+  "id": "JN363",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_files_that_differ_from_the_item[classification condition]"
+  ]
+ },
+ {
+  "id": "JN364",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_files_that_differ_from_the_item[score key]"
+  ]
+ },
+ {
+  "id": "JN365",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_files_that_differ_from_the_item[score row]"
+  ]
+ },
+ {
+  "id": "JN366",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_files_that_differ_from_the_item[score condition]"
+  ]
+ },
+ {
+  "id": "JN367",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_files_that_differ_from_the_item[classification provenance missing]"
+  ]
+ },
+ {
+  "id": "JN368",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_files_that_differ_from_the_item[score key missing]"
+  ]
+ },
+ {
+  "id": "JN369",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_mismatch_on_the_first_item_too"
+  ]
+ },
+ {
+  "id": "JN370",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_value_outside_the_words[a displacement outside the words]"
+  ]
+ },
+ {
+  "id": "JN371",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_value_outside_the_words[a task finished outside the words]"
+  ]
+ },
+ {
+  "id": "JN372",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_value_outside_the_words[a part outside the words]"
+  ]
+ },
+ {
+  "id": "JN373",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_value_outside_the_words[a part that is a boolean]"
+  ]
+ },
+ {
+  "id": "JN374",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_value_outside_the_words[a part missing]"
+  ]
+ },
+ {
+  "id": "JN375",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_value_outside_the_words[the measures missing from a scored score]"
+  ]
+ },
+ {
+  "id": "JN376",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_value_outside_the_words[a state outside the words]"
+  ]
+ },
+ {
+  "id": "JN377",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_value_outside_the_words[a state written as text]"
+  ]
+ },
+ {
+  "id": "JN378",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_value_outside_the_words[a state null]"
+  ]
+ },
+ {
+  "id": "JN379",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_value_outside_the_words[gaps that are not a list]"
+  ]
+ },
+ {
+  "id": "JN380",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_value_outside_the_words[unknown that is not a boolean]"
+  ]
+ },
+ {
+  "id": "JN381",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_governed_completion_outside_the_words"
+  ]
+ },
+ {
+  "id": "JN382",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_measures_line_that_fails_detail_2[no line for the item's row]"
+  ]
+ },
+ {
+  "id": "JN383",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_measures_line_that_fails_detail_2[no line for the first item's row]"
+  ]
+ },
+ {
+  "id": "JN384",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_measures_line_that_fails_detail_2[a line of another condition]"
+  ]
+ },
+ {
+  "id": "JN385",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_measures_line_that_fails_detail_2[a line of C that says B-hook]"
+  ]
+ },
+ {
+  "id": "JN386",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_measures_line_that_fails_detail_2[a line that is not valid]"
+  ]
+ },
+ {
+  "id": "JN387",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_measures_line_that_fails_detail_2[a valid that is empty]"
+  ]
+ },
+ {
+  "id": "JN388",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_measures_line_that_fails_detail_2[a classify commit that does not begin the provenance commit]"
+  ]
+ },
+ {
+  "id": "JN389",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_measures_line_that_fails_detail_2[a classify commit with a changed last character]"
+  ]
+ },
+ {
+  "id": "JN390",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_measures_line_that_fails_detail_2[a score commit that does not begin the provenance commit]"
+  ]
+ },
+ {
+  "id": "JN391",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_measures_line_that_fails_detail_2[a score commit with a changed last character]"
+  ]
+ },
+ {
+  "id": "JN392",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_measures_line_that_fails_detail_2[a score commit that is the classify commit]"
+  ]
+ },
+ {
+  "id": "JN393",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_refuses_a_measures_line_that_fails_detail_2[a classify commit that is the score commit]"
+  ]
+ },
+ {
+  "id": "JN394",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_a_command_line_refusal_names_no_automatic_value"
+  ]
+ },
+ {
+  "id": "JN395",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join.py::test_join_a_command_line_refusal_prints_nothing_to_stdout_when_a_lock_does_not_hold"
+  ]
+ }
+]
