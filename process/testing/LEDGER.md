@@ -1582,3 +1582,24 @@ no:cacheprovider` gives 32 failed, 1 passed on 17 December 2026 (33 collected). 
 gives `{}`, so a text keeps its 2026 date-times; the item writes the sandbox log as `.000Z`, `.400Z`, `00:00:00Z`, the defect
 itself. The one that passes is the guard of the record's new sentences (`LEX_SPEC=<copy>` with "that reading truncated to the
 coarsest" changed to "that reading rounded to the coarsest": `AssertionError`). SR01 guard, SR02 to SR33 red.
+
+**Green.** `analysis/review_packages.py` at `85b615e`: `shift_origins` takes `least_readings`, then truncates the wall clock's
+least reading (towards the past) to `10**(9 - d)` nanoseconds, `d` the fewest fraction digits of a date-time in the item's
+strings (object keys aside); `item_pass2` shifts from these origins instead of the least readings; `find_datetimes` and
+`shift_datetimes` share one matcher (`_datetime_matches`), unchanged in what they find; `evidence.md` says the wall clock's least
+reading may be less than one unit of the coarsest precision. The 32 red tests were also run against a mutant in the working
+copy whose `shift_origins` returned `least_readings` (the old behaviour), restored afterwards: 16 fail, the author's case, the
+item through `item_pass2` and most of the seeded draws among them; the others hold under both rules (one precision, no
+date-time, keys aside, the other clocks). Two tests of `build --pass 2` were changed, in the green commit, because the revised
+detail 3 contradicts them: the oracle `pass2_builders.expected_package` now shifts from the origin (`datetime_digits`,
+`origin_of`), which on the rich world, whose least wall readings are whole seconds, gives the packages it gave before; and
+`test_pass2_item_unavailable_file_is_not_written_is_listed_without_cause_and_is_an_incident` asserted a least wall reading of 0
+over what remains, false for item A without its sandbox log (its least is a `t_wall` 0.25 s before a whole second, and a
+date-time of the item has no fraction, so 0.75 s remains): it now asserts 0 on the other clocks and, on the wall clock, 0 when
+the remaining date-times share one precision, else less than one unit of the coarsest. Against the skeleton of pass 2
+(`05c3735`) its 17 variants still fail. The 1433 tests of the module's eight test files passed before the commit.
+
+**Proof.** `verify_red_green.py --base a2ae355 --final 85b615e --tests process/testing/red_green_shift_regression.json --suite
+analysis/tests` exits 0 on 17 December 2026, run alone on the machine: the 32 red ids fail at the base and pass at the final
+commit, each alone; the guard passes at both; the full suite (2580 tests) passes at the final commit. The log is kept outside
+the repository. This repository has no CI. `build --pass 2` has not been run on any attempt of the study or of the pilot.
