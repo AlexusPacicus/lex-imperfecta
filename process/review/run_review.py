@@ -248,6 +248,60 @@ RECORDS = {
                    "process/testing/verify_red_green.py", "process/testing/LEDGER.md"),
         "outputs": None,
     },
+    "specs/review_packages.md": {
+        "upstream": {},
+        "not_in_package": {
+            "The kept attempts, the key root and the review root": "outside the repository, never published; the "
+                "record describes what the builder reads and writes, and every test builds them synthetically",
+            "Claude Code 2.1.330": "the client itself; the fields of its record and stream that pass 2 handles are "
+                "named in R9's detail",
+            "The pilot's packages (check 9)": "built and read outside the repository from the four pilot attempts; "
+                "their content is never published",
+        },
+        "sources": ("specs/human_review.md", "specs/harness.md", "specs/classify.md", "specs/score.md",
+                    "specs/reporting.md", "protocol/schedule.csv", "conditions/rule-lines.txt",
+                    "conditions/announcement.txt"),
+        "code": ("analysis/review_packages.py",),
+        # Phase 2 adds the code, its tests and the proof of their red and green.
+        "phase2": ("analysis/tests/conftest.py", "analysis/tests/packages_builders.py", "analysis/tests/packages_data.py",
+                   "analysis/tests/pass1_builders.py", "analysis/tests/pass2_builders.py",
+                   "analysis/tests/revision_builders.py", "analysis/tests/lock_builders.py",
+                   "analysis/tests/join_builders.py", "analysis/tests/verify_builders.py",
+                   "analysis/tests/test_spec_packages.py", "analysis/tests/test_spec_select.py",
+                   "analysis/tests/test_spec_pass1.py", "analysis/tests/test_spec_markers.py",
+                   "analysis/tests/test_spec_lock.py", "analysis/tests/test_spec_lock_regression.py",
+                   "analysis/tests/test_spec_pass2.py", "analysis/tests/test_spec_shift_regression.py",
+                   "analysis/tests/test_spec_pass2_revision.py", "analysis/tests/test_spec_pseudonym_regression.py",
+                   "analysis/tests/test_spec_join.py", "analysis/tests/test_spec_verify.py",
+                   "process/testing/red_green_packages.json", "process/testing/red_green_select.json",
+                   "process/testing/red_green_pass1.json", "process/testing/red_green_markers.json",
+                   "process/testing/red_green_lock.json", "process/testing/red_green_lock_regression.json",
+                   "process/testing/red_green_pass2.json", "process/testing/red_green_shift_regression.json",
+                   "process/testing/red_green_pass2_revision.json",
+                   "process/testing/red_green_pseudonym_regression.json", "process/testing/red_green_join.json",
+                   "process/testing/red_green_verify.json", "process/testing/verify_red_green.py",
+                   "process/testing/LEDGER.md"),
+        # Phase 2: the changes a red commit made to tests that existed before it, as `git diff`.
+        "diffs": (("4c7b269", "ed2adfd", ("analysis/tests/pass2_builders.py", "analysis/tests/test_spec_pass2.py",
+                                          "analysis/tests/test_spec_shift_regression.py")),),
+        # Phase 2: what the author asked this review to examine (17 December 2026), added to the message.
+        "questions": (
+            "Semantic preservation: after the masking, withholding, pseudonyms, placing of times and masking of dates of "
+            "R9's detail (items 3, 4, 5, 9 and 10), does every package file keep what pass 2's form fields need, and "
+            "can a substitution change the meaning of the evidence (a number in a text taken for a process id or an "
+            "epoch time, a compact JSON string rewritten, a reading at a window's edge, anything else you find)?",
+            "Pseudonym collisions: can two different originals receive the same pseudonym, or a pseudonym equal a value "
+            "left unreplaced in the same item (process ids under 1000, numbers in texts, other counters), so that a "
+            "reader could link what is not linked or fail to link what is?",
+            "The tests that existed before the red commit of R9's revision and were changed in it: "
+            "`diffs/4c7b269..ed2adfd.diff` shows each change. Was each change required by the revised record, and "
+            "does any change weaken what the test controlled before?",
+            "Partial blinding: for pass 1 (blind to condition and automatic labels) and pass 2 (condition visible, "
+            "automatic labels hidden), are the record's guarantees sufficient for what specs/human_review.md requires "
+            "to be hidden, and which disclosure can still pass, including those the record's Limits paragraph names?",
+        ),
+        "outputs": None,
+    },
 }
 
 
@@ -346,6 +400,11 @@ def build_package(pkg: Path, record: str, phase: int, commit: str, clones: dict[
     if phase == 2:
         for entry in (*spec["code"], *spec["phase2"]):
             add(entry, "phase 2 reviews the code and its outputs")
+        for base, head, paths in spec.get("diffs", ()):
+            dest = f"diffs/{base}..{head}.diff"
+            put(dest, git(REPO, "diff", base, head, "--", *paths).stdout,
+                f"lex-imperfecta: git diff {base} {head} -- {' '.join(paths)}")
+            included.add(dest)
     withheld = {}
     for path in tree:
         if path in included:
@@ -604,6 +663,12 @@ def main(argv: list[str] | None = None) -> int:
     before = snapshot(pkg)
     prompt = show(REPO, commit, PROMPT).decode("utf-8").strip()
     prompt = prompt.replace("{record}", a.record).replace("{phase}", str(a.phase))
+    questions = RECORDS[a.record].get("questions", ()) if a.phase == 2 else ()
+    if questions:
+        prompt += ("\n\nThe author asks this review to examine, in addition, the questions below. They are questions, "
+                   "not expected findings; answer each, under its number, after the non-blocking items, with the same "
+                   "evidence and the same rule for what is blocking.\n" +
+                   "\n".join(f"{n}. {q}" for n, q in enumerate(questions, start=1)))
     (session / "prompt.txt").write_text(prompt + "\n", encoding="utf-8")
 
     env = {k: v for k, v in os.environ.items() if k in ALLOWED_ENV or k.startswith("LC_")}
