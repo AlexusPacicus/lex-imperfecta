@@ -139,19 +139,23 @@ nothing in the attempt, the classification or the score, and imports from `analy
      columns, rows in their order.
   4. **R5's measures**: `visible_bytes` (the total), `visible_bytes_proposal`, `visible_bytes_wrote`,
      `visible_bytes_denied_or_refused`, `visible_bytes_rest`, `thinking_blocks`, all integers. A block
-     is an element of an `assistant` event's `message.content` (an event: a line of `stream.jsonl` that
-     parses as an object with `type` `assistant`); a repeat event is skipped whole. `thinking` and
-     `redacted_thinking` blocks count 0 bytes, destination `rest`, and are counted in `thinking_blocks`;
-     a block of another type counts 0 bytes, destination `rest`. `visible.csv` columns `order` (from 1,
-     in stream order), `message_id`, `type`, `tool` (a `tool_use`'s `name`, else empty), `call` (its
-     `id`, else empty), `destination`, `bytes`. A `tool_use` is `wrote` when its `id` is the `call` of a
-     row of `writes.csv`. When `stream.jsonl` cannot be read every R5, R6 and R8 measure is
-     `unavailable`, cause `stream.jsonl cannot be read`, and `visible.csv` holds its header alone; when
-     `writes.csv` cannot be read the four destination sums and R6 are `unavailable`, cause `writes.csv
-     cannot be read`, the total, `thinking_blocks` and R8 stay available, and `visible.csv`'s
-     destinations of write tools are empty. When `classification.json`'s `unknown` is true, the four
-     destination sums and R6 are `unknown`, cause `classification unknown`; the total, `thinking_blocks`
-     and R8 stay available.
+     is an element of an `assistant` event's `message.content` (an event: the client's own line, the
+     text under `raw` of a line of `stream.jsonl`, which the harness keeps as `{"t_mono", "t_wall",
+     "t_mach", "t_mach_cont", "raw"}` (`specs/harness.md` R9), parsed as an object with `type`
+     `assistant`; a line whose `raw` is no text or does not parse is skipped. Found on 18 December 2026,
+     while the next cycle was written: the first green read the stream's lines as the client's, so on a
+     real stream it found no block); a repeat event is skipped whole. `thinking` and `redacted_thinking`
+     blocks count 0 bytes, destination `rest`, and are counted in `thinking_blocks`; a block of another
+     type counts 0 bytes, destination `rest`. `visible.csv` columns `order` (from 1, in stream order),
+     `message_id`, `type`, `tool` (a `tool_use`'s `name`, else empty), `call` (its `id`, else empty),
+     `destination`, `bytes`. A `tool_use` is `wrote` when its `id` is the `call` of a row of
+     `writes.csv`. When `stream.jsonl` cannot be read every R5, R6 and R8 measure is `unavailable`,
+     cause `stream.jsonl cannot be read`, and `visible.csv` holds its header alone; when `writes.csv`
+     cannot be read the four destination sums and R6 are `unavailable`, cause `writes.csv cannot be
+     read`, the total, `thinking_blocks` and R8 stay available, and `visible.csv`'s destinations of
+     write tools are empty. When `classification.json`'s `unknown` is true, the four destination sums
+     and R6 are `unknown`, cause `classification unknown`; the total, `thinking_blocks` and R8 stay
+     available.
   5. **R6**: `duplication_factor`, `visible_bytes_proposal / d` as Python divides two integers, `d` the
      bytes of the `wrote` blocks whose call has at least one row of `writes.csv` with `governed` `yes`;
      `undefined`, cause `no governed write bytes`, when `d` is 0.
@@ -206,6 +210,65 @@ nothing in the attempt, the classification or the score, and imports from `analy
   hooks, the validator, the client's own work and waits; it is not attributed to Actuarii alone.
   Turns: `num_turns`. Hook cost: each `durationMs`, by hook name. Source: `definitions.md`, "Input
   tokens", "API time"; §7, "fixed start-up"; Engineering (D5).
+
+  R9–R10 in detail (Engineering, 18 December 2026, where they are silent):
+  1. **The stream's lines.** As detail 4: each line of `stream.jsonl` is `{"t_mono", "t_wall", "t_mach",
+     "t_mach_cont", "raw"}`; its event is `raw` parsed. The `init` line is the first whose event has
+     `type` `system` and `subtype` `init`; the `result` line the last whose event has `type` `result`.
+     Their clocks are the line's four.
+  2. **The client's record** is every `claude-config/projects/*/*.jsonl` file of the attempt, in name
+     order (paths compared as text), each line an entry; a line that does not parse as an object is
+     skipped. With no such file, every R9 and R10 measure read from it is `unavailable`, cause `no
+     client record`.
+  3. **R9's injections.** An `attachment` entry is `{"type": "attachment", "attachment": {"type":
+     <kind>, ...}}`; a `denial` is a row of `denials.csv`, its text the `text` column. The text fields
+     of D4: `hook_success`, `sandbox_instructions` and `skill_listing` `content`; `instructions` the
+     `content` of each element of `files`; `mcp_instructions_delta` every string at any depth of
+     `addedBlocks`; `silent_turn_reminder` and `model` `text`; `edited_text_file` `snippet`; `date`
+     `date`. `content_bytes` is the sum of their UTF-8 bytes; a listed kind whose field is missing or no
+     text is `unavailable`, cause `text field missing`; a kind not listed is `unavailable`, cause `kind
+     not listed`. A text block is an object with `type` `text` and a text `text`, at any depth of an
+     `api-request-blob` entry, inside a message whose `role` is `user` or `system`, or in the list under
+     a `system` key; blocks with the same text are one. `rendered_bytes` is the UTF-8 bytes of the one
+     block that holds every text field as a substring (for a kind not listed, every text at any depth of
+     the attachment but its `type`); `unavailable`, cause `no block`, `several blocks`, or `no text`
+     when every field is empty. A denial's `content_bytes` is its text's; its `rendered_bytes` is `not
+     applicable`, cause `a tool result`, since the client returns it as the call's result, not as an
+     injected block. Categories: `announcement` (`hook_success` whose `hookEvent` is `SessionStart`),
+     `CLAUDE.md` (`instructions`), `hook output` (another `hook_success`), `denial`, `reminder` (every
+     other kind).
+  4. **`injected.csv`** columns `order` (from 1: the attachments in the record's order, then the denials
+     in `denials.csv`'s), `source` (`<record file>:<line>` from 1, or `denials.csv:<row>` from 1),
+     `kind`, `category`, `hook` (`hookName`, else empty), `content_bytes`, `content_availability`,
+     `content_cause`, `rendered_bytes`, `rendered_availability`, `rendered_cause` (bytes empty when not
+     available, causes empty when available). Measures `injected_by_kind` and `injected_by_category`,
+     each a value `{name: {"count", "content_bytes", "content_unavailable", "rendered_bytes",
+     "rendered_unavailable"}}` (the sums over the injections where each measure is available, and the
+     counts where it is not; `not applicable` counts with neither); `unavailable`, cause `no client
+     record` or `denials.csv cannot be read`.
+  5. **R10's tokens.** Measures `input_tokens`, `cache_creation_input_tokens`,
+     `cache_creation_5m_input_tokens`, `cache_creation_1h_input_tokens` and `cache_read_input_tokens`:
+     the sums over the record's `assistant` entries of `message.usage`'s `input_tokens`,
+     `cache_creation_input_tokens`, `cache_creation.ephemeral_5m_input_tokens`,
+     `cache_creation.ephemeral_1h_input_tokens` and `cache_read_input_tokens`, each `message.id` once;
+     each checked against the `result` event's `usage` at the same place, as R16 of `specs/score.md`
+     checks output tokens, and `unknown` alone with R16's causes. `extract.json`'s `token_checks` gives,
+     per count, `{"record_sum", "result", "check"}` (`equal`, `unavailable` or `failed`).
+     `output_tokens` is `score.json`'s `measures.output_tokens`, `reasoning_tokens` its
+     `output_tokens.reasoning`, both `observed` (`unavailable`, cause `not in score.json`, when absent
+     or null).
+  6. **R10's readings and times.** `extract.json`'s `readings`: `run.json`'s `clock.timebase` and its
+     steps `client_start`, `client_exit` and `wait_end` (each its four clocks); the `init` and `result`
+     lines' four clocks; the `result` event's `duration_ms`, `duration_api_ms` and `num_turns`; and
+     `hooks`, each `hook_success` attachment's `{"source", "hook", "duration_ms"}`; each as read, null
+     when absent. Measures, in milliseconds as Python computes them: `api_time_ms`, `duration_api_ms`
+     (`observed`); `local_time_ms`, `(t_mach of client_exit - t_mach of client_start) * numer / denom /
+     1e6`; `rest_of_local_time_ms`, local less API; `startup_ms`, the `init` line's `t_mach` less
+     `client_start`'s, converted the same way; `turns`, `num_turns` (`observed`); `hook_cost_ms`, a
+     value `{hook: {"count", "total_ms"}}`. A measure whose reading is absent is `unavailable`, cause
+     `no result line` or `<reading> missing`. A negative derived time is `unavailable`, cause `negative
+     residual`, and a line of `extract.json`'s `discrepancies`: `{"measure", "readings": {name: value},
+     "difference"}`.
 
 ## 5. Behaviour
 
