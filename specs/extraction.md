@@ -1,7 +1,8 @@
 # The extraction of the descriptive measures (Normative Specification)
 
 Status: revised 15 December 2026 with the author's P5–P7, before any attempt of the schedule was
-scored or classified. No code yet.
+scored or classified. R1–R8 implemented 18 December 2026 (red `b17d2d1`, green `6906b5e`);
+R9–R16 not yet.
 Decisions: D1–D8 proposed by Claude and approved by the author as far as they agree with P5–P7;
 P5–P7 by the author; precisions 1–3 of the reporting review approved by the author; all 15 December
 2026.

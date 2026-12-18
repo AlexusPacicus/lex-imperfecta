@@ -1984,3 +1984,12 @@ missing for a counted file; an undeclared or unknown encoding cookie; a UTF-8 BO
 order is not the path order; `NotebookEdit` beyond `rest`; a score `killed` that is a float or a boolean; a hand-edited `index.csv` with
 duplicated keys; a link as the last component of `run.json`, the stream or the folders (reads without following links); and every file of
 R9-R16.
+
+**Green.** `6906b5e`: `analysis/extract.py` R1-R8 written from the record and its "R1–R8 in detail": the whole refusals and those of
+one attempt in detail 2's order, `refused.csv`, each attempt's folder written under a temporary name and renamed; `extract.json` with its
+provenance; R5's blocks and destinations, R6, R7 through `score.start_state` (imported unchanged) and R8. No test changed. Before the
+commit the file gave 191 passed.
+
+**Proof.** `process/testing/verify_red_green.py --base b17d2d1 --final 6906b5e --tests process/testing/red_green_extract.json --suite
+analysis/tests`, 18 December 2026: exit 0, the 100 red failing at the base and passing at the final, the 3 guards passing at both, the
+full suite passing at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-extract1-1-6906b5e.txt`. There is no CI.
