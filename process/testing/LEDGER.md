@@ -1939,3 +1939,48 @@ test changed. Before the commit the module's test files gave 2529 passed.
 --suite analysis/tests`, 18 December 2026: exit 0, the 72 red failing at the base and passing at the final, the 5 guards passing at both,
 the full suite passing at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-pass2answers-1-d344962.txt`. There is no
 CI.
+
+## analysis/tests, the extraction (R1-R8)
+
+The first part of `specs/extraction.md` (R1-R8 and "R1-R8 in detail", checks 1 to 5, I1-I4 as they apply) was written test-first, blind, by a
+Sonnet subagent that read the record, the skeleton (`1e00a83`: `main(argv, setup=None)`), the layouts of `classify.py`, `score.py` and
+`harness.py`, and nothing else. `test_spec_extract.py` and its builders (`extract_builders.py`: a study repository of the test's own with
+`case/` files committed, a kept root with attempts in the harness's layout, `classify-<commit>/<key>/` and `score-<commit>/<key>/` folders)
+cover: the whole refusals (an uncommitted, staged or modified file under `analysis/`, `__pycache__` aside; no commit; a results root inside
+the repository, by a link, or inside the kept root; an attempt outside the kept root; an existing output folder; a classify or score folder
+that is a file or has no commit in its name; another commit in a `classification.json` or a `score.json`) with exit 2, one stderr line and
+nothing written, and the order of three pairs of them; the refusals of one attempt alone (outcome not valid, `run.json`, index line, folder
+or file missing, each of key, row, block, position and condition differing in each of the four sources, `suspended`) with exit 1, the other
+attempt written, `refused.csv` and no folder; values and provenance (the four keys of a measure, `extract.json`'s format and provenance
+with the SHA-256 of every input, `unavailable` for a stream or a `writes.csv` that is missing or a folder, `unknown` for an unknown
+classification, a measured 0 staying 0); R5 and R8 (a repeated event, same id with other content, a `Write` that wrote, a denied one and a
+failing one, a proposal, `MultiEdit`, fenced code and non-ASCII text, thinking and redacted thinking, spacing and escapes of the stream
+against compact JSON, garbage lines, `visible.csv`, the four sums equal to the total); R6 (the factor, `undefined` in four ways, a zero
+factor that stays available); R7 (created, modified with insertions, replacements and deletions, CRLF, a form feed, `latin-1`, undecodable,
+unparsable inside and outside `tests/`, fallback tests, a changed snapshot, missing from S1, a link or absent final file, row order, the
+first flag giving the cause, `quality_per_kb` and its three causes); I1 and I4 (hashes before and after; two results roots, byte-identical).
+Unit tests of `measure`, `compact`, `check_committed`, `visible_blocks`, `visible_measures`, `unavailable_visible`, `test_code_bytes`,
+`quality_per_kb`, `extract_attempt` and `extract`. 191 test cases in 103 functions (`process/testing/red_green_extract.json`, EX001-EX103).
+
+**Red.** Skeleton `1e00a83` plus the working tree, 18 December 2026, from the repository root, one reused folder:
+`~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_extract.py -q -p no:cacheprovider --basetemp=<scratch>/pt-red`:
+152 failed, 39 passed. The 152 fail by their own assertion (an AssertionError or a bare assert on the skeleton's empty result, exit 0 where 2
+or 1 is due, a missing `extract-<commit>` folder; `pytest.raises` failing with "DID NOT RAISE" for `check_committed`), checked on the junit
+report: none an ImportError, KeyError, TypeError, FileNotFoundError or fixture error (three unit tests first failed by a KeyError on the
+skeleton's empty dictionary and were changed to assert the whole result). The 39 passing are guards: 37 parametrised sentences of the record
+(`test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on`), the skeleton's constants against the record
+(`..._the_skeletons_constants_are_the_records_values`) and the layouts the builders copy against `harness.py`, `classify.py` and `score.py`.
+Each of the 37 sentences was shown red with `LEX_SPEC=<copy of the record>` whose normalised text has that sentence mangled (37 of 37 failed,
+and only that case), and the constants guard on 23 copies, one per name or value it reads (23 of 23); the layouts guard reads no sentence
+and was not shown red. The tests were also run against a scratch implementation of R1-R8 written from the record (a copy of the repository
+outside it, deleted afterwards): 191 passed, after three oracle errors of the tests (two hand-counted byte lengths, a sum) were corrected. Tests do not depend
+on their order (each builds its own worlds under `tmp_path`; the session `study_repo` is only copied).
+
+Left untested: the exact words of a per-attempt reason other than `suspended`, and of a whole refusal; exit 3 and the temporary-name
+rename of detail 2 (only that no leftover remains); the stdout on a whole refusal; which of two causes wins when the stream and
+`classification.json`'s `unknown` or `writes.csv` coincide (only stream over writes); an event with no `message.id` or no `content`;
+whether `visible.csv` keeps a proposal's destination when `writes.csv` cannot be read (read as kept); a `snapshot_after.json` entry
+missing for a counted file; an undeclared or unknown encoding cookie; a UTF-8 BOM; the cause when several files are flagged and the delta
+order is not the path order; `NotebookEdit` beyond `rest`; a score `killed` that is a float or a boolean; a hand-edited `index.csv` with
+duplicated keys; a link as the last component of `run.json`, the stream or the folders (reads without following links); and every file of
+R9-R16.

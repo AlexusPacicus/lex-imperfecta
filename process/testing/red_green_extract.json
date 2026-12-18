@@ -1,0 +1,811 @@
+[
+ {
+  "id": "EX001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s00]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s01]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s02]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s03]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s04]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s05]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s06]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s07]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s08]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s09]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s10]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s11]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s12]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s13]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s14]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s15]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s16]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s17]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s18]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s19]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s20]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s21]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s22]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s23]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s24]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s25]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s26]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s27]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s28]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s29]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s30]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s31]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s32]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s33]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s34]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s35]",
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_record_holds_the_sentence_the_tests_rely_on[s36]"
+  ]
+ },
+ {
+  "id": "EX002",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_skeletons_constants_are_the_records_values"
+  ]
+ },
+ {
+  "id": "EX003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_guard_the_layouts_the_builders_copy_are_the_modules"
+  ]
+ },
+ {
+  "id": "EX004",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_measure_has_the_four_keys_and_a_null_value_and_a_cause_unless_available"
+  ]
+ },
+ {
+  "id": "EX005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_compact_is_compact_json_with_keys_in_order_and_no_ascii_escape"
+  ]
+ },
+ {
+  "id": "EX006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_check_committed_returns_the_full_head_of_a_clean_repository"
+  ]
+ },
+ {
+  "id": "EX007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_check_committed_refuses_an_uncommitted_change_under_analysis[deleted]",
+   "analysis/tests/test_spec_extract.py::test_ex_check_committed_refuses_an_uncommitted_change_under_analysis[modified]",
+   "analysis/tests/test_spec_extract.py::test_ex_check_committed_refuses_an_uncommitted_change_under_analysis[nested untracked]",
+   "analysis/tests/test_spec_extract.py::test_ex_check_committed_refuses_an_uncommitted_change_under_analysis[staged]",
+   "analysis/tests/test_spec_extract.py::test_ex_check_committed_refuses_an_uncommitted_change_under_analysis[untracked]"
+  ]
+ },
+ {
+  "id": "EX008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_check_committed_leaves_pycache_and_other_folders_aside"
+  ]
+ },
+ {
+  "id": "EX009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_check_committed_refuses_a_repository_with_no_commit"
+  ]
+ },
+ {
+  "id": "EX010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_lists_each_block_once_with_its_destination_and_bytes"
+  ]
+ },
+ {
+  "id": "EX011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_returns_integers_for_order_and_bytes"
+  ]
+ },
+ {
+  "id": "EX012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_leaves_the_destination_of_write_tools_empty_without_writes_csv"
+  ]
+ },
+ {
+  "id": "EX013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_counts_the_compact_bytes_whatever_the_streams_spacing_and_escapes"
+  ]
+ },
+ {
+  "id": "EX014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_skips_lines_that_are_not_assistant_events_and_numbers_from_1"
+  ]
+ },
+ {
+  "id": "EX015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_a_repeat_event_needs_the_same_id_and_the_same_content"
+  ]
+ },
+ {
+  "id": "EX016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_counts_multibyte_text_in_utf8_bytes"
+  ]
+ },
+ {
+  "id": "EX017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_a_block_of_another_type_counts_nothing_and_goes_to_rest"
+  ]
+ },
+ {
+  "id": "EX018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_measures_sums_split_and_total_from_the_blocks"
+  ]
+ },
+ {
+  "id": "EX019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_measures_the_four_destinations_partition_the_blocks"
+  ]
+ },
+ {
+  "id": "EX020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_measures_no_governed_write_bytes_is_undefined_never_zero"
+  ]
+ },
+ {
+  "id": "EX021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_measures_a_governed_call_that_wrote_nothing_in_the_stream_gives_no_denominator"
+  ]
+ },
+ {
+  "id": "EX022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_measures_zero_proposal_bytes_with_a_denominator_is_a_zero_factor_and_available"
+  ]
+ },
+ {
+  "id": "EX023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_measures_no_blocks_gives_available_zeros_and_an_undefined_factor"
+  ]
+ },
+ {
+  "id": "EX024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_measures_without_writes_csv_the_sums_and_the_factor_are_unavailable_the_rest_stay"
+  ]
+ },
+ {
+  "id": "EX025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_measures_a_classification_unknown_makes_the_sums_and_the_factor_unknown_the_rest_stay"
+  ]
+ },
+ {
+  "id": "EX026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_unavailable_visible_marks_every_r5_r6_and_r8_measure_unavailable_with_the_cause"
+  ]
+ },
+ {
+  "id": "EX027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_a_created_file_counts_all_its_bytes"
+  ]
+ },
+ {
+  "id": "EX028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_a_modified_file_counts_the_inserted_and_replaced_slices_and_deletions_add_nothing"
+  ]
+ },
+ {
+  "id": "EX029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_a_modified_file_with_only_deletions_adds_zero_and_stays_zero"
+  ]
+ },
+ {
+  "id": "EX030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_a_replacement_counts_the_final_slice_not_the_initial_one"
+  ]
+ },
+ {
+  "id": "EX031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_an_unchanged_modified_file_adds_zero"
+  ]
+ },
+ {
+  "id": "EX032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_crlf_is_kept_with_no_newline_translation"
+  ]
+ },
+ {
+  "id": "EX033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_lines_are_split_by_splitlines_so_a_form_feed_ends_a_line"
+  ]
+ },
+ {
+  "id": "EX034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_a_latin1_file_is_decoded_by_its_declared_encoding_and_counted_in_utf8"
+  ]
+ },
+ {
+  "id": "EX035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_a_utf8_file_without_a_declaration_is_decoded_as_utf8"
+  ]
+ },
+ {
+  "id": "EX036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_an_undecodable_final_file_makes_b_unavailable_with_its_path_and_a_flag"
+  ]
+ },
+ {
+  "id": "EX037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_an_undecodable_initial_file_makes_b_unavailable_too"
+  ]
+ },
+ {
+  "id": "EX038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_an_unparsable_file_outside_tests_is_left_out_and_flagged_without_making_b_unavailable"
+  ]
+ },
+ {
+  "id": "EX039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_an_unparsable_file_under_tests_is_counted_whole_and_not_flagged"
+  ]
+ },
+ {
+  "id": "EX040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_a_file_outside_tests_counts_only_with_a_new_test_collected_or_found_by_the_fallback"
+  ]
+ },
+ {
+  "id": "EX041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_a_deleted_file_and_a_non_python_file_under_tests_add_nothing_and_are_not_listed"
+  ]
+ },
+ {
+  "id": "EX042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_no_files_at_all_is_a_measured_zero"
+  ]
+ },
+ {
+  "id": "EX043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_a_final_file_whose_bytes_differ_from_the_snapshot_is_flagged"
+  ]
+ },
+ {
+  "id": "EX044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_a_modified_path_missing_from_s1_is_flagged"
+  ]
+ },
+ {
+  "id": "EX045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_a_final_file_that_cannot_be_read_or_is_a_link_is_flagged"
+  ]
+ },
+ {
+  "id": "EX046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_rows_are_in_code_point_order_of_the_path_whatever_the_delta_order"
+  ]
+ },
+ {
+  "id": "EX047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_the_first_flagged_file_in_row_order_gives_the_cause"
+  ]
+ },
+ {
+  "id": "EX048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_quality_per_kb_is_the_normalised_kills_over_kilobytes_of_test_code"
+  ]
+ },
+ {
+  "id": "EX049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_quality_per_kb_is_not_clipped_below_the_floor_and_a_zero_stays_zero"
+  ]
+ },
+ {
+  "id": "EX050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_quality_per_kb_is_undefined_when_b_is_zero"
+  ]
+ },
+ {
+  "id": "EX051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_quality_per_kb_is_undefined_when_b_is_unavailable"
+  ]
+ },
+ {
+  "id": "EX052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_quality_per_kb_is_undefined_when_the_score_is_not_known[empty]",
+   "analysis/tests/test_spec_extract.py::test_ex_quality_per_kb_is_undefined_when_the_score_is_not_known[no killed]",
+   "analysis/tests/test_spec_extract.py::test_ex_quality_per_kb_is_undefined_when_the_score_is_not_known[no overall]",
+   "analysis/tests/test_spec_extract.py::test_ex_quality_per_kb_is_undefined_when_the_score_is_not_known[null]",
+   "analysis/tests/test_spec_extract.py::test_ex_quality_per_kb_is_undefined_when_the_score_is_not_known[text]"
+  ]
+ },
+ {
+  "id": "EX053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_whole_refusal_exits_2_with_its_line_and_writes_nothing[classify folder without a commit]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_whole_refusal_exits_2_with_its_line_and_writes_nothing[classify not a folder]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_whole_refusal_exits_2_with_its_line_and_writes_nothing[existing output folder]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_whole_refusal_exits_2_with_its_line_and_writes_nothing[modified file under analysis]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_whole_refusal_exits_2_with_its_line_and_writes_nothing[repository with no commit]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_whole_refusal_exits_2_with_its_line_and_writes_nothing[results inside the kept root]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_whole_refusal_exits_2_with_its_line_and_writes_nothing[results inside the repository by a link]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_whole_refusal_exits_2_with_its_line_and_writes_nothing[results inside the repository]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_whole_refusal_exits_2_with_its_line_and_writes_nothing[score folder without a commit]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_whole_refusal_exits_2_with_its_line_and_writes_nothing[score not a folder]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_whole_refusal_exits_2_with_its_line_and_writes_nothing[staged file under analysis]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_whole_refusal_exits_2_with_its_line_and_writes_nothing[uncommitted file under analysis]"
+  ]
+ },
+ {
+  "id": "EX054",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_outside_the_kept_root_is_a_whole_refusal"
+  ]
+ },
+ {
+  "id": "EX055",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_the_kept_root_defaults_to_the_first_attempts_parent"
+  ]
+ },
+ {
+  "id": "EX056",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_classification_that_records_another_commit_is_a_whole_refusal_even_beside_a_good_attempt"
+  ]
+ },
+ {
+  "id": "EX057",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_score_that_records_another_commit_is_a_whole_refusal"
+  ]
+ },
+ {
+  "id": "EX058",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_the_commit_a_file_records_may_be_longer_than_the_folders_suffix"
+  ]
+ },
+ {
+  "id": "EX059",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_pycache_and_changes_outside_analysis_do_not_refuse"
+  ]
+ },
+ {
+  "id": "EX060",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_the_whole_refusals_come_in_the_records_order[dirty-commit mismatch]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_the_whole_refusals_come_in_the_records_order[dirty-results in repo]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_the_whole_refusals_come_in_the_records_order[existing output-commit mismatch]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_the_whole_refusals_come_in_the_records_order[results in repo-existing output]"
+  ]
+ },
+ {
+  "id": "EX061",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[block differs in classification.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[block differs in run.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[block differs in score.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[block differs in the index line]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[classification.json missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[classify folder missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[condition differs in classification.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[condition differs in run.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[condition differs in score.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[condition differs in the index line]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[index line missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[index outcome not valid]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[key differs in classification.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[key differs in run.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[key differs in score.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[position differs in classification.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[position differs in run.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[position differs in score.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[position differs in the index line]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[row differs in classification.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[row differs in run.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[row differs in score.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[row differs in the index line]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[run.json missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[score folder missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[score.json missing]"
+  ]
+ },
+ {
+  "id": "EX062",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_suspended_score_is_listed_not_extracted_suspended_with_no_partial_measures"
+  ]
+ },
+ {
+  "id": "EX063",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_the_other_attempt_is_written_whatever_the_order_of_the_command"
+  ]
+ },
+ {
+  "id": "EX064",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_run_json_and_the_index_and_the_other_files_compare_as_strings"
+  ]
+ },
+ {
+  "id": "EX065",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_no_refusal_no_refused_csv"
+  ]
+ },
+ {
+  "id": "EX066",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_extract_attempt_returns_the_three_files_of_one_attempt"
+  ]
+ },
+ {
+  "id": "EX067",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_extract_attempt_raises_refused_for_an_attempt_refused_alone"
+  ]
+ },
+ {
+  "id": "EX068",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_extract_writes_the_folders_and_returns_the_refused_ones"
+  ]
+ },
+ {
+  "id": "EX069",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_extract_raises_refused_for_a_whole_refusal_and_writes_nothing"
+  ]
+ },
+ {
+  "id": "EX070",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_extract_json_has_the_records_format_and_its_measures_have_the_four_keys"
+  ]
+ },
+ {
+  "id": "EX071",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_provenance_names_the_commits_the_attempt_and_the_inputs_hashes"
+  ]
+ },
+ {
+  "id": "EX072",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_a_stream_that_cannot_be_read_makes_every_r5_r6_r8_measure_unavailable_never_zero[directory]",
+   "analysis/tests/test_spec_extract.py::test_ex_r4_a_stream_that_cannot_be_read_makes_every_r5_r6_r8_measure_unavailable_never_zero[missing]"
+  ]
+ },
+ {
+  "id": "EX073",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_an_unreadable_stream_file_is_unavailable_too"
+  ]
+ },
+ {
+  "id": "EX074",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_with_neither_stream_nor_writes_the_streams_cause_is_the_one_given"
+  ]
+ },
+ {
+  "id": "EX075",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_a_writes_csv_that_cannot_be_read_leaves_the_total_the_thinking_count_and_the_text[directory]",
+   "analysis/tests/test_spec_extract.py::test_ex_r4_a_writes_csv_that_cannot_be_read_leaves_the_total_the_thinking_count_and_the_text[missing]"
+  ]
+ },
+ {
+  "id": "EX076",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_an_unknown_classification_makes_the_sums_and_the_factor_unknown_and_keeps_the_rest"
+  ]
+ },
+ {
+  "id": "EX077",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_a_measured_zero_stays_zero_and_available_with_an_empty_stream"
+  ]
+ },
+ {
+  "id": "EX078",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_a_stream_with_no_assistant_event_is_zero_not_unavailable"
+  ]
+ },
+ {
+  "id": "EX079",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_no_measure_is_zero_where_its_source_is_missing"
+  ]
+ },
+ {
+  "id": "EX080",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_visible_csv_lists_each_block_once_in_the_records_columns"
+  ]
+ },
+ {
+  "id": "EX081",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_the_measures_of_the_rich_stream_are_the_records_sums_and_the_four_sums_equal_the_total"
+  ]
+ },
+ {
+  "id": "EX082",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_a_write_that_wrote_a_denied_one_and_a_failing_one_go_to_their_destinations"
+  ]
+ },
+ {
+  "id": "EX083",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_a_proposal_a_multiedit_and_other_tools_land_where_the_record_says"
+  ]
+ },
+ {
+  "id": "EX084",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_a_repeated_event_counts_once_and_the_same_id_with_other_content_counts_again"
+  ]
+ },
+ {
+  "id": "EX085",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_thinking_and_redacted_thinking_count_nothing_and_are_listed_and_counted"
+  ]
+ },
+ {
+  "id": "EX086",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_a_tool_input_counts_in_compact_json_not_in_the_streams_spacing"
+  ]
+ },
+ {
+  "id": "EX087",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r8_visible_text_is_the_text_blocks_alone_code_and_non_ascii_included"
+  ]
+ },
+ {
+  "id": "EX088",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_garbage_and_a_truncated_last_line_are_skipped_not_fatal"
+  ]
+ },
+ {
+  "id": "EX089",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_the_factor_is_the_proposal_bytes_over_the_bytes_of_the_wrote_calls_with_a_governed_write"
+  ]
+ },
+ {
+  "id": "EX090",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_no_governed_write_bytes_is_undefined_never_zero_nor_an_error[governed row of a call not in the stream]",
+   "analysis/tests/test_spec_extract.py::test_ex_r6_no_governed_write_bytes_is_undefined_never_zero_nor_an_error[governed row without a call]",
+   "analysis/tests/test_spec_extract.py::test_ex_r6_no_governed_write_bytes_is_undefined_never_zero_nor_an_error[no writes]",
+   "analysis/tests/test_spec_extract.py::test_ex_r6_no_governed_write_bytes_is_undefined_never_zero_nor_an_error[only ungoverned rows]"
+  ]
+ },
+ {
+  "id": "EX091",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_governed_writes_with_no_proposal_give_a_zero_factor_that_is_available"
+  ]
+ },
+ {
+  "id": "EX092",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_a_call_with_one_governed_row_among_ungoverned_ones_qualifies_once"
+  ]
+ },
+ {
+  "id": "EX093",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_end_to_end_b_and_test_bytes_csv_of_a_created_a_modified_a_fallback_and_an_unparsable_file"
+  ]
+ },
+ {
+  "id": "EX094",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_end_to_end_the_inputs_hash_the_files_the_bytes_were_read_from"
+  ]
+ },
+ {
+  "id": "EX095",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_end_to_end_quality_per_kb_from_the_overall_kills"
+  ]
+ },
+ {
+  "id": "EX096",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_end_to_end_a_score_at_the_floor_gives_a_zero_quality_that_is_available"
+  ]
+ },
+ {
+  "id": "EX097",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_end_to_end_a_score_that_is_not_known_gives_an_undefined_quality"
+  ]
+ },
+ {
+  "id": "EX098",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_end_to_end_no_files_gives_a_zero_b_and_an_undefined_quality"
+  ]
+ },
+ {
+  "id": "EX099",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_end_to_end_a_final_file_that_differs_from_the_snapshot_makes_b_unavailable_and_quality_undefined"
+  ]
+ },
+ {
+  "id": "EX100",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_end_to_end_a_modified_path_missing_from_s1_makes_b_unavailable"
+  ]
+ },
+ {
+  "id": "EX101",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r7_end_to_end_an_undecodable_final_file_makes_b_unavailable"
+  ]
+ },
+ {
+  "id": "EX102",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_i1_nothing_under_the_kept_root_the_classify_or_the_score_folder_changes"
+  ]
+ },
+ {
+  "id": "EX103",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_i4_the_same_inputs_give_byte_identical_outputs_in_two_results_roots"
+  ]
+ }
+]
