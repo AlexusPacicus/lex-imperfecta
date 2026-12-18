@@ -101,6 +101,76 @@ nothing in the attempt, the classification or the score, and imports from `analy
   block's order, message id and bytes stay in `visible.csv` for the later reconstruction R5 of the
   reporting record allows. Source: `specs/reporting.md`, R5.
 
+  R1–R8 in detail (Engineering, 18 December 2026, where they are silent):
+  1. **Setup and command.** `main(argv)` parses R2. The attempts are folders whose name is their key;
+     the kept root is `--runs`, by default the first attempt's parent, and every attempt must lie in it.
+     The repository is the one holding `analysis/extract.py` (`Setup.repo`, so a test gives its own);
+     `<commit>` is `git rev-parse --short=7 HEAD`, and `extract.json` records the full HEAD. The
+     classify folder is named `classify-<commit>`, the score folder `score-<commit>`; their commits are
+     those suffixes. Reads are made without following a link as the last component, and nothing is
+     written outside `<root>/extract-<commit>/`.
+  2. **Refusals and their order.** Exit 2, stderr `extract: refused: <reason>`, nothing written, in this
+     order: an uncommitted change under `analysis/` (`git status --porcelain --untracked-files=all`, a
+     path with a `__pycache__` component aside), or a repository with no commit; a results root inside
+     the repository or the kept root (resolved); an attempt outside the kept root; a classify or score
+     folder that is not a folder or whose name has no commit; `<root>/extract-<commit>/` existing; a
+     `classification.json` whose `provenance.commit`, or a `score.json` whose `provenance.commit`, does
+     not begin with its folder's commit. Then each attempt, alone, stderr `extract: <key> not extracted:
+     <reason>`, no `<key>/` folder, in this order: its `run.json` or its index line (`<kept
+     root>/index.csv`, the line whose `key` is the attempt's) cannot be read; the outcome is not
+     `valid`; `<classify>/<key>/classification.json` or `<score>/<key>/score.json` cannot be read; key,
+     row, block, position or condition differ between `run.json`, the index line,
+     `classification.json`'s `provenance` and `score.json` (compared as strings); `score.json`'s
+     `status` is `suspended` (reason `suspended`). An attempt refused alone is also a line `key,reason`
+     of `<root>/extract-<commit>/refused.csv` (header `key,reason`), written only when one is refused.
+     Exit 1 when at least one attempt was refused and the others written, 0 when all were written, 3 on
+     an error of its own (a traceback to stderr; the folders written before it stand). Each attempt's
+     folder is written to a temporary name beside it and renamed, so that it is whole or absent. Stdout:
+     the output folder's path, one line, nothing else.
+  3. **`extract.json`**: `json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False)` and a final
+     newline, obj `{"provenance": {"commit": the full HEAD, "classify_commit", "score_commit" (the
+     folders' suffixes), "study_commit" (`run.json`'s `commit.study`), "key", "row", "block",
+     "position", "condition" (as `run.json` has them), "inputs": {name: SHA-256} for every file read,
+     named `attempt/<path>`, `classify/<file>`, `score/<file>`, `index.csv` or `S1/<path>`}, "measures":
+     {name: {"value", "availability", "cause", "provenance"}}}`. `cause` is null when the measure is
+     available, else a text; `value` is null unless available. A measure computed by this record is
+     `derived`; one copied from one file is `observed`. CSV files: UTF-8, LF, the header of their
+     columns, rows in their order.
+  4. **R5's measures**: `visible_bytes` (the total), `visible_bytes_proposal`, `visible_bytes_wrote`,
+     `visible_bytes_denied_or_refused`, `visible_bytes_rest`, `thinking_blocks`, all integers. A block
+     is an element of an `assistant` event's `message.content` (an event: a line of `stream.jsonl` that
+     parses as an object with `type` `assistant`); a repeat event is skipped whole. `thinking` and
+     `redacted_thinking` blocks count 0 bytes, destination `rest`, and are counted in `thinking_blocks`;
+     a block of another type counts 0 bytes, destination `rest`. `visible.csv` columns `order` (from 1,
+     in stream order), `message_id`, `type`, `tool` (a `tool_use`'s `name`, else empty), `call` (its
+     `id`, else empty), `destination`, `bytes`. A `tool_use` is `wrote` when its `id` is the `call` of a
+     row of `writes.csv`. When `stream.jsonl` cannot be read every R5, R6 and R8 measure is
+     `unavailable`, cause `stream.jsonl cannot be read`, and `visible.csv` holds its header alone; when
+     `writes.csv` cannot be read the four destination sums and R6 are `unavailable`, cause `writes.csv
+     cannot be read`, the total, `thinking_blocks` and R8 stay available, and `visible.csv`'s
+     destinations of write tools are empty. When `classification.json`'s `unknown` is true, the four
+     destination sums and R6 are `unknown`, cause `classification unknown`; the total, `thinking_blocks`
+     and R8 stay available.
+  5. **R6**: `duplication_factor`, `visible_bytes_proposal / d` as Python divides two integers, `d` the
+     bytes of the `wrote` blocks whose call has at least one row of `writes.csv` with `governed` `yes`;
+     `undefined`, cause `no governed write bytes`, when `d` is 0.
+  6. **R7**: `test_code_bytes` (an integer) and `quality_per_kb`. S1 is `score.start_state(repo, study
+     commit, condition)`, imported unchanged; a path's initial bytes are S1's. `delta.csv`'s `change`
+     values that count are `created` and `modified`; a path is under `tests/` when it begins with
+     `tests/`. Decoding: `tokenize.detect_encoding` on the bytes, then `bytes.decode` of that encoding,
+     strict; lines by `str.splitlines(keepends=True)`. A `modified` path missing from S1, a final file
+     that cannot be read or is a link, one whose SHA-256 differs from `snapshot_after.json`'s entry
+     (`{"entries": {path: {"sha256", ...}}}`) or one that cannot be decoded makes `test_code_bytes`
+     `unavailable`, its cause the first such file's flag and path (`<flag>: <path>`). `test_bytes.csv`
+     columns `path`, `change`, `bytes` (the file's share, empty when not counted), `size` (the final
+     file's bytes, empty when unread), `flag`: empty, `unparsable outside tests/` (left out), `missing
+     from S1`, `cannot be read`, `bytes differ from snapshot` or `cannot be decoded`; rows by path in
+     code-point order. `quality_per_kb` is `((k - 34) / (180 - 34)) / (b / 1000)` as Python computes it,
+     `k` `score.json`'s `score.overall.killed`, `b` B; `undefined`, cause `no test-code bytes`,
+     `test-code bytes unavailable` or `score not known`, when B is 0, B is unavailable, or `k` is not an
+     integer.
+  7. **R8**: `visible_text_bytes`, the sum of the `text` blocks' bytes, an integer.
+
 ## 4. Cost and context
 
 - R9. **Injected text** (D4). From the client's record (every `projects/*/*.jsonl`, name order),
