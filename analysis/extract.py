@@ -2,7 +2,7 @@
 """The extraction of the descriptive measures of lex-imperfecta (`specs/extraction.md`): reads one
 valid kept attempt, its classification and its score, and writes the per-run measures that
 `specs/reporting.md` shows and that neither `classify.py` nor `score.py` computes. Implemented:
-R1-R8 (inputs, command, refusals, provenance, bytes); R9-R10 in progress (contracts only).
+R1-R10 (inputs, command, refusals, provenance, bytes, injected text, tokens, times, turns).
 
     python3 analysis/extract.py <attempt>... --classify <folder> --score <folder>
                                 [--runs <kept root>] [--results <root>]
@@ -120,12 +120,8 @@ def visible_blocks(lines: list[str], write_calls: set | None) -> list[dict]:
     `writes.csv`, or None when it cannot be read (then a write tool's destination is empty)."""
     rows: list[dict] = []
     seen: set = set()
-    for line in lines:
-        try:
-            event = json.loads(line)
-        except ValueError:
-            continue
-        if not isinstance(event, dict) or event.get("type") != "assistant":
+    for _, event in stream_events(lines):
+        if event.get("type") != "assistant":
             continue
         message = event.get("message") if isinstance(event.get("message"), dict) else {}
         content = message.get("content")
@@ -194,44 +190,298 @@ def unavailable_visible(cause: str) -> dict:
 def stream_events(lines: list[str]) -> list[tuple[dict, dict]]:
     """R9-R10 in detail 1: ({clock: value} of CLOCKS present in the line, the event) for each line of
     `stream.jsonl` that parses as an object whose `raw` is a text parsing as an object, in order."""
-    return []
+    out = []
+    for line in lines:
+        try:
+            kept = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(kept, dict) or not isinstance(kept.get("raw"), str):
+            continue
+        try:
+            event = json.loads(kept["raw"])
+        except ValueError:
+            continue
+        if isinstance(event, dict):
+            out.append(({c: kept[c] for c in CLOCKS if c in kept}, event))
+    return out
 
 
 def client_record(attempt: Path) -> list[tuple[str, dict]]:
     """R9-R10 in detail 2: (source `<file>:<line>`, entry) for each line of the client's record that parses as an
     object: every `claude-config/projects/*/*.jsonl` file of `attempt`, paths compared as text, lines from 1;
     `<file>` is the path below the attempt. [] with no such file."""
-    return []
+    attempt = Path(attempt)
+    out = []
+    for path in sorted(attempt.glob("claude-config/projects/*/*.jsonl"), key=lambda q: q.as_posix()):
+        rel = path.relative_to(attempt).as_posix()
+        try:
+            text = _read_nofollow(path).decode("utf-8", "replace")
+        except OSError:
+            continue
+        for number, line in enumerate(text.splitlines(), start=1):
+            try:
+                entry = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(entry, dict):
+                out.append((f"{rel}:{number}", entry))
+    return out
+
+
+def record_files(attempt: Path) -> list[Path]:
+    """The client's record's files, as client_record orders them."""
+    return sorted(Path(attempt).glob("claude-config/projects/*/*.jsonl"), key=lambda q: q.as_posix())
 
 
 def injections(entries: list[tuple[str, dict]], denials: list[dict]) -> list[dict]:
     """R9 and detail 3, 4: the rows of `injected.csv` ({column: value} of INJECTED_COLUMNS, `order` and available
     bytes integers, empty cells as ""), from client_record's entries and the rows of `denials.csv`."""
+    blocks: set[str] = set()
+
+    def collect(value, inside: bool) -> None:
+        if isinstance(value, dict):
+            role = value.get("role")
+            if isinstance(role, str):
+                inside = role in ("user", "system")
+            if inside and value.get("type") == "text" and isinstance(value.get("text"), str):
+                blocks.add(value["text"])
+            for key, inner in value.items():
+                collect(inner, True if key == "system" else inside)
+        elif isinstance(value, list):
+            for inner in value:
+                collect(inner, inside)
+
+    for _, entry in entries:
+        if entry.get("type") == "api-request-blob":
+            collect(entry, False)
+
+    rows = []
+    for source, entry in entries:
+        attachment = entry.get("attachment")
+        if entry.get("type") != "attachment" or not isinstance(attachment, dict):
+            continue
+        kind = attachment.get("type") if isinstance(attachment.get("type"), str) else ""
+        fields, complete = _text_fields(kind, attachment)
+        if kind not in TEXT_FIELDS:
+            content = (None, "unavailable", "kind not listed")
+            fields = _strings({k: v for k, v in attachment.items() if k != "type"})
+        elif not complete:
+            content = (None, "unavailable", "text field missing")
+        else:
+            content = (sum(len(f.encode("utf-8")) for f in fields), "available", "")
+        if not fields or all(f == "" for f in fields):
+            rendered = (None, "unavailable", "no text")
+        else:
+            found = [b for b in blocks if all(f in b for f in fields)]
+            rendered = ((len(found[0].encode("utf-8")), "available", "") if len(found) == 1
+                        else (None, "unavailable", "no block" if not found else "several blocks"))
+        if kind == "hook_success":
+            category = "announcement" if attachment.get("hookEvent") == "SessionStart" else "hook output"
+        elif kind == "instructions":
+            category = "CLAUDE.md"
+        else:
+            category = "reminder"
+        hook = attachment.get("hookName") if isinstance(attachment.get("hookName"), str) else ""
+        rows.append(_injection(len(rows) + 1, source, kind, category, hook, content, rendered))
+    for number, denial in enumerate(denials, start=1):
+        text = denial.get("text") or ""
+        rows.append(_injection(len(rows) + 1, f"denials.csv:{number}", "denial", "denial", "",
+                               (len(text.encode("utf-8")), "available", ""), (None, "not applicable", "a tool result")))
+    return rows
+
+
+def _injection(order, source, kind, category, hook, content, rendered) -> dict:
+    return {"order": order, "source": source, "kind": kind, "category": category, "hook": hook,
+            "content_bytes": "" if content[0] is None else content[0], "content_availability": content[1],
+            "content_cause": content[2], "rendered_bytes": "" if rendered[0] is None else rendered[0],
+            "rendered_availability": rendered[1], "rendered_cause": rendered[2]}
+
+
+def _strings(value) -> list[str]:
+    """Every text at any depth of `value`, in order."""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [s for inner in value.values() for s in _strings(inner)]
+    if isinstance(value, list):
+        return [s for inner in value for s in _strings(inner)]
     return []
+
+
+def _text_fields(kind: str, attachment: dict) -> tuple[list[str], bool]:
+    """D4's text fields of a listed kind: (the texts found, whether every field is there and a text)."""
+    if kind not in TEXT_FIELDS:
+        return [], False
+    if kind == "instructions":
+        files = attachment.get("files")
+        if not isinstance(files, list):
+            return [], False
+        found = [f.get("content") for f in files if isinstance(f, dict)]
+        texts = [x for x in found if isinstance(x, str)]
+        return texts, len(texts) == len(files) and bool(files)
+    if kind == "mcp_instructions_delta":
+        if "addedBlocks" not in attachment:
+            return [], False
+        return _strings(attachment["addedBlocks"]), True
+    value = attachment.get(TEXT_FIELDS[kind])
+    return ([value], True) if isinstance(value, str) else ([], False)
 
 
 def injected_measures(rows: list[dict]) -> dict:
     """R9 in detail 4: {"injected_by_kind", "injected_by_category"}, each a measure whose value is {name:
     {"count", "content_bytes", "content_unavailable", "rendered_bytes", "rendered_unavailable"}}."""
-    return {}
+    def totals(field: str) -> dict:
+        out: dict = {}
+        for r in rows:
+            name = r[field]
+            entry = out.setdefault(name, {"count": 0, "content_bytes": 0, "content_unavailable": 0,
+                                          "rendered_bytes": 0, "rendered_unavailable": 0})
+            entry["count"] += 1
+            for part in ("content", "rendered"):
+                availability = r[f"{part}_availability"]
+                if availability == "available":
+                    entry[f"{part}_bytes"] += r[f"{part}_bytes"]
+                elif availability != "not applicable":
+                    entry[f"{part}_unavailable"] += 1
+        return dict(sorted(out.items()))
+    return {"injected_by_kind": measure(totals("kind")), "injected_by_category": measure(totals("category"))}
 
 
 def token_measures(entries: list[tuple[str, dict]], result: dict | None) -> tuple[dict, dict]:
     """R10 in detail 5: ({name: measure} for TOKEN_MEASURES, {name: {"record_sum", "result", "check"}}) from
     client_record's entries and the `result` event (None: no result line)."""
-    return {}, {}
+    measures, checks = {}, {}
+    usage_of_result = result.get("usage") if isinstance(result, dict) and isinstance(result.get("usage"), dict) else {}
+    for name, path in TOKEN_MEASURES.items():
+        counts: dict = {}
+        unreadable = 0
+        for _, entry in entries:
+            if entry.get("type") != "assistant":
+                continue
+            message = entry.get("message") if isinstance(entry.get("message"), dict) else {}
+            usage = message.get("usage") if isinstance(message.get("usage"), dict) else {}
+            mid, count = message.get("id"), _dig(usage, path)
+            if not isinstance(mid, str) or not _is_int(count):
+                unreadable += 1
+                continue
+            counts.setdefault(mid, set()).add(count)
+        conflicts = sorted(m for m, c in counts.items() if len(c) > 1)
+        total = sum(min(c) for c in counts.values())
+        found = _dig(usage_of_result, path) if result is not None else None
+        found = found if _is_int(found) else None
+        if conflicts:
+            m, check = measure(None, "unknown", f"{len(conflicts)} ids carry two counts"), "failed"
+        elif result is not None and found is not None:
+            if total == found:
+                m, check = measure(total), "equal"
+            else:
+                m, check = measure(None, "unknown", f"the record's sum {total} differs from the result line's {found}"), "failed"
+        elif result is not None:
+            m, check = measure(None, "unknown", f"the result line has no {'.'.join(path)}"), "failed"
+        elif unreadable:
+            m, check = measure(None, "unknown", f"{unreadable} unreadable entries and no result line"), "failed"
+        else:
+            m, check = measure(total), "unavailable"
+        measures[name] = m
+        checks[name] = {"record_sum": total, "result": found, "check": check}
+    return measures, checks
+
+
+def _dig(value, path: tuple):
+    for key in path:
+        if not isinstance(value, dict):
+            return None
+        value = value.get(key)
+    return value
+
+
+def _is_int(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
 
 
 def readings(run: dict | None, init: dict | None, result: tuple[dict, dict] | None, entries: list[tuple[str, dict]]) -> dict:
     """R10 in detail 6: `extract.json`'s `readings` from `run.json` (None: unreadable), the `init` line's clocks,
     the `result` line (its clocks, its event) and client_record's entries; each as read, null when absent."""
-    return {}
+    clock = (run or {}).get("clock") if isinstance(run, dict) else None
+    clock = clock if isinstance(clock, dict) else {}
+    steps = clock.get("steps") if isinstance(clock.get("steps"), dict) else {}
+    event = result[1] if result is not None else {}
+    hooks = []
+    for source, entry in entries:
+        attachment = entry.get("attachment")
+        if entry.get("type") == "attachment" and isinstance(attachment, dict) and attachment.get("type") == "hook_success":
+            hooks.append({"source": source, "hook": attachment.get("hookName"), "duration_ms": attachment.get("durationMs")})
+    found = {"timebase": clock.get("timebase")}
+    for step in CLIENT_STEPS:
+        found[step] = steps.get(step)
+    found["init"] = init
+    found["result"] = result[0] if result is not None else None
+    for key in ("duration_ms", "duration_api_ms", "num_turns"):
+        found[key] = event.get(key) if result is not None else None
+    found["hooks"] = hooks
+    return found
 
 
 def time_measures(found: dict) -> tuple[dict, list[dict]]:
     """R10 in detail 6: ({name: measure} for `api_time_ms`, `local_time_ms`, `rest_of_local_time_ms`, `startup_ms`,
     `turns`, `hook_cost_ms`, the `discrepancies`) from readings' dict."""
-    return {}, []
+    measures, discrepancies = {}, []
+
+    def number(value) -> bool:
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+    def observed(key: str) -> dict:
+        if found.get("result") is None and found.get(key) is None:
+            return measure(None, "unavailable", "no result line", "observed")
+        if not number(found.get(key)):
+            return measure(None, "unavailable", f"{key} missing", "observed")
+        return measure(found[key], provenance="observed")
+
+    measures["api_time_ms"] = observed("duration_api_ms")
+    measures["turns"] = observed("num_turns")
+
+    def mach(step: str):
+        value = found.get(step)
+        return value.get("t_mach") if isinstance(value, dict) else None
+
+    def elapsed(name: str, first: str, last: str) -> dict:
+        timebase = found.get("timebase") if isinstance(found.get("timebase"), dict) else {}
+        numer, denom = timebase.get("numer"), timebase.get("denom")
+        for reading, value in (("timebase", numer if number(numer) and number(denom) and denom else None),
+                               (first, mach(first)), (last, mach(last))):
+            if not number(value):
+                return measure(None, "unavailable", f"{reading} missing")
+        value = (mach(last) - mach(first)) * numer / denom / 1e6
+        return negative(name, value, {f"{first}.t_mach": mach(first), f"{last}.t_mach": mach(last)})
+
+    def negative(name: str, value, readings: dict) -> dict:
+        if value < 0:
+            discrepancies.append({"measure": name, "readings": readings, "difference": value})
+            return measure(None, "unavailable", "negative residual")
+        return measure(value)
+
+    measures["local_time_ms"] = elapsed("local_time_ms", "client_start", "client_exit")
+    measures["startup_ms"] = elapsed("startup_ms", "client_start", "init")
+    local, api = measures["local_time_ms"], measures["api_time_ms"]
+    if local["availability"] != "available":
+        measures["rest_of_local_time_ms"] = measure(None, "unavailable", local["cause"])
+    elif api["availability"] != "available":
+        measures["rest_of_local_time_ms"] = measure(None, "unavailable", api["cause"])
+    else:
+        measures["rest_of_local_time_ms"] = negative("rest_of_local_time_ms", local["value"] - api["value"],
+                                                     {"local_time_ms": local["value"], "api_time_ms": api["value"]})
+    if found.get("hooks") is None:
+        measures["hook_cost_ms"] = measure(None, "unavailable", "no client record")
+        return measures, discrepancies
+    cost: dict = {}
+    for hook in found["hooks"]:
+        if number(hook.get("duration_ms")):
+            entry = cost.setdefault(str(hook.get("hook")), {"count": 0, "total_ms": 0})
+            entry["count"] += 1
+            entry["total_ms"] += hook["duration_ms"]
+    measures["hook_cost_ms"] = measure(dict(sorted(cost.items())))
+    return measures, discrepancies
 
 
 def test_code_bytes(start: dict, work: Path, snapshot_after: dict, delta: list[dict], tests: list[dict],
@@ -373,6 +623,7 @@ def extract_attempt(attempt: Path, setup: Setup, head: str) -> dict[str, bytes]:
     try:
         lines = read(attempt / "stream.jsonl", "attempt/stream.jsonl").decode("utf-8").splitlines()
     except (OSError, UnicodeDecodeError):
+        lines = None
         blocks = []
         measures.update(unavailable_visible("stream.jsonl cannot be read"))
     else:
@@ -399,16 +650,65 @@ def extract_attempt(attempt: Path, setup: Setup, head: str) -> dict[str, bytes]:
     measures["test_code_bytes"] = b
     measures["quality_per_kb"] = quality_per_kb(b, score_json)
 
+    # R9-R10
+    events = stream_events(lines or [])
+    init = next((c for c, e in events if e.get("type") == "system" and e.get("subtype") == "init"), None)
+    results = [(c, e) for c, e in events if e.get("type") == "result"]
+    result = results[-1] if results else None
+    files = record_files(attempt)
+    for path in files:
+        try:
+            read(path, f"attempt/{path.relative_to(attempt).as_posix()}")
+        except OSError:
+            pass
+    entries = client_record(attempt)
+    try:
+        denials = _rows(read(classify_dir / "denials.csv", "classify/denials.csv"))
+    except (OSError, ValueError, UnicodeDecodeError):
+        denials = None
+    injected: list[dict] = []
+    if not files:
+        for name in ("injected_by_kind", "injected_by_category"):
+            measures[name] = measure(None, "unavailable", "no client record")
+    elif denials is None:
+        for name in ("injected_by_kind", "injected_by_category"):
+            measures[name] = measure(None, "unavailable", "denials.csv cannot be read")
+    else:
+        injected = injections(entries, denials)
+        measures.update(injected_measures(injected))
+    if files:
+        tokens, checks = token_measures(entries, result[1] if result else None)
+    else:
+        tokens = {name: measure(None, "unavailable", "no client record") for name in TOKEN_MEASURES}
+        checks = {}
+    measures.update(tokens)
+    copied = score_json.get("measures", {}).get("output_tokens") if isinstance(score_json.get("measures"), dict) else None
+    if isinstance(copied, dict) and copied.get("availability") == "available" and copied.get("value") is not None:
+        measures["output_tokens"] = measure(copied.get("value"), provenance="observed")
+    elif isinstance(copied, dict) and copied.get("availability") is not None:
+        measures["output_tokens"] = measure(None, copied.get("availability"), copied.get("cause") or "as score.json", "observed")
+    else:
+        measures["output_tokens"] = measure(None, "unavailable", "not in score.json", "observed")
+    reasoning = (score_json.get("output_tokens") or {}).get("reasoning") if isinstance(score_json.get("output_tokens"), dict) else None
+    measures["reasoning_tokens"] = (measure(reasoning, provenance="observed") if _is_int(reasoning)
+                                    else measure(None, "unavailable", "not in score.json", "observed"))
+    found = readings(run, init, result, entries)
+    times, discrepancies = time_measures(found)
+    if not files:
+        times["hook_cost_ms"] = measure(None, "unavailable", "no client record")
+    measures.update(times)
+
     obj = {"provenance": {"commit": head, "classify_commit": _suffix(Path(setup.classify), "classify"),
                           "score_commit": _suffix(Path(setup.score), "score"),
                           "study_commit": (run.get("commit") or {}).get("study"),
                           "key": run.get("key"), "row": run.get("row"), "block": run.get("block"),
                           "position": run.get("position"), "condition": run.get("condition"),
                           "inputs": dict(sorted(inputs.items()))},
-           "measures": measures}
+           "measures": measures, "token_checks": checks, "readings": found, "discrepancies": discrepancies}
     return {"extract.json": (json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8"),
             "visible.csv": _csv(VISIBLE_COLUMNS, blocks),
-            "test_bytes.csv": _csv(TEST_BYTES_COLUMNS, rows)}
+            "test_bytes.csv": _csv(TEST_BYTES_COLUMNS, rows),
+            "injected.csv": _csv(INJECTED_COLUMNS, injected)}
 
 
 def _text(value) -> str:
