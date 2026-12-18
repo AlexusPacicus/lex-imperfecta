@@ -1,7 +1,12 @@
-"""Builders for the tests of specs/extraction.md, R1-R8 (section 8, checks 1 to 5): a study repository of the test's own (a copy of the
+"""Builders for the tests of specs/extraction.md, R1-R10 (section 8, checks 1 to 7): a study repository of the test's own (a copy of the
 `study_repo` fixture, plus the files of `case/` that S1 is made of, committed), a kept root with attempt folders in the harness's layout
 (`run.json`, `stream.jsonl`, `snapshot_after.json`, `work/`, an `index.csv` line), a `classify-<commit>/<key>/` folder and a
 `score-<commit>/<key>/` folder in the layouts of `specs/classify.md` R2 and `specs/score.md` R3, all from the lines a test gives.
+
+`stream.jsonl` is written as the harness keeps it (specs/harness.md R9; "R1-R8 in detail" 4): each line of the client's output is the text
+under `raw` of an object with four clocks, `{"t_mono", "t_wall", "t_mach", "t_mach_cont", "raw"}` (`kept_line`); `Bare` writes a line as given.
+The client's record (`claude-config/projects/*/*.jsonl`), `denials.csv` rows and `run.json`'s clock are given by `record=`, `denials=` and
+`clock=` of `World.att`.
 
 Everything is written under the test's tmp_path, never into this repository and never into a real data root. The command runs in this
 process through `main(argv, setup=Setup(repo=<the test's study repository>))`, with the results root under tmp_path. Expected values are
@@ -135,6 +140,32 @@ def user_result(call: str) -> dict:
     return {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": call, "content": "ok"}]}}
 
 
+class Bare:
+    """A line of `stream.jsonl` written as given (no harness wrapper): `obj` is an object (dumped as JSON) or a raw string."""
+
+    def __init__(self, obj) -> None:
+        self.obj = obj
+
+
+def kept_line(event, i: int = 0, **clocks) -> dict:
+    """A line of `stream.jsonl` as the harness keeps it: the client's line (an object, dumped; or a string, as is) as text under `raw`,
+    with the four clocks (t_mono, t_wall, t_mach, t_mach_cont) read when it arrived; `clocks` override the defaults, which grow with `i`."""
+    line = {"t_mono": 100.0 + i, "t_wall": 1800000000.0 + i, "t_mach": 5_000_000_000 + 1000 * i, "t_mach_cont": 6_000_000_000 + 1000 * i}
+    line.update(clocks)
+    line["raw"] = event if isinstance(event, str) else json.dumps(event)
+    return line
+
+
+def kept_lines(events) -> list[str]:
+    """The lines of a stream as `visible_blocks` and `stream_events` receive them: each client line kept (`kept_line`), dumped as JSON."""
+    return [json.dumps(kept_line(e, i)) for i, e in enumerate(events)]
+
+
+def clk(t_mach: int, i: int = 0) -> dict:
+    """The four clocks of a reading (as `harness.py`'s `default_clock` gives them), `t_mach` given."""
+    return {"t_mono": 100.0 + i, "t_wall": 1800000000.0 + i, "t_mach": t_mach, "t_mach_cont": t_mach + 1_000_000_000}
+
+
 INIT = {"type": "system", "subtype": "init", "session_id": "s"}
 RESULT = {"type": "result", "subtype": "success", "num_turns": 3, "duration_ms": 10, "duration_api_ms": 5}
 
@@ -184,10 +215,14 @@ class World:
             stream=None, writes=(), unknown: bool = False, k=SCORE_KILLED, status: str = "scored", delta=(), tests=(),
             collection=(), work: dict | None = None, links: dict | None = None, snap: dict | None = None, outcome: str = "valid",
             run: dict | None = None, index: dict | None = None, cls: dict | None = None, scr: dict | None = None,
-            skip: tuple = (), cprov: dict | None = None, sprov: dict | None = None) -> Path:
+            skip: tuple = (), cprov: dict | None = None, sprov: dict | None = None, record: dict | None = None,
+            denials=(), clock: dict | None = None) -> Path:
         """<kept>/<key>/ (run.json, stream.jsonl, snapshot_after.json, work/), the index line, <classify>/<key>/ and <score>/<key>/.
         `stream`: dicts or raw strings (default: init, one text, result); `writes`, `delta`, `tests`, `collection`: rows;
         `work`: {path: bytes} written under work/; `snap`: {path: bytes} whose SHA-256 the snapshot gives instead of the work file's;
+        `stream`'s items: a dict or a string is the client's line (`kept_line`: text under `raw`, four clocks); a dict with `raw` is a line
+        kept already (`kept_line`); `Bare(x)` is written as given. `record`: {path below claude-config/projects/: lines (dicts, dumped, or
+        strings, as is)}; `denials`: rows of denials.csv; `clock`: run.json's `clock` ({"timebase", "steps"}).
         `run`, `index`, `cls`, `scr`: fields that override run.json's, the index line's, classification.json's `provenance`
         and score.json's top level; `skip`: names of files or folders to leave out (`run.json`, `stream.jsonl`, `snapshot_after.json`,
         `index`, `classify`, `score`, `classification.json`, `writes.csv`, `score.json`, `delta.csv`, `collection.csv`, `tests.csv`)."""
@@ -209,12 +244,24 @@ class World:
         if "snapshot_after.json" not in skip:
             (folder / "snapshot_after.json").write_text(json.dumps({"taken": {"t_wall": 2.0}, "entries": entries}, indent=1) + "\n")
         runj = {"key": key, "row": row, "block": block, "position": position, "condition": cond, "attempt": 1,
-                "commit": {"actuarii": "0" * 7, "study": self.head}, "outcome": outcome, **(run or {})}
+                "commit": {"actuarii": "0" * 7, "study": self.head}, "outcome": outcome, **({"clock": clock} if clock is not None else {}),
+                **(run or {})}
         if "run.json" not in skip:
             (folder / "run.json").write_text(json.dumps(runj, indent=2) + "\n")
         if "stream.jsonl" not in skip:
             lines = stream if stream is not None else [INIT, assistant("m1", text("hello")), RESULT]
-            (folder / "stream.jsonl").write_bytes("".join((l if isinstance(l, str) else json.dumps(l)) + "\n" for l in lines).encode("utf-8"))
+            out = []
+            for i, item in enumerate(lines):
+                if isinstance(item, Bare):
+                    out.append(item.obj if isinstance(item.obj, str) else json.dumps(item.obj))
+                elif isinstance(item, dict) and "raw" in item:
+                    out.append(json.dumps(item))
+                else:
+                    out.append(json.dumps(kept_line(item, i)))
+            (folder / "stream.jsonl").write_bytes("".join(l + "\n" for l in out).encode("utf-8"))
+        for rel, entries in (record or {}).items():
+            _write(folder / "claude-config" / "projects", rel,
+                   "".join((e if isinstance(e, str) else json.dumps(e)) + "\n" for e in entries))
         ident = {"key": key, "row": row, "block": block, "position": position, "condition": cond}
         if "index" not in skip:
             path = kept / "index.csv"
@@ -239,7 +286,8 @@ class World:
             if "writes.csv" not in skip:
                 write_csv(c / "writes.csv", WRITES, list(writes))
             write_csv(c / "calls.csv", CALLS, [])
-            write_csv(c / "denials.csv", DENIALS, [])
+            if "denials.csv" not in skip:
+                write_csv(c / "denials.csv", DENIALS, [{**{col: "" for col in DENIALS}, **r} for r in denials])
             write_csv(c / "test_runs.csv", TEST_RUNS, [])
         if "score" not in skip:
             s = self.score / key

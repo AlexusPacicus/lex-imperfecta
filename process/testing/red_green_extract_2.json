@@ -1,0 +1,667 @@
+[
+ {
+  "id": "EY001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s00]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s01]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s02]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s03]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s04]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s05]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s06]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s07]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s08]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s09]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s10]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s11]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s12]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s13]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s14]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s15]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s16]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s17]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s18]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s19]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s20]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s21]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s22]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s23]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s24]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s25]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s26]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s27]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s28]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s29]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s30]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s31]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s32]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s33]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s34]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s35]"
+  ]
+ },
+ {
+  "id": "EY002",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_skeletons_new_constants_are_the_records_values"
+  ]
+ },
+ {
+  "id": "EY003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_layouts_the_second_cycle_builders_copy_are_the_modules"
+  ]
+ },
+ {
+  "id": "EY004",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_stream_events_gives_the_clocks_and_the_event_of_each_line_whose_raw_parses_to_an_object"
+  ]
+ },
+ {
+  "id": "EY005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_stream_events_keeps_every_event_in_order_whatever_its_type_and_does_not_deduplicate"
+  ]
+ },
+ {
+  "id": "EY006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_client_record_reads_every_jsonl_of_the_projects_in_name_order_with_its_source_and_skips_what_is_no_object"
+  ]
+ },
+ {
+  "id": "EY007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_one_row_per_attachment_then_per_denial_with_its_kind_category_hook_and_source"
+  ]
+ },
+ {
+  "id": "EY008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_the_content_bytes_of_each_kind_are_the_utf8_bytes_of_the_text_fields_of_the_record"
+  ]
+ },
+ {
+  "id": "EY009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_a_listed_kind_whose_field_is_missing_or_no_text_has_no_content_bytes_not_zero[no content]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_a_listed_kind_whose_field_is_missing_or_no_text_has_no_content_bytes_not_zero[null content]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_a_listed_kind_whose_field_is_missing_or_no_text_has_no_content_bytes_not_zero[number content]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_a_listed_kind_whose_field_is_missing_or_no_text_has_no_content_bytes_not_zero[list content]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_a_listed_kind_whose_field_is_missing_or_no_text_has_no_content_bytes_not_zero[no files]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_a_listed_kind_whose_field_is_missing_or_no_text_has_no_content_bytes_not_zero[files not a list]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_a_listed_kind_whose_field_is_missing_or_no_text_has_no_content_bytes_not_zero[file without content]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_a_listed_kind_whose_field_is_missing_or_no_text_has_no_content_bytes_not_zero[model with content]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_a_listed_kind_whose_field_is_missing_or_no_text_has_no_content_bytes_not_zero[no date]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_a_listed_kind_whose_field_is_missing_or_no_text_has_no_content_bytes_not_zero[snippet missing]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_a_listed_kind_whose_field_is_missing_or_no_text_has_no_content_bytes_not_zero[no addedBlocks]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_a_listed_kind_whose_field_is_missing_or_no_text_has_no_content_bytes_not_zero[no text]"
+  ]
+ },
+ {
+  "id": "EY010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[wrapper kept]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[no block]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[no blob at all]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[two blocks, two texts]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[two blocks in two requests]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[the same block twice in one request]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[the same block in two requests]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[one block among others that do not hold it]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[a block under the system key]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[a block under a system message]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[a block only in an assistant message]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[an assistant message and a user one]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[deep in a user message]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[deep under another key of the blob]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[not a text block: another type]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[not a text block: the text is not a text]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[not a text block: a plain string content]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[not an api-request-blob entry]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[two files in one block]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[two files, no block holds both]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[two files, one block holds both and one holds a file]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[a kind not listed: every text at any depth but its type]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[a kind not listed, no block holds all]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_rendered_bytes_are_those_of_the_one_text_block_that_holds_the_text_fields[every field empty]"
+  ]
+ },
+ {
+  "id": "EY011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_the_block_is_looked_for_in_the_whole_record_not_only_after_the_attachment"
+  ]
+ },
+ {
+  "id": "EY012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_the_content_does_not_stand_in_for_the_rendered_bytes_nor_the_reverse"
+  ]
+ },
+ {
+  "id": "EY013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_injected_measures_sum_each_measure_where_it_is_available_and_count_where_it_is_not"
+  ]
+ },
+ {
+  "id": "EY014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_injected_measures_of_a_record_with_no_injection_is_an_available_empty_value_not_unavailable"
+  ]
+ },
+ {
+  "id": "EY015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_token_measures_sum_the_five_counts_over_the_assistant_entries_each_id_once_and_check_them_against_the_result"
+  ]
+ },
+ {
+  "id": "EY016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_token_measures_a_count_whose_check_fails_is_unknown_alone_and_the_others_are_kept"
+  ]
+ },
+ {
+  "id": "EY017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_token_measures_with_no_result_line_the_sums_stand_and_the_check_is_unavailable"
+  ]
+ },
+ {
+  "id": "EY018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_token_measures_an_id_with_two_counts_makes_that_count_unknown_and_not_the_others"
+  ]
+ },
+ {
+  "id": "EY019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_token_measures_a_result_line_with_no_count_for_one_leaves_that_count_unknown_and_the_others_kept"
+  ]
+ },
+ {
+  "id": "EY020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_token_measures_a_sum_of_zero_is_a_measured_zero_that_stays_zero"
+  ]
+ },
+ {
+  "id": "EY021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_readings_keeps_each_reading_as_read_with_the_four_clocks_and_the_hooks_with_their_source"
+  ]
+ },
+ {
+  "id": "EY022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_readings_a_reading_that_is_absent_is_null_not_zero_and_not_left_out"
+  ]
+ },
+ {
+  "id": "EY023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_are_the_records_formulas_on_the_mach_clock_and_the_timebase[125/3]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_are_the_records_formulas_on_the_mach_clock_and_the_timebase[1/1]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_are_the_records_formulas_on_the_mach_clock_and_the_timebase[all zero]"
+  ]
+ },
+ {
+  "id": "EY024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_a_known_value_of_each_derived_time"
+  ]
+ },
+ {
+  "id": "EY025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_a_negative_residual_is_unavailable_and_recorded_as_a_discrepancy_never_clipped"
+  ]
+ },
+ {
+  "id": "EY026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_a_negative_local_time_is_unavailable_too"
+  ]
+ },
+ {
+  "id": "EY027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_with_no_result_line_the_api_time_and_the_turns_are_unavailable_but_not_the_local_time_and_start_up"
+  ]
+ },
+ {
+  "id": "EY028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_a_missing_reading_makes_what_needs_it_unavailable_with_a_cause_never_zero[client_start]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_a_missing_reading_makes_what_needs_it_unavailable_with_a_cause_never_zero[client_exit]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_a_missing_reading_makes_what_needs_it_unavailable_with_a_cause_never_zero[timebase]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_a_missing_reading_makes_what_needs_it_unavailable_with_a_cause_never_zero[init]"
+  ]
+ },
+ {
+  "id": "EY029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_the_hook_cost_is_the_count_and_the_total_of_each_durationms_by_hook_name"
+  ]
+ },
+ {
+  "id": "EY030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_time_measures_a_record_with_no_hook_has_an_available_empty_hook_cost_and_no_record_has_none"
+  ]
+ },
+ {
+  "id": "EY031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_injected_csv_lists_each_injection_with_its_measures_in_the_records_columns"
+  ]
+ },
+ {
+  "id": "EY032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_the_totals_by_kind_and_by_category_count_the_injections_where_each_measure_is_available"
+  ]
+ },
+ {
+  "id": "EY033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_a_block_repeated_across_two_requests_is_one_block_and_an_assistant_message_is_not_counted"
+  ]
+ },
+ {
+  "id": "EY034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_the_content_and_the_rendered_bytes_are_kept_apart_in_the_csv_and_the_measures"
+  ]
+ },
+ {
+  "id": "EY035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_the_inputs_of_extract_json_hash_the_record_files_and_denials_csv_it_read"
+  ]
+ },
+ {
+  "id": "EY036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_no_client_record_makes_every_measure_read_from_it_unavailable_never_zero"
+  ]
+ },
+ {
+  "id": "EY037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_a_folder_of_the_projects_with_no_jsonl_is_no_client_record_too"
+  ]
+ },
+ {
+  "id": "EY038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_a_denials_csv_that_cannot_be_read_makes_the_injected_measures_unavailable_and_nothing_else[missing]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_a_denials_csv_that_cannot_be_read_makes_the_injected_measures_unavailable_and_nothing_else[directory]"
+  ]
+ },
+ {
+  "id": "EY039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_2_a_record_with_no_injection_and_no_denial_has_available_empty_totals_and_a_header_alone"
+  ]
+ },
+ {
+  "id": "EY040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_the_five_counts_are_summed_each_id_once_and_checked_against_the_result_usage"
+  ]
+ },
+ {
+  "id": "EY041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_a_count_whose_check_fails_is_unknown_alone_and_the_others_are_kept"
+  ]
+ },
+ {
+  "id": "EY042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_with_no_result_line_the_sums_stand_and_the_check_is_unavailable"
+  ]
+ },
+ {
+  "id": "EY043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_an_id_with_two_counts_makes_that_count_unknown_and_not_the_others"
+  ]
+ },
+ {
+  "id": "EY044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_an_id_repeated_across_two_files_with_the_same_counts_counts_once"
+  ]
+ },
+ {
+  "id": "EY045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_output_and_reasoning_tokens_are_copied_from_score_json_as_observed"
+  ]
+ },
+ {
+  "id": "EY046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_a_reasoning_count_of_zero_stays_zero_and_a_missing_one_is_unavailable_not_zero"
+  ]
+ },
+ {
+  "id": "EY047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_the_readings_are_kept_as_read_with_the_clocks_of_run_json_and_of_the_init_and_result_lines"
+  ]
+ },
+ {
+  "id": "EY048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_local_time_rest_and_start_up_come_from_the_mach_clock_and_the_timebase[125/3]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_local_time_rest_and_start_up_come_from_the_mach_clock_and_the_timebase[1/1]"
+  ]
+ },
+ {
+  "id": "EY049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_the_first_init_line_and_the_last_result_line_are_the_ones_read"
+  ]
+ },
+ {
+  "id": "EY050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_a_negative_residual_is_recorded_as_a_discrepancy_and_unavailable_never_clipped"
+  ]
+ },
+ {
+  "id": "EY051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_a_killed_session_has_no_result_line_so_the_api_time_and_the_turns_are_unavailable"
+  ]
+ },
+ {
+  "id": "EY052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_the_hook_cost_is_the_count_and_total_of_the_durations_by_hook_name"
+  ]
+ },
+ {
+  "id": "EY053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_2_missing_sources_give_unavailable_with_a_cause_never_zero"
+  ]
+ },
+ {
+  "id": "EY054",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_2_a_run_json_with_no_clock_leaves_the_local_time_and_start_up_unavailable_and_keeps_the_rest"
+  ]
+ },
+ {
+  "id": "EY055",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_2_a_stream_with_no_init_line_leaves_the_start_up_unavailable_and_keeps_the_local_time"
+  ]
+ },
+ {
+  "id": "EY056",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_2_a_measured_zero_stays_zero_and_available"
+  ]
+ },
+ {
+  "id": "EY057",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_i4_the_same_inputs_give_byte_identical_extract_json_and_injected_csv_in_two_results_roots"
+  ]
+ },
+ {
+  "id": "EY058",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_lists_each_block_once_with_its_destination_and_bytes"
+  ]
+ },
+ {
+  "id": "EY059",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_returns_integers_for_order_and_bytes"
+  ]
+ },
+ {
+  "id": "EY060",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_leaves_the_destination_of_write_tools_empty_without_writes_csv"
+  ]
+ },
+ {
+  "id": "EY061",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_counts_the_compact_bytes_whatever_the_streams_spacing_and_escapes"
+  ]
+ },
+ {
+  "id": "EY062",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_skips_lines_that_are_not_assistant_events_and_numbers_from_1"
+  ]
+ },
+ {
+  "id": "EY063",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_a_line_whose_raw_is_no_text_or_does_not_parse_is_skipped"
+  ]
+ },
+ {
+  "id": "EY064",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_a_bare_client_line_with_no_raw_gives_no_block"
+  ]
+ },
+ {
+  "id": "EY065",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_a_stream_of_bare_client_lines_has_no_block_and_a_zero_total_not_unavailable"
+  ]
+ },
+ {
+  "id": "EY066",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_a_repeat_event_needs_the_same_id_and_the_same_content"
+  ]
+ },
+ {
+  "id": "EY067",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_counts_multibyte_text_in_utf8_bytes"
+  ]
+ },
+ {
+  "id": "EY068",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_visible_blocks_a_block_of_another_type_counts_nothing_and_goes_to_rest"
+  ]
+ },
+ {
+  "id": "EY069",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_extract_attempt_returns_the_three_files_of_one_attempt"
+  ]
+ },
+ {
+  "id": "EY070",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_a_writes_csv_that_cannot_be_read_leaves_the_total_the_thinking_count_and_the_text[missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r4_a_writes_csv_that_cannot_be_read_leaves_the_total_the_thinking_count_and_the_text[directory]"
+  ]
+ },
+ {
+  "id": "EY071",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_an_unknown_classification_makes_the_sums_and_the_factor_unknown_and_keeps_the_rest"
+  ]
+ },
+ {
+  "id": "EY072",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_visible_csv_lists_each_block_once_in_the_records_columns"
+  ]
+ },
+ {
+  "id": "EY073",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_the_measures_of_the_rich_stream_are_the_records_sums_and_the_four_sums_equal_the_total"
+  ]
+ },
+ {
+  "id": "EY074",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_a_write_that_wrote_a_denied_one_and_a_failing_one_go_to_their_destinations"
+  ]
+ },
+ {
+  "id": "EY075",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_a_proposal_a_multiedit_and_other_tools_land_where_the_record_says"
+  ]
+ },
+ {
+  "id": "EY076",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_a_repeated_event_counts_once_and_the_same_id_with_other_content_counts_again"
+  ]
+ },
+ {
+  "id": "EY077",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_thinking_and_redacted_thinking_count_nothing_and_are_listed_and_counted"
+  ]
+ },
+ {
+  "id": "EY078",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_a_tool_input_counts_in_compact_json_not_in_the_streams_spacing"
+  ]
+ },
+ {
+  "id": "EY079",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r8_visible_text_is_the_text_blocks_alone_code_and_non_ascii_included"
+  ]
+ },
+ {
+  "id": "EY080",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_garbage_and_a_truncated_last_line_are_skipped_not_fatal"
+  ]
+ },
+ {
+  "id": "EY081",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_the_factor_is_the_proposal_bytes_over_the_bytes_of_the_wrote_calls_with_a_governed_write"
+  ]
+ },
+ {
+  "id": "EY082",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_governed_writes_with_no_proposal_give_a_zero_factor_that_is_available"
+  ]
+ },
+ {
+  "id": "EY083",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_a_call_with_one_governed_row_among_ungoverned_ones_qualifies_once"
+  ]
+ },
+ {
+  "id": "EY084",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_extract_json_has_the_records_format_and_its_measures_have_the_four_keys"
+  ]
+ }
+]

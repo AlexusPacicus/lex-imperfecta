@@ -1993,3 +1993,59 @@ commit the file gave 191 passed.
 **Proof.** `process/testing/verify_red_green.py --base b17d2d1 --final 6906b5e --tests process/testing/red_green_extract.json --suite
 analysis/tests`, 18 December 2026: exit 0, the 100 red failing at the base and passing at the final, the 3 guards passing at both, the
 full suite passing at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-extract1-1-6906b5e.txt`. There is no CI.
+
+## analysis/tests, the extraction (R9-R10 and the stream's raw)
+
+The second cycle of `specs/extraction.md` (R9-R10 and "R9-R10 in detail", checks 6 and 7, check 2 and I4 as they apply, and the correction of
+detail 4: an event is the text under `raw` of a kept stream line) was written test-first, blind, by a Sonnet subagent that read the record,
+the skeleton (`00b7e60`: contracts returning empty values), the layouts of `score.py`, `harness.py` and the context files, and the first cycle's
+tests, and nothing else. `test_spec_extract_2.py`, `extract_builders.py` (changed: `stream.jsonl` is written as the harness keeps it, each client
+line as text under `raw` with four clocks, `Bare` for a line as given; `World.att` takes `record=`, `denials=` and `clock=`) and
+`extract2_builders.py` (entries of the client's record, `usage`, `irow`) cover: the stream's lines (`stream_events`: `raw` that is no text, does not
+parse or is no object, a bare client line, partial clocks, no deduplication); the client's record (`client_record`: files in text order, the source
+`<file>:<line>` counting every line, what is no object skipped, deeper folders and other extensions left out); R9's injections (the kind, category,
+hook and source of each row; the text fields of D4 per kind, two `CLAUDE.md` files, nested `addedBlocks`, an empty field as a measured 0, a missing
+or non-text field as `text field missing`; the rendered bytes in 24 cases: the wrapper kept, `no block`, `several blocks`, the same text in two
+requests as one block, a block under the `system` key and under a `system` message, an assistant message not counted, deep blocks, not a text
+block, not an `api-request-blob` entry, two files in one block or in two, a kind not listed, every field empty; the content never standing in for
+the rendered bytes, nor the reverse; denials as `not applicable`, `a tool result`); `injected_measures` (sums where available, counts where not,
+`not applicable` with neither); R10's counts (five sums, each `message.id` once, checked against the `result` usage; one failing count `unknown`
+alone, each of the five failing alone; no `result` line; an id with two counts; a count missing from the result; zeros); the readings (as read,
+null when absent, hooks with their source) and the times (the formulas on `t_mach` and the timebase at 125/3 and 1/1, a negative residual of each
+derived time as a discrepancy and `unavailable`, a killed session, each reading missing in turn, the hook cost by name); and end to end through
+`main([...], setup=Setup(repo=<study copy>))` a world with every category, kind and case of check 6 and the tokens and times of check 7, `no client
+record`, `denials.csv` missing or a folder, no clock, no `init` line, the first `init` and the last `result` line, measured zeros, the SHA-256 of the
+record files, and I4 on `extract.json` and `injected.csv`. 133 test cases in 57 functions (`process/testing/red_green_extract_2.json`, EY001-EY084,
+which also lists the first cycle's tests that change state).
+
+First-cycle tests changed (`test_spec_extract.py`): the eight `test_ex_visible_blocks_*` unit tests now pass `B.kept_lines(...)` (harness lines) to
+`visible_blocks` instead of the client's own lines, because detail 4 now reads the text under `raw`; `test_ex_r4_extract_json_has_the_records_format_and_its_measures_have_the_four_keys`
+asserts `{"provenance", "measures"} <= set(obj)` instead of equality, because R10 adds `token_checks`, `readings` and `discrepancies` beside them (it passes
+at the skeleton, so it is a guard in the list). Added: `..._a_line_whose_raw_is_no_text_or_does_not_parse_is_skipped`, `..._a_bare_client_line_with_no_raw_gives_no_block`
+and `test_ex_r5_a_stream_of_bare_client_lines_has_no_block_and_a_zero_total_not_unavailable`. Their assertions are those of the first cycle; sixteen end-to-end
+tests changed only through the builders (the world writes the stream as the harness keeps it) and go red at this skeleton, whose `visible_blocks` still reads
+the lines as the client's, as intended.
+
+**Red.** Skeleton `00b7e60` plus the working tree, 18 December 2026, from the repository root, one reused folder:
+`~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_extract.py analysis/tests/test_spec_extract_2.py -q -p no:cacheprovider --basetemp=<scratch>/pt-red`:
+122 failed, 205 passed. The 122 fail by their own assertion (checked on the junit report: every failure an AssertionError, none an ImportError, NameError,
+TypeError, KeyError, IndexError, FileNotFoundError or fixture error; the skeleton's empty results are read with `.get` and compared whole): 27 of the first
+file (the 8 changed unit tests, the 3 added, 16 end to end) and 95 of the second. The 205 passing are 167 of the first file (its 39 guards of the first cycle,
+the changed format test and 127 unchanged tests that do not read the stream or read an empty one) and 38 guards of the second:
+36 parametrised sentences of the record (`test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on`), the new constants against the record
+(`..._the_skeletons_new_constants_are_the_records_values`) and the layouts the builders copy against `harness.py` and `score.py`. Each of the 36 sentences was shown red
+with `LEX_SPEC=<copy of the record>` whose normalised text has that sentence mangled (36 of 36 failed, and only that case), and the constants guard on 41 copies, one per
+name, kind, column, category, path or clock it reads (41 of 41); the layouts guard reads no sentence and was not shown red. The copies were written beside the pytest
+folder, not in it (pytest clears its `--basetemp` at the start), and deleted afterwards. The tests were also run against a scratch implementation of R9-R10 written
+from the record (a copy of the repository outside it, deleted afterwards): 327 passed with no test or oracle changed, and seven effective mutations of it (a clipped
+or unreported negative residual, a block count of at least one, a count taken as 0, an announcement by name, a text block outside a user or system message, an assistant
+message counted, every `init` line read) each failed at least one test. Tests do not depend on their order (each builds its own worlds under `tmp_path`; the session
+`study_repo` is only copied).
+
+Left untested: the exact words of a cause other than those the record gives (the token checks' causes, `<reading> missing`, `no text` against `text field missing` for a
+kind whose field is missing); a `measures.output_tokens` that is `unknown` in `score.json`; an `assistant` entry with no id or no count among others and R16's "unless the
+result line equals the sum of what can be read"; a count missing from some entries only; `token_checks` when there is no client record; `injected.csv` when there is no client
+record or `denials.csv` cannot be read; `addedBlocks` with no string; an `instructions` attachment where only some files lack `content`; `hook_success` entries with no
+`hookName` or no `durationMs` in `hook_cost_ms`; the type of `value` (int or float) of the times beyond equality; the nesting of `readings` (the tests find the named
+readings below the top and the lines' clocks by value; `time_measures` is given the flat dictionary of the record's names); the `difference` of a negative start-up in
+ticks or milliseconds (only its sign); a negative `local_time_ms`'s effect on the rest; `visible.csv` and every file of R11-R16.

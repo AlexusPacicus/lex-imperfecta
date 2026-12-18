@@ -277,13 +277,13 @@ def rich_measures() -> dict:
 
 # ------------------------------------------------------------------------------------------------ R5 (units)
 def test_ex_visible_blocks_lists_each_block_once_with_its_destination_and_bytes():
-    lines = [l if isinstance(l, str) else json.dumps(l) for l in rich_lines()]
+    lines = B.kept_lines(rich_lines())
     got = norm_rows(E.visible_blocks(lines, WRITE_CALLS))
     assert got == RICH
 
 
 def test_ex_visible_blocks_returns_integers_for_order_and_bytes():
-    lines = [json.dumps(l) for l in rich_lines()]
+    lines = B.kept_lines(rich_lines())
     got = E.visible_blocks(lines, WRITE_CALLS)
     assert len(got) == len(RICH)
     assert all(isinstance(r["order"], int) and isinstance(r["bytes"], int) for r in got)
@@ -291,7 +291,7 @@ def test_ex_visible_blocks_returns_integers_for_order_and_bytes():
 
 
 def test_ex_visible_blocks_leaves_the_destination_of_write_tools_empty_without_writes_csv():
-    lines = [json.dumps(l) for l in rich_lines()]
+    lines = B.kept_lines(rich_lines())
     got = norm_rows(E.visible_blocks(lines, None))
     expected = [{**r, "destination": "" if r["tool"] in ("Write", "Edit", "MultiEdit") else r["destination"]} for r in RICH]
     assert got == expected
@@ -300,37 +300,64 @@ def test_ex_visible_blocks_leaves_the_destination_of_write_tools_empty_without_w
 def test_ex_visible_blocks_counts_the_compact_bytes_whatever_the_streams_spacing_and_escapes():
     raw = ('{ "type" : "assistant", "message" : {"id":"m9", "content":[ {"type":"tool_use","id":"T","name":"Bash",'
            '"input": { "command" : "echo  \\u00e9" , "n": 1.50, "b": 2, "a": [ 1 , 2 ] }} ]}}')
-    got = norm_rows(E.visible_blocks([raw], set()))
+    got = norm_rows(E.visible_blocks(B.kept_lines([raw]), set()))
     expected = '{"command":"echo  é","n":1.5,"b":2,"a":[1,2]}'
     assert got == [row(1, "m9", "tool_use", "Bash", "T", "rest", len(expected.encode("utf-8")))]
     assert len(expected.encode("utf-8")) == 46
 
 
 def test_ex_visible_blocks_skips_lines_that_are_not_assistant_events_and_numbers_from_1():
-    lines = ["", "not json", "[1]", "42", '"x"', "null", json.dumps(B.INIT), json.dumps(B.user_result("t")), json.dumps(B.RESULT),
-             json.dumps({"type": "assistant_note", "message": {"id": "z", "content": [B.text("no")]}}),
-             json.dumps(B.assistant("m1", B.text("só"))), '{"type":"assistant","message":{"id":"m2","content":[{"type":"text","te']
+    lines = B.kept_lines(["", "not json", "[1]", "42", '"x"', "null", B.INIT, B.user_result("t"), B.RESULT,
+                          {"type": "assistant_note", "message": {"id": "z", "content": [B.text("no")]}},
+                          B.assistant("m1", B.text("só")), '{"type":"assistant","message":{"id":"m2","content":[{"type":"text","te'])
     assert norm_rows(E.visible_blocks(lines, set())) == [row(1, "m1", "text", "", "", "rest", 3)]
 
 
+def test_ex_visible_blocks_a_line_whose_raw_is_no_text_or_does_not_parse_is_skipped():
+    good = B.assistant("m1", B.text("ok"))
+    event = B.assistant("m9", B.text("hidden"))
+    bad = [dict(B.kept_line(event), raw=5), dict(B.kept_line(event), raw=None), dict(B.kept_line(event), raw=event),
+           dict(B.kept_line(event), raw=[json.dumps(event)]), dict(B.kept_line(event), raw=True),
+           B.kept_line('{"type":"assistant","message":{"id":"m9","content":[{"type":"text","te'), B.kept_line(""),
+           B.kept_line("[1]"), B.kept_line("42"), B.kept_line('"x"'), B.kept_line("null"), B.kept_line("not json")]
+    lines = [json.dumps(l) for l in bad] + ["not a line at all", "[1]", "42", json.dumps(B.kept_line(good, 7))]
+    assert norm_rows(E.visible_blocks(lines, set())) == [row(1, "m1", "text", "", "", "rest", 2)]
+
+
+def test_ex_visible_blocks_a_bare_client_line_with_no_raw_gives_no_block():
+    event = B.assistant("m1", B.text("one"), B.tool("t", "Bash", command="ls"))
+    lines = [json.dumps(event), json.dumps({"t_mach": 1, "message": event["message"], "type": "assistant"}),
+             json.dumps(B.kept_line(B.assistant("m2", B.text("two")), 3))]
+    assert norm_rows(E.visible_blocks(lines, set())) == [row(1, "m2", "text", "", "", "rest", 3)]
+
+
+def test_ex_r5_a_stream_of_bare_client_lines_has_no_block_and_a_zero_total_not_unavailable(mkworld):
+    w = mkworld()
+    w.att(KEY, stream=[B.Bare(B.assistant("m1", B.text("one"))), B.Bare(json.dumps(B.assistant("m2", B.text("two"))))], writes=[])
+    ok(w, w.run(KEY))
+    m = w.measures(KEY)
+    assert m["visible_bytes"] == measure(0) and m["visible_text_bytes"] == measure(0) and m["thinking_blocks"] == measure(0)
+    assert w.read(KEY)["visible.csv"] == b"order,message_id,type,tool,call,destination,bytes\n"
+
+
 def test_ex_visible_blocks_a_repeat_event_needs_the_same_id_and_the_same_content():
-    a = json.dumps(B.assistant("m1", B.text("one")))
-    same_id_other_content = json.dumps(B.assistant("m1", B.text("two")))
-    other_id_same_content = json.dumps(B.assistant("m2", B.text("one")))
-    again = json.dumps(B.assistant("m1", B.text("one"), uuid="u", session_id="s"))
-    got = norm_rows(E.visible_blocks([a, same_id_other_content, other_id_same_content, again, a], set()))
+    a = B.assistant("m1", B.text("one"))
+    same_id_other_content = B.assistant("m1", B.text("two"))
+    other_id_same_content = B.assistant("m2", B.text("one"))
+    again = B.assistant("m1", B.text("one"), uuid="u", session_id="s")
+    got = norm_rows(E.visible_blocks(B.kept_lines([a, same_id_other_content, other_id_same_content, again, a]), set()))
     assert got == [row(1, "m1", "text", "", "", "rest", 3), row(2, "m1", "text", "", "", "rest", 3),
                    row(3, "m2", "text", "", "", "rest", 3)]
 
 
 def test_ex_visible_blocks_counts_multibyte_text_in_utf8_bytes():
-    got = norm_rows(E.visible_blocks([json.dumps(B.assistant("m1", B.text("é"), B.text("日本"), B.text("🙂"), B.text("a\nb")))], set()))
+    got = norm_rows(E.visible_blocks(B.kept_lines([B.assistant("m1", B.text("é"), B.text("日本"), B.text("🙂"), B.text("a\nb"))]), set()))
     assert [r["bytes"] for r in got] == ["2", "6", "4", "3"]
 
 
 def test_ex_visible_blocks_a_block_of_another_type_counts_nothing_and_goes_to_rest():
     blocks = [{"type": "image", "source": {"data": "x" * 50}}, {"type": "server_tool_use", "id": "s", "name": "n", "input": {"a": 1}}]
-    got = norm_rows(E.visible_blocks([json.dumps(B.assistant("m1", *blocks))], set()))
+    got = norm_rows(E.visible_blocks(B.kept_lines([B.assistant("m1", *blocks)]), set()))
     assert [(r["type"], r["tool"], r["call"], r["destination"], r["bytes"]) for r in got] == \
         [("image", "", "", "rest", "0"), ("server_tool_use", "", "", "rest", "0")]
 
@@ -918,7 +945,7 @@ def test_ex_r4_extract_json_has_the_records_format_and_its_measures_have_the_fou
     raw = w.read(KEY)["extract.json"].decode("utf-8")
     obj = json.loads(raw)
     assert raw == json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
-    assert set(obj) == {"provenance", "measures"}
+    assert {"provenance", "measures"} <= set(obj)          # R10 adds `token_checks`, `readings` and `discrepancies` beside them
     names = set(obj["measures"])
     assert names >= set(ALL) | {"test_code_bytes", "quality_per_kb"}
     for m in obj["measures"].values():
