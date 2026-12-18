@@ -2,7 +2,7 @@
 """The extraction of the descriptive measures of lex-imperfecta (`specs/extraction.md`): reads one
 valid kept attempt, its classification and its score, and writes the per-run measures that
 `specs/reporting.md` shows and that neither `classify.py` nor `score.py` computes. Implemented:
-R1-R8 (inputs, command, refusals, provenance, bytes).
+R1-R8 (inputs, command, refusals, provenance, bytes); R9-R10 in progress (contracts only).
 
     python3 analysis/extract.py <attempt>... --classify <folder> --score <folder>
                                 [--runs <kept root>] [--results <root>]
@@ -46,6 +46,19 @@ TEST_BYTES_FLAGS = ("unparsable outside tests/", "missing from S1", "cannot be r
 REFUSED_COLUMNS = ("key", "reason")                                         # R3 in detail 2
 COUNTED_CHANGES = ("created", "modified")                                   # R7
 FLOOR, REFERENCE = 34, 180                                                  # R7, quality per kB
+INJECTED_COLUMNS = ("order", "source", "kind", "category", "hook", "content_bytes", "content_availability",
+                    "content_cause", "rendered_bytes", "rendered_availability", "rendered_cause")   # R9 in detail 4
+TEXT_FIELDS = {"hook_success": "content", "instructions": "files[].content", "sandbox_instructions": "content",
+               "skill_listing": "content", "mcp_instructions_delta": "addedBlocks", "silent_turn_reminder": "text",
+               "model": "text", "edited_text_file": "snippet", "date": "date"}   # R9, D4 (2.1.330)
+CATEGORIES = ("announcement", "CLAUDE.md", "hook output", "denial", "reminder")  # R9 in detail 3
+TOKEN_MEASURES = {"input_tokens": ("input_tokens",),
+                  "cache_creation_input_tokens": ("cache_creation_input_tokens",),
+                  "cache_creation_5m_input_tokens": ("cache_creation", "ephemeral_5m_input_tokens"),
+                  "cache_creation_1h_input_tokens": ("cache_creation", "ephemeral_1h_input_tokens"),
+                  "cache_read_input_tokens": ("cache_read_input_tokens",)}      # R10 in detail 5: paths in `usage`
+CLIENT_STEPS = ("client_start", "client_exit", "wait_end")                  # R10 in detail 6: run.json's steps
+CLOCKS = ("t_mono", "t_wall", "t_mach", "t_mach_cont")                      # specs/harness.md R9, R15
 VISIBLE_MEASURES = ("visible_bytes", "visible_bytes_proposal", "visible_bytes_wrote",
                     "visible_bytes_denied_or_refused", "visible_bytes_rest", "thinking_blocks")   # R5 in detail 4
 
@@ -101,7 +114,8 @@ def _git(repo: Path, *args: str) -> str | None:
 
 def visible_blocks(lines: list[str], write_calls: set | None) -> list[dict]:
     """R5 and detail 4: the rows of `visible.csv` ({column: value} of VISIBLE_COLUMNS, `order` and `bytes`
-    integers) from the lines of `stream.jsonl`, each block of each `assistant` event once (an event whose
+    integers) from the lines of `stream.jsonl` as the harness keeps them (an event is the text under a line's
+    `raw`, parsed: stream_events), each block of each `assistant` event once (an event whose
     `message.id` and `content` equal an earlier event's is skipped). `write_calls`: the `call` values of
     `writes.csv`, or None when it cannot be read (then a write tool's destination is empty)."""
     rows: list[dict] = []
@@ -175,6 +189,49 @@ def unavailable_visible(cause: str) -> dict:
     """R5 in detail 4: every R5, R6 and R8 measure `unavailable` with `cause` (the stream cannot be read)."""
     return {name: measure(None, "unavailable", cause)
             for name in (*VISIBLE_MEASURES, "duplication_factor", "visible_text_bytes")}
+
+
+def stream_events(lines: list[str]) -> list[tuple[dict, dict]]:
+    """R9-R10 in detail 1: ({clock: value} of CLOCKS present in the line, the event) for each line of
+    `stream.jsonl` that parses as an object whose `raw` is a text parsing as an object, in order."""
+    return []
+
+
+def client_record(attempt: Path) -> list[tuple[str, dict]]:
+    """R9-R10 in detail 2: (source `<file>:<line>`, entry) for each line of the client's record that parses as an
+    object: every `claude-config/projects/*/*.jsonl` file of `attempt`, paths compared as text, lines from 1;
+    `<file>` is the path below the attempt. [] with no such file."""
+    return []
+
+
+def injections(entries: list[tuple[str, dict]], denials: list[dict]) -> list[dict]:
+    """R9 and detail 3, 4: the rows of `injected.csv` ({column: value} of INJECTED_COLUMNS, `order` and available
+    bytes integers, empty cells as ""), from client_record's entries and the rows of `denials.csv`."""
+    return []
+
+
+def injected_measures(rows: list[dict]) -> dict:
+    """R9 in detail 4: {"injected_by_kind", "injected_by_category"}, each a measure whose value is {name:
+    {"count", "content_bytes", "content_unavailable", "rendered_bytes", "rendered_unavailable"}}."""
+    return {}
+
+
+def token_measures(entries: list[tuple[str, dict]], result: dict | None) -> tuple[dict, dict]:
+    """R10 in detail 5: ({name: measure} for TOKEN_MEASURES, {name: {"record_sum", "result", "check"}}) from
+    client_record's entries and the `result` event (None: no result line)."""
+    return {}, {}
+
+
+def readings(run: dict | None, init: dict | None, result: tuple[dict, dict] | None, entries: list[tuple[str, dict]]) -> dict:
+    """R10 in detail 6: `extract.json`'s `readings` from `run.json` (None: unreadable), the `init` line's clocks,
+    the `result` line (its clocks, its event) and client_record's entries; each as read, null when absent."""
+    return {}
+
+
+def time_measures(found: dict) -> tuple[dict, list[dict]]:
+    """R10 in detail 6: ({name: measure} for `api_time_ms`, `local_time_ms`, `rest_of_local_time_ms`, `startup_ms`,
+    `turns`, `hook_cost_ms`, the `discrepancies`) from readings' dict."""
+    return {}, []
 
 
 def test_code_bytes(start: dict, work: Path, snapshot_after: dict, delta: list[dict], tests: list[dict],
@@ -267,8 +324,8 @@ def quality_per_kb(b: dict, score_json: dict) -> dict:
 
 
 def extract_attempt(attempt: Path, setup: Setup, head: str) -> dict[str, bytes]:
-    """R1-R8 for one attempt: {file name: bytes} of its folder (`extract.json`, `visible.csv`,
-    `test_bytes.csv`). Raises Refused, alone, for R3's per-attempt refusals (detail 2's order and reasons)."""
+    """R1-R10 for one attempt: {file name: bytes} of its folder (`extract.json` with R9-R10's measures,
+    `token_checks`, `readings` and `discrepancies`; `visible.csv`, `test_bytes.csv`, `injected.csv`). Raises Refused, alone, for R3's per-attempt refusals (detail 2's order and reasons)."""
     attempt = Path(attempt)
     key = attempt.name
     inputs: dict[str, str] = {}
