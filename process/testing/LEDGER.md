@@ -2049,3 +2049,14 @@ record or `denials.csv` cannot be read; `addedBlocks` with no string; an `instru
 `hookName` or no `durationMs` in `hook_cost_ms`; the type of `value` (int or float) of the times beyond equality; the nesting of `readings` (the tests find the named
 readings below the top and the lines' clocks by value; `time_measures` is given the flat dictionary of the record's names); the `difference` of a negative start-up in
 ticks or milliseconds (only its sign); a negative `local_time_ms`'s effect on the rest; `visible.csv` and every file of R11-R16.
+
+**Green.** `db600b8`: `stream_events` reads each kept line's `raw`, and `visible_blocks` reads through it (the first green's
+defect); `client_record`, `injections` (content and rendered bytes, D4's text fields, blocks of `api-request-blob` entries),
+`injected_measures`, `token_measures` (R16's rules per input count), `readings`, `time_measures` (milliseconds on `t_mach` and the
+timebase, negative residuals as discrepancies) written from the record and wired into `extract_attempt`; `injected.csv`. The first run of
+the two files gave 1 failure: `hook_cost_ms` with no client record must be `unavailable` (detail 2), fixed in the code before the
+commit. No test changed. Before the commit the two files gave 327 passed.
+
+**Proof.** `process/testing/verify_red_green.py --base fc0ee51 --final db600b8 --tests process/testing/red_green_extract_2.json
+--suite analysis/tests`, 18 December 2026: exit 0, the 80 red failing at the base and passing at the final, the 4 guards passing at both,
+the full suite passing at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-extract2-1-db600b8.txt`. There is no CI.
