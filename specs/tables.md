@@ -4,10 +4,12 @@ Status: DRAFT, 20 December 2026, written by Claude at the author's request befor
 result was opened. Revised the same day: the author approved the architecture (section 2) and the cycles
 (section 11), resolved M1–M14 as proposed in the first draft (`e4055fc`), and asked for four
 corrections (R2's valid attempts, acceptance criterion 7, M6 split, M14's dates checked against the
-documents); synthetic tests are kept apart from earlier diagnostic figures (section 9). No code written. It implements, without changing them, the working
-versions of three documents not yet committed (SHA-256 prefixes): `specs/reporting.md` `5b52a93d2928dd44`,
-`REPORT_TEMPLATE.md` `3350de7f5347de34`, `specs/binary_sensitivity.md` `ae92b4112bbfb4e2`. They are
-committed by the author before the first TDD cycle, and this line then names their commits.
+documents); synthetic tests are kept apart from earlier diagnostic figures (section 9). M14 confirmed
+with the decision date apart from the first documentary record (`c39d4d2`); then, the same day, M5–M6
+(zero eligible pairs), M8 (convergence check, tolerances below) and the E1–E8 levels. It implements,
+without changing them, three documents committed unchanged by the author's authorisation in `c3370f3`
+(SHA-256 prefixes): `specs/reporting.md` `5b52a93d2928dd44`, `REPORT_TEMPLATE.md` `3350de7f5347de34`,
+`specs/binary_sensitivity.md` `ae92b4112bbfb4e2`. First TDD cycle authorised, synthetic data only.
 Source of truth: the protocol at `v1.0`, `FIXED.md`, `DEVIATIONS.md`, `ERRATA.md`, then the three
 documents above, `specs/analysis.md`, `specs/human_review.md` and the producers' records. They prevail.
 Decisions are marked **[Mn]** and stated in section 10.
@@ -140,7 +142,8 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
 - R14. **E1–E8 appendix:** per type, A/B uncovered writes apart from C leaks; affected runs over valid
   runs with complete write evidence; event counts; the fraction of governed writes of the type
   affected; requests, refusals and materialised writes apart; prior denials, transient-only paths,
-  persistent differences; indeterminate attribution kept; overlapping types allowed.
+  persistent differences; indeterminate attribution kept; overlapping types allowed. Leaks by path,
+  crosses and coverage assessments are written apart, each with its own level **[M14]**.
 - R15. **T5 Quality**, by run and rule: frozen bank counts, floor, reference, exclusions, grades A–F
   (no E), breadth, depth, uncapped normalised scores with and without assertions, repeat discrepancies,
   diagnostic exclusions. G×Q: individual rates among runs known for each; crosses of G with Q, lower
@@ -199,12 +202,13 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   the second, the maximum the reverse, each over the eligible blocks. Reported per hypothesis: eligible
   pairs, complete pairs, the official m and letter from `cells.csv`, the free and the fixed unknowns by
   side, the two bounds, `sign_inversion` and `zero_reachable` (kept apart, **[M6]**), invalid rows
-  apart. Not intervals; never fed into the matrix; N never replaced.
+  apart. With zero eligible pairs both bounds are `undefined` (zero denominator) and both flags `not
+  applicable` **[M5–M6]**. Not intervals; never fed into the matrix; N never replaced.
 - R26. **Supplementary McNemar and Fay–Lumbard** (`specs/binary_sensitivity.md` R1–R7). For H1, H2,
   H4, from the matrix release's eligible blocks only: a–d reconstructed and checked against the cell
   (R2 there); m < 16 keeps N, m and its cause, inferential fields empty; exact central p (R3), Fay–Lumbard
-  98.75% interval (R4) **[M7]**, both positions per interval (R5) with refinement near an edge
-  **[M8]**; one row per ID in the order H1, H2, H4 with every field of R6 there. Matrix files never
+  98.75% interval (R4) **[M7]**, both positions per interval (R5) after the convergence check of
+  **[M8]**, an `unresolved` boundary suspending the supplementary conclusion it affects; one row per ID in the order H1, H2, H4 with every field of R6 there. Matrix files never
   written. No combined verdict or choice of method.
 
 ## 8. Invariants
@@ -249,7 +253,8 @@ code is never adjusted to reproduce it (item 12).
    enters; `sign_inversion` and `zero_reachable` each on its own constructed case: zero reachable
    without inversion (complete estimate positive, minimum exactly 0), inversion (complete estimate
    positive, minimum below 0), and a complete estimate of 0 or no complete pair (`not applicable`
-   inversion). The bounds need not contain the complete-pair estimate, and no test asks them to.
+   inversion); zero eligible pairs give both bounds `undefined` and both flags `not applicable`. The
+   bounds need not contain the complete-pair estimate, and no test asks them to.
 8. R26 (`binary_sensitivity.md` R8–R9): every (m, b, c) with b + c ≤ m for m = 16…20 (955, an
    identity: the sum of (m + 1)(m + 2)/2); p against the binomial sum within 1e−12; limits within 1e−4
    of the R reference fixture **[M7]**, with no boundary decision changed; swapped conditions negate and
@@ -257,6 +262,10 @@ code is never adjusted to reproduce it (item 12).
    one-sided discordance; (12, 7, 0, 1) gives p = 0.015625, primary excludes zero, supplementary
    includes it; (10, 0, 0, 10) gives p = 1 and a nonzero width (both from R9 there); m = 15, both N
    causes, duplicate blocks, mismatched counts, reversed rows, unknowns, mixed releases refused or N.
+   M8: convergence recorded per endpoint (levels reached, last change); a stub integration that does
+   not settle by the last level, or whose position flips between the last two levels, or an endpoint
+   left within 1e−12 of an edge, gives `unresolved` and the dependent conclusion suspended, the others
+   kept.
 9. Figures: SVGs parsed; F1–F2 byte-identical to the release; F3 points, labels and missing marks;
    F4 multiplicities; heatmap cells, scale, missing marks and denominators.
 10. I1–I4: inputs hashed before and after; two runs in separate processes byte-identical.
@@ -289,22 +298,36 @@ checked against the documents).
   the implied value. Each run's outcome is one binary and the constraints act within a run, so R25's
   assignment reaches the extremes.
 - **M5 · Denominator.** The eligible pairs, with the complete pairs and the official m beside them;
-  bounds reported whatever m; N never replaced.
+  bounds reported whatever m; N never replaced. With zero eligible pairs both bounds are `undefined`,
+  reason zero denominator (the author's adjustment, 20 December 2026).
 - **M6 · Two flags, kept apart.** The reference sign is that of b − c over the complete pairs.
   `sign_inversion` is `true` when some completion's difference has the opposite strict sign (reference
   positive and minimum below 0, or reference negative and maximum above 0), `false` otherwise, and
   `not applicable` when the reference is 0 or there is no complete pair. `zero_reachable` is `true` when
   the minimum is at most 0 and the maximum at least 0: each free unknown moves the numerator by one, so
   a completion with difference exactly 0 then exists. Reaching zero is not an inversion, and neither
-  flag is a test.
+  flag is a test. With zero eligible pairs both flags are `not applicable` (the author's adjustment,
+  20 December 2026); every other case keeps the rules above.
 - **M7 · Fay–Lumbard.** The R reference fixture is written once by a script beside it, run with R 4.6.2
   (installed on the machine) on `mcnemarExactDP.R` of exact2x2 at SHA-256 `5d930f108d3f8b77ab754ef91eb182d3859bab6701235595922a0d28ca46840f`,
   the code the guide's audit consulted; exact2x2 is not installed, so fetching that file needs the
   author's permission, asked at cycle 3. The fixture records R's version and the file's SHA-256. The
   guide's audit is a diagnostic figure (item 12), never the fixture. The integration method and its
   tolerance are set in cycle 3's detail, before its red.
-- **M8 · Refinement near an edge.** An endpoint within 1e−9 of 0 or ±0.31 triggers a tighter
-  integration; still within 1e−12, the boundary is `unresolved` and flagged.
+- **M8 · Numerical convergence** (the author's adjustment, 20 December 2026). Each Fay–Lumbard
+  endpoint is computed on a ladder of levels k = 0…6: from one level to the next the integration's
+  nodes double and the root search's tolerance on the proportion falls tenfold, from 1e−10 at k = 0.
+  The integration rule and its nodes at k = 0 are fixed in cycle 3's detail (M7); these tolerances are
+  fixed here, before any red. Convergence is accredited at level k ≥ 1 when the endpoint moved by at
+  most 1e−10 from level k − 1 and both positions of R5 are the same at k − 1 and k. An endpoint within
+  1e−9 of 0, −0.31 or 0.31 at that level needs two further levels with the same positions. The
+  boundary is `unresolved` when convergence is not accredited by k = 6, when a position flips between
+  the last two levels, or when the converged endpoint lies within 1e−12 of an edge. An `unresolved`
+  position is written as such with its reason, and the supplementary conclusion that depends on it
+  (the disagreement indicator on zero or on the band) is suspended, never inferred; the other position
+  and conclusions stand. The s = 0 closed form needs no integration and only the 1e−12 test. Levels
+  reached and the last change per endpoint go to the table's settings (`binary_sensitivity.md` R6). A
+  failure of R4's own checks is recorded and withholds the conclusions it affects, as R4 says.
 - **M9 · Frozen predictions in T3.** `protocol/PREDICTIONS.md`'s text printed verbatim beside each
   hypothesis; the outcome column is left empty for the author; no automatic "confirmed".
 - **M10 · Version segments.** On a model or client change the command refuses, naming the segments,
@@ -318,8 +341,8 @@ checked against the documents).
 - **M14 · Levels and dates**, checked against the documents on 20 December 2026 and confirmed by the
   author the same day. The date of the decision and the first documentary record are kept apart: the
   decision date is the one the decision's own text states; the first record is the earliest commit
-  holding that text. The three working documents are not yet committed, so their first record is
-  pending and this table names the commit once the author's commit exists.
+  holding that text. The three documents of 18 and 20 December were first committed in `c3370f3`
+  (20 December 2026), unchanged.
 
   | Indicator | Level | Decision | First documentary record |
   |---|---|---|---|
@@ -329,13 +352,16 @@ checked against the documents).
   | R4 beside H3 (three ratio medians) | post-registration exploratory | 15 Dec 2026 (`DEVIATIONS.md` row 7) | `142bc03` (15 Dec 2026) |
   | Additional crosses (displacement, G×Q), displacement intensity, missing-data bounds | post-registration exploratory | 14 Dec 2026 (reporting, "Decisions of 14 December 2026") | `142bc03` (15 Dec 2026) |
   | Resolution scenarios, read as the configuration enumeration, m = 16, 18, 20 (confirmed reading) | post-registration exploratory | 14 Dec 2026 (as above) | `142bc03` (15 Dec 2026) |
-  | Its extension to m = 17, 19 | post-registration exploratory | 20 Dec 2026 (working `specs/reporting.md`, "Sensitivity appendix") | pending: the author's commit of `specs/reporting.md` |
-  | Per-mutant detection profiles | post-registration exploratory | 20 Dec 2026 (working `specs/reporting.md`, "T5 appendix") | pending: the author's commit of `specs/reporting.md` |
-  | Supplementary McNemar and Fay–Lumbard | post-registration exploratory | 18 Dec 2026 (`specs/binary_sensitivity.md`, first line) | pending: the author's commit of `specs/binary_sensitivity.md` |
-  | E1–E8 appendix | not stated in reporting (confirmed as such) | 14 Dec 2026 (reporting, "T4 and appendix") | `142bc03` (15 Dec 2026) |
+  | Its extension to m = 17, 19 | post-registration exploratory | 20 Dec 2026 (`specs/reporting.md`, "Sensitivity appendix") | `c3370f3` (20 Dec 2026) |
+  | Per-mutant detection profiles | post-registration exploratory | 20 Dec 2026 (`specs/reporting.md`, "T5 appendix") | `c3370f3` (20 Dec 2026) |
+  | Supplementary McNemar and Fay–Lumbard | post-registration exploratory | 18 Dec 2026 (`specs/binary_sensitivity.md`, first line) | `c3370f3` (20 Dec 2026) |
+  | E1–E8 appendix: leaks by path in C | preregistered exploratory | protocol `v1.0` (§9, "leaks by path (they exist only in C)") | tag `v1.0` |
+  | E1–E8 appendix: crosses, breakdowns and additional denominators (A/B uncovered writes by type, affected runs over runs with complete write evidence, fraction of governed writes, requests/refusals/materialised, prior denials, transient-only paths, persistent differences) | post-registration exploratory (level assigned by the author, 20 Dec 2026) | 14 Dec 2026 (reporting, "T4 and appendix") | `142bc03` (15 Dec 2026); the level, this revision |
+  | E1–E8 appendix: coverage assessments (a leak on P1–P5 or an unlisted path as instrument failure) | instrument diagnostic | protocol `v1.0` (§7) | tag `v1.0` |
   | T1, T2, T5 validity, T7 | instrument diagnostic | reporting, "Evidence levels", 14 Dec 2026 | `142bc03` (15 Dec 2026) |
 
-  The publication guide (an untracked note) corroborates the 18 and 20 December decisions; it is no
+  In the E1–E8 appendix each row carries the level of the part it reports; a row mixing parts is
+  split. The publication guide (an untracked note) corroborates the 18 and 20 December decisions; it is no
   documentary record here.
 
 ## 11. Proposed cycles (plain TDD, blind red, no blind review)
