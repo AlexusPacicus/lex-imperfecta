@@ -112,6 +112,98 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   `0`; an empty subset is `unavailable`; an undefined ratio is `undefined` with its reason; no value
   is inferred from a CSV field's absence (reporting, "Evidence limits").
 
+  R1–R8 in detail (Engineering, 20 December 2026, where they are silent; cycle 1):
+  1. **Names.** Python resolves `import tables` to the package `analysis/tables/` before a module
+     `analysis/tables.py`, so the entry's code is `analysis/tables/entry.py` and `analysis/tables.py`
+     is a launcher that calls `entry.main` and exits with its code. `Refused` (a refusal: exit 2,
+     nothing written) is defined once, in `analysis/tables/__init__.py`. `entry.Setup(repo)` is the
+     study's repository, the one holding `analysis/` by default, so that a test gives its own.
+  2. **Command.** `main(argv, setup=None) -> int`. `enumerate [--results <root>]`; `instrument`,
+     `results` and `sensitivity` each take, all required, `--classify`, `--score`, `--extract`,
+     `--measures`, `--matrix` (the release folders of R1), `--keys` (the key root), `--review` (the
+     review root, which the locks need) and `--runs` (the kept root), and `--results <root>`. The
+     default root is `analysis/matrix.py`'s. A missing argument is argparse's own exit 2. Stdout: the
+     output folder's path, one line. Exit 0 written, 2 refused (stderr `tables: refused: <reason>`),
+     3 an error of its own (a traceback to stderr, nothing left under the output folder's name).
+  3. **Refusals, in this order** (each reason contains the quoted words). The repository: no commit
+     ("no commit"); an uncommitted change under `analysis/`, `protocol/`, `bank/` or `FIXED.md`, a
+     path with a `__pycache__` component aside ("uncommitted change"). The frozen code (item 4).
+     The results root equal to or inside the repository or one of the given folders or roots,
+     resolved ("results root"). `<root>/tables-<commit>/` existing, a link included ("exists").
+     `enumerate` stops here. Then: a release folder whose name is not `<prefix>-<commit>` with
+     its prefix (`classify`, `score`, `extract`, `measures`, `matrix`) ("not a <prefix> folder");
+     lock 1, then lock 2, not holding by `analysis/review_packages.py`'s `lock_holds` (its own
+     reason, which says "lock <n> does not hold"); `agreement.csv`, then `verification.json`, not
+     readable in the key root ("cannot be read"); the measures release's `measures.csv` or
+     `inputs.json` not readable ("cannot be read"), or its `inputs.json` naming, resolved, other
+     classify or score folders, or other commits than their suffixes ("other classify or score");
+     the matrix release's `inputs.json` not readable ("cannot be read"), its `measures_sha256` not
+     that of the given `measures.csv` ("another measures.csv"), its `commit` not beginning with the
+     folder's suffix ("another commit"), its `margin_sha256` not that of `protocol/margin.py` at HEAD
+     ("another margin.py"); `measures.csv` refused by the frozen `_read_measures` against the
+     schedule at HEAD ("measures.csv fails"); `index.csv` not readable in the kept root ("cannot be
+     read"). Per schedule row, in its order: more than one `valid` line in the index ("valid
+     attempts"); the valid line's `block`, `position` or `condition` not the schedule's ("differs from
+     the schedule"); `measures.csv`'s `valid` `yes` without a valid line, or `no` with one ("disagree
+     on validity"). Per valid attempt, in schedule order: `<runs>/<key>/run.json`,
+     `<classify>/<key>/classification.json`, `<score>/<key>/score.json` or
+     `<extract>/<key>/extract.json` not readable as a JSON object ("missing from"); key, row, block or
+     condition (strings) of `run.json`, of `classification.json`'s `provenance`, of `score.json`'s top
+     level (as score R17 reads them) or of `extract.json`'s `provenance` not the index line's, and
+     `run.json`'s `position` not the index's ("names another"); `classification.json`'s, `score.json`'s
+     or `extract.json`'s `provenance.commit` not beginning with its folder's suffix, or
+     `extract.json`'s `provenance.classify_commit` or `score_commit` not the given folders' suffixes
+     ("another commit"); `score.json`'s `status` other than `scored` ("its score is"); the measures
+     release's `inputs.json` `records` not having exactly the valid attempts' keys ("records"), or a
+     key's `classification` or `score` hash not that of the file read ("another"). Last, the version
+     segments (item 5). A row with no valid line is accepted whatever its attempts (R2).
+  4. **Frozen code** (`tables/frozen.py`, `load(repo)`). `analysis/matrix.py` is read from HEAD's
+     objects and its SHA-256 compared with `FIXED.md`'s row for it, also read from HEAD ("FIXED.md");
+     it is compiled in memory, with `__file__` the absolute `<repo>/analysis/matrix.py`, so that its
+     own `_load_margin` reads the repository's `protocol/margin.py`, clean by item 3; no bytecode is
+     written. Found while this detail was written: `FIXED.md` has no row for `protocol/margin.py`
+     (score R17 checks only `matrix.py`), so `margin.py` is checked against the matrix release's
+     `margin_sha256` (item 3) and its own SHA-256 recorded. It returns the module; `matrix_sha256`
+     and `margin_sha256` go to `inputs.json`.
+  5. **Version segments** (`tables/releases.py`, `segments(runs)`). A segment is a pair (`run.json`'s
+     `model`, its `client.version`, a missing field `null`) over the valid attempts. More than one is
+     refused ("version segments"), the reason naming each pair and its number of runs. What a run
+     with segments named in `DEVIATIONS.md` does is decided with that deviation (M10), not here. One
+     segment is recorded in `inputs.json` as `segment` `{"model", "client_version"}`; for
+     `enumerate`, `null`.
+  6. **Output.** `<root>/tables-<commit>/` (`<commit>`: `git rev-parse --short=7 HEAD`), written
+     under a temporary name beside it and renamed whole. In cycle 1 it holds `inputs.json` alone:
+     `json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False)` and a final newline, obj
+     `{"stage", "commit" (the full HEAD), "python" (its version), "spec_sha256" (`specs/tables.md`
+     at HEAD, `null` when absent), "matrix_sha256", "margin_sha256", "segment", "releases": {"classify",
+     "score", "extract", "measures", "matrix": {"path", "commit"}, "keys", "review", "runs":
+     {"path"}} (`{}` for `enumerate`), "files": {name: SHA-256}}`, every file read named
+     `S1/<path>` (HEAD's), `classify/<key>/classification.json`, `score/<key>/score.json`,
+     `extract/<key>/extract.json`, `measures/<file>`, `matrix/<file>`, `keys/<file>` (the lock
+     records, `agreement.csv`, `verification.json`) or `runs/<file>` (`index.csv`,
+     `<key>/run.json`). Paths are written as given. Nothing is read through a link.
+  7. **Levels** (`tables/levels.py`). `LEVELS` is R7's four names. `REGISTRY` maps each indicator
+     below to `(level, decision date or None, first record)`, from M14's table, dates ISO:
+     `H1`–`H4` confirmatory; `matrix_cells` (the other 38), `T4`, `T5`, `T5_grades`, `T6`,
+     `visible_bytes` (per-run total and F4, §9's "Bytes of the visible output") preregistered
+     exploratory; `visible_bytes_split` (the split by destination and the duplication factor,
+     reporting R5) post-registration, 2026-12-15, `142bc03`; `R4_ratios` 2026-12-15, `142bc03`;
+     `displacement_crosses`, `gq_crosses`, `displacement_intensity`, `missing_data_bounds` and
+     `enumeration_16_18_20` 2026-12-14, `142bc03`; `enumeration_17_19` and `mutant_profiles`
+     2026-12-20, `c3370f3`; `mcnemar_fay_lumbard` 2026-12-18, `c3370f3`; `E_leaks` preregistered
+     exploratory; `E_crosses` post-registration, 2026-12-14, `142bc03`; `E_coverage`, `T1`, `T2`,
+     `T5_validity`, `T7` instrument diagnostic. `label(indicator)` gives `{"level", "decision_date"}`,
+     the date `""` unless post-registration; an indicator not registered is a `KeyError`.
+  8. **Descriptive conventions** (`tables/describe.py`). Markers `UNAVAILABLE`, `UNDEFINED`,
+     `NOT_APPLICABLE`, `UNKNOWN`, their words as R8 and I4 write them. `quantile(values, p)`: sorted
+     known values, h = (n − 1)p, x[⌊h⌋] + (h − ⌊h⌋)(x[⌊h⌋+1] − x[⌊h⌋]), exact (`Fraction`), n ≥ 1.
+     `numeric(values)`, `None` missing: `{"n", "missing", "median", "q1", "q3", "min", "max"}`, the
+     five `UNAVAILABLE` when n = 0. `median_range(values)`: the same without `q1`, `q3` (quality per
+     kB). `binary(values)` over `yes`, `no`, `unknown` and `None`: `{"positive", "known",
+     "unknown"}`, `None` counted unknown. `ratio(num, den)`: a `Fraction`, `UNDEFINED` when den = 0.
+     `text(value)`: a CSV field: `None` `""`, a marker as it is, an `int` or a whole `Fraction` its
+     digits (`0` is `"0"`), another `Fraction` `repr(float(value))`.
+
 ## 5. Tables
 
 - R9. **T1 Flow**, by condition and attempt: scheduled rows, attempts, retries, valid, invalid by
