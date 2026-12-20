@@ -2060,3 +2060,71 @@ commit. No test changed. Before the commit the two files gave 327 passed.
 **Proof.** `process/testing/verify_red_green.py --base fc0ee51 --final db600b8 --tests process/testing/red_green_extract_2.json
 --suite analysis/tests`, 18 December 2026: exit 0, the 80 red failing at the base and passing at the final, the 4 guards passing at both,
 the full suite passing at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-extract2-1-db600b8.txt`. There is no CI.
+
+## analysis/tests, the extraction (R11-R15 and R6's governed study)
+
+The third cycle of `specs/extraction.md` (R11-R15 and "R11-R15 in detail", items 1-7, checks 8, 9 and 10, check 2 and I4 as they apply, and the
+correction of R6 and its detail 5: `writes.csv`'s `governed` is `study`, which classify writes, and never `yes`) was written test-first, blind, by a
+Sonnet subagent that read the record, the skeleton (`9211651`: contracts returning empty values), the cited parts of `specs/classify.md`,
+`specs/score.md` and `protocol/definitions.md`, the layouts of `classify.py` and `score.py`, and the first two cycles' builders and tests, and nothing
+else. `test_spec_extract_3.py` and `extract3_builders.py` (rows of `writes.csv`, `denials.csv`, `calls.csv`, `events.csv`, `test_runs.csv` and
+`tests.csv` with their cells as classify and score write them: `study`, `kit`, `true`/`false`, `yes`/`no`, every time an integer in text) cover:
+`write_times` (a call's `t_use`; no call, the `t` of the first event by the lowest numeric `seq`, not the lowest `t`); R11's sequence (governed writes
+and the seen or unseen denials by time, an unattributed write at its first event's time, `kit`, ungoverned and `apart` rows left out, ties writes first
+then by row, numeric and not textual time, items with no time last, a `denial_kind`) and its measures (counts, `undefined` with none, `two_governed_writes`,
+`unknown` with the record's cause); R12 (`function_names` at any depth, `async`, methods, prefix `test`, unparsable; `denied_contents` for `Write`, `Edit`
+and `MultiEdit`; detours for a later displaced test of the same file name, of a shared function name through each of the three tools, a content or file
+that is unparsable, undecodable or missing, a latin-1 file, a later leak, a later write to `silabas/` and a path that only contains the word, a candidate
+before the denial or at its time, an E6, an `apart` and an unseen denial left out with the row numbers kept, a write with no time, several writes to one
+path, a displaced test with no write, a denial with no candidate, the verdict of several candidates, a test of the same file name that is not displaced;
+`detour_measures` counting denials, not rows); R13 (`fix_cycles` by a governed covered write, an uncovered one, a write to a displaced file, nothing, a write
+after the next run or before the run's end or with no time, ties at both ends, a run with no `t_end`, the last run's window to the end, the writes to a file
+the run names, a kit and an ungoverned write not counted; `fix_cycle_measures`, `unknown` with the two run counts staying); R14 (`displacement`: new and
+displaced tests, collected and fallback, the intensity, `not applicable` with no new test, the detail copied as written and `observed`); R15
+(`entry_types`: overlapping types, every type present, `none`, transient and persistent, indeterminate paths sorted, an unattributed E1 counting and an
+E4 or E8 with no call not); and end to end through `main([...], setup=Setup(repo=<study copy>))` the three new files with their headers and rows, each
+measure, an unknown attempt (the files still written), every file of check 2 missing or a folder (the measures read from it `unavailable`, `<file> cannot be
+read`, the others available, measured zeros staying 0), the SHA-256 of the files read, the shape of the measures, and I4 on the three files and
+`extract.json`. 126 test cases in 72 functions (`process/testing/red_green_extract_3.json`, EZ001-EZ114, which also lists the earlier tests that change
+state). Where the record is open the tests assert nothing: a denial's `types` in `governed_sequence.csv`, a `code under test` candidate's `unit`, the order
+of one denial's candidates, `fix_cycles.csv`'s `order` and the counts of a run whose order is not observable, a count's provenance, `denials_seen` when
+`writes.csv` or `tests.csv` cannot be read or the attempt is unknown.
+
+Earlier tests changed. Builders (`extract_builders.py`): `wrow` writes classify's cells (`governed` `study` by default, `kit` or empty; `covered` `true` and
+empty for an ungoverned write); `World.att` takes `calls=`, `events=` and `test_runs=` and writes `events.csv` (it wrote `calls.csv` and `test_runs.csv`
+empty); `EVENTS` is the columns of `events.csv`. `test_spec_extract.py`: in `test_ex_r5_a_write_that_wrote_a_denied_one_and_a_failing_one_go_to_their_destinations`
+`wrow("w", "no")` is `wrow("w", "")`; in `test_ex_r5_a_proposal_a_multiedit_and_other_tools_land_where_the_record_says` `"yes"` is `"study"`; in
+`test_ex_r6_no_governed_write_bytes_is_undefined_never_zero_nor_an_error` (four cases), `test_ex_r6_governed_writes_with_no_proposal_give_a_zero_factor_that_is_available`
+and `test_ex_r6_a_call_with_one_governed_row_among_ungoverned_ones_qualifies_once` the same two substitutions; `RICH_WRITES` has the same cells, which changes its 13
+users (the two that read the duplication factor are red now). `test_spec_extract_2.py`: `DENIALS` has `seen` `true` and `false` where it had `yes` and `no`
+(22 tests through `full_world`; `seen` is not read by R9). The assertions are those of the first two cycles; no assertion was weakened or removed.
+Added to `test_spec_extract.py`: a `kit` row and a row with `governed` `yes` (and `covered` `yes`) give no governed write for R6, and a `study` row beside a
+`kit` row and a `yes` row of another call counts only its own call.
+
+**Red.** Skeleton `9211651` plus the working tree, 20 December 2026, from the repository root, one reused folder, HOME in a temporary folder:
+`~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_extract.py analysis/tests/test_spec_extract_2.py analysis/tests/test_spec_extract_3.py -q -p no:cacheprovider --basetemp=<scratch>/pt-red`:
+91 failed, 365 passed. The 91 fail by their own assertion (checked on the junit report: every failure an AssertionError or a bare assert on the skeleton's empty
+result or a missing file, none an ImportError, NameError, TypeError, KeyError, IndexError, FileNotFoundError, AttributeError, SyntaxError or fixture error; the skeleton's
+empty results are read with `.get` and compared whole): 6 of the first file (the 4 changed tests that reach R6 through a written `writes.csv`, the two added tests of a
+`yes` row and of a `study` row beside others) and 85 of the third; none of the second. The 365 passing are 285 earlier tests unchanged (176 of the first file, 109 of the
+second), 39 changed or added tests that pass at the skeleton (14 changed and the `kit` row test in the first file, 24 in the second: guards in the list) and 41 guards of the third file: 39
+parametrised sentences of the record (`test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on`, which include R6's two sentences), the new constants against
+the record (`..._the_skeletons_new_constants_are_the_records_values`) and the `events.csv` layout against `classify.py` (`..._the_layouts_the_builders_copy_are_the_modules`).
+Each of the 39 sentences was shown red with `LEX_SPEC=<copy of the record>` whose normalised text has that sentence mangled (its last character changed, every
+occurrence): 39 of 39 failed, and only that case (s23 also fails the constants guard, because its last character closes the name `detours_order_not_observable`); the constants guard
+on 24 copies, one per column list of `governed_sequence.csv`, `detours.csv` and `fix_cycles.csv`, the displaced-detail fields, `E1–E8 and none`, `E4, E5, E7 or E8` and the 18 measure
+names it reads (24 of 24); the layouts guard reads no sentence and was not shown red. The copies were written beside the pytest folder, not in it, and deleted afterwards. The tests
+were also run against a scratch implementation of R11-R15 written from the record (a patched copy of `extract.py` outside the repository, loaded by a pytest plugin, deleted afterwards): 456
+passed, also in reverse order, with no test or oracle changed except two corrections of the tests (an assertion about `denials_seen` that the record leaves open was dropped, and a
+`silabas/` test was strengthened); seventeen mutations of it (a textual `seq`, a tie broken by row alone, `>=` for "after" at the denial and at the window's start, `<=` at its end, no
+exclusion of E4/E5/E7/E8 from indeterminate paths, unseen denials listed, rows counted for denials, `kit` writes in the sequence, an intensity over all tests, `none` not counted, a
+window with no start, `unknown` ignored, denials before writes, a `silabas/` path matched exactly, a function name taken from the whole path, a UTF-8-only decode) were each killed, one only after
+that `silabas/` test was strengthened. Tests do not depend on their order (each builds its own worlds under `tmp_path`; the session `study_repo` is only copied).
+
+Left untested: a write whose `call` is not in `calls.csv` (read as no time) and the case of `calls.csv` or `events.csv` unreadable; a denial's `types` in `governed_sequence.csv`; the
+`unit` of a `code under test` candidate; the order of one denial's candidates, of a cycle's `writes` ids when ids and times disagree, and whether `order` in `fix_cycles.csv` is the run's
+order or a count; the counts of a run whose order is not observable; the provenance of a count (observed or derived); `denials_seen` in an unknown attempt and when `writes.csv` or `tests.csv`
+cannot be read; the causes of `undefined` for `proportion_covered`; a `sandbox` E6 denial marked seen; a path that is at once a displaced test and a leak or code under test; a test
+with `displaced` `yes` and `new` `no`; indeterminate paths of the type `none`, of a write with several types or with an empty `call` cell and an E4 type among others; names of a
+`Write` whose `content` is not text, of an `Edit` with `replace_all`, of a file with a BOM or an unknown encoding cookie; `governed_sequence.csv`, `detours.csv` and `fix_cycles.csv` when the
+file they read cannot be read; a time tie between a write and the end of a window other than a next run's `t_use`; and every file of R16.

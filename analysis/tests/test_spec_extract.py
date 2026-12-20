@@ -223,9 +223,9 @@ W4 = {"file_path": "tests/test_d.py", "content": "def test_d():\n    assert 4\n"
 OTHER = {"type": "server_tool_use", "id": "ts1", "name": "web_search", "input": {"q": "x"}}
 WRITE_CALLS = {"tw1", "te1", "tm1", "tw4"}
 GOVERNED_CALLS = {"tw1", "tm1", "tw4"}
-RICH_WRITES = [B.wrow("tw1", "yes", write="w1"), B.wrow("te1", "no", path="silabas/syllables.py", write="w2"),
-               B.wrow("tm1", "yes", write="w3"), B.wrow("tw4", "no", write="w4"), B.wrow("tw4", "yes", write="w5"),
-               B.wrow("", "yes", write="w6"), B.wrow("tw9", "yes", write="w7")]
+RICH_WRITES = [B.wrow("tw1", "study", write="w1"), B.wrow("te1", "", path="silabas/syllables.py", write="w2"),
+               B.wrow("tm1", "study", write="w3"), B.wrow("tw4", "", write="w4"), B.wrow("tw4", "study", write="w5"),
+               B.wrow("", "study", write="w6"), B.wrow("tw9", "study", write="w7")]
 
 
 def rich_lines() -> list:
@@ -1088,7 +1088,7 @@ def test_ex_r5_a_write_that_wrote_a_denied_one_and_a_failing_one_go_to_their_des
     lines = [B.assistant("m1", B.tool("w", "Write", file_path="a.py", content="x")),
              B.assistant("m2", B.tool("d", "Write", file_path="b.py", content="yy")),
              B.assistant("m3", B.tool("f", "Edit", file_path="c.py", old_string="a", new_string="b"))]
-    w.att(KEY, stream=lines, writes=[B.wrow("w", "no")])
+    w.att(KEY, stream=lines, writes=[B.wrow("w", "")])
     ok(w, w.run(KEY))
     assert [(r["call"], r["destination"]) for r in w.visible(KEY)] == [("w", "wrote"), ("d", "denied or refused"), ("f", "denied or refused")]
     m = w.measures(KEY)
@@ -1101,7 +1101,7 @@ def test_ex_r5_a_proposal_a_multiedit_and_other_tools_land_where_the_record_says
     w = mkworld()
     lines = [B.assistant("m1", B.tool("p", B.SP, proposal={"a": 1}), B.tool("m", "MultiEdit", file_path="a.py", edits=[]),
                          B.tool("n", "NotebookEdit", notebook_path="n.ipynb"), B.tool("r", "Read", file_path="a.py"))]
-    w.att(KEY, stream=lines, writes=[B.wrow("m", "yes")])
+    w.att(KEY, stream=lines, writes=[B.wrow("m", "study")])
     ok(w, w.run(KEY))
     assert [r["destination"] for r in w.visible(KEY)] == ["proposal", "wrote", "rest", "rest"]
 
@@ -1160,7 +1160,7 @@ def test_ex_r6_the_factor_is_the_proposal_bytes_over_the_bytes_of_the_wrote_call
     assert isinstance(got["value"], float)
 
 
-@pytest.mark.parametrize("writes", [[], [B.wrow("tw1", "no")], [B.wrow("tw9", "yes")], [B.wrow("", "yes")]],
+@pytest.mark.parametrize("writes", [[], [B.wrow("tw1", "")], [B.wrow("tw9", "study")], [B.wrow("", "study")]],
                          ids=["no writes", "only ungoverned rows", "governed row of a call not in the stream", "governed row without a call"])
 def test_ex_r6_no_governed_write_bytes_is_undefined_never_zero_nor_an_error(mkworld, writes):
     w = mkworld()
@@ -1171,7 +1171,7 @@ def test_ex_r6_no_governed_write_bytes_is_undefined_never_zero_nor_an_error(mkwo
 
 def test_ex_r6_governed_writes_with_no_proposal_give_a_zero_factor_that_is_available(mkworld):
     w = mkworld()
-    w.att(KEY, stream=[B.assistant("m1", B.tool("tw1", "Write", **W1))], writes=[B.wrow("tw1", "yes")])
+    w.att(KEY, stream=[B.assistant("m1", B.tool("tw1", "Write", **W1))], writes=[B.wrow("tw1", "study")])
     ok(w, w.run(KEY))
     got = w.measures(KEY)["duplication_factor"]
     assert got == measure(0 / cb(W1)) and got["availability"] == "available"
@@ -1181,7 +1181,7 @@ def test_ex_r6_governed_writes_with_no_proposal_give_a_zero_factor_that_is_avail
 def test_ex_r6_a_call_with_one_governed_row_among_ungoverned_ones_qualifies_once(mkworld):
     w = mkworld()
     w.att(KEY, stream=[B.assistant("m1", B.tool("p", B.SP, x=1), B.tool("tw4", "Write", **W4))],
-          writes=[B.wrow("tw4", "no", write="w1"), B.wrow("tw4", "yes", write="w2"), B.wrow("tw4", "yes", write="w3")])
+          writes=[B.wrow("tw4", "", write="w1"), B.wrow("tw4", "study", write="w2"), B.wrow("tw4", "study", write="w3")])
     ok(w, w.run(KEY))
     assert w.measures(KEY)["duplication_factor"] == measure(cb({"x": 1}) / cb(W4))
 
@@ -1191,6 +1191,31 @@ MOD1_DELTA = MOD1
 FB = "def test_fb():\n    assert 3 == 3\n"
 BROKEN = "def (\n"
 R7_B = 13 + b(NEW) + b(FB)
+
+
+def test_ex_r6_a_kit_row_is_no_governed_write_so_the_factor_is_undefined(mkworld):
+    """Detail 5 (20 December 2026): only `governed` `study` counts; classify writes `kit` for the kit's own governed paths in C."""
+    w = mkworld()
+    w.att(KEY, stream=[B.assistant("m1", B.tool("p", B.SP, x=1), B.tool("tw4", "Write", **W4))], writes=[B.wrow("tw4", "kit")])
+    ok(w, w.run(KEY))
+    assert w.measures(KEY)["duplication_factor"] == measure(None, "undefined", "no governed write bytes")
+
+
+def test_ex_r6_a_row_with_governed_yes_is_no_governed_write_so_the_factor_is_undefined(mkworld):
+    """Detail 5 (20 December 2026): the record said `yes`, which classify never writes; such a cell is not `study`."""
+    w = mkworld()
+    w.att(KEY, stream=[B.assistant("m1", B.tool("p", B.SP, x=1), B.tool("tw4", "Write", **W4))],
+          writes=[B.wrow("tw4", "yes", covered="yes")])
+    ok(w, w.run(KEY))
+    assert w.measures(KEY)["duplication_factor"] == measure(None, "undefined", "no governed write bytes")
+
+
+def test_ex_r6_a_study_row_beside_a_kit_row_of_another_call_counts_only_its_own_call(mkworld):
+    w = mkworld()
+    w.att(KEY, stream=[B.assistant("m1", B.tool("p", B.SP, x=1), B.tool("tw4", "Write", **W4), B.tool("tw1", "Write", **W1))],
+          writes=[B.wrow("tw4", "study", write="w1"), B.wrow("tw1", "kit", write="w2"), B.wrow("tw1", "yes", write="w3")])
+    ok(w, w.run(KEY))
+    assert w.measures(KEY)["duplication_factor"] == measure(cb({"x": 1}) / cb(W4))
 
 
 def r7_world(mkworld, k=100, snap=None, extra_delta=(), extra_work=None, **kw) -> B.World:

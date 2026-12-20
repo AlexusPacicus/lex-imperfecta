@@ -571,8 +571,8 @@ HOOK_A, HOOK_B = f"PreToolUse:Write hook says: {HOOK_TXT}", f"{HOOK_TXT} (second
 FOO_BLK = "foo kind: alpha / beta"
 ASSISTANT_BLK = f"{MODEL_TXT} appears here"
 D1, D2 = "Denied: tests/x.py ñ", "Refused: silabas/y.py"
-DENIALS = [{"kind": "hook", "call": "t1", "path": "tests/x.py", "text": D1, "seen": "yes"},
-           {"kind": "gate", "call": "t2", "path": "silabas/y.py", "text": D2, "seen": "no"}]
+DENIALS = [{"kind": "hook", "call": "t1", "path": "tests/x.py", "text": D1, "seen": "true"},
+           {"kind": "gate", "call": "t2", "path": "silabas/y.py", "text": D2, "seen": "false"}]
 BLOB1 = blob(system=[SYS_DATE], messages=[msg("user", WRAP_SS, WRAP_MD, HOOK_A, FOO_BLK), msg("system", HOOK_B), msg("assistant", ASSISTANT_BLK)])
 BLOB2 = blob(messages=[msg("user", WRAP_SS)])
 RECORD1 = [{"type": "queue-operation", "operation": "enqueue"},

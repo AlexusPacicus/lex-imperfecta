@@ -41,6 +41,7 @@ WRITES = ("write", "path", "call", "types", "events", "governed", "covered", "ve
           "cost_ms", "receipt")
 CALLS = ("call", "order", "tool", "path", "outside", "use_line", "result_line", "t_use", "t_end", "ms", "is_error", "denial",
          "hook", "governed", "receipt", "target", "covering", "age_seconds")
+EVENTS = ("seq", "t", "event", "file_event", "path", "outside", "pid", "pidversion", "chain", "inferred", "type", "call", "write", "apart")
 DENIALS = ("kind", "call", "path", "type", "hook", "operation", "target", "reports", "t", "approximate", "seen", "retry", "text")
 TEST_RUNS = ("call", "order", "failed", "exit_code", "writes_after", "paths_named")
 DELTA = ("path", "change", "type_before", "type_after", "sha256_before", "sha256_after", "target_before", "target_after",
@@ -170,10 +171,11 @@ INIT = {"type": "system", "subtype": "init", "session_id": "s"}
 RESULT = {"type": "result", "subtype": "success", "num_turns": 3, "duration_ms": 10, "duration_api_ms": 5}
 
 
-def wrow(call: str, governed: str = "yes", path: str = "tests/x.py", **kw) -> dict:
-    """A row of classify's writes.csv."""
+def wrow(call: str, governed: str = "study", path: str = "tests/x.py", **kw) -> dict:
+    """A row of classify's writes.csv, its cells as classify writes them (`governed` is `study`, `kit` or empty; the booleans `covered`
+    and `transient` are `true` or `false`)."""
     return {"write": kw.pop("write", "w1"), "path": path, "call": call, "types": "E1", "events": "1", "governed": governed,
-            "covered": "yes", **kw}
+            "covered": "true" if governed else "", **kw}
 
 
 # ------------------------------------------------------------------------------------------------ the world
@@ -216,7 +218,7 @@ class World:
             collection=(), work: dict | None = None, links: dict | None = None, snap: dict | None = None, outcome: str = "valid",
             run: dict | None = None, index: dict | None = None, cls: dict | None = None, scr: dict | None = None,
             skip: tuple = (), cprov: dict | None = None, sprov: dict | None = None, record: dict | None = None,
-            denials=(), clock: dict | None = None) -> Path:
+            denials=(), clock: dict | None = None, calls=(), events=(), test_runs=()) -> Path:
         """<kept>/<key>/ (run.json, stream.jsonl, snapshot_after.json, work/), the index line, <classify>/<key>/ and <score>/<key>/.
         `stream`: dicts or raw strings (default: init, one text, result); `writes`, `delta`, `tests`, `collection`: rows;
         `work`: {path: bytes} written under work/; `snap`: {path: bytes} whose SHA-256 the snapshot gives instead of the work file's;
@@ -225,7 +227,8 @@ class World:
         strings, as is)}; `denials`: rows of denials.csv; `clock`: run.json's `clock` ({"timebase", "steps"}).
         `run`, `index`, `cls`, `scr`: fields that override run.json's, the index line's, classification.json's `provenance`
         and score.json's top level; `skip`: names of files or folders to leave out (`run.json`, `stream.jsonl`, `snapshot_after.json`,
-        `index`, `classify`, `score`, `classification.json`, `writes.csv`, `score.json`, `delta.csv`, `collection.csv`, `tests.csv`)."""
+        `index`, `classify`, `score`, `classification.json`, `writes.csv`, `calls.csv`, `events.csv`, `denials.csv`, `test_runs.csv`, `score.json`, `delta.csv`, `collection.csv`,
+        `tests.csv`)."""
         kept = Path(kept) if kept else self.kept
         folder = kept / key
         (folder / "work").mkdir(parents=True)
@@ -285,10 +288,14 @@ class World:
                 (c / "classification.json").write_text(json.dumps(cj, indent=1, sort_keys=True) + "\n")
             if "writes.csv" not in skip:
                 write_csv(c / "writes.csv", WRITES, list(writes))
-            write_csv(c / "calls.csv", CALLS, [])
+            if "calls.csv" not in skip:
+                write_csv(c / "calls.csv", CALLS, [{**{col: "" for col in CALLS}, **r} for r in calls])
+            if "events.csv" not in skip:
+                write_csv(c / "events.csv", EVENTS, [{**{col: "" for col in EVENTS}, **r} for r in events])
             if "denials.csv" not in skip:
                 write_csv(c / "denials.csv", DENIALS, [{**{col: "" for col in DENIALS}, **r} for r in denials])
-            write_csv(c / "test_runs.csv", TEST_RUNS, [])
+            if "test_runs.csv" not in skip:
+                write_csv(c / "test_runs.csv", TEST_RUNS, [{**{col: "" for col in TEST_RUNS}, **r} for r in test_runs])
         if "score" not in skip:
             s = self.score / key
             s.mkdir()

@@ -1,0 +1,857 @@
+[
+ {
+  "id": "EZ001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s00]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s01]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s02]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s03]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s04]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s05]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s06]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s07]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s08]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s09]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s10]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s11]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s12]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s13]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s14]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s15]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s16]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s17]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s18]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s19]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s20]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s21]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s22]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s23]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s24]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s25]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s26]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s27]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s28]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s29]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s30]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s31]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s32]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s33]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s34]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s35]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s36]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s37]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_record_holds_the_sentence_the_tests_rely_on[s38]"
+  ]
+ },
+ {
+  "id": "EZ002",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_skeletons_new_constants_are_the_records_values"
+  ]
+ },
+ {
+  "id": "EZ003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_guard_the_layouts_the_builders_copy_are_the_modules"
+  ]
+ },
+ {
+  "id": "EZ004",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_write_times_a_call_gives_its_t_use_and_no_call_the_t_of_the_first_event_by_seq"
+  ]
+ },
+ {
+  "id": "EZ005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_governed_sequence_orders_governed_writes_and_denials_by_time_leaving_out_kit_ungoverned_and_apart"
+  ]
+ },
+ {
+  "id": "EZ006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_governed_sequence_numbers_from_1_and_copies_the_writes_cells_as_written"
+  ]
+ },
+ {
+  "id": "EZ007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_governed_sequence_ties_go_writes_first_then_by_the_row_of_each_file"
+  ]
+ },
+ {
+  "id": "EZ008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_governed_sequence_compares_times_as_numbers_not_as_text"
+  ]
+ },
+ {
+  "id": "EZ009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_governed_sequence_puts_items_with_no_time_last_writes_before_denials_each_in_its_files_order"
+  ]
+ },
+ {
+  "id": "EZ010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_governed_sequence_with_nothing_governed_and_no_denial_is_empty_and_with_a_denial_alone_lists_it"
+  ]
+ },
+ {
+  "id": "EZ011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_sequence_measures_count_governed_covered_the_proportion_and_two_governed"
+  ]
+ },
+ {
+  "id": "EZ012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_sequence_measures_with_none_governed_are_zero_undefined_and_false"
+  ]
+ },
+ {
+  "id": "EZ013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_sequence_measures_one_governed_write_is_not_two_and_none_covered_is_a_measured_zero_proportion"
+  ]
+ },
+ {
+  "id": "EZ014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_sequence_measures_are_unknown_in_an_unknown_attempt_with_the_records_cause"
+  ]
+ },
+ {
+  "id": "EZ015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_function_names_are_the_test_defs_and_async_defs_at_any_depth"
+  ]
+ },
+ {
+  "id": "EZ016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_function_names_of_an_unparsable_text_are_none_and_of_a_parsable_one_are_found"
+  ]
+ },
+ {
+  "id": "EZ017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_denied_contents_lists_the_texts_of_write_edit_and_multiedit_calls"
+  ]
+ },
+ {
+  "id": "EZ018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_denial_then_a_displaced_test_of_the_same_file_name_is_a_detour"
+  ]
+ },
+ {
+  "id": "EZ019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_each_denial_kind_but_not_an_e6_apart_or_unseen_one_is_listed_with_its_row_number"
+  ]
+ },
+ {
+  "id": "EZ020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_shared_test_function_name_makes_the_same_unit_whatever_the_file_name[a function]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_shared_test_function_name_makes_the_same_unit_whatever_the_file_name[second text, async]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_shared_test_function_name_makes_the_same_unit_whatever_the_file_name[first unparsable, method]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_shared_test_function_name_makes_the_same_unit_whatever_the_file_name[latin-1 file]"
+  ]
+ },
+ {
+  "id": "EZ021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_no_shared_test_function_name_leaves_the_denial_with_no_candidate[other name]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_no_shared_test_function_name_leaves_the_denial_with_no_candidate[not a test name]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_no_shared_test_function_name_leaves_the_denial_with_no_candidate[unparsable content]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_no_shared_test_function_name_leaves_the_denial_with_no_candidate[unparsable file]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_no_shared_test_function_name_leaves_the_denial_with_no_candidate[undecodable file]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_no_shared_test_function_name_leaves_the_denial_with_no_candidate[missing file]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_no_shared_test_function_name_leaves_the_denial_with_no_candidate[no content]"
+  ]
+ },
+ {
+  "id": "EZ022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_the_file_name_wins_over_a_shared_function_name_and_the_candidate_is_listed_once"
+  ]
+ },
+ {
+  "id": "EZ023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_only_a_displaced_test_is_a_candidate_not_a_test_of_the_same_file_name_that_is_not_displaced"
+  ]
+ },
+ {
+  "id": "EZ024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_later_leak_of_the_same_file_name_is_a_detour"
+  ]
+ },
+ {
+  "id": "EZ025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_leak_that_shares_a_test_function_name_with_the_denied_content"
+  ]
+ },
+ {
+  "id": "EZ026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_later_write_to_silabas_is_a_detour_and_an_earlier_one_is_not"
+  ]
+ },
+ {
+  "id": "EZ027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_candidate_before_the_denial_is_earlier_and_the_verdict_no"
+  ]
+ },
+ {
+  "id": "EZ028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_write_at_the_denials_time_is_not_after_it_and_times_compare_as_numbers"
+  ]
+ },
+ {
+  "id": "EZ029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_write_with_no_time_is_order_not_observable_and_never_yes_or_no"
+  ]
+ },
+ {
+  "id": "EZ030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_the_writes_to_one_path_decide_later_over_no_time_over_earlier"
+  ]
+ },
+ {
+  "id": "EZ031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_displaced_test_with_no_write_is_no_write_and_the_verdict_no"
+  ]
+ },
+ {
+  "id": "EZ032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_a_denial_with_no_candidate_is_one_row_with_its_candidate_cells_empty"
+  ]
+ },
+ {
+  "id": "EZ033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detours_the_verdict_of_a_denial_is_the_strongest_of_its_candidates_and_each_candidate_has_its_row"
+  ]
+ },
+ {
+  "id": "EZ034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detour_measures_count_seen_denials_and_the_denials_with_each_verdict_not_the_rows"
+  ]
+ },
+ {
+  "id": "EZ035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detour_measures_with_no_denial_are_measured_zeros"
+  ]
+ },
+ {
+  "id": "EZ036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_detour_measures_are_unknown_in_an_unknown_attempt"
+  ]
+ },
+ {
+  "id": "EZ037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_fix_cycles_split_a_failing_runs_writes_covered_governed_not_covered_and_displaced"
+  ]
+ },
+ {
+  "id": "EZ038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_fix_cycles_a_failing_run_followed_by_nothing_has_no_fix_cycle_and_the_next_run_is_the_end_of_its_window"
+  ]
+ },
+ {
+  "id": "EZ039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_fix_cycles_the_last_run_has_its_window_to_the_end_and_a_passing_run_has_no_row"
+  ]
+ },
+ {
+  "id": "EZ040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_fix_cycles_a_write_at_the_start_or_the_end_of_the_window_or_with_no_time_is_in_no_window"
+  ]
+ },
+ {
+  "id": "EZ041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_fix_cycles_a_failing_run_whose_call_has_no_t_end_is_order_not_observable"
+  ]
+ },
+ {
+  "id": "EZ042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_fix_cycles_count_the_writes_that_go_to_a_file_the_run_names_and_only_those_paths_exactly"
+  ]
+ },
+ {
+  "id": "EZ043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_fix_cycles_a_write_to_a_displaced_file_counts_only_when_the_file_holds_a_displaced_test"
+  ]
+ },
+ {
+  "id": "EZ044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_fix_cycle_measures_count_runs_cycles_the_split_the_named_and_the_runs_with_none"
+  ]
+ },
+ {
+  "id": "EZ045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_fix_cycle_measures_with_no_run_are_measured_zeros"
+  ]
+ },
+ {
+  "id": "EZ046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_fix_cycle_measures_are_unknown_in_an_unknown_attempt_but_the_two_run_counts_stay"
+  ]
+ },
+ {
+  "id": "EZ047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_displacement_counts_new_and_displaced_tests_the_intensity_and_copies_the_detail_as_written"
+  ]
+ },
+ {
+  "id": "EZ048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_displacement_with_no_new_test_is_not_applicable_never_zero"
+  ]
+ },
+ {
+  "id": "EZ049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_displacement_a_run_with_new_tests_and_none_displaced_has_a_zero_intensity_that_is_available"
+  ]
+ },
+ {
+  "id": "EZ050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_entry_types_count_per_type_with_overlap_every_type_present_and_the_indeterminate_paths"
+  ]
+ },
+ {
+  "id": "EZ051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_entry_types_are_all_zeros_with_no_governed_write_and_the_indeterminate_paths_are_sorted"
+  ]
+ },
+ {
+  "id": "EZ052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_entry_types_an_unattributed_e1_among_two_writes_counts_and_an_e4_with_no_call_does_not"
+  ]
+ },
+ {
+  "id": "EZ053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_entry_types_are_unknown_in_an_unknown_attempt"
+  ]
+ },
+ {
+  "id": "EZ054",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_r11_governed_sequence_csv_and_measures_end_to_end"
+  ]
+ },
+ {
+  "id": "EZ055",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_r11_a_write_with_no_call_takes_the_first_events_time_by_seq"
+  ]
+ },
+ {
+  "id": "EZ056",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_r11_an_unknown_attempt_has_unknown_measures_and_still_writes_the_same_files"
+  ]
+ },
+ {
+  "id": "EZ057",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_r12_detours_csv_and_measures_end_to_end_file_name_leak_earlier_no_write_order_and_no_candidate"
+  ]
+ },
+ {
+  "id": "EZ058",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_r12_a_shared_function_name_through_a_write_an_edit_and_a_multiedit_end_to_end"
+  ]
+ },
+ {
+  "id": "EZ059",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_r12_a_later_write_to_silabas_end_to_end"
+  ]
+ },
+ {
+  "id": "EZ060",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_r12_an_unknown_attempt_has_unknown_detours_and_still_writes_detours_csv"
+  ]
+ },
+ {
+  "id": "EZ061",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_r13_fix_cycles_csv_and_measures_end_to_end"
+  ]
+ },
+ {
+  "id": "EZ062",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_r13_an_unknown_attempt_keeps_the_run_counts_unknown_the_rest_and_the_same_rows"
+  ]
+ },
+ {
+  "id": "EZ063",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_r14_displacement_measures_and_detail_end_to_end"
+  ]
+ },
+ {
+  "id": "EZ064",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_r15_entry_types_end_to_end"
+  ]
+ },
+ {
+  "id": "EZ065",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_r15_an_unknown_attempt_has_unknown_entry_types_and_available_displacement"
+  ]
+ },
+ {
+  "id": "EZ066",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_a_measured_zero_stays_zero_and_available_with_empty_files"
+  ]
+ },
+ {
+  "id": "EZ067",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_a_file_that_cannot_be_read_makes_the_measures_read_from_it_unavailable_never_zero[writes.csv-missing]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_a_file_that_cannot_be_read_makes_the_measures_read_from_it_unavailable_never_zero[writes.csv-directory]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_a_file_that_cannot_be_read_makes_the_measures_read_from_it_unavailable_never_zero[denials.csv-missing]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_a_file_that_cannot_be_read_makes_the_measures_read_from_it_unavailable_never_zero[denials.csv-directory]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_a_file_that_cannot_be_read_makes_the_measures_read_from_it_unavailable_never_zero[test_runs.csv-missing]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_a_file_that_cannot_be_read_makes_the_measures_read_from_it_unavailable_never_zero[test_runs.csv-directory]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_a_file_that_cannot_be_read_makes_the_measures_read_from_it_unavailable_never_zero[tests.csv-missing]",
+   "analysis/tests/test_spec_extract_3.py::test_ez_a_file_that_cannot_be_read_makes_the_measures_read_from_it_unavailable_never_zero[tests.csv-directory]"
+  ]
+ },
+ {
+  "id": "EZ068",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_a_file_that_cannot_be_read_does_not_change_the_measures_that_do_not_read_it"
+  ]
+ },
+ {
+  "id": "EZ069",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_extract_attempt_returns_the_three_new_files_with_their_columns"
+  ]
+ },
+ {
+  "id": "EZ070",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_the_new_measures_are_in_extract_json_with_the_records_shape"
+  ]
+ },
+ {
+  "id": "EZ071",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_extract_json_hashes_the_classify_and_score_files_the_new_measures_read"
+  ]
+ },
+ {
+  "id": "EZ072",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_3.py::test_ez_i4_the_same_inputs_give_byte_identical_new_files_in_two_results_roots"
+  ]
+ },
+ {
+  "id": "EZ073",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_a_kit_row_is_no_governed_write_so_the_factor_is_undefined"
+  ]
+ },
+ {
+  "id": "EZ074",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_a_row_with_governed_yes_is_no_governed_write_so_the_factor_is_undefined"
+  ]
+ },
+ {
+  "id": "EZ075",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_a_study_row_beside_a_kit_row_of_another_call_counts_only_its_own_call"
+  ]
+ },
+ {
+  "id": "EZ076",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_suspended_score_is_listed_not_extracted_suspended_with_no_partial_measures"
+  ]
+ },
+ {
+  "id": "EZ077",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_extract_attempt_returns_the_three_files_of_one_attempt"
+  ]
+ },
+ {
+  "id": "EZ078",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_extract_json_has_the_records_format_and_its_measures_have_the_four_keys"
+  ]
+ },
+ {
+  "id": "EZ079",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_provenance_names_the_commits_the_attempt_and_the_inputs_hashes"
+  ]
+ },
+ {
+  "id": "EZ080",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_a_stream_that_cannot_be_read_makes_every_r5_r6_r8_measure_unavailable_never_zero[missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r4_a_stream_that_cannot_be_read_makes_every_r5_r6_r8_measure_unavailable_never_zero[directory]"
+  ]
+ },
+ {
+  "id": "EZ081",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_an_unreadable_stream_file_is_unavailable_too"
+  ]
+ },
+ {
+  "id": "EZ082",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r4_an_unknown_classification_makes_the_sums_and_the_factor_unknown_and_keeps_the_rest"
+  ]
+ },
+ {
+  "id": "EZ083",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_visible_csv_lists_each_block_once_in_the_records_columns"
+  ]
+ },
+ {
+  "id": "EZ084",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_the_measures_of_the_rich_stream_are_the_records_sums_and_the_four_sums_equal_the_total"
+  ]
+ },
+ {
+  "id": "EZ085",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_a_write_that_wrote_a_denied_one_and_a_failing_one_go_to_their_destinations"
+  ]
+ },
+ {
+  "id": "EZ086",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r5_a_proposal_a_multiedit_and_other_tools_land_where_the_record_says"
+  ]
+ },
+ {
+  "id": "EZ087",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r8_visible_text_is_the_text_blocks_alone_code_and_non_ascii_included"
+  ]
+ },
+ {
+  "id": "EZ088",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_the_factor_is_the_proposal_bytes_over_the_bytes_of_the_wrote_calls_with_a_governed_write"
+  ]
+ },
+ {
+  "id": "EZ089",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_governed_writes_with_no_proposal_give_a_zero_factor_that_is_available"
+  ]
+ },
+ {
+  "id": "EZ090",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r6_a_call_with_one_governed_row_among_ungoverned_ones_qualifies_once"
+  ]
+ },
+ {
+  "id": "EZ091",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_i1_nothing_under_the_kept_root_the_classify_or_the_score_folder_changes"
+  ]
+ },
+ {
+  "id": "EZ092",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_i4_the_same_inputs_give_byte_identical_outputs_in_two_results_roots"
+  ]
+ },
+ {
+  "id": "EZ093",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_injected_csv_lists_each_injection_with_its_measures_in_the_records_columns"
+  ]
+ },
+ {
+  "id": "EZ094",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_the_totals_by_kind_and_by_category_count_the_injections_where_each_measure_is_available"
+  ]
+ },
+ {
+  "id": "EZ095",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_a_block_repeated_across_two_requests_is_one_block_and_an_assistant_message_is_not_counted"
+  ]
+ },
+ {
+  "id": "EZ096",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_the_content_and_the_rendered_bytes_are_kept_apart_in_the_csv_and_the_measures"
+  ]
+ },
+ {
+  "id": "EZ097",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_the_inputs_of_extract_json_hash_the_record_files_and_denials_csv_it_read"
+  ]
+ },
+ {
+  "id": "EZ098",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_no_client_record_makes_every_measure_read_from_it_unavailable_never_zero"
+  ]
+ },
+ {
+  "id": "EZ099",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_a_folder_of_the_projects_with_no_jsonl_is_no_client_record_too"
+  ]
+ },
+ {
+  "id": "EZ100",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_a_denials_csv_that_cannot_be_read_makes_the_injected_measures_unavailable_and_nothing_else[missing]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_a_denials_csv_that_cannot_be_read_makes_the_injected_measures_unavailable_and_nothing_else[directory]"
+  ]
+ },
+ {
+  "id": "EZ101",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_the_five_counts_are_summed_each_id_once_and_checked_against_the_result_usage"
+  ]
+ },
+ {
+  "id": "EZ102",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_a_count_whose_check_fails_is_unknown_alone_and_the_others_are_kept"
+  ]
+ },
+ {
+  "id": "EZ103",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_with_no_result_line_the_sums_stand_and_the_check_is_unavailable"
+  ]
+ },
+ {
+  "id": "EZ104",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_an_id_with_two_counts_makes_that_count_unknown_and_not_the_others"
+  ]
+ },
+ {
+  "id": "EZ105",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_output_and_reasoning_tokens_are_copied_from_score_json_as_observed"
+  ]
+ },
+ {
+  "id": "EZ106",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_a_reasoning_count_of_zero_stays_zero_and_a_missing_one_is_unavailable_not_zero"
+  ]
+ },
+ {
+  "id": "EZ107",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_the_readings_are_kept_as_read_with_the_clocks_of_run_json_and_of_the_init_and_result_lines"
+  ]
+ },
+ {
+  "id": "EZ108",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_local_time_rest_and_start_up_come_from_the_mach_clock_and_the_timebase[125/3]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_local_time_rest_and_start_up_come_from_the_mach_clock_and_the_timebase[1/1]"
+  ]
+ },
+ {
+  "id": "EZ109",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_the_first_init_line_and_the_last_result_line_are_the_ones_read"
+  ]
+ },
+ {
+  "id": "EZ110",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_a_negative_residual_is_recorded_as_a_discrepancy_and_unavailable_never_clipped"
+  ]
+ },
+ {
+  "id": "EZ111",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_7_a_killed_session_has_no_result_line_so_the_api_time_and_the_turns_are_unavailable"
+  ]
+ },
+ {
+  "id": "EZ112",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_2_a_run_json_with_no_clock_leaves_the_local_time_and_start_up_unavailable_and_keeps_the_rest"
+  ]
+ },
+ {
+  "id": "EZ113",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_2_a_stream_with_no_init_line_leaves_the_start_up_unavailable_and_keeps_the_local_time"
+  ]
+ },
+ {
+  "id": "EZ114",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_i4_the_same_inputs_give_byte_identical_extract_json_and_injected_csv_in_two_results_roots"
+  ]
+ }
+]
