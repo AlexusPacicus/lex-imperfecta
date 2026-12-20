@@ -284,6 +284,93 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   axes, multiplicities for overlaps, unknown grades apart.
 - R23. **Heatmap** of R16. All SVGs by hand, deterministic, text readable by the tests.
 
+  Cycle 2 in detail (Engineering, 20 December 2026, where R1–R23 and the earlier detail are silent:
+  T3, F1–F3, R4 beside H3, T6, and the order of `ADDITIONS.md`, "The order before the matrix"):
+  1. **The seal** (`ADDITIONS.md`, B2: both locks and T2 sealed before the matrix is produced). The
+     seal record is `SEALED.md` at the repository's root, a table read as `FIXED.md`'s (a cell
+     holding a path in backticks followed by a cell holding a SHA-256 in backticks), with a row for
+     `lock-1.json`, `lock-2.json` and `t2.json`; any other row (the author's assessments of the
+     discrepancies) is recorded, not checked. Added to detail 3 after the matrix release's
+     `margin_sha256`, for every data stage, in this order: `<extract>/t2.json` not readable ("cannot
+     be read"); `SEALED.md` absent from the tree of the matrix release's `commit` (its `inputs.json`;
+     a commit the repository does not hold counts as absent), so that the matrix was not produced
+     after the seal ("seal"); `SEALED.md` at HEAD absent or not byte-identical to that one ("seal");
+     a row of the three missing, or its SHA-256 not that of `<keys>/lock-1.json`, `<keys>/lock-2.json`
+     or `<extract>/t2.json` as read ("seal"). Files read: `S1/SEALED.md`, `extract/t2.json`.
+  2. **The matrix release's own files**, `results` only, checked after detail 5's segments in this
+     order: `cells.csv`, `pairs.csv`, `matrix.svg` and the seven `forest-<column>.svg` (the frozen
+     `COLUMNS` and `FOREST`) not readable ("cannot be read"); `cells.csv`'s header not the frozen
+     `CELLS`, or not exactly one row with `confirmatory` `true` for each key of the frozen
+     `CONFIRMATORY` (its comparison `<first> − <second>`, U+2212, and its column) ("cells.csv");
+     `pairs.csv`'s header not the frozen `PAIRS`, or a cell's `m` not its number of `pairs.csv` rows
+     (same comparison and column) ("pairs.csv"); `protocol/PREDICTIONS.md` absent from HEAD
+     ("PREDICTIONS.md"). Files read: `matrix/<name>` for each, `S1/protocol/PREDICTIONS.md`.
+  3. **Outputs of `results`** (cycle 2), beside `inputs.json`: `t3.csv`, `predictions.md`,
+     `f1-matrix.svg`, `f2-forest-<column>.svg` (seven), `f3.csv`, `f3.svg`, `r4.csv`,
+     `r4_blocks.csv`, `h3_bytes.csv`, `t6.csv`, `t6_summary.csv`. `instrument` and `sensitivity`
+     still write `inputs.json` alone. CSV: UTF-8, LF, the header, `csv.writer(lineterminator="\n")`;
+     every field through `describe.text`. Every table's first two columns are `level` and
+     `decision_date`, from `levels.label` (R7).
+  4. **The runs.** A valid attempt (detail 3) gives `{"key", "row", "block", "condition",
+     "classify_commit", "score_commit"` (its `measures.csv` row), `"measures"` (its `extract.json`'s
+     `measures`)`}`, in schedule order. A measure is known when its `availability` is `available`.
+  5. **T3** (`tables/confirmatory.py`). One row per ID in the order H1, H2, H3, H4 (the frozen
+     `CONFIRMATORY`), `label(<ID>)`; then `id`; then every field of the cell's `cells.csv` row in
+     `CELLS` order, copied as written, its `level` (the confidence level) renamed
+     `confidence_level`; then `prediction`, `prediction_cause`, `outcome` (always empty, M9).
+     **Predictions (M9).** `predictions.md` is HEAD's `protocol/PREDICTIONS.md`, byte for byte. A
+     heading is a line of 1–6 `#`, a space and its text. The section of an ID is the one heading
+     whose text holds the ID as a word (not preceded by a letter or digit, not followed by a digit),
+     with every line after it up to the next heading of as many `#` or fewer, or the end; joined as
+     read, the trailing line ends included. No heading naming it: `prediction` empty,
+     `prediction_cause` `no heading names <ID>`; several: `several headings name <ID>`. Nothing is
+     summarised, matched to a letter or scored.
+  6. **F1, F2.** `f1-matrix.svg` is `matrix.svg`, `f2-forest-<column>.svg` each `forest-<column>.svg`,
+     copied byte for byte; the copy's SHA-256 equals the one recorded for the file read.
+  7. **F3.** For each comparison of the frozen `COMPARISONS`, in order, column `output_tokens`:
+     its `pairs.csv` rows by block (as integers), then the missing blocks: the schedule's blocks with
+     no pair. `f3.csv` columns `comparison`, `block`, `first_row`, `second_row`, `first_value`,
+     `second_value`, `difference` (first − second, integers), `status` (`pair` or `missing`), `cause`
+     (a missing block: those of `first row invalid`, `second row invalid`, `first value unknown`,
+     `second value unknown` that hold, from `measures.csv`, joined by `; `), no `level` column (a
+     figure's data). `f3.svg`: per comparison a `<g class="panel" data-comparison="<comparison>">`;
+     inside, one `<line class="zero">`, per pair a `<circle class="pair" data-block="<b>"
+     data-difference="<d>">` and a `<text class="label">` holding the block, per missing block a
+     `<text class="missing" data-block="<b>">`. Within a panel y = 20 + 200·(max − d)/(max − min)
+     over its differences and 0 (y = 120 when max = min), written with two decimals; the zero line at
+     y of 0. No mean, no ratio.
+  8. **R4 beside H3** (`tables/cost.py`; deviation 7). For each block of the schedule, ascending, its
+     C and B-hook rows. Reasons, in this order: `C row invalid`, `B-hook row invalid`; for each of
+     `visible_bytes`, `output_tokens`, `reasoning_tokens` (extract's), `<measure> <availability> in
+     C`, then `in B-hook`, when not known; then `<measure> 0 in B-hook`. A block with none is in the
+     common subset, its ratios C/B-hook exact (`Fraction`), a zero numerator kept. `r4_blocks.csv`:
+     `label("R4_ratios")`, `block`, `c_key`, `b_hook_key`, `c_classify_commit`, `c_score_commit`,
+     `b_hook_classify_commit`, `b_hook_score_commit` (empty for an invalid row), `included` (`yes`,
+     `no`), `reasons`, the three ratios (empty when excluded). `r4.csv`, one row per measure in that
+     order: `label("R4_ratios")`, `measure`, `n`, `median` (`describe.quantile` at 1/2; `undefined`
+     when n = 0), `cause` (`no common blocks` then, else empty), `blocks` (the subset, space-joined),
+     `excluded` (their number), `potential_selection` (`yes` when the subset is not exactly the
+     blocks of H3's `pairs.csv` rows, else `no`), `beside` (`H3: the official estimate in t3.csv,
+     unchanged`). No estimate, interval, letter, reading or rank column; T3 is never read for it.
+     `h3_bytes.csv`: per valid C and B-hook run, schedule order, one row per measure of
+     `visible_bytes` (`label("visible_bytes")`), `visible_bytes_proposal`, `visible_bytes_wrote`,
+     `visible_bytes_denied_or_refused`, `visible_bytes_rest`, `duplication_factor`
+     (`label("visible_bytes_split")`): `key`, `row`, `block`, `condition`, `measure`, `value` (empty
+     unless known), `availability`, `cause`, `classify_commit`, `score_commit`.
+  9. **T6** (`tables/cost.py`, `label("T6")`). `t6.csv`: per valid run, schedule order, one row per
+     measure of `output_tokens`, `reasoning_tokens`, `input_tokens`, `cache_creation_5m_input_tokens`,
+     `cache_creation_1h_input_tokens`, `cache_read_input_tokens`, `api_time_ms`,
+     `rest_of_local_time_ms`, `turns`, then `injected.<category>.<field>` for each category of
+     extract's `CATEGORIES` but `client record`, in order, and each field of `count`,
+     `content_bytes`, `content_unavailable`, `rendered_bytes`, `rendered_unavailable`, from
+     `injected_by_category`: a category absent from a known `injected_by_category` is a measured 0
+     (its totals run over every injection); an unknown `injected_by_category` gives each of these rows
+     its availability and cause. Columns: `key`, `row`, `block`, `condition`, `measure`, `value`,
+     `availability`, `cause`, `within` (`output_tokens` for `reasoning_tokens`, else empty),
+     `classify_commit`, `score_commit`. `t6_summary.csv`: per condition of the frozen `CONDITIONS`
+     and measure in `t6.csv`'s order, `describe.numeric` over the condition's valid runs (a value not
+     known is missing): `condition`, `measure`, `n`, `missing`, `median`, `q1`, `q3`, `min`, `max`.
+
 ## 7. Sensitivity
 
 - R24. **Configuration enumeration** (reporting, "Sensitivity appendix"). For m = 16…20, every
