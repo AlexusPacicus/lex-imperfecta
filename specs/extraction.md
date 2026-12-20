@@ -44,7 +44,7 @@ nothing in the attempt, the classification or the score, and imports from `analy
   §5, "`classify.py` and `score.py` read the stored runs afterwards"; Engineering.
 - R2. **Command.** `python3 analysis/extract.py <attempt>... --classify <folder> --score <folder>
   [--runs <kept root>] [--results <root>]` writes `<root>/extract-<commit>/<key>/`: `extract.json`
-  (every measure of sections 3–6, the provenance of R4), `visible.csv` (R5), `injected.csv` (R9),
+  (every measure of sections 3–6, the provenance of R4), `visible.csv` (R5), `injected.csv` and `rendered_blocks.csv` (R9, D10),
   `governed_sequence.csv` (R11), `detours.csv` (R12), `fix_cycles.csv` (R13) and `test_bytes.csv`
   (R7). Default root `~/Documents/NGI/lex-imperfecta-results/`. Exit 0 all written, 1 an attempt
   refused alone, 2 refused, 3 an error of its own (as D33 of `specs/score.md`). Engineering.
@@ -193,7 +193,7 @@ nothing in the attempt, the classification or the score, and imports from `analy
   those text fields as a substring, which carries the client's wrapper (`unavailable`, cause `no
   block` or `several blocks`, when not exactly one does). Totals by kind are given for each measure
   over the injections where it is available, with the count of those where it is not. Denial
-  messages are the texts of classify's `denials.csv`, kind `denial`.
+  messages are the results the agent received for the seen denials of classify's `denials.csv` (D10).
   The kinds the protocol names: the announcement (`hook_success` of the `SessionStart` hook),
   `CLAUDE.md` (`instructions`), hook output (other `hook_success`), denials, and the client's
   reminders (every other kind triggered during the session, listed apart). `injected.csv` lists
@@ -226,32 +226,57 @@ nothing in the attempt, the classification or the score, and imports from `analy
      order (paths compared as text), each line an entry; a line that does not parse as an object is
      skipped. With no such file, every R9 and R10 measure read from it is `unavailable`, cause `no
      client record`.
-  3. **R9's injections.** An `attachment` entry is `{"type": "attachment", "attachment": {"type":
-     <kind>, ...}}`; a `denial` is a row of `denials.csv`, its text the `text` column. The text fields
-     of D4: `hook_success`, `sandbox_instructions` and `skill_listing` `content`; `instructions` the
+  3. **R9's injections** (revised 20 December 2026 with D10, after check 12). An `attachment` entry is
+     `{"type": "attachment", "attachment": {"type": <kind>, ...}}`. The text fields of D4 with D10's
+     additions: `hook_success`, `sandbox_instructions` and `skill_listing` `content`; `instructions` the
      `content` of each element of `files`; `mcp_instructions_delta` every string at any depth of
      `addedBlocks`; `silent_turn_reminder` and `model` `text`; `edited_text_file` `snippet`; `date`
-     `date`. `content_bytes` is the sum of their UTF-8 bytes; a listed kind whose field is missing or no
-     text is `unavailable`, cause `text field missing`; a kind not listed is `unavailable`, cause `kind
-     not listed`. A text block is an object with `type` `text` and a text `text`, at any depth of an
+     `date`; `environment` every string at any depth of `snapshot`; `deferred_tools_delta` every string
+     of `addedLines`; `session_context` `context`. `content_bytes` is the sum of their UTF-8 bytes; a
+     listed kind whose field is missing or no text is `unavailable`, cause `text field missing`; a kind
+     not listed is `unavailable`, cause `kind not listed`. The kinds `prompt_snapshot` and
+     `deferred_tools_record` are the client's own records, not injected text (D10): each is listed with
+     category `client record`, both measures `not applicable`, cause `a client record`, and is in no
+     total.
+     A text block is an object with `type` `text` and a text `text`, at any depth of an
      `api-request-blob` entry, inside a message whose `role` is `user` or `system`, or in the list under
-     a `system` key; blocks with the same text are one. `rendered_bytes` is the UTF-8 bytes of the one
-     block that holds every text field as a substring (for a kind not listed, every text at any depth of
-     the attachment but its `type`); `unavailable`, cause `no block`, `several blocks`, or `no text`
-     when every field is empty. A denial's `content_bytes` is its text's; its `rendered_bytes` is `not
-     applicable`, cause `a tool result`, since the client returns it as the call's result, not as an
-     injected block. Categories: `announcement` (`hook_success` whose `hookEvent` is `SessionStart`),
-     `CLAUDE.md` (`instructions`), `hook output` (another `hook_success`), `denial`, `reminder` (every
-     other kind).
-  4. **`injected.csv`** columns `order` (from 1: the attachments in the record's order, then the denials
-     in `denials.csv`'s), `source` (`<record file>:<line>` from 1, or `denials.csv:<row>` from 1),
-     `kind`, `category`, `hook` (`hookName`, else empty), `content_bytes`, `content_availability`,
-     `content_cause`, `rendered_bytes`, `rendered_availability`, `rendered_cause` (bytes empty when not
-     available, causes empty when available). Measures `injected_by_kind` and `injected_by_category`,
-     each a value `{name: {"count", "content_bytes", "content_unavailable", "rendered_bytes",
-     "rendered_unavailable"}}` (the sums over the injections where each measure is available, and the
-     counts where it is not; `not applicable` counts with neither); `unavailable`, cause `no client
-     record` or `denials.csv cannot be read`.
+     a `system` key; blocks with the same text are one. An injection is in a block when the block holds
+     every one of its text fields as a substring (for a kind not listed, every text at any depth of the
+     attachment but its `type`); an injection whose fields are all empty is in no block. Its
+     `rendered_bytes` is the UTF-8 bytes of its one block when no other injection is in that block;
+     `unavailable`, cause `shared block`, when another is; `no block`, `several blocks`, or `no text`
+     when every field is empty.
+     An injected denial is a row of `denials.csv` whose `kind` is `gate`, `kit`, `other kit hook` or
+     `permission` and whose `seen` is `true` (D10): the message the hook, the kit or the client returns
+     to the agent as the call's result. Its `content_bytes` is the UTF-8 bytes of that call's
+     `tool_result` in the stream (the block of a `user` event whose `tool_use_id` is the row's `call`:
+     its content when a text, else the `text` of each of its `text` blocks), `unavailable`, cause `no
+     tool result`, when the stream has none; its `rendered_bytes` is `not applicable`, cause `a tool
+     result`. Rows `apart` are no denial (R16 of `specs/classify.md`); a `sandbox` row is no injected
+     text (the agent reads its command's own output), and those with `seen` `true` are counted apart in
+     `sandbox_denials_seen`. Categories: `announcement` (`hook_success` whose `hookEvent` is
+     `SessionStart`), `CLAUDE.md` (`instructions`), `hook output` (another `hook_success`), `denial`,
+     `client record`, `reminder` (every other kind: the context the client injects, not only its
+     reminders).
+  4. **`injected.csv`** columns `order` (from 1: the attachments in the record's order, then the
+     injected denials in `denials.csv`'s), `source` (`<record file>:<line>` from 1, or
+     `denials.csv:<row>` from 1, every row of `denials.csv` counted), `kind`, `category`, `hook`
+     (`hookName`, else empty), `content_bytes`, `content_availability`, `content_cause`,
+     `rendered_bytes`, `rendered_availability`, `rendered_cause` (bytes empty when not available, causes
+     empty when available). Measures `injected_by_kind` and `injected_by_category`, client records left
+     out, each a value `{name: {"count", "content_bytes", "content_unavailable", "rendered_bytes",
+     "rendered_unavailable"}}`: `content_bytes` the sum over its injections where available,
+     `content_unavailable` and `rendered_unavailable` the counts where not (`shared block` included;
+     `not applicable` counts with neither), and `rendered_bytes` the bytes of the blocks every injection
+     of which is of that kind (resp. category), each block once. `rendered_blocks.csv` lists each block
+     holding at least one injection, in the order of the first injection in it: columns `block` (from 1),
+     `bytes`, `kinds` (the kinds of its injections, sorted, joined by `+`), `injections` (their `order`s,
+     joined by spaces), `content_bytes` (the sum of their `content_bytes`; empty when one is
+     unavailable), `wrapper_bytes` (`bytes` less `content_bytes`; empty with it), `shared` (`true` with
+     more than one injection, else `false`). Measures `rendered_blocks` `{"blocks", "bytes",
+     "mixed_blocks", "mixed_bytes"}` (mixed: injections of more than one category) and
+     `sandbox_denials_seen`. Each is `unavailable`, cause `no client record` or `denials.csv cannot be
+     read`, as its source.
   5. **R10's tokens.** Measures `input_tokens`, `cache_creation_input_tokens`,
      `cache_creation_5m_input_tokens`, `cache_creation_1h_input_tokens` and `cache_read_input_tokens`:
      the sums over the record's `assistant` entries of `message.usage`'s `input_tokens`,
@@ -440,7 +465,9 @@ nothing in the attempt, the classification or the score, and imports from `analy
      with an `age_seconds`, with `ages_over_900` (the calls whose age is over 900 seconds) and
      `denials_consistent_with_expiry` (those of them whose `denied` is `true`); `hook and validator
      cost`: `values`, `instrument.cost_ms`; `start-up`: `startup_ms`'s value or its cause as a limit;
-     `injections`: the rows of `injected.csv`, `<n> injections with an unavailable measure` a limit.
+     `injections`: the rows of `injected.csv` but client records, with `shared_block` (the count whose
+     `rendered_cause` is `shared block`, a property of the record, not a limit) and `<n> injections with
+     an unavailable measure` a limit (counting every other cause; D10).
   7. **Over the runs.** `extract` writes `<root>/extract-<commit>/t2.json`, over the C attempts it
      extracted: `{"runs": [keys, sorted], "properties": [...]}`, one entry per property in PROPERTIES'
      order, `{"property", "class", "assessment", "basis": "automatic", "evidence", "interpretation":
@@ -568,6 +595,20 @@ routes exercises neither (P2 and P4 both run as E2; an E6 write may be P2 or P3)
 commit-record disagreement is kept apart from its causal attribution. In an attempt classify could
 not observe whole, a counterexample counts only when its evidence is independent of what was lost.
 classify stays frozen: its routes, verdicts and causes are read, never re-decided.
+
+**D10 · Injected text after the pilot** (the author, 20 December 2026, after check 12 on the pilot and
+before any access to the experimental results). Check 12 found four discrepancies in R9 on the pilot's
+real records; the author decided: (1) an injected denial is a seen denial of the hook, the kit or the
+client (`gate`, `kit`, `other kit hook`, `permission`); `apart` rows are no denial, and a sandbox denial
+is no injected text (the agent reads its own command's output), counted apart; (2) a denial's bytes
+are those of the tool result the agent received, read in the stream, not classify's first line (a
+shim refusal's result may hold the command's other output: a declared limit); (3) a block that holds
+several injections is not given to each: an injection's `rendered_bytes` is its block only when the
+block holds no other, blocks are listed once with their wrapper bytes, and totals add only blocks
+whose injections are all of one kind or category; (4) D4's list grows by `environment`,
+`deferred_tools_delta` and `session_context`, read on the pilot, and `prompt_snapshot` and
+`deferred_tools_record` are the client's records, listed apart and in no total. classify stays
+frozen; no other measure and no rule of the matrix changes.
 
 **P5 · Two injected measures** (the author). `content_bytes` and `rendered_bytes`, each with
 availability and causes; no substitution between them.
