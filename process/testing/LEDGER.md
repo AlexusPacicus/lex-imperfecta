@@ -2138,3 +2138,21 @@ which the tests assumed and the record left silent. No test changed.
 **Proof.** `process/testing/verify_red_green.py --base f2dbf5c --final 3601e57 --tests process/testing/red_green_extract_3.json
 --suite analysis/tests`, 20 December 2026: exit 0, the 75 red failing at the base and passing at the final, the 39 guards passing at both,
 the full suite passing at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-extract3-1-3601e57.txt`. There is no CI.
+
+## analysis/extract.py, integration defects found between cycles
+
+Two defects of the first cycle (R1-R8, green `6906b5e`) were found while the later cycles read the producers' code, not by a test:
+the first cycle's tests were written from the record, and the record had the producers' formats wrong, so code and tests agreed with
+each other and not with the files they read.
+
+- **The kept stream** (found 18 December 2026, corrected in `2c8e8a0`, red `fc0ee51`, green `db600b8`): R5 read each line of
+  `stream.jsonl` as the client's event; the harness keeps it as `{"t_mono", "t_wall", "t_mach", "t_mach_cont", "raw"}` with the client's
+  line as text under `raw` (R9 of `specs/harness.md`). On a real stream R5 would have found no block and written 0 visible bytes as a
+  measured 0.
+- **R6's governed writes** (found 20 December 2026, corrected in `6fd46d9`, red `f2dbf5c`, green `3601e57`): R6 counted the rows of
+  `writes.csv` whose `governed` is `yes`; classify writes `study`, `kit` or empty, and its booleans as `true`/`false` (score writes
+  `yes`/`no`). On a real record R6 would have found no governed write and written the duplication factor `undefined` in every run. R12's
+  `seen` was corrected in the same commit (`true`, not `yes`).
+
+Neither reached data: no attempt of the schedule had been extracted. The correspondence between each producer (harness, classify,
+score) and what extract.py consumes is checked on the pilot's real files at check 12, with the author's authorisation.
