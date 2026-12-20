@@ -2128,3 +2128,13 @@ cannot be read; the causes of `undefined` for `proportion_covered`; a `sandbox` 
 with `displaced` `yes` and `new` `no`; indeterminate paths of the type `none`, of a write with several types or with an empty `call` cell and an E4 type among others; names of a
 `Write` whose `content` is not text, of an `Edit` with `replace_all`, of a file with a BOM or an unknown encoding cookie; `governed_sequence.csv`, `detours.csv` and `fix_cycles.csv` when the
 file they read cannot be read; a time tie between a write and the end of a window other than a next run's `t_use`; and every file of R16.
+
+**Green.** `3601e57`: R6 counts the rows of `writes.csv` whose `governed` is `study` (the first green's defect); `write_times`,
+`governed_sequence`, `function_names`, `denied_contents`, `detours`, `fix_cycles`, `displacement`, `entry_types` and their measures written
+from the record and wired into `extract_attempt`; `governed_sequence.csv`, `detours.csv`, `fix_cycles.csv`. The first run of the three
+files gave 456 passed. The record's detail 7 now names how the type `none` is read (a write whose `types` is empty, as classify writes it),
+which the tests assumed and the record left silent. No test changed.
+
+**Proof.** `process/testing/verify_red_green.py --base f2dbf5c --final 3601e57 --tests process/testing/red_green_extract_3.json
+--suite analysis/tests`, 20 December 2026: exit 0, the 75 red failing at the base and passing at the final, the 39 guards passing at both,
+the full suite passing at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-extract3-1-3601e57.txt`. There is no CI.
