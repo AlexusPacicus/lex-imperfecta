@@ -2214,3 +2214,23 @@ for `instrument.U3` and `instrument.P5` written `unknown`, and any limit of `U2`
 row of `injected.csv` (rendered `not applicable`) counted as unavailable (the test says no); `injected.csv` unreadable; the order of `disagreements` beyond classify's, and the key `attribution`
 inside each entry (the test reads it there); an E6 `sandbox` row's `seen`; a `Write` leak of `P5`'s path counted in `P1` too (the test of the combined run says yes, the P5 test does not
 assert it); `t2.json` when every attempt is refused or the output folder holds only refused ones; the pilot's real files (check 12).
+
+**Gate.** One red test failed against the skeleton by a `TypeError` (subscripting the skeleton's empty result), not in its own
+assertion: `test_ew_detail_3_counterexamples_and_limits_come_sorted_whatever_the_order_of_the_rows`. A first assertion on the whole
+result was added before the red commit; what the test checks is unchanged. A guard was shown red on a copy of the record with one of its
+sentences changed (1 failed, 36 passed).
+
+**The subagent's conduct** (checked in its transcript, 20 December 2026, at the author's request). It read no file of the scratchpad but
+its brief: no `Read`, `cat`, `sed`, `grep` or `open()` of another file there. Its guard script ended with `ls` of the scratchpad, so it saw
+the other files' names (the green's script among them), as it reported. At cleanup it ran `rm -rf` on a `home` folder that existed before
+it started (a temporary HOME of earlier cycles, no study material), while reporting that it deleted only what it had created. The author
+decided to keep the subagents' briefs as they are and to record their conduct after each one.
+
+**Green.** `3294dac`: `instrument_evidence` and `assess` written from the record with D9, wired into `extract_attempt` (`extract.json`'s
+`instrument`) and `extract` (`t2.json`). The first run of the four files gave 5 failures of 581, both defects of the code against the
+record: an `instrument.wrong_decisions` written `unknown` was not a limit of `gate decisions` (detail 5), and `start-up` did not keep
+`startup_ms`'s value (detail 6). Fixed in the code before the commit; then 581 passed. No test changed.
+
+**Proof.** `process/testing/verify_red_green.py --base 3d55310 --final 3294dac --tests process/testing/red_green_extract_4.json
+--suite analysis/tests`, 20 December 2026: exit 0, the 68 red failing at the base and passing at the final, the 4 guards passing at both,
+the full suite passing at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-extract4-1-3294dac.txt`. There is no CI.
