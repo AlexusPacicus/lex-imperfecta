@@ -6,7 +6,8 @@ R9–R10 the same day (red `fc0ee51`, green `db600b8`, with detail 4's correctio
 20 December 2026 (red `f2dbf5c`, green `3601e57`, with R6's correction); R16 the same day with D9 (red `3d55310`,
 green `3294dac`). Check 12 (the pilot) run 20 December 2026: contracts,
 I1–I4 and the pilot's expectations hold; its four discrepancies in R9 led to D10 (red `091fece`, green `e21eec0`), and check 12
-repeated holds, with one discrepancy left to the author (`session_context`, LEDGER).
+repeated holds; its one discrepancy (`session_context`) kept as the record says by D11. Extraction closed
+20 December 2026.
 Decisions: D1–D8 proposed by Claude and approved by the author as far as they agree with P5–P7;
 P5–P7 by the author; precisions 1–3 of the reporting review approved by the author; all 15 December
 2026.
@@ -610,6 +611,12 @@ whose injections are all of one kind or category; (4) D4's list grows by `enviro
 `deferred_tools_delta` and `session_context`, read on the pilot, and `prompt_snapshot` and
 `deferred_tools_record` are the client's records, listed apart and in no total. classify stays
 frozen; no other measure and no rule of the matrix changes.
+
+**D11 · `session_context` stays a text field** (the author, 20 December 2026, after check 12 was repeated at
+`e21eec0` and before any access to the experimental results). In the four pilot attempts the `context` of
+`session_context` is an empty object, not a text. As D10 lists it, a plain text field, it stays `unavailable`,
+cause `text field missing`: one injection per pilot attempt, and R16's limit `<n> injections with an
+unavailable measure` keeps counting it. No code changes.
 
 **P5 · Two injected measures** (the author). `content_bytes` and `rendered_bytes`, each with
 availability and causes; no substitution between them.

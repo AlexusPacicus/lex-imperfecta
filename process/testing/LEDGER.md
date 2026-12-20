@@ -2348,3 +2348,7 @@ The repository has no CI.
 instrument's `injections` differ from `2e270f2`, and every T2 assessment is the same; the four discrepancies are fixed. A fifth,
 documented and not changed: `session_context`'s `context` is an empty object on the pilot, not a text, so the record makes it
 `text field missing` (one injection per attempt). Record: `~/Documents/NGI/lex-imperfecta-review/evidence/check12-2-e21eec0.md`.
+
+**Closed** (20 December 2026). The author kept `session_context`'s `context` `unavailable`, cause `text field missing`, with R16's
+limit (D11 of the record): in the four pilot attempts the field holds an empty object. No code changed; `specs/extraction.md`
+is closed at `e21eec0`.
