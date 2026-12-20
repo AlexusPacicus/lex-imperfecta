@@ -2232,5 +2232,8 @@ record: an `instrument.wrong_decisions` written `unknown` was not a limit of `ga
 `startup_ms`'s value (detail 6). Fixed in the code before the commit; then 581 passed. No test changed.
 
 **Proof.** `process/testing/verify_red_green.py --base 3d55310 --final 3294dac --tests process/testing/red_green_extract_4.json
---suite analysis/tests`, 20 December 2026: exit 0, the 68 red failing at the base and passing at the final, the 4 guards passing at both,
+--suite analysis/tests`, 20 December 2026: exit 0, the 65 red failing at the base and passing at the final, the 7 guards passing at both,
 the full suite passing at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-extract4-1-3294dac.txt`. There is no CI.
+Corrected 20 December 2026 (the author): this entry first said 68 red and 4 guards, and so does the red commit's message (`3d55310`);
+the manifest and the proof's log hold 65 red and 7 guards (the 3 guard functions of the fourth file and the 4 earlier tests EW069-EW072
+whose listings ignore `t2.json`), 72 ids in all.
