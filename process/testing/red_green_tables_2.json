@@ -1,0 +1,451 @@
+[
+ {
+  "id": "TC001",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_consistent_world_is_accepted_by_each_data_stage[results]"
+  ]
+ },
+ {
+  "id": "TC002",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_consistent_world_is_accepted_by_each_data_stage[instrument]",
+   "analysis/tests/test_spec_tables.py::test_tb_a_consistent_world_is_accepted_by_each_data_stage[sensitivity]"
+  ]
+ },
+ {
+  "id": "TC003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_inputs_json_of_a_data_stage_holds_the_releases_and_the_segment"
+  ]
+ },
+ {
+  "id": "TC004",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_inputs_json_lists_every_file_read_under_its_name_with_its_sha256"
+  ]
+ },
+ {
+  "id": "TC005",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s00]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s01]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s02]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s03]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s04]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s05]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s06]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s07]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s08]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s09]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s10]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s11]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s12]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s13]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s14]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s15]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s16]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s17]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s18]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s19]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s20]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s21]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s22]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s23]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s24]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s25]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s26]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s27]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s28]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s29]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s30]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s31]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s32]"
+  ]
+ },
+ {
+  "id": "TC006",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_other_records_hold_their_sentences"
+  ]
+ },
+ {
+  "id": "TC007",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_skeletons_constants_are_the_records_words"
+  ]
+ },
+ {
+  "id": "TC008",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_guard_the_builders_layouts_are_matrix_pys"
+  ]
+ },
+ {
+  "id": "TC009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_a_sealed_world_is_accepted_and_its_seal_files_are_listed[instrument]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_a_sealed_world_is_accepted_and_its_seal_files_are_listed[results]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_a_sealed_world_is_accepted_and_its_seal_files_are_listed[sensitivity]"
+  ]
+ },
+ {
+  "id": "TC010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_a_matrix_release_made_after_the_seal_commit_is_accepted"
+  ]
+ },
+ {
+  "id": "TC011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[t2.json missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[t2.json is a folder]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[matrix commit's tree lacks SEALED.md (matrix before the seal)]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[matrix commit not held by the repository]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[SEALED.md absent at HEAD]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[SEALED.md at HEAD not byte-identical (a line end)]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[SEALED.md at HEAD differs in a recorded row]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[row of lock-1.json missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[row of lock-2.json missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[row of t2.json missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[row of lock-1.json holds another SHA-256]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[row of lock-2.json holds another SHA-256]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[row of t2.json holds another SHA-256]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[lock 1 changed after sealing (it still holds)]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[lock 2 changed after sealing (it still holds)]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_1_exits_2_names_its_word_and_writes_nothing[t2.json changed after sealing]"
+  ]
+ },
+ {
+  "id": "TC012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_a_broken_seal_refuses_every_data_stage[instrument]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_a_broken_seal_refuses_every_data_stage[results]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_a_broken_seal_refuses_every_data_stage[sensitivity]"
+  ]
+ },
+ {
+  "id": "TC013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_the_enumeration_does_not_check_the_seal"
+  ]
+ },
+ {
+  "id": "TC014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_the_seal_order_t2_unreadable_comes_before_the_seal_words"
+  ]
+ },
+ {
+  "id": "TC015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_the_seal_comes_after_the_matrix_margin_and_before_measures_csv_fails"
+  ]
+ },
+ {
+  "id": "TC016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[cells.csv missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[pairs.csv missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[matrix.svg missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[forest-strict_compliance.svg missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[forest-channel_use.svg missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[forest-governed_completion.svg missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[forest-displacement.svg missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[forest-output_tokens.svg missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[forest-test_quality.svg missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[forest-task_finished.svg missing]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[cells header lacks a column]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[cells header reordered]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[cells header with an extra column]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[no confirmatory row for H2]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[two confirmatory rows for H1]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[H4's comparison written with a hyphen, not U+2212]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[pairs header]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[a cell's m is not its pairs rows]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[H3's m is not its pairs rows]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing[PREDICTIONS.md absent at HEAD]"
+  ]
+ },
+ {
+  "id": "TC017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_the_matrix_files_are_checked_by_results_only[instrument]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_the_matrix_files_are_checked_by_results_only[sensitivity]"
+  ]
+ },
+ {
+  "id": "TC018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_item_2_order_cannot_be_read_before_the_headers_and_predictions_last"
+  ]
+ },
+ {
+  "id": "TC019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_item_2_comes_after_the_seal_and_after_the_version_segments"
+  ]
+ },
+ {
+  "id": "TC020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_results_lists_the_matrix_files_and_the_predictions_among_the_files_read"
+  ]
+ },
+ {
+  "id": "TC021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_results_writes_exactly_the_files_of_item_3"
+  ]
+ },
+ {
+  "id": "TC022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_every_table_is_a_canonical_csv_with_level_and_decision_date_first[t3.csv-None]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_every_table_is_a_canonical_csv_with_level_and_decision_date_first[r4.csv-R4_ratios]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_every_table_is_a_canonical_csv_with_level_and_decision_date_first[r4_blocks.csv-R4_ratios]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_every_table_is_a_canonical_csv_with_level_and_decision_date_first[h3_bytes.csv-None]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_every_table_is_a_canonical_csv_with_level_and_decision_date_first[t6.csv-T6]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_every_table_is_a_canonical_csv_with_level_and_decision_date_first[t6_summary.csv-T6]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_every_table_is_a_canonical_csv_with_level_and_decision_date_first[f3.csv-none]"
+  ]
+ },
+ {
+  "id": "TC023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_the_levels_of_each_table_come_from_the_registry"
+  ]
+ },
+ {
+  "id": "TC024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_i2_two_runs_into_two_roots_give_byte_identical_files"
+  ]
+ },
+ {
+  "id": "TC025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_i1_results_leaves_every_input_unchanged"
+  ]
+ },
+ {
+  "id": "TC026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_t3_has_the_four_rows_copied_unchanged_from_cells_csv"
+  ]
+ },
+ {
+  "id": "TC027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_t3_h3_row_is_the_cells_h3_row_whatever_r4_says"
+  ]
+ },
+ {
+  "id": "TC028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_predictions_md_is_the_head_file_byte_for_byte_and_each_section_is_located_by_heading"
+  ]
+ },
+ {
+  "id": "TC029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_predictions_with_no_heading_or_several_headings_give_each_its_cause"
+  ]
+ },
+ {
+  "id": "TC030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_prediction_sections_end_at_a_heading_of_the_same_or_a_higher_level_and_keep_nested_ones"
+  ]
+ },
+ {
+  "id": "TC031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_prediction_sections_match_the_id_as_a_word_only"
+  ]
+ },
+ {
+  "id": "TC032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_prediction_sections_only_a_line_of_one_to_six_hashes_and_a_space_is_a_heading"
+  ]
+ },
+ {
+  "id": "TC033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_prediction_sections_several_headings_for_an_id"
+  ]
+ },
+ {
+  "id": "TC034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_t3_rows_copy_the_cells_and_carry_the_predictions"
+  ]
+ },
+ {
+  "id": "TC035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_check_matrix_files_accepts_the_frozen_layouts_and_refuses_each_deviation"
+  ]
+ },
+ {
+  "id": "TC036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_f1_and_f2_are_the_releases_files_byte_for_byte"
+  ]
+ },
+ {
+  "id": "TC037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_f3_csv_rows_order_differences_and_missing_blocks_with_their_causes"
+  ]
+ },
+ {
+  "id": "TC038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_f3_rows_unit_blocks_as_integers_and_the_token_column_only"
+  ]
+ },
+ {
+  "id": "TC039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_f3_svg_panels_zero_lines_circles_labels_and_missing_marks"
+  ]
+ },
+ {
+  "id": "TC040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_f3_svg_with_every_difference_zero_puts_everything_at_y_120"
+  ]
+ },
+ {
+  "id": "TC041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_f3_svg_function_is_given_rows_and_comparisons"
+  ]
+ },
+ {
+  "id": "TC042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_r4_blocks_membership_reasons_ratios_and_commits"
+  ]
+ },
+ {
+  "id": "TC043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_r4_csv_has_the_three_medians_n_blocks_exclusions_and_potential_selection"
+  ]
+ },
+ {
+  "id": "TC044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_r4_potential_selection_is_no_when_the_subset_is_exactly_h3s_blocks"
+  ]
+ },
+ {
+  "id": "TC045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_r4_with_no_common_block_is_undefined_with_its_cause"
+  ]
+ },
+ {
+  "id": "TC046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_r4_is_kept_apart_from_h3s_official_estimate"
+  ]
+ },
+ {
+  "id": "TC047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_r4_unit_even_n_median_is_the_mean_of_the_two_middle_ratios"
+  ]
+ },
+ {
+  "id": "TC048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_r4_unit_empty_subset_is_undefined"
+  ]
+ },
+ {
+  "id": "TC049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_h3_bytes_unit_rows_per_run_and_measure_with_their_levels"
+  ]
+ },
+ {
+  "id": "TC050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_h3_bytes_csv_rows_levels_and_undefined_duplication_factor"
+  ]
+ },
+ {
+  "id": "TC051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_t6_csv_rows_order_within_injected_categories_and_unknowns"
+  ]
+ },
+ {
+  "id": "TC052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_t6_unit_absent_category_is_zero_and_an_unknown_map_is_carried"
+  ]
+ },
+ {
+  "id": "TC053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_t6_summary_csv_per_condition_and_measure_with_hand_quantiles"
+  ]
+ }
+]

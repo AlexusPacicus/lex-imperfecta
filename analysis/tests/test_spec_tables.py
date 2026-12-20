@@ -217,12 +217,14 @@ def test_tb_guard_the_registry_indicators_and_levels_are_detail_7_and_m14s():
 @pytest.mark.parametrize("stage", STAGES)
 def test_tb_a_consistent_world_is_accepted_by_each_data_stage(mk, stage):
     """Detail 2-3, end to end: a consistent synthetic world (eight rows, a failed attempt beside row 2's valid one, locks holding) is
-    accepted by `instrument`, `results` and `sensitivity`: exit 0, stdout the folder's path, the folder holds `inputs.json` alone."""
+    accepted by `instrument`, `results` and `sensitivity`: exit 0, stdout the folder's path. CHANGED in cycle 2 (detail 3 of "Cycle 2 in
+    detail"): the world is now sealed and its matrix release complete, and `results` writes the files of the detail beside `inputs.json`
+    (`B.RESULTS_FILES`); `instrument` and `sensitivity` still write `inputs.json` alone."""
     w = mk()
     out = run(w, stage)
     folder = accepted(w, out)
     assert w.written() == [folder.name]
-    assert sorted(p.name for p in folder.iterdir()) == ["inputs.json"]
+    assert sorted(p.name for p in folder.iterdir()) == (B.RESULTS_FILES if stage == "results" else ["inputs.json"])
     assert inputs_of(folder)["stage"] == stage
 
 
@@ -867,7 +869,8 @@ def test_tb_inputs_json_of_a_data_stage_holds_the_releases_and_the_segment(mk):
     assert obj["segment"] == {"model": B.MODEL, "client_version": B.CLIENT_VERSION}
     rel = obj["releases"]
     assert set(rel) == {"classify", "score", "extract", "measures", "matrix", "keys", "review", "runs"}
-    for name, suffix in (("classify", B.CLASSIFY), ("score", B.SCORE), ("extract", B.EXTRACT), ("measures", B.MEASURES_COMMIT), ("matrix", B.MATRIX)):
+    for name, suffix in (("classify", B.CLASSIFY), ("score", B.SCORE), ("extract", B.EXTRACT), ("measures", B.MEASURES_COMMIT),
+                         ("matrix", w.matrix.name.split("-", 1)[1])):      # CHANGED in cycle 2: the matrix release is named after the seal commit
         assert set(rel[name]) == {"path", "commit"}, name
         assert rel[name]["path"] == str(getattr(w, name)) and rel[name]["commit"].startswith(suffix), name
     for name in ("keys", "review", "runs"):
@@ -877,18 +880,19 @@ def test_tb_inputs_json_of_a_data_stage_holds_the_releases_and_the_segment(mk):
 def test_tb_inputs_json_lists_every_file_read_under_its_name_with_its_sha256(mk):
     """Detail 6: every file read is named `S1/<path>`, `classify/<key>/classification.json`, `score/<key>/score.json`,
     `extract/<key>/extract.json`, `measures/<file>`, `matrix/<file>`, `keys/<file>` or `runs/<file>`, with its SHA-256; the named files
-    include the frozen code, the schedule, the index, the locks and each valid attempt's four records."""
+    include the frozen code, the schedule, the index, the locks and each valid attempt's four records. CHANGED in cycle 2: detail 1 of
+    "Cycle 2 in detail" adds `S1/SEALED.md` and `extract/t2.json` to the files read by every data stage."""
     w = mk()
     folder = accepted(w, run(w))
     files = inputs_of(folder)["files"]
     required = {"S1/analysis/matrix.py", "S1/FIXED.md", "S1/protocol/margin.py", "S1/protocol/schedule.csv", "measures/measures.csv",
                 "measures/inputs.json", "matrix/inputs.json", "keys/lock-1.json", "keys/lock-2.json", "keys/agreement.csv",
-                "keys/verification.json", "runs/index.csv"}
+                "keys/verification.json", "runs/index.csv", "S1/SEALED.md", "extract/t2.json"}
     for k in w.valid_keys:
         required |= {f"classify/{k}/classification.json", f"score/{k}/score.json", f"extract/{k}/extract.json", f"runs/{k}/run.json"}
     assert required <= set(files), sorted(required - set(files))
     allowed = re.compile(r"^(S1/.+|measures/[^/]+|matrix/[^/]+|keys/[^/]+|review/.+|runs/index\.csv"
-                         r"|classify/(%s)/classification\.json|score/(%s)/score\.json|extract/(%s)/extract\.json|runs/(%s)/run\.json)$"
+                         r"|extract/t2\.json|classify/(%s)/classification\.json|score/(%s)/score\.json|extract/(%s)/extract\.json|runs/(%s)/run\.json)$"
                          % tuple("|".join(w.valid_keys) for _ in range(4)))
     for name, digest in files.items():
         assert allowed.match(name), name

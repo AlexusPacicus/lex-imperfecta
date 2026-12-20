@@ -2424,3 +2424,45 @@ with the code.
 --suite analysis/tests`: exit 0; 58 red entries fail at the base and pass at the final commit, each alone, 4 guard entries pass at
 both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-tables1-1-4980335.txt`.
 The repository has no CI.
+
+## analysis/tests, the tables (cycle 2: T3, F1–F3, R4, T6)
+
+The second cycle of `specs/tables.md` ("Cycle 2 in detail" items 1–9: the seal of `ADDITIONS.md`, B2 checked for every data stage, the matrix release's own files, the outputs of `results`, the runs,
+T3 with M9's predictions located by heading, F1–F2, F3, R4 beside H3 with the bytes beside H3, T6; R7–R8, R11, R17, R18, R20, R21, I1–I4, section 9 items 2, 4, 9 and 10 as they apply, and
+`DEVIATIONS.md` row 7) was written test-first, blind, by a Sonnet subagent that read the record, the skeleton (`f780dd5`: `confirmatory`, `cost`, `svg`, each function returning an empty
+value), cycle 1's green code and tests, and the producers' layouts (`matrix.py`'s `CELLS`, `PAIRS`, `COMPARISONS`, `CONFIRMATORY`, `COLUMNS`, `FOREST`, `_cell`; `extract.py`'s `measure`,
+`CATEGORIES`, `injected_measures`; `score.py`'s `fixed_items`), and nothing else. The world of cycle 1 (`tables_builders.py`) is now sealed (`SEALED.md` committed with a row for each lock and `t2.json`
+and a further row recorded and not checked, the matrix release's commit the seal commit, `extract/t2.json`) and its matrix release is complete (a hand-built `cells.csv` of 42 cells whose four
+confirmatory rows carry distinctive values, a `pairs.csv` made by matrix.py's rule from `measures.csv`, `matrix.svg` and seven forests with CRLF and an accent, a fictitious `protocol/PREDICTIONS.md`),
+and takes an optional six-block schedule with hand-chosen tokens, two invalid rows and extract measures (`tables2_builders.py`). `test_spec_tables_2.py` covers: the seal (a sealed world accepted
+by the three data stages with `S1/SEALED.md` and `extract/t2.json` among the files read; a later matrix commit accepted; each refusal of item 1, one change each: `t2.json` missing or a folder,
+a matrix commit whose tree lacks `SEALED.md` (the matrix produced before the seal), a commit the repository does not hold, `SEALED.md` absent or not byte-identical at HEAD, each of the three
+rows missing or holding another SHA-256, each lock and `t2.json` changed after sealing; the three stages; `enumerate` without a seal; the order against `t2.json`, the margin hash and
+`measures.csv`); item 2 (each of nine files unreadable, header, confirmatory-row and `m` refusals, `PREDICTIONS.md` absent, `results` only, the order against the seal and the segments, the
+files read); item 3 (the exact eighteen files, the canonical CSV form, `level` and `decision_date` first, each table's level and date, I1, I2); T3 (the four rows copied unchanged, `confidence_level`,
+`outcome` empty, `predictions.md` byte for byte, sections by heading with nested sub-headings, `H1` against `H10` and `XH1`, no heading, several headings, non-headings, unit tests of
+`prediction_sections`, `t3_rows`, `check_matrix_files`); F1–F2 byte for byte with the recorded SHA-256; F3 (`f3.csv` rows, order, differences, a zero kept, causes joined by `; `, blocks as integers
+over twelve blocks, only the token column; `f3.svg` parsed: panels in order, one zero line each, circles, labels, missing marks, the y formula, max = min); R4 (blocks in and out with each
+reason in order, exact medians on odd and even n, a zero numerator kept, an empty subset `undefined`, `potential_selection` both ways, no estimate/interval/letter/reading/rank column, unchanged
+when H3's cell changes); `h3_bytes.csv` (rows, levels, `duplication_factor` `undefined`); T6 (rows, order, `within`, injected categories, absent category a measured 0, unavailable map carried,
+unknown measure carried, `t6_summary.csv` against hand quantiles, missing apart from zero); guards on the record's sentences (33), on the skeleton's constants, on ADDITIONS.md and DEVIATIONS.md,
+and on the builders' layouts against `analysis/matrix.py`. 49 test functions, 126 cases (90 red, 36 guard), in `test_spec_tables_2.py`, `process/testing/red_green_tables_2.json` (TC001–TC053: 47 red
+entries, 6 guard entries, including the changed cycle 1 cases). Where the record is open the tests read it as the test's docstring says (see the report): a section holds its heading line; the
+reasons of `r4_blocks.csv` are read split at `;`; the three ratio columns are the last three; a missing F3 block's rows and values other than `difference`, `status` and `cause` are not asserted;
+the unit tests give blocks as integers in `h3_blocks` and strings in the CSV-shaped inputs.
+
+**Changed cycle 1 tests** (the sealed world and `results` writing more than `inputs.json` change their expectations; nothing else of cycle 1 was touched): `test_tb_a_consistent_world_is_accepted_by_each_data_stage`
+(`results` now holds the eighteen files of item 3; `instrument` and `sensitivity` still `inputs.json` alone; `[results]` red, the other two pass at the skeleton); `test_tb_inputs_json_of_a_data_stage_holds_the_releases_and_the_segment`
+(the matrix release is named after the seal commit, so its suffix is read from the folder's name, no longer the constant `B.MATRIX`; passes at the skeleton); `test_tb_inputs_json_lists_every_file_read_under_its_name_with_its_sha256`
+(item 1 adds `S1/SEALED.md` and `extract/t2.json` to the files read, required and allowed; red). The 273 other cases of cycle 1 pass unchanged on the new world.
+
+**Red.** `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_tables.py analysis/tests/test_spec_tables_2.py -q -p no:cacheprovider --basetemp=<scratch>/pt-red` (HOME in a temporary folder) at the skeleton
+`f780dd5`: 92 failed, 312 passed (404 cases): the 90 red cases of the new file and the 2 changed cycle 1 cases fail; the 36 new guards, the 3 changed cycle 1 cases that pass and the 273 unchanged cycle 1 cases pass.
+The junit report shows each failure in an assertion of its own (the exit code, the file's existence, or the value) and none in an `ImportError`, `NameError`, `TypeError`, `KeyError`, `IndexError`,
+`FileNotFoundError` or fixture error. To check the fixtures, a throwaway implementation of `confirmatory`, `cost`, `svg` and the entry's seal and `results` written in the scratch folder from the record (never in the
+repository) was loaded through a pytest plugin ahead of the skeleton: all 404 passed; it was not kept and the green does not come from it.
+
+**Guards.** Each of the 33 sentence guards was shown red alone on a copy of the record (`LEX_SPEC`, whitespace normalised) with the last character of its sentence changed; the skeleton-constants guard with the injected fields' sentence shortened;
+the ADDITIONS.md guard (`LEX_ADDITIONS`) with "sealed before" changed; the DEVIATIONS.md guard (`LEX_DEVIATIONS`) with "Retain zero numerators." changed; the builders' layout guard (`LEX_MATRIX`) on a copy of `analysis/matrix.py` with `CONDITIONS` reordered.
+
+Left untested: the exit 3; the order of the first three seal refusals among themselves (all say "seal"); the first_row, second_row and values of a missing F3 block, and the `<text class="missing">` content; the F3 SVG's other attributes and size; which of `y1`/`y2` and `cy` the SVG writes beyond the names the tests read; the reasons' separator in `r4_blocks.csv` beyond `;`; the ratio columns' names beyond containing the measure; the order of a block's reasons when a zero-denominator reason of an earlier measure meets a not-known reason of a later one (the item reads two ways); a heading holding two IDs; a heading inside a fenced block; CRLF predictions; `H1a`; a `cells.csv` with an extra row flagged `confirmatory` for a non-key comparison; blocks that are not integers; T3's behaviour when H3's `pairs.csv` rows are absent; `t6` for a measure absent from a run's `measures`; the default results root and launcher.
