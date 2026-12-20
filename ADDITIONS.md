@@ -6,7 +6,7 @@ opened, without changing anything the protocol fixes.
 - An error in the frozen text is an erratum (`ERRATA.md`).
 
 The protocol's rule for everything outside H1–H4 (§1) is "Everything else is exploratory: it is
-reported, and no conclusion rests on it." This file answers B1 of the blind review of the preprint
+reported, and no conclusion rests on it." This file answers B1 and B2 of the blind review of the preprint
 (20 December 2026, `process/review/LOG.md`). The report lists each item.
 
 ## Additions
@@ -31,6 +31,7 @@ interval, band or letter, or `analysis/matrix.py`, which is fixed at moment 3.
 | 11 | The human review's procedure (§10's fraction, seed and partial blinding unchanged), covering: | procedure | 15 December 2026 | `142bc03` (15 December 2026) | `specs/human_review.md`; `specs/review_packages.md` |
 | | the draw within each condition, from seed 20261206: four per condition, terminally invalid rows replaced from the same condition's reserve | | | | |
 | | custody, the two locks, the report of agreement | | | | |
+| 12 | The order before the matrix (below) | procedure | 20 December 2026 | the commit that adds this row | this file, "The order before the matrix" |
 
 Two of these dates rest on the decision's own text alone:
 - **18 December 2026,** for row 9;
@@ -71,9 +72,36 @@ Declared before opening, as `specs/human_review.md`, "Draw and custody", asks.
   attempt was read.
 - **Impression.** During acquisition the author formed an unquantified impression that C used more
   output tokens, the measure of H3.
-- **The additions.** Additions 1–11 were decided by the author from 14 December 2026, after
+- **The additions.** Additions 1–12 were decided by the author from 14 December 2026, after
   acquisition began. That they do not depend on the data can be shown only as far as their records go.
 - **The author's statement.** At this commit no attempt of the schedule has been classified or scored,
   and nothing of the runs has been seen beyond the impression above.
 - **The human review.** The author is its only reviewer, so this exposure precedes both of its
   passes.
+
+## The order before the matrix
+
+Decided by the author on 20 December 2026, after registration and before opening, in answer to B2
+of the review:
+
+> Both passes of the human review and the instrument audit, T2 included with its discrepancies and
+> their scope, are sealed before the matrix is produced.
+
+- **Sealed.**
+  - Each pass is sealed by its lock (`lock-1.json`, `lock-2.json`; `specs/review_packages.md`).
+  - The audit is sealed by T2 as the extraction release gives it (`t2.json`; `specs/tables.md`, R1),
+    with the author's assessment of each discrepancy: its scope, meaning the measures and the
+    attempts it affects (`specs/reporting.md`, "T2"; `specs/human_review.md`, "Agreement and
+    exceptions").
+  - The SHA-256 of both locks and of these files is written in one commit of this repository.
+- **Produced.** The matrix is produced by any run of `analysis/matrix.py` on the schedule's measures
+  (the matrix release, `specs/tables.md`, R1). The seal's commit comes before it.
+- **What it adds.** It adds to `specs/reporting.md`, "Release order and denominators", step 3
+  ("Reconcile instrument failures before interpreting agent outcomes"): the reconciliation is sealed
+  before the matrix exists, not only before it is read.
+- **What it does not change.** It changes:
+  - no measure, interval, band or letter;
+  - nothing in `analysis/matrix.py`;
+  - nothing any table reports.
+
+  It orders steps and adds no metric.

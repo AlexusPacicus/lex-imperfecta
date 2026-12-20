@@ -10,8 +10,8 @@ study; its entry in `REVIEWS.md` says which.
 
 Errors in the frozen text that change nothing the study does are not deviations: they are in
 `ERRATA.md`. Additions that change nothing the protocol fixes are in `ADDITIONS.md`, with their
-dates: exploratory analyses and the human review's procedure. So are the records made before
-opening. Row 7 is listed there too.
+dates: exploratory analyses, the human review's procedure, the order of the steps before the
+matrix. So are the records made before opening. Row 7 is listed there too.
 
 | # | Date | What changes (file, section or item) | Reason | Raised by | Commit |
 |---|---|---|---|---|---|
