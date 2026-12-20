@@ -163,8 +163,9 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
      own `_load_margin` reads the repository's `protocol/margin.py`, clean by item 3; no bytecode is
      written. Found while this detail was written: `FIXED.md` has no row for `protocol/margin.py`
      (score R17 checks only `matrix.py`), so `margin.py` is checked against the matrix release's
-     `margin_sha256` (item 3) and its own SHA-256 recorded. It returns the module; `matrix_sha256`
-     and `margin_sha256` go to `inputs.json`.
+     `margin_sha256` (item 3) and its own SHA-256 recorded. It returns `(module, {"matrix_sha256",
+     "margin_sha256", "files"})`, `files` the three HEAD files read under their item-6 names; the
+     hashes go to `inputs.json`.
   5. **Version segments** (`tables/releases.py`, `segments(runs)`). A segment is a pair (`run.json`'s
      `model`, its `client.version`, a missing field `null`) over the valid attempts. More than one is
      refused ("version segments"), the reason naming each pair and its number of runs. What a run
@@ -192,7 +193,10 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
      `enumeration_16_18_20` 2026-12-14, `142bc03`; `enumeration_17_19` and `mutant_profiles`
      2026-12-20, `c3370f3`; `mcnemar_fay_lumbard` 2026-12-18, `c3370f3`; `E_leaks` preregistered
      exploratory; `E_crosses` post-registration, 2026-12-14, `142bc03`; `E_coverage`, `T1`, `T2`,
-     `T5_validity`, `T7` instrument diagnostic. `label(indicator)` gives `{"level", "decision_date"}`,
+     `T5_validity`, `T7` instrument diagnostic. The four
+     instrument tables keep M14's decision, 2026-12-14 (reporting, "Evidence levels"), and `142bc03`;
+     an indicator whose decision is the protocol (the confirmatory and preregistered ones, and the
+     coverage assessments of §7) has date None and first record `v1.0` (the tag). `label(indicator)` gives `{"level", "decision_date"}`,
      the date `""` unless post-registration; an indicator not registered is a `KeyError`.
   8. **Descriptive conventions** (`tables/describe.py`). Markers `UNAVAILABLE`, `UNDEFINED`,
      `NOT_APPLICABLE`, `UNKNOWN`, their words as R8 and I4 write them. `quantile(values, p)`: sorted

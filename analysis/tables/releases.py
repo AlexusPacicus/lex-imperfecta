@@ -2,15 +2,211 @@
 segments."""
 from __future__ import annotations
 
+import csv
+import io
+import json
+import os
+from pathlib import Path
+
+from tables import Refused
+from tables.frozen import head_file, sha256
+
+RELEASES = ("classify", "score", "extract", "measures", "matrix")            # detail 3: <prefix>-<commit>
+ROOTS = ("keys", "review", "runs")                                           # detail 2
+LOCKS = (1, 2)
+
+
+def read(path: Path) -> bytes:
+    """A file's bytes, never through a link as its last component (detail 6)."""
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        chunks = []
+        while True:
+            chunk = os.read(fd, 1 << 20)
+            if not chunk:
+                return b"".join(chunks)
+            chunks.append(chunk)
+    finally:
+        os.close(fd)
+
+
+def _object(data: bytes):
+    obj = json.loads(data.decode("utf-8"))
+    if not isinstance(obj, dict):
+        raise ValueError("not a JSON object")
+    return obj
+
+
+def _rows(data: bytes) -> list[dict]:
+    return list(csv.DictReader(io.StringIO(data.decode("utf-8"), newline="")))
+
 
 def segments(runs: list[dict]) -> list[dict]:
     """Detail 5: the distinct (`model`, `client.version`) pairs of the given `run.json` objects (a
     missing field None), in order of first appearance, as [{"model", "client_version", "runs"}],
     `runs` the number of run.json objects with that pair."""
-    return []
+    out: list[dict] = []
+    for run in runs:
+        client = run.get("client")
+        pair = (run.get("model"), client.get("version") if isinstance(client, dict) else None)
+        for seg in out:
+            if (seg["model"], seg["client_version"]) == pair:
+                seg["runs"] += 1
+                break
+        else:
+            out.append({"model": pair[0], "client_version": pair[1], "runs": 1})
+    return out
 
 
 def check(setup, args, matrix) -> dict:
     """Detail 3 after `enumerate`'s refusals: every release read and checked in order; raises
     Refused with the detail's words. Returns {"releases", "files", "segment"} for detail 6."""
-    return {}
+    import review_packages as RP                    # its lock_holds, reused (R10 detail 7 there)
+    repo = Path(setup.repo)
+    files: dict[str, str] = {}
+    releases: dict[str, dict] = {}
+    folders = {name: Path(getattr(args, name)) for name in RELEASES}
+    commits = {}
+    for prefix, folder in folders.items():
+        name = folder.name
+        if not name.startswith(prefix + "-") or len(name) == len(prefix) + 1:
+            raise Refused(f"{folder} is not a {prefix} folder")
+        commits[prefix] = name[len(prefix) + 1:]
+        releases[prefix] = {"path": str(folder), "commit": commits[prefix]}
+    keys, review, runs = (Path(getattr(args, name)) for name in ROOTS)
+    for name in ROOTS:
+        releases[name] = {"path": str(getattr(args, name))}
+
+    lock_setup = RP.Setup(repo=repo, key_root=keys, review_root=review, kept_root=runs)
+    for n in LOCKS:                                 # M1: both locks before any automatic label
+        try:
+            RP.lock_holds(lock_setup, n)
+        except RP.Refused as exc:
+            raise Refused(str(exc))
+    for n in LOCKS:
+        name = RP.LOCK_FORMAT.format(n=n)
+        files[f"keys/{name}"] = sha256(read(keys / name))
+    for name in (RP.AGREEMENT, RP.VERIFICATION):
+        try:
+            files[f"keys/{name}"] = sha256(read(keys / name))
+        except OSError as exc:
+            raise Refused(f"{name} cannot be read in the key root {keys} ({exc})")
+
+    measures = folders["measures"]
+    try:
+        measures_csv = read(measures / "measures.csv")
+        measures_inputs_bytes = read(measures / "inputs.json")
+        measures_inputs = _object(measures_inputs_bytes)
+    except (OSError, ValueError) as exc:
+        raise Refused(f"the measures release's measures.csv or inputs.json cannot be read in {measures} ({exc})")
+    files["measures/measures.csv"] = sha256(measures_csv)
+    files["measures/inputs.json"] = sha256(measures_inputs_bytes)
+    for prefix in ("classify", "score"):
+        named = measures_inputs.get(prefix)
+        if not isinstance(named, str) or Path(named).resolve() != folders[prefix].resolve() \
+                or measures_inputs.get(f"{prefix}_commit") != commits[prefix]:
+            raise Refused(f"the measures release names other classify or score folders or commits ({prefix})")
+
+    try:
+        matrix_inputs_bytes = read(folders["matrix"] / "inputs.json")
+        matrix_inputs = _object(matrix_inputs_bytes)
+    except (OSError, ValueError) as exc:
+        raise Refused(f"the matrix release's inputs.json cannot be read in {folders['matrix']} ({exc})")
+    files["matrix/inputs.json"] = sha256(matrix_inputs_bytes)
+    if matrix_inputs.get("measures_sha256") != sha256(measures_csv):
+        raise Refused("the matrix release was made from another measures.csv")
+    if not str(matrix_inputs.get("commit", "")).startswith(commits["matrix"]):
+        raise Refused(f"the matrix release's inputs.json records another commit than {folders['matrix'].name}")
+    margin = head_file(repo, "protocol/margin.py")
+    if margin is None or matrix_inputs.get("margin_sha256") != sha256(margin):
+        raise Refused("the matrix release was made with another margin.py than HEAD's")
+
+    schedule_bytes = head_file(repo, "protocol/schedule.csv")
+    if schedule_bytes is None:
+        raise Refused("protocol/schedule.csv is not in HEAD")
+    files["S1/protocol/schedule.csv"] = sha256(schedule_bytes)
+    schedule = _rows(schedule_bytes)
+    try:
+        matrix._read_measures(measures_csv, schedule)
+    except matrix.Refused as exc:
+        raise Refused(f"measures.csv fails specs/analysis.md's R1 or R2: {exc}")
+    validity = {row.get("row"): row.get("valid") for row in _rows(measures_csv)}
+
+    try:
+        index_bytes = read(runs / "index.csv")
+        index = _rows(index_bytes)
+    except (OSError, UnicodeDecodeError, csv.Error) as exc:
+        raise Refused(f"index.csv cannot be read in the kept root {runs} ({exc})")
+    files["runs/index.csv"] = sha256(index_bytes)
+
+    valid = []                                      # (schedule row, index line), schedule order
+    for row in schedule:
+        lines = [line for line in index if line.get("row") == row["row"] and line.get("outcome") == "valid"]
+        if len(lines) > 1:
+            raise Refused(f"row {row['row']} has {len(lines)} valid attempts")
+        if lines:
+            line = lines[0]
+            if (line.get("block"), line.get("position"), line.get("condition")) != \
+                    (row["block"], row["position"], row["condition"]):
+                raise Refused(f"row {row['row']}: the index line of {line.get('key')} differs from the schedule")
+        if (validity.get(row["row"]) == "yes") != bool(lines):
+            raise Refused(f"row {row['row']}: measures.csv and the index disagree on validity")
+        if lines:
+            valid.append((row, lines[0]))
+
+    records, read_bytes = {}, {}
+    for row, line in valid:
+        key = line["key"]
+        sources = (("run.json", runs / key / "run.json", f"runs/{key}/run.json", "the kept root"),
+                   ("classification.json", folders["classify"] / key / "classification.json",
+                    f"classify/{key}/classification.json", folders["classify"].name),
+                   ("score.json", folders["score"] / key / "score.json", f"score/{key}/score.json",
+                    folders["score"].name),
+                   ("extract.json", folders["extract"] / key / "extract.json", f"extract/{key}/extract.json",
+                    folders["extract"].name))
+        objs = {}
+        for name, path, label, where in sources:
+            try:
+                data = read(path)
+                objs[name] = _object(data)
+            except (OSError, ValueError) as exc:
+                raise Refused(f"{key}: {name} missing from {where} ({exc})")
+            files[label] = sha256(data)
+            read_bytes[(key, name)] = data
+        want = (key, line.get("row"), line.get("block"), line.get("condition"))
+        run, cj, sj, ej = (objs[n] for n in ("run.json", "classification.json", "score.json", "extract.json"))
+        for name, rec in (("run.json", run), ("classification.json", cj.get("provenance")),
+                          ("score.json", sj), ("extract.json", ej.get("provenance"))):
+            rec = rec if isinstance(rec, dict) else {}
+            got = tuple(str(rec.get(field)) for field in ("key", "row", "block", "condition"))
+            if got != tuple(str(v) for v in want) or \
+                    (name == "run.json" and str(rec.get("position")) != str(line.get("position"))):
+                raise Refused(f"{key}: {name} names another key, row, block, condition or position than the index")
+        for name, obj, prefix in (("classification.json", cj, "classify"), ("score.json", sj, "score"),
+                                  ("extract.json", ej, "extract")):
+            prov = obj.get("provenance") if isinstance(obj.get("provenance"), dict) else {}
+            if not str(prov.get("commit", "")).startswith(commits[prefix]):
+                raise Refused(f"{key}: {name} records another commit than {folders[prefix].name}")
+        eprov = ej.get("provenance") if isinstance(ej.get("provenance"), dict) else {}
+        for prefix in ("classify", "score"):
+            if eprov.get(f"{prefix}_commit") != commits[prefix]:
+                raise Refused(f"{key}: extract.json records another commit than {folders[prefix].name}")
+        if sj.get("status") != "scored":
+            raise Refused(f"{key}: its score is {sj.get('status')}")
+        records[key] = run
+
+    recorded = measures_inputs.get("records")
+    if not isinstance(recorded, dict) or set(recorded) != set(records):
+        raise Refused("the measures release's records are not the valid attempts")
+    for key in records:
+        entry = recorded[key] if isinstance(recorded[key], dict) else {}
+        for field, name in (("classification", "classification.json"), ("score", "score.json")):
+            if entry.get(field) != sha256(read_bytes[(key, name)]):
+                raise Refused(f"{key}: the measures release recorded another {name}")
+
+    segs = segments(list(records.values()))
+    if len(segs) > 1:
+        raise Refused("version segments: " + "; ".join(
+            f"model {s['model']}, client {s['client_version']} ({s['runs']} runs)" for s in segs))
+    segment = {"model": segs[0]["model"], "client_version": segs[0]["client_version"]} if segs else None
+    return {"releases": releases, "files": files, "segment": segment}
