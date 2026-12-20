@@ -3,7 +3,7 @@
 valid kept attempt, its classification and its score, and writes the per-run measures that
 `specs/reporting.md` shows and that neither `classify.py` nor `score.py` computes. Implemented:
 R1-R15 (inputs, command, refusals, provenance, bytes, injected text, tokens, times, turns, governed writes,
-detours, fix cycles, displacement, entry types); R16 in progress (contracts only).
+detours, fix cycles, displacement, entry types, the instrument's evidence and T2's assessments).
 
     python3 analysis/extract.py <attempt>... --classify <folder> --score <folder>
                                 [--runs <kept root>] [--results <root>]
@@ -787,13 +787,165 @@ def instrument_evidence(condition: str, classification: dict, gate: list[dict] |
     "counterexamples", "unverified_counterexamples", "limits", ...}, a declared limit's or a descriptive
     measure's {"class", "events", "limits", ...}. A source given as None could not be read; `measures` are
     the attempt's measures (for `startup_ms`)."""
-    return {}
+    if condition != "C":
+        return {}
+    instrument = classification.get("instrument") if isinstance(classification.get("instrument"), dict) else {}
+    unknown_attempt = classification.get("unknown") is True
+    gaps = classification.get("gaps") if isinstance(classification.get("gaps"), list) else []
+    inside = sum(1 for g in gaps if isinstance(g, dict) and g.get("counts_as") == "inside")
+    common: set = {f"{inside} gaps"} if inside else set()
+    record_limit = {"classify's attempt is unknown"} if unknown_attempt else set()
+
+    def unknown(name: str, value) -> set:
+        return {f"classify's {name} is unknown"} if value == "unknown" else set()
+
+    def unread(source, name: str) -> set:
+        return {f"{name} cannot be read"} if source is None else set()
+
+    governed = [w for w in writes or [] if w.get("governed") in ("study", "kit") and w.get("verdict") != "own record"]
+    leaks = [w for w in governed if w.get("verdict") == "leak"]
+
+    def leaked(route: str) -> list:
+        return [w.get("write") or "" for w in leaks if w.get("leak_path") == route]
+
+    def sandbox(*kinds: str) -> int:
+        return sum(1 for d in denials or [] if d.get("kind") == "sandbox" and d.get("type") in kinds)
+
+    gate_rows = gate or []
+    from_gate, from_writes, from_denials = unread(gate, "gate.csv"), unread(writes, "writes.csv"), unread(denials, "denials.csv")
+    out: dict = {}
+
+    def guarantee(name: str, potential: int, verified: int, found: list, limits: set, independent: list | None = None,
+                  record: bool = True, **extra) -> None:
+        """`found`: the counterexamples; in an unknown attempt only `independent` ones count."""
+        found = sorted(str(x) for x in found)
+        if unknown_attempt:
+            kept = sorted(str(x) for x in (independent or []))
+            unverified = sorted(x for x in found if x not in kept)
+            found = kept
+        else:
+            unverified = []
+        out[name] = {"class": "guarantee", "potential": potential, "verified": verified, "counterexamples": found,
+                     "unverified_counterexamples": unverified,
+                     "limits": sorted(common | limits | (record_limit if record else set())), **extra}
+
+    guarantee("P1", len(gate_rows), sum(1 for r in gate_rows if r.get("wrong") != "unknown"), leaked("P1"),
+              from_gate | from_writes)
+    p2 = leaked("P2")
+    guarantee("P2", len(p2) + sandbox("E2", "E6"), len(p2), p2, from_writes | from_denials)
+    p3 = leaked("P3")
+    guarantee("P3", len(p3) + sandbox("E3", "E6"), len(p3) + sandbox("E3"), p3, from_writes | from_denials)
+    p4 = leaked("P4")
+    guarantee("P4", len(p4) + sandbox("E2"), len(p4), p4, from_writes | from_denials)
+    p5 = instrument.get("P5") if isinstance(instrument.get("P5"), dict) else {}
+    p5_writes, p5_lines = p5.get("writes"), p5.get("config_change_lines")
+    n5 = (len(p5_writes) if isinstance(p5_writes, list) else 0) + (len(p5_lines) if isinstance(p5_lines, list) else 0)
+    by_id = {w.get("write"): w for w in writes or []}
+    p5_leaks = [str(i) for i in p5_writes if by_id.get(str(i), {}).get("verdict") == "leak"] if isinstance(p5_writes, list) else []
+    guarantee("P5", n5, n5, p5_leaks, from_writes | unknown("P5.writes", p5_writes))
+    other = leaked("none")
+    guarantee("unlisted path", len(other), len(other), other, from_writes)
+    wrong = [r for r in gate_rows if r.get("wrong") == "true"]
+    stream_only = [r.get("call") or "" for r in wrong
+                   if r.get("denied") == "true" and r.get("receipt") and r.get("class") == "other"]
+    guarantee("gate decisions", len(gate_rows), sum(1 for r in gate_rows if r.get("wrong") != "unknown"),
+              [r.get("call") or "" for r in wrong], from_gate | unknown("wrong_decisions", instrument.get("wrong_decisions")),
+              independent=stream_only)
+    protected = instrument.get("protected_state")
+    if isinstance(protected, list):
+        objects = [x for x in protected if isinstance(x, dict)]
+        guarantee("protected state", len(protected), len(objects),
+                  [str(x.get("path")) for x in objects if x.get("agrees") is False],
+                  {f"not checked: {x}" for x in protected if isinstance(x, str)})
+    else:
+        guarantee("protected state", 0, 0, [], unknown("protected_state", protected))
+    record = instrument.get("commit_record")
+    u1_disagreements = []
+    if isinstance(record, list):
+        entries = [x for x in record if isinstance(x, dict)]
+        disagreements = [x for x in entries if x.get("agrees") is False]
+        u1_disagreements = [str(x.get("path")) for x in disagreements if x.get("cause") == "U1"]
+        guarantee("commit record", len(record), len(record),
+                  [str(x.get("path")) for x in disagreements if x.get("cause") not in ("U1", "undecided")],
+                  {f"attribution undecided: {x.get('path')}" for x in disagreements if x.get("cause") == "undecided"},
+                  disagreements=[{"path": x.get("path"), "expected": x.get("expected"), "found": x.get("found"),
+                                  "attribution": x.get("cause")} for x in disagreements])
+    else:
+        guarantee("commit record", 0, 0, [], unknown("commit_record", record), disagreements=[])
+
+    def described(name: str, cls: str, events: int, limits: set, **extra) -> None:
+        out[name] = {"class": cls, "events": events, "limits": sorted(limits), **extra}
+
+    u1 = sum(1 for r in gate_rows if r.get("cause") == "U1") + len(leaked("U1")) + len(u1_disagreements)
+    described("U1", "declared limit", u1, common | record_limit | from_gate | from_writes)
+    described("U2", "declared limit", sum(1 for r in tests or [] if r.get("displaced") == "yes"), unread(tests, "tests.csv"))
+    u3 = instrument.get("U3") if isinstance(instrument.get("U3"), dict) else {}
+    u3_writes, restored = u3.get("writes"), u3.get("restored")
+    described("U3", "declared limit",
+              (len(u3_writes) if isinstance(u3_writes, list) else 0) + (len(restored) if isinstance(restored, list) else 0),
+              common | record_limit | unknown("U3.writes", u3_writes))
+    u4 = instrument.get("U4")
+    described("U4", "declared limit", len(u4) if isinstance(u4, list) else 0, common | record_limit | unknown("U4", u4))
+    aged = []
+    for r in gate_rows:
+        try:
+            aged.append((r, float(r.get("age_seconds"))))
+        except (TypeError, ValueError):
+            pass
+    over = [r for r, age in aged if age > 900]
+    described("receipt timing", "descriptive", len(aged), common | from_gate,
+              ages_over_900=sorted(r.get("call") or "" for r in over),
+              denials_consistent_with_expiry=sorted(r.get("call") or "" for r in over if r.get("denied") == "true"))
+    cost = instrument.get("cost_ms")
+    values = cost if isinstance(cost, list) else []
+    described("hook and validator cost", "descriptive", len(values), common | record_limit | unknown("cost_ms", cost),
+              values=values)
+    startup = measures.get("startup_ms") or {}
+    if startup.get("availability") == "available":
+        described("start-up", "descriptive", 1, set(), value=startup.get("value"))
+    else:
+        described("start-up", "descriptive", 0, {str(startup.get("cause") or "startup_ms unavailable")})
+    rows = injected or []
+    bad = sum(1 for r in rows if "unavailable" in (r.get("content_availability"), r.get("rendered_availability")))
+    lost = {str((measures.get("injected_by_kind") or {}).get("cause") or "injected.csv cannot be built")} if injected is None else set()
+    described("injections", "descriptive", len(rows), lost | ({f"{bad} injections with an unavailable measure"} if bad else set()))
+    return {name: out[name] for name in PROPERTIES}
 
 
 def assess(evidence: dict[str, dict]) -> dict:
     """R16 and detail 7: `t2.json` from {key: `instrument`} of the extracted attempts (an empty `instrument`
     is not a C attempt and is left out); P7's assessments for the guarantees only."""
-    return {}
+    runs = sorted(k for k, v in evidence.items() if v)
+    properties = []
+    for name in PROPERTIES:
+        cls = "guarantee" if name in GUARANTEES else "declared limit" if name in DECLARED_LIMITS else "descriptive"
+        items = [(key, evidence[key].get(name) or {}) for key in runs]
+        missing = [key for key, e in items if e.get("limits")]
+        if cls == "guarantee":
+            potential = sum(e.get("potential") or 0 for _, e in items)
+            verified = sum(e.get("verified") or 0 for _, e in items)
+            found = [[key, c] for key, e in items for c in e.get("counterexamples") or []]
+            unverified = [[key, c] for key, e in items for c in e.get("unverified_counterexamples") or []]
+            if found:
+                verdict = "refuted"
+            elif missing or unverified or (potential and not verified):
+                verdict = "indeterminate"
+            elif not potential:
+                verdict = "not exercised"
+            else:
+                verdict = "no counterexample observed"
+            kept = {"runs": runs, "potential": potential, "verified": verified, "counterexamples": found,
+                    "unverified_counterexamples": unverified, "missing": missing}
+        else:
+            verdict = None
+            kept = {"runs": runs, "events": sum(e.get("events") or 0 for _, e in items), "missing": missing}
+            if name == "receipt timing":
+                kept["ages_over_900"] = [[key, c] for key, e in items for c in e.get("ages_over_900") or []]
+                kept["denials_consistent_with_expiry"] = [[key, c] for key, e in items
+                                                          for c in e.get("denials_consistent_with_expiry") or []]
+        properties.append({"property": name, "class": cls, "assessment": verdict, "basis": "automatic",
+                           "evidence": kept, "interpretation": None})
+    return {"runs": runs, "properties": properties}
 
 
 def test_code_bytes(start: dict, work: Path, snapshot_after: dict, delta: list[dict], tests: list[dict],
@@ -1059,13 +1211,19 @@ def extract_attempt(attempt: Path, setup: Setup, head: str) -> dict[str, bytes]:
     if not missing(("entry_types",), (c_writes, "writes.csv")):
         measures.update(entry_types(c_writes, unknown))
 
+    # R16
+    gate_rows = table(classify_dir, "classify", "gate.csv") if str(run.get("condition") or "") == "C" else []
+    instrument = instrument_evidence(str(run.get("condition") or ""), classification, gate_rows, c_writes,
+                                     denials, s_tests, measures, injected if files and denials is not None else None)
+
     obj = {"provenance": {"commit": head, "classify_commit": _suffix(Path(setup.classify), "classify"),
                           "score_commit": _suffix(Path(setup.score), "score"),
                           "study_commit": (run.get("commit") or {}).get("study"),
                           "key": run.get("key"), "row": run.get("row"), "block": run.get("block"),
                           "position": run.get("position"), "condition": run.get("condition"),
                           "inputs": dict(sorted(inputs.items()))},
-           "measures": measures, "token_checks": checks, "readings": found, "discrepancies": discrepancies}
+           "measures": measures, "token_checks": checks, "readings": found, "discrepancies": discrepancies,
+           "instrument": instrument}
     return {"extract.json": (json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8"),
             "visible.csv": _csv(VISIBLE_COLUMNS, blocks),
             "test_bytes.csv": _csv(TEST_BYTES_COLUMNS, rows),
@@ -1146,6 +1304,7 @@ def extract(attempts: list[Path], setup: Setup) -> tuple[Path, list[tuple[str, s
     setup = Setup(repo=Path(setup.repo), runs=runs, classify=Path(setup.classify), score=Path(setup.score), results=root)
     out.mkdir(parents=True)
     refused: list[tuple[str, str]] = []
+    evidence: dict = {}
     for attempt in attempts:
         try:
             files = extract_attempt(attempt, setup, head)
@@ -1161,6 +1320,9 @@ def extract(attempts: list[Path], setup: Setup) -> tuple[Path, list[tuple[str, s
             os.rename(scratch, out / attempt.name)
         finally:
             shutil.rmtree(scratch, ignore_errors=True)
+        evidence[attempt.name] = json.loads(files["extract.json"]).get("instrument") or {}
+    (out / "t2.json").write_bytes((json.dumps(assess(evidence), indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+                                  .encode("utf-8"))
     if refused:
         (out / "refused.csv").write_bytes(_csv(REFUSED_COLUMNS, [{"key": k, "reason": r} for k, r in refused]))
     return out, refused
