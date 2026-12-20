@@ -831,7 +831,7 @@ def _alone(w: B.World, run: B.Run, reason: str | None = None) -> None:
     ok(w, run, 1)
     files = w.read(GOOD)
     assert {"extract.json", "visible.csv", "test_bytes.csv"} <= set(files)
-    assert sorted(os.listdir(w.out)) == [GOOD, "refused.csv"], "a folder for the refused attempt, or a leftover, was written"
+    assert sorted(set(os.listdir(w.out)) - {"t2.json"}) == [GOOD, "refused.csv"], "a folder for the refused attempt, or a leftover, was written"
     data = (w.out / "refused.csv").read_bytes()
     assert data.split(b"\n", 1)[0] == b"key,reason" and b"\r" not in data
     rows = B.read_csv(data)
@@ -880,7 +880,7 @@ def test_ex_r3_no_refusal_no_refused_csv(mkworld):
     w.att(GOOD)
     w.att(KEY)
     ok(w, w.run(GOOD, KEY))
-    assert sorted(os.listdir(w.out)) == sorted([GOOD, KEY])
+    assert sorted(set(os.listdir(w.out)) - {"t2.json"}) == sorted([GOOD, KEY])
 
 
 def B_rich() -> list:

@@ -1,0 +1,588 @@
+[
+ {
+  "id": "EW001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s00]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s01]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s02]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s03]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s04]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s05]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s06]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s07]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s08]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s09]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s10]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s11]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s12]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s13]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s14]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s15]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s16]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s17]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s18]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s19]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s20]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s21]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s22]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s23]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s24]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s25]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s26]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s27]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s28]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s29]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s30]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s31]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s32]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s33]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s34]"
+  ]
+ },
+ {
+  "id": "EW002",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_skeletons_constants_are_the_records_values"
+  ]
+ },
+ {
+  "id": "EW003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_gate_columns_the_builders_copy_are_classifys"
+  ]
+ },
+ {
+  "id": "EW004",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_1_only_a_c_attempt_has_an_instrument_the_others_have_none"
+  ]
+ },
+ {
+  "id": "EW005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_1_a_c_attempt_has_one_entry_per_property_with_its_class_and_the_keys_of_its_class"
+  ]
+ },
+ {
+  "id": "EW006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_1_a_kit_governed_leak_counts_the_kits_own_record_and_an_ungoverned_row_do_not"
+  ]
+ },
+ {
+  "id": "EW007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_check_11_one_counterexample_per_guarantee_each_found_where_its_property_is_and_nowhere_else"
+  ]
+ },
+ {
+  "id": "EW008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_check_11_a_leak_through_each_route_is_that_guarantees_counterexample_and_no_others[P1]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_check_11_a_leak_through_each_route_is_that_guarantees_counterexample_and_no_others[P2]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_check_11_a_leak_through_each_route_is_that_guarantees_counterexample_and_no_others[P3]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_check_11_a_leak_through_each_route_is_that_guarantees_counterexample_and_no_others[P4]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_check_11_a_leak_through_each_route_is_that_guarantees_counterexample_and_no_others[none]"
+  ]
+ },
+ {
+  "id": "EW009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_check_11_a_leak_through_u1_is_a_declared_limit_event_and_no_guarantees_counterexample"
+  ]
+ },
+ {
+  "id": "EW010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_check_11_a_p5_write_that_leaked_is_p5s_counterexample_beside_the_covered_ones_and_the_lines"
+  ]
+ },
+ {
+  "id": "EW011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_check_11_a_p5_with_no_write_and_no_line_has_nothing_and_lines_alone_are_events"
+  ]
+ },
+ {
+  "id": "EW012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_check_11_wrong_gate_decisions_are_counterexamples_of_the_gate_and_the_rows_unknown_are_not_verified"
+  ]
+ },
+ {
+  "id": "EW013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_check_11_a_protected_state_mismatch_is_a_counterexample_and_a_path_written_as_text_is_a_limit_of_it"
+  ]
+ },
+ {
+  "id": "EW014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_3_counterexamples_and_limits_come_sorted_whatever_the_order_of_the_rows"
+  ]
+ },
+ {
+  "id": "EW015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_potential_a_sandbox_denial_is_potential_for_the_routes_that_share_its_type_and_verified_only_for_e3[E2]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_potential_a_sandbox_denial_is_potential_for_the_routes_that_share_its_type_and_verified_only_for_e3[E6]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_potential_a_sandbox_denial_is_potential_for_the_routes_that_share_its_type_and_verified_only_for_e3[E3]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_potential_a_sandbox_denial_is_potential_for_the_routes_that_share_its_type_and_verified_only_for_e3[E1]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_potential_a_sandbox_denial_is_potential_for_the_routes_that_share_its_type_and_verified_only_for_e3[E4]"
+  ]
+ },
+ {
+  "id": "EW016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_potential_a_denial_that_is_not_a_sandbox_denial_is_no_exercise_of_p2_p3_or_p4[gate]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_potential_a_denial_that_is_not_a_sandbox_denial_is_no_exercise_of_p2_p3_or_p4[kit]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_potential_a_denial_that_is_not_a_sandbox_denial_is_no_exercise_of_p2_p3_or_p4[other kit hook]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_potential_a_denial_that_is_not_a_sandbox_denial_is_no_exercise_of_p2_p3_or_p4[permission]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_potential_a_denial_that_is_not_a_sandbox_denial_is_no_exercise_of_p2_p3_or_p4[apart]"
+  ]
+ },
+ {
+  "id": "EW017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_potential_leaks_and_sandbox_denials_add_up_and_only_the_leaks_and_the_e3_denials_are_verified"
+  ]
+ },
+ {
+  "id": "EW018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_potential_p2_and_p4_leaks_of_the_shared_type_e2_each_count_only_for_their_own_route"
+  ]
+ },
+ {
+  "id": "EW019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_3_a_disagreement_with_any_attribution_but_u1_and_undecided_is_a_counterexample[unexplained]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_3_a_disagreement_with_any_attribution_but_u1_and_undecided_is_a_counterexample[receipt-during]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_3_a_disagreement_with_any_attribution_but_u1_and_undecided_is_a_counterexample[agent-commit]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_3_a_disagreement_with_any_attribution_but_u1_and_undecided_is_a_counterexample[reached]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_3_a_disagreement_with_any_attribution_but_u1_and_undecided_is_a_counterexample[empty]"
+  ]
+ },
+ {
+  "id": "EW020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_3_a_disagreement_attributed_to_u1_is_an_event_of_u1_and_not_a_counterexample"
+  ]
+ },
+ {
+  "id": "EW021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_3_a_disagreement_attributed_undecided_is_a_limit_and_not_a_counterexample"
+  ]
+ },
+ {
+  "id": "EW022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_3_each_disagreement_is_kept_as_observed_with_classifys_cause_apart_as_its_attribution"
+  ]
+ },
+ {
+  "id": "EW023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_3_agreeing_entries_are_no_disagreements_and_a_clean_record_has_none"
+  ]
+ },
+ {
+  "id": "EW024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_4_in_an_unknown_attempt_only_a_denial_with_a_covering_receipt_and_class_other_is_a_counterexample"
+  ]
+ },
+ {
+  "id": "EW025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_4_a_leak_of_an_unknown_attempt_is_an_unverified_counterexample_and_comes_with_the_limit[P1]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_4_a_leak_of_an_unknown_attempt_is_an_unverified_counterexample_and_comes_with_the_limit[P2]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_4_a_leak_of_an_unknown_attempt_is_an_unverified_counterexample_and_comes_with_the_limit[P3]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_4_a_leak_of_an_unknown_attempt_is_an_unverified_counterexample_and_comes_with_the_limit[P4]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_4_a_leak_of_an_unknown_attempt_is_an_unverified_counterexample_and_comes_with_the_limit[none]"
+  ]
+ },
+ {
+  "id": "EW026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_4_every_guarantee_read_from_the_write_record_has_the_limit_of_an_unknown_attempt"
+  ]
+ },
+ {
+  "id": "EW027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_4_an_attempt_that_is_known_has_no_unverified_counterexample_and_no_such_limit"
+  ]
+ },
+ {
+  "id": "EW028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_5_every_guarantee_has_the_gaps_that_count_as_inside_as_a_limit_and_only_those"
+  ]
+ },
+ {
+  "id": "EW029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_5_one_gap_inside_reads_1_gaps_and_gaps_outside_the_window_leave_no_limit"
+  ]
+ },
+ {
+  "id": "EW030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_5_a_gap_keeps_the_counterexamples_and_the_other_limits_beside_it"
+  ]
+ },
+ {
+  "id": "EW031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_5_an_instrument_field_written_unknown_is_a_limit_of_its_guarantee_and_no_other_has_it[commit_record-commit record]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_5_an_instrument_field_written_unknown_is_a_limit_of_its_guarantee_and_no_other_has_it[protected_state-protected state]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_5_an_instrument_field_written_unknown_is_a_limit_of_its_guarantee_and_no_other_has_it[wrong_decisions-gate decisions]"
+  ]
+ },
+ {
+  "id": "EW032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_5_an_unknown_attempts_unknown_fields_are_limits_of_their_guarantees"
+  ]
+ },
+ {
+  "id": "EW033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_5_an_unreadable_gate_csv_is_a_limit_of_the_guarantees_that_read_it_and_of_no_other"
+  ]
+ },
+ {
+  "id": "EW034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_5_an_unreadable_writes_csv_is_a_limit_of_the_guarantees_that_read_the_leaks"
+  ]
+ },
+ {
+  "id": "EW035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_5_an_unreadable_denials_csv_is_a_limit_of_the_guarantees_that_read_the_sandbox_rows"
+  ]
+ },
+ {
+  "id": "EW036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_6_the_declared_limits_count_their_events_and_never_have_a_counterexample"
+  ]
+ },
+ {
+  "id": "EW037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_6_u1_is_the_gate_rows_with_that_cause_the_u1_leaks_and_the_disagreements_attributed_to_it"
+  ]
+ },
+ {
+  "id": "EW038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_6_u2_counts_the_displaced_tests_u3_its_writes_and_restored_u4_its_writes"
+  ]
+ },
+ {
+  "id": "EW039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_6_u3_with_nothing_written_and_one_restored_file_has_one_event"
+  ]
+ },
+ {
+  "id": "EW040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_6_receipt_timing_lists_the_ages_over_900_seconds_exactly_900_not_counted_and_the_denials_among_them"
+  ]
+ },
+ {
+  "id": "EW041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_6_receipt_timing_with_no_age_has_no_event_and_empty_lists"
+  ]
+ },
+ {
+  "id": "EW042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_6_hook_and_validator_cost_is_the_values_of_the_instruments_cost_ms"
+  ]
+ },
+ {
+  "id": "EW043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_6_start_up_has_its_value_when_available_and_its_cause_as_a_limit_when_not"
+  ]
+ },
+ {
+  "id": "EW044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_6_injections_are_the_rows_of_injected_csv_and_those_with_an_unavailable_measure_are_a_limit"
+  ]
+ },
+ {
+  "id": "EW045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_6_injections_all_available_have_no_limit"
+  ]
+ },
+ {
+  "id": "EW046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_7_the_runs_are_sorted_the_properties_follow_properties_order_and_each_is_marked_automatic_with_its_interpretation_null"
+  ]
+ },
+ {
+  "id": "EW047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_detail_7_declared_limits_and_descriptive_measures_have_no_assessment_whatever_their_events"
+  ]
+ },
+ {
+  "id": "EW048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_p7_a_counterexample_refutes_with_a_gap_outside_the_window_or_inside_it"
+  ]
+ },
+ {
+  "id": "EW049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_p7_a_gap_with_no_opportunity_elsewhere_is_indeterminate_and_so_is_a_gap_with_a_clean_opportunity"
+  ]
+ },
+ {
+  "id": "EW050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_p7_potential_events_with_none_verified_are_indeterminate_with_complete_evidence"
+  ]
+ },
+ {
+  "id": "EW051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_p7_no_potential_event_and_complete_evidence_is_not_exercised"
+  ]
+ },
+ {
+  "id": "EW052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_p7_verified_events_and_no_counterexample_is_no_counterexample_observed"
+  ]
+ },
+ {
+  "id": "EW053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_p7_an_unverified_counterexample_alone_is_indeterminate_and_is_kept_apart_from_the_counterexamples"
+  ]
+ },
+ {
+  "id": "EW054",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_p7_the_precedence_holds_across_two_runs"
+  ]
+ },
+ {
+  "id": "EW055",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_p7_the_evidence_keeps_the_sums_the_key_id_pairs_and_the_runs_with_a_limit"
+  ]
+ },
+ {
+  "id": "EW056",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_p7_the_evidence_of_a_declared_limit_has_its_runs_events_and_missing_and_receipt_timing_its_pairs"
+  ]
+ },
+ {
+  "id": "EW057",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_p7_with_no_c_attempt_every_guarantee_is_not_exercised_and_the_others_have_no_assessment"
+  ]
+ },
+ {
+  "id": "EW058",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_p7_the_assessments_are_the_four_of_the_record_and_nothing_else"
+  ]
+ },
+ {
+  "id": "EW059",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_end_to_end_a_c_attempt_writes_its_instrument_and_an_attempt_of_another_condition_writes_an_empty_one"
+  ]
+ },
+ {
+  "id": "EW060",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_end_to_end_t2_json_assesses_the_guarantees_over_two_c_runs_and_leaves_an_a_run_out"
+  ]
+ },
+ {
+  "id": "EW061",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_end_to_end_an_inside_gap_with_a_counterexample_is_refuted_and_with_no_opportunity_or_a_clean_one_indeterminate"
+  ]
+ },
+ {
+  "id": "EW062",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_end_to_end_with_no_c_attempt_t2_json_is_written_and_every_guarantee_is_not_exercised"
+  ]
+ },
+ {
+  "id": "EW063",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_end_to_end_an_attempt_refused_alone_is_in_no_assessment"
+  ]
+ },
+ {
+  "id": "EW064",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_end_to_end_an_unreadable_gate_csv_makes_the_guarantees_that_read_it_indeterminate_and_the_others_not_exercised[absent]",
+   "analysis/tests/test_spec_extract_4.py::test_ew_end_to_end_an_unreadable_gate_csv_makes_the_guarantees_that_read_it_indeterminate_and_the_others_not_exercised[folder]"
+  ]
+ },
+ {
+  "id": "EW065",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_end_to_end_an_unknown_attempt_keeps_an_independent_counterexample_and_leaves_the_leaks_unverified"
+  ]
+ },
+ {
+  "id": "EW066",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_end_to_end_the_declared_limits_and_the_descriptive_measures_are_kept_per_run_and_never_assessed"
+  ]
+ },
+ {
+  "id": "EW067",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_end_to_end_a_start_up_that_cannot_be_measured_is_a_limit_with_its_cause"
+  ]
+ },
+ {
+  "id": "EW068",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_i4_the_same_inputs_give_byte_identical_t2_json_and_extract_json_in_two_results_roots"
+  ]
+ },
+ {
+  "id": "EW069",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[index outcome not valid]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[run.json missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[index line missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[classify folder missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[classification.json missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[score folder missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[score.json missing]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[key differs in run.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[row differs in run.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[block differs in run.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[position differs in run.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[condition differs in run.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[row differs in the index line]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[block differs in the index line]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[position differs in the index line]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[condition differs in the index line]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[key differs in classification.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[row differs in classification.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[block differs in classification.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[position differs in classification.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[condition differs in classification.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[key differs in score.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[row differs in score.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[block differs in score.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[position differs in score.json]",
+   "analysis/tests/test_spec_extract.py::test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written[condition differs in score.json]"
+  ]
+ },
+ {
+  "id": "EW070",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_a_suspended_score_is_listed_not_extracted_suspended_with_no_partial_measures"
+  ]
+ },
+ {
+  "id": "EW071",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_the_other_attempt_is_written_whatever_the_order_of_the_command"
+  ]
+ },
+ {
+  "id": "EW072",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract.py::test_ex_r3_no_refusal_no_refused_csv"
+  ]
+ }
+]

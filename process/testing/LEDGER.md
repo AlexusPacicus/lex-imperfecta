@@ -2156,3 +2156,61 @@ each other and not with the files they read.
 
 Neither reached data: no attempt of the schedule had been extracted. The correspondence between each producer (harness, classify,
 score) and what extract.py consumes is checked on the pilot's real files at check 12, with the author's authorisation.
+
+## analysis/tests, the extraction (R16)
+
+The fourth and last cycle of `specs/extraction.md` (R16 and "R16 in detail", items 1-7, with D7, D9 and P7; check 11 of section 8 and I4 as they apply) was
+written test-first, blind, by a Sonnet subagent that read the record, the skeleton (`2ef7a94`: `instrument_evidence` and `assess` returning empty values,
+the five constants), the cited parts of `specs/classify.md` (R2, R6, R13, R16, R18, R21-R25), `specs/reporting.md` T2 and `protocol/PROTOCOL.md` §7, the layouts of
+`classify.py` and `score.py`, and the first three cycles' builders and tests, and nothing else. `test_spec_extract_4.py` and `extract4_builders.py` (rows of
+`gate.csv`, `writes.csv` by route, `denials.csv` and `tests.csv`, the `instrument` object, the gaps and the unknown flag of `classification.json`, and the
+projections the tests compare) cover: scope (a `C` attempt has one entry per property with its class, any other has none, a `kit` governed leak counts and the
+kit's own record and an ungoverned row do not); check 11 and detail 3 (a counterexample for each of `P1`-`P4` and `none`, each alone and all in one run, a leak through
+`U1` that refutes nothing, a `P5` write that leaked among covered writes and lines, wrong gate decisions, a protected-state mismatch and the paths written as text,
+ids and limits sorted); potential and verified exercise (a `sandbox` denial of type E2, E6, E3, E1 or E4 by route, a denial of another kind never counted, leaks and
+denials added up); the commit record (every attribution but `U1` and `undecided` a counterexample, `U1` an event of `U1`, `undecided` a limit, each disagreement kept
+as observed with its attribution apart); detail 4 (in an unknown attempt only a denied call with a covering receipt and class other is a counterexample, any other
+goes to the unverified ones, a leak through each route is unverified and comes with the limit); detail 5 (the inside gaps alone as `<n> gaps`, an `instrument` field
+written `unknown`, an unreadable `gate.csv`, `writes.csv` or `denials.csv` as a limit of the guarantees that read it); detail 6 (the events of `U1`-`U4`, receipt timing
+with an age of exactly 900 seconds not counted and the denials among the others, `values`, start-up's value or its cause, injections and their limit); detail 7 and P7
+(each of the four assessments, the precedence in one run and across two, the evidence kept as sums, [key, id] pairs and `missing`, `basis` `automatic` and `interpretation`
+null for all 17 properties, no assessment for a declared limit or a descriptive measure, no `C` attempt); and end to end through `main([...], setup=Setup(repo=<study copy>))`
+the `instrument` of `extract.json` and `t2.json` for a `C` attempt beside an `A` and a `B-hook` one, two `C` runs with the four assessments, an inside gap with and without
+a counterexample, no `C` attempt, an attempt refused alone left out, an unreadable `gate.csv` (absent or a folder), an unknown attempt, every declared limit and descriptive
+measure from a record with a clock, an `init` line and an injection, a start-up that cannot be measured, and I4 on `t2.json` and `extract.json`. 125 test cases in 68
+functions (`process/testing/red_green_extract_4.json`, EW001-EW072, which also lists the earlier tests that change state). Where the record is open the tests assert
+nothing: whether a count is an integer or a list (read as its size), the keys beyond the ones named, which limits an unknown attempt adds to the guarantees read from
+classification alone, the field names of the nested `instrument.U3` and `instrument.P5` in a limit, the `events` of `hook and validator cost`, where `startup_ms`'s value
+stands, whether a gate row and a leak of one call are `U1` evidence twice (kept apart in the data), and `potential` and `verified` of an unverified leak.
+
+Earlier tests changed. `test_spec_extract.py`, helper `_alone` (used by `test_ex_r3_an_attempt_refused_alone_exits_1_and_the_other_is_written` (every case),
+`test_ex_r3_a_suspended_score_is_listed_not_extracted_suspended_with_no_partial_measures` and `test_ex_r3_the_other_attempt_is_written_whatever_the_order_of_the_command`) and
+`test_ex_r3_no_refusal_no_refused_csv`: the listing of the output folder is now `sorted(set(os.listdir(w.out)) - {"t2.json"})`, since detail 7 makes `extract` write `t2.json`
+beside the attempts' folders and `refused.csv`; an exact listing would fail at the green for the record's own reason. Their expectation at the skeleton is to pass (the folder
+holds no `t2.json` there), and so it is "guard" in the list (EW069-EW072). No assertion was weakened beyond that exclusion, and `t2.json`'s presence is asserted in the new tests.
+
+**Red.** Skeleton `2ef7a94` plus the working tree, 20 December 2026, from the repository root, one reused folder, HOME in a temporary folder:
+`~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_extract.py analysis/tests/test_spec_extract_2.py analysis/tests/test_spec_extract_3.py analysis/tests/test_spec_extract_4.py -q -p no:cacheprovider --basetemp=<scratch>/pt-red`:
+88 failed, 493 passed. The 88 fail by their own assertion (checked on the junit report: every failure an AssertionError or a bare assert on the skeleton's empty result or
+on a missing `t2.json`; none an ImportError, NameError, TypeError, KeyError, IndexError, FileNotFoundError, AttributeError, SyntaxError or fixture error; the skeleton's empty
+results are read with `.get` and compared whole, and `t2.json` is asserted to exist before it is read); all 88 are in the fourth file. The 493 passing are the 456 earlier tests
+(unchanged but the four above, which pass at the skeleton) and 37 guards of the fourth file: 35 parametrised sentences of the record
+(`test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on`), the five constants against the record (`..._the_skeletons_constants_are_the_records_values`) and the `gate.csv`
+columns against `classify.py` (`..._the_gate_columns_the_builders_copy_are_classifys`). Each of the 35 sentences was shown red with `LEX_SPEC=<copy of the record>` whose
+normalised text has that sentence mangled (its last character changed, every occurrence): 35 of 35 failed, and only that case; the constants guard on three copies
+(the sentence naming the three classes, the opening of P7's four assessments, and their last two): 3 of 3; the `gate.csv` guard reads no sentence and was not shown red. The copies were written beside the
+pytest folder, not in it, and deleted afterwards. The tests were also run against a scratch implementation of R16 written from the record (a patched copy of `extract.py` outside
+the repository, loaded by a pytest plugin, deleted afterwards): the four files passed, 580 cases, also in reverse order, with no test changed after the first run but one guard sentence
+(a capital letter) and a sorting test added; twenty mutations of it (age over 900 taken as at least 900, P2's potential without E6, P3's verified without E3, a `U1` or an `undecided`
+disagreement counted as a counterexample, outside gaps counted, an unknown attempt's counterexamples all verified, a leak taken by its route alone, an ungoverned or a `kit` row mishandled, the
+indeterminate rule above the refuted one, not exercised above a missing key, an unverified counterexample or potential with none verified ignored, every `P5` write a counterexample, denials
+among all the ages, runs unsorted, a declared limit assessed, `not checked` dropped, P1's verified counting `unknown`) were each killed; one more (the kit's own record counted) is equivalent
+to the leak definition and survives by construction. Tests do not depend on their order (each builds its own worlds under `tmp_path`; the session `study_repo` is only copied).
+
+Left untested: whether `potential` and `verified` are integers or lists (read as their size) and the same for `events`; `evidence["runs"]` beyond holding the runs' keys; the `potential` and
+`verified` of a leak in an unknown attempt; the limits an unknown attempt adds to gate decisions, protected state and commit record beyond the field named `unknown`; the text of the limit
+for `instrument.U3` and `instrument.P5` written `unknown`, and any limit of `U2`, `U3`, `U4` for an unreadable source or an unknown attempt; the `events` of `hook and validator cost` and
+`start-up`'s key for its value; a gate row and a leak of the same call counted once or twice for `U1`; "none verified" over all runs or run by run when some run has verified events; a denial
+row of `injected.csv` (rendered `not applicable`) counted as unavailable (the test says no); `injected.csv` unreadable; the order of `disagreements` beyond classify's, and the key `attribution`
+inside each entry (the test reads it there); an E6 `sandbox` row's `seen`; a `Write` leak of `P5`'s path counted in `P1` too (the test of the combined run says yes, the P5 test does not
+assert it); `t2.json` when every attempt is refused or the output folder holds only refused ones; the pilot's real files (check 12).
