@@ -2332,3 +2332,19 @@ data root, a forbidden document or a file of the main session. It ran `ls` on th
 the main session's files there (`extract5_green.py`, the green prepared from the record, among them), opening none. It deleted its
 own scratch files and with them a `red.xml` that was there before it, left by an earlier gate. It wrote a D10 implementation of
 its own in the scratchpad to test its tests, and deleted it; the green does not come from it.
+
+**Green** (`e21eec0`, the main session, written from the record before the red was read). The five extraction files pass at once
+(639), no test changed; `analysis/tests` whole: 4,315 passed. The subagent's eight readings of points the record leaves open
+(an injection in several blocks listed in each and added to the totals; `kinds` the distinct kinds sorted; list results joined with
+nothing; the denial's kind `denial`; `sandbox_denials_seen` and `rendered_blocks` measured zeros; `shared_block` a count; an empty
+result a measured 0) agree with the code, and none asks for a change to the record.
+
+**Proof.** `process/testing/verify_red_green.py --base 091fece --final e21eec0 --tests process/testing/red_green_extract_5.json
+--suite analysis/tests`: exit 0; 33 red entries fail at the base and pass at the final commit, each alone, 6 guard entries pass at
+both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-extract5-1-e21eec0.txt`.
+The repository has no CI.
+
+**Check 12 repeated** at `e21eec0` on the same pilot copies: I1-I4 and the pilot's expectations hold; only R9's measures and the
+instrument's `injections` differ from `2e270f2`, and every T2 assessment is the same; the four discrepancies are fixed. A fifth,
+documented and not changed: `session_context`'s `context` is an empty object on the pilot, not a text, so the record makes it
+`text field missing` (one injection per attempt). Record: `~/Documents/NGI/lex-imperfecta-review/evidence/check12-2-e21eec0.md`.
