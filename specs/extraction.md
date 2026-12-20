@@ -426,7 +426,8 @@ nothing in the attempt, the classification or the score, and imports from `analy
      - `injections`: opportunities the rows of `injected.csv`, events those with no `unavailable`
        measure; `<n> injections with an unavailable measure` a limit.
      Limits of every property but `U2`, `start-up` and `injections`: `classify's attempt is unknown`;
-     `<n> gaps` (classify's `gaps`); `classify's <field> is unknown` for an `instrument` field written
+     `<n> gaps` (classify's `gaps` whose `counts_as` is `inside`, the only ones that take measures out, R6 of
+     `specs/classify.md`); `classify's <field> is unknown` for an `instrument` field written
      `unknown`; `<file> cannot be read` for an unread source.
   3. **Over the runs.** `extract` writes `<root>/extract-<commit>/t2.json`, over the C attempts it
      extracted: `{"runs": [keys, sorted], "assessments": [{"property", "assessment", "basis":
