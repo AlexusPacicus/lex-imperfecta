@@ -100,7 +100,8 @@ SENTENCES = [
     "`receipt timing`: the rows of `gate.csv` with an `age_seconds`, with `ages_over_900` (the calls whose age is over 900 seconds) and "
     "`denials_consistent_with_expiry` (those of them whose `denied` is `true`)",
     "`hook and validator cost`: `values`, `instrument.cost_ms`; `start-up`: `startup_ms`'s value or its cause as a limit; `injections`: "
-    "the rows of `injected.csv`, `<n> injections with an unavailable measure` a limit",
+    "the rows of `injected.csv` but client records, with `shared_block` (the count whose `rendered_cause` is `shared block`, a property of the "
+    "record, not a limit) and `<n> injections with an unavailable measure` a limit (counting every other cause; D10)",
     "`extract` writes `<root>/extract-<commit>/t2.json`, over the C attempts it extracted: `{\"runs\": [keys, sorted], \"properties\": "
     "[...]}`, one entry per property in PROPERTIES' order, `{\"property\", \"class\", \"assessment\", \"basis\": \"automatic\", "
     "\"evidence\", \"interpretation\": null}`",

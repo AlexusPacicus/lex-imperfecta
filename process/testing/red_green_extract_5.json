@@ -1,0 +1,305 @@
+[
+ {
+  "id": "EV001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s00]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s01]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s02]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s03]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s04]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s05]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s06]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s07]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s08]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s09]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s10]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s11]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s12]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s13]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s14]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s15]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s16]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s17]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s18]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s19]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on[s20]"
+  ]
+ },
+ {
+  "id": "EV002",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_skeletons_new_constants_are_the_records_values"
+  ]
+ },
+ {
+  "id": "EV003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_guard_the_layouts_the_fifth_cycle_builders_copy_are_classifys_and_the_streams"
+  ]
+ },
+ {
+  "id": "EV004",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_tool_results_gives_the_text_of_each_tool_result_of_the_user_events_by_call"
+  ]
+ },
+ {
+  "id": "EV005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_1_sandbox_denials_seen_counts_the_seen_sandbox_rows_and_a_zero_stays_a_measured_zero"
+  ]
+ },
+ {
+  "id": "EV006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_1_only_a_seen_gate_kit_other_kit_hook_or_permission_row_is_an_injected_denial"
+  ]
+ },
+ {
+  "id": "EV007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_1_the_attachments_come_first_and_the_denials_keep_the_order_of_denials_csv"
+  ]
+ },
+ {
+  "id": "EV008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_2_a_denial_has_the_bytes_of_its_whole_tool_result_not_of_the_first_line_classify_kept"
+  ]
+ },
+ {
+  "id": "EV009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_2_a_denial_whose_call_has_no_tool_result_is_unavailable_with_its_cause_and_an_empty_result_is_a_measured_zero"
+  ]
+ },
+ {
+  "id": "EV010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_3_injections_in_one_block_are_each_shared_block_and_one_alone_keeps_its_bytes[two kinds in one block]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_3_injections_in_one_block_are_each_shared_block_and_one_alone_keeps_its_bytes[two of one kind with the same content]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_3_injections_in_one_block_are_each_shared_block_and_one_alone_keeps_its_bytes[one alone, two sharing, and one with no text]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_3_injections_in_one_block_are_each_shared_block_and_one_alone_keeps_its_bytes[a kind not listed shares with a listed one]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_3_injections_in_one_block_are_each_shared_block_and_one_alone_keeps_its_bytes[no block stays no block next to a shared pair]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_3_injections_in_one_block_are_each_shared_block_and_one_alone_keeps_its_bytes[a block seen in two requests is one block, so still shared]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_3_injections_in_one_block_are_each_shared_block_and_one_alone_keeps_its_bytes[a text that holds another's text as a substring]"
+  ]
+ },
+ {
+  "id": "EV011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_3_the_block_of_an_injection_alone_in_it_is_kept_while_a_shared_one_loses_its_bytes_not_its_content"
+  ]
+ },
+ {
+  "id": "EV012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_3_rendered_blocks_lists_each_block_once_in_the_order_of_its_first_injection_with_its_wrapper_bytes"
+  ]
+ },
+ {
+  "id": "EV013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_3_a_block_no_injection_is_in_is_not_listed_and_there_is_none_without_blocks"
+  ]
+ },
+ {
+  "id": "EV014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_3_the_totals_add_only_the_blocks_whose_injections_are_all_of_the_kind_or_category_each_block_once"
+  ]
+ },
+ {
+  "id": "EV015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_3_the_measure_rendered_blocks_counts_the_blocks_and_the_mixed_ones_of_more_than_one_category"
+  ]
+ },
+ {
+  "id": "EV016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_4_client_records_are_in_no_total_and_a_record_with_no_injection_has_available_empty_totals_and_zero_blocks"
+  ]
+ },
+ {
+  "id": "EV017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_4_environment_deferred_tools_delta_and_session_context_read_their_fields_and_an_empty_context_is_a_measured_zero"
+  ]
+ },
+ {
+  "id": "EV018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_d10_4_the_two_client_records_are_listed_apart_with_both_measures_not_applicable_and_are_in_no_block"
+  ]
+ },
+ {
+  "id": "EV019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_check_6_d10_injected_csv_lists_the_attachments_then_the_injected_denials_with_the_bytes_of_their_results"
+  ]
+ },
+ {
+  "id": "EV020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_check_6_d10_rendered_blocks_csv_lists_each_block_once_with_its_wrapper_and_whether_it_is_shared"
+  ]
+ },
+ {
+  "id": "EV021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_check_6_d10_the_totals_leave_the_client_records_out_add_only_whole_blocks_and_count_the_shared_ones_as_unavailable"
+  ]
+ },
+ {
+  "id": "EV022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_check_6_d10_the_apart_and_the_sandbox_rows_are_no_injected_denial_and_the_seen_sandbox_rows_are_counted_apart"
+  ]
+ },
+ {
+  "id": "EV023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_check_6_d10_a_denial_of_several_lines_a_list_of_text_blocks_and_a_missing_result"
+  ]
+ },
+ {
+  "id": "EV024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_check_6_d10_a_record_with_no_injection_writes_the_header_of_rendered_blocks_csv_alone_and_zero_blocks"
+  ]
+ },
+ {
+  "id": "EV025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_check_6_d10_no_client_record_makes_rendered_blocks_unavailable_and_writes_the_header_alone"
+  ]
+ },
+ {
+  "id": "EV026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_check_6_d10_a_denials_csv_that_cannot_be_read_makes_rendered_blocks_and_sandbox_denials_seen_unavailable[missing]",
+   "analysis/tests/test_spec_extract_5.py::test_ev_check_6_d10_a_denials_csv_that_cannot_be_read_makes_rendered_blocks_and_sandbox_denials_seen_unavailable[directory]"
+  ]
+ },
+ {
+  "id": "EV027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_check_6_d10_the_inputs_of_extract_json_hash_the_record_files_denials_csv_and_the_stream"
+  ]
+ },
+ {
+  "id": "EV028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_r16_detail_6_injections_leave_client_records_out_count_the_shared_blocks_and_only_other_causes_are_a_limit"
+  ]
+ },
+ {
+  "id": "EV029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_r16_detail_6_shared_blocks_and_client_records_alone_are_no_limit_and_no_event_for_the_records"
+  ]
+ },
+ {
+  "id": "EV030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_r16_detail_6_end_to_end_a_shared_block_is_counted_and_no_limit_and_another_cause_is_a_limit_and_a_missing_key"
+  ]
+ },
+ {
+  "id": "EV031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_5.py::test_ev_i4_two_runs_give_byte_identical_rendered_blocks_csv_injected_csv_and_extract_json"
+  ]
+ },
+ {
+  "id": "EV032",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s04]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s12]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s15]",
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on[s16]"
+  ]
+ },
+ {
+  "id": "EV033",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_guard_the_skeletons_new_constants_are_the_records_values"
+  ]
+ },
+ {
+  "id": "EV034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_injections_one_row_per_attachment_then_per_denial_with_its_kind_category_hook_and_source"
+  ]
+ },
+ {
+  "id": "EV035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_injected_measures_sum_each_measure_where_it_is_available_and_count_where_it_is_not"
+  ]
+ },
+ {
+  "id": "EV036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_injected_measures_of_a_record_with_no_injection_is_an_available_empty_value_not_unavailable"
+  ]
+ },
+ {
+  "id": "EV037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_injected_csv_lists_each_injection_with_its_measures_in_the_records_columns"
+  ]
+ },
+ {
+  "id": "EV038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_2.py::test_ey_check_6_the_totals_by_kind_and_by_category_count_the_injections_where_each_measure_is_available"
+  ]
+ },
+ {
+  "id": "EV039",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_extract_4.py::test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on[s25]"
+  ]
+ }
+]

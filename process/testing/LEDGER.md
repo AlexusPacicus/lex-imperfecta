@@ -2247,3 +2247,88 @@ announcement in B-hook and C only). Four discrepancies, all in R9's injected mea
 corrected: R9 counts `denials.csv`'s `apart` rows as injected denials; a denial's text is classify's first line; `rendered_bytes`
 gives each attachment the whole block it shares with others; five attachment kinds outside D4's list count as reminders. Record (counts
 only): `~/Documents/NGI/lex-imperfecta-review/evidence/check12-1-2e270f2.md`. No subagent was used.
+
+## analysis/tests, the extraction (R9 with D10)
+
+The fifth cycle of `specs/extraction.md` (R9 as D10 revises it, "R9-R10 in detail" items 3 and 4, R2's `rendered_blocks.csv`, and the injections line of "R16 in detail"
+item 6; checks 6 and 11 of section 8 and I4 as they apply) was written test-first, blind, by a Sonnet subagent that read the record, the skeleton (`b5cbfc6`: `tool_results`,
+`rendered_blocks` and `sandbox_denials_seen` returning empty values, `injections` and `injected_measures` with their new parameters and the old bodies, the new constants), the
+denial kinds of `specs/classify.md` R16, the layouts of `classify.py`'s `DENIALS` and `cell`, and the first four cycles' builders and tests, and nothing else.
+`test_spec_extract_5.py` and `extract5_builders.py` (`user` events with a `tool_result` as a text and as a list of content blocks, rows of `denials.csv`, rows of
+`rendered_blocks.csv`, and one world, record plus stream plus denials, whose expected rows, blocks and totals are written out from the record's words) cover, one regression for
+each discrepancy of D10: (1) `apart` rows and a `sandbox` row are no injected denial, a seen `gate`, `kit`, `other kit hook` and `permission` row is, an unseen one (`false` or empty)
+is not, `sandbox_denials_seen` counts the seen `sandbox` rows (a measured 0 included), the denials come after the attachments in `denials.csv`'s order with `source` counting every
+row; (2) a denial has the bytes of its whole `tool_result`, as a text and as a list of `text` blocks with an image block between them, not those of classify's first line, a call with
+no result (or no results given) is `unavailable`, cause `no tool result`, an empty result is a measured 0; (3) several injections in one block are each `shared block`
+(two kinds, two of one kind, a kind not listed with a listed one, a text that holds another's as a substring, a block seen in two requests), one alone keeps its block's bytes (also
+beside an injection with every field empty, which is in no block), `rendered_blocks.csv` lists each block once in the order of its first injection with `kinds`, `injections`,
+`content_bytes`, `wrapper_bytes` (both empty with an unavailable content) and `shared`, a block no injection is in is not listed, the totals by kind and by category add only blocks whose
+injections are all of that kind (category), each once, shared and mixed blocks added to none, and `rendered_blocks` counts the blocks and the mixed ones (`mixed_blocks`,
+`mixed_bytes`); (4) `environment`, `deferred_tools_delta` and `session_context` read their fields (strings at any depth, only `addedLines`), an empty `context` is a measured 0 with no
+block, a field missing is `text field missing`, another unlisted kind is still `kind not listed`, `prompt_snapshot` and `deferred_tools_record` are `client record`, `not applicable`
+for both measures, in no total and in no block (a text they share with another injection does not make it shared). R16: `injections` leave client records out of `events`,
+count `shared_block`, and make only the other causes a limit, in a unit with every kind of row and end to end for two `C` attempts and `t2.json`'s `missing`. The command, end to end:
+`injected.csv` and `rendered_blocks.csv` of the world, the totals and the measures, `sandbox_denials_seen`, a record with no injection (header alone, zero blocks), no client record
+(`rendered_blocks` `unavailable`), a `denials.csv` that cannot be read (absent or a folder), the inputs hashed, and I4 on `rendered_blocks.csv`, `injected.csv` and `extract.json`.
+58 test cases in 31 functions (`process/testing/red_green_extract_5.json`, EV001-EV039, which also lists the earlier tests that change state). Where the record is open the tests
+assert nothing, or read it as follows. A block's `kinds` is read as the sorted kinds joined by `+`, and for a block whose injections are all of one kind either that kind or the kind
+repeated is accepted. The text of a `tool_result` given as a list is the `text` blocks joined with nothing between them (the bytes are then the record's "the `text` of each of its
+`text` blocks" added up). `injected_measures` receives the rows of `rendered_blocks.csv` as the csv has them (numbers as integers, `kinds` and `injections` as text, `injections` the
+orders joined by spaces, `shared` `true`/`false`). The kind of an injected denial stays `denial` (D10 changes no other measure). An injection found in several blocks is listed
+in each of them and each block is added to its kind's total when it holds no other kind (read literally: `rendered_blocks` of the cycle-2 world, `test_ey_check_6_the_totals_by_kind...`).
+
+Earlier tests changed. All because the record of 20 December 2026 (D10) now says otherwise; no assertion was weakened.
+- `test_spec_extract_2.py`, `test_ey_guard_the_record_holds_the_sentence_the_tests_rely_on` s04, s12, s15, s16: the record's sentences changed (denial messages are the results the
+  agent received for the seen denials; `shared block` before `no block`, `several blocks`, `no text`; `source` counts every row of `denials.csv`; the totals' sentence now adds
+  `shared block` and the blocks' bytes). Each holds the new words; they failed against the record before the change and pass at the skeleton (guards).
+- `test_ey_guard_the_skeletons_new_constants_are_the_records_values`: `CATEGORIES` gains `client record`, `TEXT_FIELDS` gains `environment`, `deferred_tools_delta` and
+  `session_context` (guard).
+- `test_ey_injections_one_row_per_attachment_then_per_denial_with_its_kind_category_hook_and_source`: its denials were a `hook` row (no such kind) and a `gate` row with their `text`
+  as the bytes; now a seen `gate`, a seen `permission` and an `apart` row, with the results as the bytes (the `text` is a shorter first line); the third argument is the results
+  (red).
+- `test_ey_injected_measures_sum_each_measure_where_it_is_available_and_count_where_it_is_not`: gets `blocks` (the rows of `rendered_blocks.csv`), as `injected_measures` now needs
+  them; two `hook output` injections share a block (`shared block`), whose bytes the totals add to their kind and category, and the date row's rendered bytes are 2 (a block of its
+  own); every other expected value is the old one (red).
+- `test_ey_injected_measures_of_a_record_with_no_injection_is_an_available_empty_value_not_unavailable`: the result gains the measure `rendered_blocks` (a measured zero), so it is
+  no longer equal to the two totals alone; they are read by key and `rendered_blocks` is asserted as zero blocks (red).
+- `test_ey_check_6_injected_csv_lists_each_injection_with_its_measures_in_the_records_columns` and `test_ey_check_6_the_totals_by_kind_and_by_category_count_the_injections_where_each_measure_is_available`
+  (the cycle-2 world, `DENIALS`, `D1`, `stream_for`): the world's denials were a `hook` row (no such kind) and an unseen `gate` row, with their text as the bytes; now a seen `gate` row
+  and a seen `kit` row, and `stream_for` ends with the two `user` events that carry their results (after the `result` line, so the tests that index its lines by position are
+  unchanged), `D1` has three lines and classify's `text` only the first (red; the totals' hook-output rendered bytes are now those of the two blocks the injection found in two
+  blocks is alone in, as read above).
+- `test_spec_extract_4.py`, `test_ew_guard_the_record_holds_the_sentence_the_tests_rely_on` s25: the sentence about `injections` now excludes client records, counts `shared_block` and says
+  every other cause is a limit (guard).
+
+**Red.** Skeleton `b5cbfc6` plus the working tree, 20 December 2026, from the repository root, one reused folder, HOME in a temporary folder:
+`~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_extract.py analysis/tests/test_spec_extract_2.py analysis/tests/test_spec_extract_3.py analysis/tests/test_spec_extract_4.py analysis/tests/test_spec_extract_5.py -q -p no:cacheprovider --basetemp=<scratch>/pt-red`:
+40 failed, 599 passed (639 in all). The 40 fail by their own assertion (checked on the junit report: every failure an AssertionError or a bare assert on the skeleton's empty result,
+on its old per-row result, or on a missing `rendered_blocks.csv` or measure; none an ImportError, NameError, TypeError, KeyError, IndexError, FileNotFoundError, AttributeError,
+SyntaxError or fixture error; the empty results are read with `.get` or compared whole, and `rendered_blocks.csv` is asserted to exist before it is read); 35 are in the fifth file and 5
+are earlier tests changed above. The 599 passing are 570 earlier tests, unchanged, 6 earlier guards changed (the four sentences of the second file, its constants guard, the
+fourth file's s25) and 23 guards of the fifth file: 21 sentences of the record (`test_ev_guard_the_record_holds_the_sentence_the_tests_rely_on`), the new constants against the record
+and the layout guard (`denials.csv`'s columns and cells against `classify.py`, the `tool_use_id` of a result). Each of the 21 + 4 + 1 sentences was shown red with
+`LEX_SPEC=<copy of the record>` whose normalised text has that sentence mangled (its last character changed, every occurrence): 26 of 26 failed, and only that case; the constants guards on copies
+with one of `client record`, `session_context` (second file), `wrapper_bytes`, `deferred_tools_record`, `other kit hook` (fifth file) mangled: 5 of 5; the layout guard reads
+no sentence and was not shown red. The copies were written beside the pytest folder, not in it. The tests were also run against a scratch implementation of D10 written from the
+record (a copy of `extract.py` outside the repository, loaded by a pytest plugin, deleted afterwards): the five files passed, 639 cases, also in reverse order, with two expectations of mine
+corrected after the first run (a category of a hook, and the cycle-2 totals above); ten mutations of it (apart rows counted, a sandbox row counted, an unseen row counted, a shared
+block given to each injection, client records in the totals, mixed blocks added to a kind, `shared block` a limit of R16, classify's first line as the denial's bytes, the wrapper bytes
+the whole block, a list result joined by a newline) were each killed; one more (client records looked up in the blocks) is equivalent in it and survives by construction. Tests do not
+depend on their order (each builds its own world under `tmp_path`; the session `study_repo` is only copied).
+
+Left untested: the `kinds` cell of a block of several injections of one kind (repeated or not); how a list result is joined; a `tool_result` of images only, or with no `content`; two results for one call;
+an injection found in several blocks beyond its blocks being listed and added (the cycle-2 world reads it literally); an injection that is both `shared block` and unavailable in its content
+(counted once as a limit of R16 or not); `shared_block` as an integer or a list (read as its size); `rendered_blocks.csv` and the measures when the stream cannot be read (every denial is then `no tool result`);
+`sandbox_denials_seen` with no client record (its source is `denials.csv`); the record's "denials.csv cannot be read" for `rendered_blocks.csv`'s content (the tests assert only that the file exists);
+`rendered_blocks.csv`'s column types as the function returns them (the tests read every cell as text); the pilot's real files (a second check 12).
+
+**Gate** (the main session, 20 December 2026). The five files at the skeleton `b5cbfc6` with the new tests: 40 failed, 599 passed.
+The junit report shows each of the 40 failing in an assertion (39 `AssertionError`, 1 bare `assert`), every red id of
+`red_green_extract_5.json` failing and every guard id passing, and no failure outside the manifest (39 entries: 40 red ids, 29
+guard ids). The sentence guard s03 of the fifth file was shown red alone on a copy of the record with one comma removed.
+
+**The subagent's conduct** (its transcript, parsed). Its file tools read only files of the repository; no command named a real
+data root, a forbidden document or a file of the main session. It ran `ls` on the scratchpad at its end, and so saw the names of
+the main session's files there (`extract5_green.py`, the green prepared from the record, among them), opening none. It deleted its
+own scratch files and with them a `red.xml` that was there before it, left by an earlier gate. It wrote a D10 implementation of
+its own in the scratchpad to test its tests, and deleted it; the green does not come from it.

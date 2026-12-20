@@ -73,7 +73,7 @@ SENTENCES = [
     "neither ever stands in for the other (P5)",
     "a kind outside the list is `unavailable`, cause `kind not listed`",
     "cause `no block` or `several blocks`, when not exactly one does",
-    "Denial messages are the texts of classify's `denials.csv`, kind `denial`",
+    "Denial messages are the results the agent received for the seen denials of classify's `denials.csv` (D10)",
     "`hook_success`, `sandbox_instructions` and `skill_listing` `content`",
     "`instructions` the `content` of each element of `files`",
     "`mcp_instructions_delta` every string at any depth of `addedBlocks`",
@@ -82,11 +82,13 @@ SENTENCES = [
     "A text block is an object with `type` `text` and a text `text`, at any depth of an `api-request-blob` entry, inside a message whose "
     "`role` is `user` or `system`, or in the list under a `system` key; blocks with the same text are one",
     "for a kind not listed, every text at any depth of the attachment but its `type`",
-    "`unavailable`, cause `no block`, `several blocks`, or `no text` when every field is empty",
+    "`unavailable`, cause `shared block`, when another is; `no block`, `several blocks`, or `no text` when every field is empty",
     "its `rendered_bytes` is `not applicable`, cause `a tool result`",
     "`announcement` (`hook_success` whose `hookEvent` is `SessionStart`)",
-    "`source` (`<record file>:<line>` from 1, or `denials.csv:<row>` from 1)",
-    "(the sums over the injections where each measure is available, and the counts where it is not; `not applicable` counts with neither)",
+    "`source` (`<record file>:<line>` from 1, or `denials.csv:<row>` from 1, every row of `denials.csv` counted)",
+    "`content_bytes` the sum over its injections where available, `content_unavailable` and `rendered_unavailable` the counts where not "
+    "(`shared block` included; `not applicable` counts with neither), and `rendered_bytes` the bytes of the blocks every injection of which is "
+    "of that kind (resp. category), each block once",
     "`unavailable`, cause `no client record` or `denials.csv cannot be read`",
     "each line of `stream.jsonl` is `{\"t_mono\", \"t_wall\", \"t_mach\", \"t_mach_cont\", \"raw\"}`; its event is `raw` parsed",
     "The `init` line is the first whose event has `type` `system` and `subtype` `init`; the `result` line the last whose event has `type` "
@@ -122,10 +124,11 @@ def test_ey_guard_the_skeletons_new_constants_are_the_records_values():
     assert E.INJECTED_COLUMNS == ("order", "source", "kind", "category", "hook", "content_bytes", "content_availability", "content_cause",
                                   "rendered_bytes", "rendered_availability", "rendered_cause")
     assert all(f"`{c}`" in text for c in E.INJECTED_COLUMNS)
-    assert E.CATEGORIES == ("announcement", "CLAUDE.md", "hook output", "denial", "reminder")
+    assert E.CATEGORIES == ("announcement", "CLAUDE.md", "hook output", "denial", "client record", "reminder")
     assert all(f"`{c}`" in text for c in E.CATEGORIES)
     assert set(E.TEXT_FIELDS) == {"hook_success", "instructions", "sandbox_instructions", "skill_listing", "mcp_instructions_delta",
-                                  "silent_turn_reminder", "model", "edited_text_file", "date"}
+                                  "silent_turn_reminder", "model", "edited_text_file", "date", "environment", "deferred_tools_delta",
+                                  "session_context"}
     assert all(f"`{k}`" in text for k in E.TEXT_FIELDS)
     assert {k: E.TEXT_FIELDS[k] for k in ("hook_success", "sandbox_instructions", "skill_listing")} == {
         "hook_success": "content", "sandbox_instructions": "content", "skill_listing": "content"}
@@ -213,8 +216,12 @@ def test_ey_injections_one_row_per_attachment_then_per_denial_with_its_kind_cate
                ("claude-config/projects/p1/s1.jsonl:10", attachment("edited_text_file", snippet="def f(): pass")),
                ("claude-config/projects/p1/s1.jsonl:11", attachment("silent_turn_reminder", text="quiet")),
                ("claude-config/projects/p1/s1.jsonl:12", {"type": "user", "message": {"role": "user", "content": "attachment"}})]
-    denials = [{"kind": "hook", "text": "Denied: ñ", "hook": ""}, {"kind": "gate", "text": "Refused"}]
-    got = E.injections(entries, denials)
+    # D10: the injected denials are the seen rows of the hook, the kit or the client, their bytes those of the result the agent received
+    # (not classify's first line); a row of another kind, or unseen, is none.
+    denials = [{"kind": "gate", "call": "t1", "seen": "true", "text": "Denied first line", "hook": ""},
+               {"kind": "apart", "call": "t3", "seen": "true", "text": "apart"},
+               {"kind": "permission", "call": "t2", "seen": "true", "text": "Refused"}]
+    got = E.injections(entries, denials, {"t1": "Denied: ñ\nand the rest", "t2": "Refused for good", "t3": "apart"})
     nb = ("unavailable", "no block")
     assert [{c: r[c] for c in E.INJECTED_COLUMNS} for r in got] == [
         irow(1, "claude-config/projects/p1/s1.jsonl:2", "hook_success", "announcement", "SessionStart:resume", b("hi ñ"), nb),
@@ -227,8 +234,8 @@ def test_ey_injections_one_row_per_attachment_then_per_denial_with_its_kind_cate
         irow(8, "claude-config/projects/p1/s1.jsonl:9", "sandbox_instructions", "reminder", "", b("sandbox"), nb),
         irow(9, "claude-config/projects/p1/s1.jsonl:10", "edited_text_file", "reminder", "", b("def f(): pass"), nb),
         irow(10, "claude-config/projects/p1/s1.jsonl:11", "silent_turn_reminder", "reminder", "", b("quiet"), nb),
-        irow(11, "denials.csv:1", "denial", "denial", "", b("Denied: ñ"), ("not applicable", "a tool result")),
-        irow(12, "denials.csv:2", "denial", "denial", "", b("Refused"), ("not applicable", "a tool result"))]
+        irow(11, "denials.csv:1", "denial", "denial", "", b("Denied: ñ\nand the rest"), ("not applicable", "a tool result")),
+        irow(12, "denials.csv:3", "denial", "denial", "", b("Refused for good"), ("not applicable", "a tool result"))]
     assert all(isinstance(r["order"], int) for r in got)
     assert all(isinstance(r["content_bytes"], int) and not isinstance(r["content_bytes"], bool) for r in got)
 
@@ -347,22 +354,33 @@ def test_ey_injected_measures_sum_each_measure_where_it_is_available_and_count_w
     na = ("not applicable", "a tool result")
     nb = ("unavailable", "no block")
     kl = ("unavailable", "kind not listed")
-    rows = [_row("hook_success", "announcement", 10, 30, 1), _row("hook_success", "hook output", 5, nb, 2),
-            _row("hook_success", "hook output", 7, ("unavailable", "several blocks"), 3), _row("instructions", "CLAUDE.md", 20, 25, 4),
-            _row("date", "reminder", 0, 0, 5), _row("foo", "reminder", kl, 9, 6), _row("model", "reminder", 3, nb, 7),
+    # D10: rendered_bytes of a kind (category) are the bytes of the blocks all of whose injections are of it, each block once; the two
+    # `hook output` injections that share a block (rows 2 and 3, "shared block") bring that block's bytes, though neither has them of its own.
+    shared = ("unavailable", "shared block")
+    rows = [_row("hook_success", "announcement", 10, 30, 1), _row("hook_success", "hook output", 5, shared, 2),
+            _row("hook_success", "hook output", 7, shared, 3), _row("instructions", "CLAUDE.md", 20, 25, 4),
+            _row("date", "reminder", 0, 2, 5), _row("foo", "reminder", kl, 9, 6), _row("model", "reminder", 3, nb, 7),
             _row("denial", "denial", 4, na, 8), _row("denial", "denial", 6, na, 9)]
-    got = E.injected_measures(rows)
+
+    def blk(n, nbytes, kinds, orders, content):
+        return {"block": n, "bytes": nbytes, "kinds": kinds, "injections": orders, "content_bytes": content, "wrapper_bytes": nbytes - content,
+                "shared": "true" if " " in orders else "false"}
+    blocks = [blk(1, 30, "hook_success", "1", 10), blk(2, 12, "hook_success", "2 3", 12), blk(3, 25, "instructions", "4", 20),
+              blk(4, 2, "date", "5", 0), blk(5, 9, "foo", "6", 0)]
+    got = E.injected_measures(rows, blocks)
     assert got.get("injected_by_kind") == measure({
-        "hook_success": sums(3, 22, 0, 30, 2), "instructions": sums(1, 20, 0, 25, 0), "date": sums(1, 0, 0, 0, 0),
+        "hook_success": sums(3, 22, 0, 42, 2), "instructions": sums(1, 20, 0, 25, 0), "date": sums(1, 0, 0, 2, 0),
         "foo": sums(1, 0, 1, 9, 0), "model": sums(1, 3, 0, 0, 1), "denial": sums(2, 10, 0, 0, 0)})
     assert got.get("injected_by_category") == measure({
-        "announcement": sums(1, 10, 0, 30, 0), "hook output": sums(2, 12, 0, 0, 2), "CLAUDE.md": sums(1, 20, 0, 25, 0),
-        "reminder": sums(3, 3, 1, 9, 1), "denial": sums(2, 10, 0, 0, 0)})
+        "announcement": sums(1, 10, 0, 30, 0), "hook output": sums(2, 12, 0, 12, 2), "CLAUDE.md": sums(1, 20, 0, 25, 0),
+        "reminder": sums(3, 3, 1, 11, 1), "denial": sums(2, 10, 0, 0, 0)})
 
 
 def test_ey_injected_measures_of_a_record_with_no_injection_is_an_available_empty_value_not_unavailable():
-    got = E.injected_measures([])
-    assert got == {"injected_by_kind": measure({}), "injected_by_category": measure({})}
+    # D10 adds the measure `rendered_blocks`, which is a measured zero here, so the result is no longer just the two totals.
+    got = E.injected_measures([], [])
+    assert got.get("injected_by_kind") == measure({}) and got.get("injected_by_category") == measure({})
+    assert got.get("rendered_blocks") == measure({"blocks": 0, "bytes": 0, "mixed_blocks": 0, "mixed_bytes": 0})
 
 
 # ------------------------------------------------------------------------------------------------ token_measures (detail 5)
@@ -570,9 +588,11 @@ SYS_DATE = f"Today's date is {DATE}."
 HOOK_A, HOOK_B = f"PreToolUse:Write hook says: {HOOK_TXT}", f"{HOOK_TXT} (second copy)"
 FOO_BLK = "foo kind: alpha / beta"
 ASSISTANT_BLK = f"{MODEL_TXT} appears here"
-D1, D2 = "Denied: tests/x.py ñ", "Refused: silabas/y.py"
-DENIALS = [{"kind": "hook", "call": "t1", "path": "tests/x.py", "text": D1, "seen": "true"},
-           {"kind": "gate", "call": "t2", "path": "silabas/y.py", "text": D2, "seen": "false"}]
+# D10: the injected denials are the seen rows of the hook, the kit or the client; their bytes are those of the tool result in the stream
+# (D1 has three lines, classify's `text` only the first), not classify's text.
+D1, D2 = "Denied: tests/x.py ñ\nthe agent read this line too", "Refused: silabas/y.py"
+DENIALS = [{"kind": "gate", "call": "t1", "path": "tests/x.py", "text": "Denied: tests/x.py ñ", "seen": "true"},
+           {"kind": "kit", "call": "t2", "path": "silabas/y.py", "text": "Refused: silabas/y.py", "seen": "true"}]
 BLOB1 = blob(system=[SYS_DATE], messages=[msg("user", WRAP_SS, WRAP_MD, HOOK_A, FOO_BLK), msg("system", HOOK_B), msg("assistant", ASSISTANT_BLK)])
 BLOB2 = blob(messages=[msg("user", WRAP_SS)])
 RECORD1 = [{"type": "queue-operation", "operation": "enqueue"},
@@ -589,6 +609,10 @@ def stream_for(init_mach=24_003_000_000, result_mach=24_092_000_000, api=1500, t
     if with_result:
         out.append(B.kept_line(result_event(ures if ures is not None else usage(20, 120, 1500, 80, 40, 18), duration_ms=ms,
                                             duration_api_ms=api, num_turns=turns), 2, t_mach=result_mach))
+    # the results the agent received for the injected denials (D10), after the lines other tests index by position
+    for i, (call, text) in enumerate((("t1", D1), ("t2", D2)), start=3):
+        out.append(B.kept_line({"type": "user", "message": {"role": "user", "content": [
+            {"type": "tool_result", "tool_use_id": call, "content": text, "is_error": True}]}}, i))
     return out
 
 
@@ -651,13 +675,17 @@ def test_ey_check_6_the_totals_by_kind_and_by_category_count_the_injections_wher
     w = full_world(mkworld)
     ok(w, w.run(KEY))
     m = w.measures(KEY)
+    # D10: rendered_bytes of a kind are the bytes of the blocks all of whose injections are of it. The hook-output injection found in two
+    # blocks (HOOK_A, HOOK_B: "several blocks", so unavailable of its own) is the only injection in each, so both blocks are listed and added
+    # (read literally: the record does not say what a block holds when its one injection is in several blocks).
     assert m.get("injected_by_kind") == measure({
-        "hook_success": sums(2, b(SS_TXT) + b(HOOK_TXT), 0, b(WRAP_SS), 1), "instructions": sums(1, b(MD1) + b(MD2), 0, b(WRAP_MD), 0),
+        "hook_success": sums(2, b(SS_TXT) + b(HOOK_TXT), 0, b(WRAP_SS) + b(HOOK_A) + b(HOOK_B), 1),
+        "instructions": sums(1, b(MD1) + b(MD2), 0, b(WRAP_MD), 0),
         "date": sums(1, b(DATE), 0, b(SYS_DATE), 0), "model": sums(1, b(MODEL_TXT), 0, 0, 1), "foo_kind": sums(1, 0, 1, b(FOO_BLK), 0),
         "silent_turn_reminder": sums(1, 0, 1, 0, 1), "denial": sums(2, b(D1) + b(D2), 0, 0, 0)})
     assert m.get("injected_by_category") == measure({
         "announcement": sums(1, b(SS_TXT), 0, b(WRAP_SS), 0), "CLAUDE.md": sums(1, b(MD1) + b(MD2), 0, b(WRAP_MD), 0),
-        "hook output": sums(1, b(HOOK_TXT), 0, 0, 1), "denial": sums(2, b(D1) + b(D2), 0, 0, 0),
+        "hook output": sums(1, b(HOOK_TXT), 0, b(HOOK_A) + b(HOOK_B), 1), "denial": sums(2, b(D1) + b(D2), 0, 0, 0),
         "reminder": sums(4, b(DATE) + b(MODEL_TXT), 2, b(SYS_DATE) + b(FOO_BLK), 2)})
 
 
