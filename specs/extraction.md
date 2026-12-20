@@ -4,7 +4,8 @@ Status: revised 15 December 2026 with the author's P5–P7, before any attempt o
 scored or classified. R1–R8 implemented 18 December 2026 (red `b17d2d1`, green `6906b5e`);
 R9–R10 the same day (red `fc0ee51`, green `db600b8`, with detail 4's correction); R11–R15 on
 20 December 2026 (red `f2dbf5c`, green `3601e57`, with R6's correction); R16 the same day with D9 (red `3d55310`,
-green `3294dac`). Check 12 (the pilot) not yet run: it needs the author's authorisation.
+green `3294dac`). Check 12 (the pilot) run 20 December 2026: contracts,
+I1–I4 and the pilot's expectations hold; four discrepancies in R9's injected measures await the author (LEDGER).
 Decisions: D1–D8 proposed by Claude and approved by the author as far as they agree with P5–P7;
 P5–P7 by the author; precisions 1–3 of the reporting review approved by the author; all 15 December
 2026.

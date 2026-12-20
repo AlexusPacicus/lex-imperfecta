@@ -2237,3 +2237,13 @@ the full suite passing at the final. Log: `~/Documents/NGI/lex-imperfecta-review
 Corrected 20 December 2026 (the author): this entry first said 68 red and 4 guards, and so does the red commit's message (`3d55310`);
 the manifest and the proof's log hold 65 red and 7 guards (the 3 guard functions of the fourth file and the 4 earlier tests EW069-EW072
 whose listings ignore `t2.json`), 72 ids in all.
+
+## analysis/extract.py, check 12 (the pilot)
+
+Run 20 December 2026 at `2e270f2`, authorised by the author for the four pilot attempts only, on disposable copies (originals
+identical before and after). The producers' real files match every contract extract.py reads; I1-I4 hold; the pilot's expectations
+hold (output and reasoning tokens as `pilot/REPORT.md`, turns, one `instructions` injection in B-md only, one `SessionStart`
+announcement in B-hook and C only). Four discrepancies, all in R9's injected measures, documented before any change and not yet
+corrected: R9 counts `denials.csv`'s `apart` rows as injected denials; a denial's text is classify's first line; `rendered_bytes`
+gives each attachment the whole block it shares with others; five attachment kinds outside D4's list count as reminders. Record (counts
+only): `~/Documents/NGI/lex-imperfecta-review/evidence/check12-1-2e270f2.md`. No subagent was used.
