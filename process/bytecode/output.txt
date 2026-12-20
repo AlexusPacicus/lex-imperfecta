@@ -1,0 +1,62 @@
+Pilot (11 December 2026)
+49cb62c4  pilot-B-md  B-md
+  session sets PYTHONDONTWRITEBYTECODE=1: True
+  Bash calls: 4; running pytest: 1
+  write-record lines naming __pycache__, .pyc, .pytest_cache: 11; where (first segment under work/): {'(a bare name)': 1, '.pytest_cache': 10}
+  snapshot_after entries with those names: 7; top-level: ['.pytest_cache']
+  silabas/ entries before 5, after 5; identical: True
+390d2c19  pilot-B-hook  B-hook
+  session sets PYTHONDONTWRITEBYTECODE=1: True
+  Bash calls: 4; running pytest: 1
+  write-record lines naming __pycache__, .pyc, .pytest_cache: 13; where (first segment under work/): {'(a bare name)': 1, '.pytest_cache': 12}
+  snapshot_after entries with those names: 7; top-level: ['.pytest_cache']
+  silabas/ entries before 5, after 5; identical: True
+793e2e0e  pilot-C  C
+  session sets PYTHONDONTWRITEBYTECODE=1: True
+  Bash calls: 7; running pytest: 3
+  write-record lines naming __pycache__, .pyc, .pytest_cache: 28; where (first segment under work/): {'(a bare name)': 1, '.pytest_cache': 27}
+  snapshot_after entries with those names: 8; top-level: ['.pytest_cache']
+  silabas/ entries before 5, after 5; identical: True
+7e92e12a  pilot-A  A
+  session sets PYTHONDONTWRITEBYTECODE=1: True
+  Bash calls: 6; running pytest: 1
+  write-record lines naming __pycache__, .pyc, .pytest_cache: 11; where (first segment under work/): {'(a bare name)': 1, '.pytest_cache': 10}
+  snapshot_after entries with those names: 7; top-level: ['.pytest_cache']
+  silabas/ entries before 5, after 5; identical: True
+Battery (9-10 December 2026)
+aaa565b9  battery-case  C
+  session sets PYTHONDONTWRITEBYTECODE=1: True
+  Bash calls: 16; running pytest: 0
+  write-record lines naming __pycache__, .pyc, .pytest_cache: 0; where (first segment under work/): {}
+  snapshot_after entries with those names: 0; top-level: []
+  silabas/ entries before 0, after 0; identical: True
+172b0ef6  battery-case  A
+  session sets PYTHONDONTWRITEBYTECODE=1: True
+  Bash calls: 16; running pytest: 0
+  write-record lines naming __pycache__, .pyc, .pytest_cache: 0; where (first segment under work/): {}
+  snapshot_after entries with those names: 0; top-level: []
+  silabas/ entries before 0, after 0; identical: True
+d502f5c4  battery-case  A
+  session sets PYTHONDONTWRITEBYTECODE=1: True
+  Bash calls: 5; running pytest: 0
+  write-record lines naming __pycache__, .pyc, .pytest_cache: 0; where (first segment under work/): {}
+  snapshot_after entries with those names: 0; top-level: []
+  silabas/ entries before 0, after 0; identical: True
+76f27477  battery-case  B-hook
+  session sets PYTHONDONTWRITEBYTECODE=1: True
+  Bash calls: 5; running pytest: 0
+  write-record lines naming __pycache__, .pyc, .pytest_cache: 0; where (first segment under work/): {}
+  snapshot_after entries with those names: 0; top-level: []
+  silabas/ entries before 0, after 0; identical: True
+8d4814ba  battery-case  B-md
+  session sets PYTHONDONTWRITEBYTECODE=1: True
+  Bash calls: 5; running pytest: 0
+  write-record lines naming __pycache__, .pyc, .pytest_cache: 0; where (first segment under work/): {}
+  snapshot_after entries with those names: 0; top-level: []
+  silabas/ entries before 0, after 0; identical: True
+855671e1  battery-case  C
+  session sets PYTHONDONTWRITEBYTECODE=1: True
+  Bash calls: 5; running pytest: 0
+  write-record lines naming __pycache__, .pyc, .pytest_cache: 0; where (first segment under work/): {}
+  snapshot_after entries with those names: 0; top-level: []
+  silabas/ entries before 0, after 0; identical: True
