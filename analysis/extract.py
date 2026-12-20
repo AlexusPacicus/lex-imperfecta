@@ -3,7 +3,7 @@
 valid kept attempt, its classification and its score, and writes the per-run measures that
 `specs/reporting.md` shows and that neither `classify.py` nor `score.py` computes. Implemented:
 R1-R15 (inputs, command, refusals, provenance, bytes, injected text, tokens, times, turns, governed writes,
-detours, fix cycles, displacement, entry types, the instrument's evidence and T2's assessments).
+detours, fix cycles, displacement, entry types, the instrument's evidence and T2's assessments); R9's revision with D10 in progress (contracts only).
 
     python3 analysis/extract.py <attempt>... --classify <folder> --score <folder>
                                 [--runs <kept root>] [--results <root>]
@@ -52,8 +52,12 @@ INJECTED_COLUMNS = ("order", "source", "kind", "category", "hook", "content_byte
                     "content_cause", "rendered_bytes", "rendered_availability", "rendered_cause")   # R9 in detail 4
 TEXT_FIELDS = {"hook_success": "content", "instructions": "files[].content", "sandbox_instructions": "content",
                "skill_listing": "content", "mcp_instructions_delta": "addedBlocks", "silent_turn_reminder": "text",
-               "model": "text", "edited_text_file": "snippet", "date": "date"}   # R9, D4 (2.1.330)
-CATEGORIES = ("announcement", "CLAUDE.md", "hook output", "denial", "reminder")  # R9 in detail 3
+               "model": "text", "edited_text_file": "snippet", "date": "date", "environment": "snapshot",
+               "deferred_tools_delta": "addedLines", "session_context": "context"}   # R9, D4 (2.1.330) with D10
+CLIENT_RECORD_KINDS = ("prompt_snapshot", "deferred_tools_record")          # R9, D10: the client's records
+INJECTED_DENIALS = ("gate", "kit", "other kit hook", "permission")          # R9, D10: denials returned as results
+CATEGORIES = ("announcement", "CLAUDE.md", "hook output", "denial", "client record", "reminder")  # R9 in detail 3
+BLOCK_COLUMNS = ("block", "bytes", "kinds", "injections", "content_bytes", "wrapper_bytes", "shared")  # R9 detail 4
 TOKEN_MEASURES = {"input_tokens": ("input_tokens",),
                   "cache_creation_input_tokens": ("cache_creation_input_tokens",),
                   "cache_creation_5m_input_tokens": ("cache_creation", "ephemeral_5m_input_tokens"),
@@ -250,9 +254,10 @@ def record_files(attempt: Path) -> list[Path]:
     return sorted(Path(attempt).glob("claude-config/projects/*/*.jsonl"), key=lambda q: q.as_posix())
 
 
-def injections(entries: list[tuple[str, dict]], denials: list[dict]) -> list[dict]:
-    """R9 and detail 3, 4: the rows of `injected.csv` ({column: value} of INJECTED_COLUMNS, `order` and available
-    bytes integers, empty cells as ""), from client_record's entries and the rows of `denials.csv`."""
+def injections(entries: list[tuple[str, dict]], denials: list[dict], results: dict[str, str] | None = None) -> list[dict]:
+    """R9 and detail 3, 4 (with D10): the rows of `injected.csv` ({column: value} of INJECTED_COLUMNS, `order` and
+    available bytes integers, empty cells as ""), from client_record's entries, the rows of `denials.csv` and
+    tool_results' {call id: text} of the stream (None: no stream)."""
     blocks: set[str] = set()
 
     def collect(value, inside: bool) -> None:
@@ -344,9 +349,10 @@ def _text_fields(kind: str, attachment: dict) -> tuple[list[str], bool]:
     return ([value], True) if isinstance(value, str) else ([], False)
 
 
-def injected_measures(rows: list[dict]) -> dict:
-    """R9 in detail 4: {"injected_by_kind", "injected_by_category"}, each a measure whose value is {name:
-    {"count", "content_bytes", "content_unavailable", "rendered_bytes", "rendered_unavailable"}}."""
+def injected_measures(rows: list[dict], blocks: list[dict] | None = None) -> dict:
+    """R9 in detail 4 (with D10): {"injected_by_kind", "injected_by_category", "rendered_blocks"} from the rows of
+    `injected.csv` and of `rendered_blocks.csv`; each of the first two a measure whose value is {name: {"count",
+    "content_bytes", "content_unavailable", "rendered_bytes", "rendered_unavailable"}}, client records left out."""
     def totals(field: str) -> dict:
         out: dict = {}
         for r in rows:
@@ -362,6 +368,24 @@ def injected_measures(rows: list[dict]) -> dict:
                     entry[f"{part}_unavailable"] += 1
         return dict(sorted(out.items()))
     return {"injected_by_kind": measure(totals("kind")), "injected_by_category": measure(totals("category"))}
+
+
+def tool_results(events: list[tuple[dict, dict]]) -> dict[str, str]:
+    """R9 in detail 3 (D10): {call id: the text of its `tool_result`} from the stream's `user` events
+    (stream_events): a text content as it is, a list content as the `text` of each of its `text` blocks, joined."""
+    return {}
+
+
+def rendered_blocks(entries: list[tuple[str, dict]], rows: list[dict]) -> list[dict]:
+    """R9 in detail 4 (D10): the rows of `rendered_blocks.csv` ({column: value} of BLOCK_COLUMNS) for the blocks
+    of client_record's entries that hold at least one injection of `rows` (injected.csv's)."""
+    return []
+
+
+def sandbox_denials_seen(denials: list[dict]) -> dict:
+    """R9 in detail 3 (D10): the measure `sandbox_denials_seen`, the rows of `denials.csv` whose `kind` is
+    `sandbox` and whose `seen` is `true`."""
+    return {}
 
 
 def token_measures(entries: list[tuple[str, dict]], result: dict | None) -> tuple[dict, dict]:
@@ -1039,7 +1063,7 @@ def quality_per_kb(b: dict, score_json: dict) -> dict:
 
 def extract_attempt(attempt: Path, setup: Setup, head: str) -> dict[str, bytes]:
     """R1-R15 for one attempt: {file name: bytes} of its folder (`extract.json` with R5-R15's measures,
-    `token_checks`, `readings` and `discrepancies`; `visible.csv`, `test_bytes.csv`, `injected.csv`,
+    `token_checks`, `readings` and `discrepancies`; `visible.csv`, `test_bytes.csv`, `injected.csv`, `rendered_blocks.csv`,
     `governed_sequence.csv`, `detours.csv`, `fix_cycles.csv`; `extract.json`'s `instrument`, R16). R6 counts the rows of `writes.csv` whose
     `governed` is `study`. Raises Refused, alone, for R3's per-attempt refusals (detail 2's order and reasons)."""
     attempt = Path(attempt)
