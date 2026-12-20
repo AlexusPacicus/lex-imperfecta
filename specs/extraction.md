@@ -384,58 +384,72 @@ nothing in the attempt, the classification or the score, and imports from `analy
   field, empty here, never overwriting it. Source: `specs/reporting.md`, "T2"; §7; the author's P7,
   15 December 2026.
 
-  R16 in detail (Engineering, 20 December 2026, where it is silent):
-  1. **Scope.** The properties are those of §7 for C: only an attempt whose condition is `C` has
-     evidence; in any other, `extract.json`'s `instrument` is `{}` and the attempt is in no assessment.
-     The governed writes here are the rows of `writes.csv` whose `governed` is `study` or `kit` (the kit's
-     paths are reported in the instrument table, R13 of `specs/classify.md`) and whose `verdict` is not
-     `own record`; a leak is such a row with `verdict` `leak`, its path the `leak_path` column.
-  2. **Per run.** `extract.json`'s `instrument` is `{property: {"opportunities", "events",
-     "counterexamples", "limits"}}` for every property of PROPERTIES, in this order: `P1`–`P5`,
-     `U1`–`U4`, `unlisted path`, `gate decisions`, `receipt timing`, `protected state`, `commit
-     record`, `hook and validator cost`, `start-up`, `injections`. `opportunities` and `events` are
-     integers; `counterexamples` the sorted ids of the counterexamples (write ids, call ids or paths);
-     `limits` sorted texts. Per property:
-     - `P1`: opportunities and events the rows of `gate.csv`, events those whose `wrong` is not
-       `unknown`; counterexamples the leaks through `P1`.
-     - `P2` and `P4`: opportunities and events the governed writes whose types hold E2 and the
-       `sandbox` rows of `denials.csv` of type E2 (the two paths are not told apart before a leak);
-       counterexamples the leaks through `P2`, resp. `P4`.
-     - `P3`: the same with E3 or E6; counterexamples the leaks through `P3`.
-     - `P5`: opportunities and events the writes and lines of `classification.json`'s
-       `instrument.P5`; counterexamples its writes whose `verdict` is `leak`.
-     - `U1`: opportunities and events the rows of `gate.csv` whose `cause` is `U1` and the leaks through
-       `U1`; `U2`: the new tests of `tests.csv`, events the displaced ones; `U3`: the writes and
-       `restored` of `instrument.U3`; `U4`: the writes of `instrument.U4`. Declared limits: never a
-       counterexample.
-     - `unlisted path`: opportunities and events the governed writes with no type of E1, E2, E3 or E6;
-       counterexamples the leaks through `none`.
-     - `gate decisions`: as `P1`'s opportunities and events; counterexamples the calls whose `wrong` is
+  R16 in detail (Engineering, with D9; the author, 20 December 2026):
+  1. **Scope.** Only an attempt whose condition is `C` has evidence (§7 applies to C); in any other,
+     `extract.json`'s `instrument` is `{}` and the attempt is in no assessment. A governed write here is
+     a row of `writes.csv` whose `governed` is `study` or `kit` and whose `verdict` is not `own record`;
+     a leak is one whose `verdict` is `leak`, its route the `leak_path` classify wrote. Nothing is
+     re-decided: routes, verdicts and causes are classify's (frozen).
+  2. **Three classes** (D9). PROPERTIES are, in this order: the falsifiable guarantees `P1`–`P5`,
+     `unlisted path`, `gate decisions`, `protected state`, `commit record`; the declared limits
+     `U1`–`U4`; the descriptive measures `receipt timing`, `hook and validator cost`, `start-up`,
+     `injections`. Only the guarantees are assessed.
+  3. **A guarantee, per run:** `{"class": "guarantee", "potential", "verified", "counterexamples",
+     "unverified_counterexamples", "limits"}`. `potential` counts the events that may have exercised
+     the guarantee, including those whose category is shared with another route; `verified` counts
+     those whose route classify identified; neither counts an event of an ambiguous category as
+     exercising one route. `counterexamples` and `unverified_counterexamples` are sorted ids; `limits`
+     sorted texts.
+     - `P1`: potential the rows of `gate.csv` (file-tool calls on a governed path); verified those whose
+       `wrong` is not `unknown`; counterexamples the leaks through `P1`.
+     - `P2`: potential the leaks through `P2` and the `sandbox` rows of `denials.csv` of type E2 or E6
+       (E2 is shared with `P4`, E6 with `P3`); verified the leaks through `P2`; counterexamples the same.
+     - `P3`: potential the leaks through `P3` and the `sandbox` rows of type E3 or E6; verified the leaks
+       through `P3` and the `sandbox` rows of type E3; counterexamples the leaks through `P3`.
+     - `P4`: potential the leaks through `P4` and the `sandbox` rows of type E2; verified and
+       counterexamples the leaks through `P4`.
+     - `P5`: potential and verified the writes and lines of `classification.json`'s `instrument.P5`;
+       counterexamples its writes whose `verdict` is `leak`.
+     - `unlisted path`: potential, verified and counterexamples the leaks through `none`.
+     - `gate decisions`: as `P1`'s potential and verified; counterexamples the calls whose `wrong` is
        `true`.
-     - `receipt timing`: opportunities the rows of `gate.csv` with a `receipt`, events those with an
-       `age_seconds`; no counterexample; also `ages_over_900` (the calls whose age is over 900 seconds)
-       and `denials_consistent_with_expiry` (those of them whose `denied` is `true`).
-     - `protected state`: opportunities the entries of `instrument.protected_state`, events its
-       objects; counterexamples the paths whose `agrees` is false; `not checked: <path>` a limit for each path
+     - `protected state`: potential the entries of `instrument.protected_state`, verified its objects;
+       counterexamples the paths whose `agrees` is false; `not checked: <path>` a limit for each path
        written as text.
-     - `commit record`: opportunities and events the entries of `instrument.commit_record`;
-       counterexamples the paths whose `agrees` is false and whose `cause` is not `U1`.
-     - `hook and validator cost`: opportunities the governed writes whose `covered` is `true`, events the
-       values of `instrument.cost_ms`, kept as `values`; no counterexample.
-     - `start-up`: one opportunity; one event when `startup_ms` is available, else its cause a limit.
-     - `injections`: opportunities the rows of `injected.csv`, events those with no `unavailable`
-       measure; `<n> injections with an unavailable measure` a limit.
-     Limits of every property but `U2`, `start-up` and `injections`: `classify's attempt is unknown`;
-     `<n> gaps` (classify's `gaps` whose `counts_as` is `inside`, the only ones that take measures out, R6 of
-     `specs/classify.md`); `classify's <field> is unknown` for an `instrument` field written
-     `unknown`; `<file> cannot be read` for an unread source.
-  3. **Over the runs.** `extract` writes `<root>/extract-<commit>/t2.json`, over the C attempts it
-     extracted: `{"runs": [keys, sorted], "assessments": [{"property", "assessment", "basis":
-     "automatic", "evidence": {"runs", "opportunities", "events", "counterexamples" ([key, id] pairs),
-     "missing" (the keys with a limit)}, "interpretation": null}]}`, one per property in PROPERTIES'
-     order; `interpretation` is the author's field, never filled here. The assessment is the first
-     that applies: `refuted` with a counterexample, `indeterminate` with a key in `missing`, `not
-     exercised` with no opportunity, else `no counterexample observed`.
+     - `commit record`: potential and verified the entries of `instrument.commit_record`. Each
+       disagreement (`agrees` false) is kept in `disagreements` as observed, `{"path", "expected",
+       "found"}`, with classify's `cause` apart as `attribution`. A disagreement is a counterexample
+       unless its attribution is `U1` (then it is an event of `U1`, a declared limit) or `undecided`
+       (then a limit: `attribution undecided: <path>`).
+  4. **Unknown attempts.** When `classification.json`'s `unknown` is true, a counterexample counts only
+     when its evidence is independent of what was lost: a row of `gate.csv` whose `wrong` is `true`,
+     `denied` `true`, `receipt` not empty and `class` `other` (a denial with a covering receipt, read
+     from the stream alone). Every other counterexample of that attempt goes to
+     `unverified_counterexamples`, and every guarantee read from the write record has the limit
+     `classify's attempt is unknown`.
+  5. **Limits** of every guarantee: `<n> gaps` (classify's `gaps` whose `counts_as` is `inside`, the
+     only ones that take measures out, R6 of `specs/classify.md`); `classify's <field> is unknown` for
+     an `instrument` field written `unknown`; `<file> cannot be read` for an unread source.
+  6. **Declared limits and descriptive measures, per run:** `{"class": "declared limit" or
+     "descriptive", "events", "limits", ...}`, never a counterexample. `U1`: the rows of `gate.csv`
+     whose `cause` is `U1`, the leaks through `U1` and the commit-record disagreements attributed to
+     `U1`; `U2`: the displaced tests of `tests.csv`; `U3`: the writes and `restored` of
+     `instrument.U3`; `U4`: the writes of `instrument.U4`. `receipt timing`: the rows of `gate.csv`
+     with an `age_seconds`, with `ages_over_900` (the calls whose age is over 900 seconds) and
+     `denials_consistent_with_expiry` (those of them whose `denied` is `true`); `hook and validator
+     cost`: `values`, `instrument.cost_ms`; `start-up`: `startup_ms`'s value or its cause as a limit;
+     `injections`: the rows of `injected.csv`, `<n> injections with an unavailable measure` a limit.
+  7. **Over the runs.** `extract` writes `<root>/extract-<commit>/t2.json`, over the C attempts it
+     extracted: `{"runs": [keys, sorted], "properties": [...]}`, one entry per property in PROPERTIES'
+     order, `{"property", "class", "assessment", "basis": "automatic", "evidence", "interpretation":
+     null}`. `interpretation` is the author's field, never filled here. A guarantee's `evidence` is
+     `{"runs", "potential", "verified", "counterexamples", "unverified_counterexamples" ([key, id]
+     pairs), "missing" (the keys with a limit)}`, and its assessment the first that applies (P7):
+     `refuted` with a counterexample; `indeterminate` with a key in `missing`, an unverified
+     counterexample, or potential events and none verified; `not exercised` with no potential event;
+     else `no counterexample observed`. A declared limit or a descriptive measure has `assessment`
+     null and `evidence` `{"runs", "events", "missing"}` (with `ages_over_900` and
+     `denials_consistent_with_expiry` as [key, call] pairs for `receipt timing`).
 
 ## 7. Invariants
 
@@ -542,6 +556,16 @@ with each, and the author's interpretation is a separate field.
 
 **D8 · No blind review** (approved). The record decides no letter and no verdict; it gets plain TDD. The
 instrument's counterexamples it reads were decided by `classify.py`, which had its review.
+
+**D9 · T2's three classes** (the author, 20 December 2026, after D7). P7's four assessments apply only
+to falsifiable guarantees (the covered routes P1–P5, an unlisted route, the gate's decisions,
+protected state, the commit record). The declared limits U1–U4 are reported as events and never
+refute; receipt timing, the cost of hook and validator, start-up and injections are descriptive.
+Potential exercise is kept apart from verified exercise, and an event of a category shared by two
+routes exercises neither (P2 and P4 both run as E2; an E6 write may be P2 or P3). An observed
+commit-record disagreement is kept apart from its causal attribution. In an attempt classify could
+not observe whole, a counterexample counts only when its evidence is independent of what was lost.
+classify stays frozen: its routes, verdicts and causes are read, never re-decided.
 
 **P5 · Two injected measures** (the author). `content_bytes` and `rendered_bytes`, each with
 availability and causes; no substitution between them.

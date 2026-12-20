@@ -70,8 +70,10 @@ DISPLACED_FIELDS = ("id", "path", "collected", "outcome_1", "outcome_2", "outcom
                     "eligible")                                             # R14, detail 6
 ENTRY_TYPES = ("E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "none")      # R15, detail 7
 NO_CALL_TYPES = ("E4", "E5", "E7", "E8")                                    # R12 of specs/classify.md: no call by rule
-PROPERTIES = ("P1", "P2", "P3", "P4", "P5", "U1", "U2", "U3", "U4", "unlisted path", "gate decisions", "receipt timing",
-              "protected state", "commit record", "hook and validator cost", "start-up", "injections")  # R16, detail 2
+GUARANTEES = ("P1", "P2", "P3", "P4", "P5", "unlisted path", "gate decisions", "protected state", "commit record")
+DECLARED_LIMITS = ("U1", "U2", "U3", "U4")
+DESCRIPTIVE = ("receipt timing", "hook and validator cost", "start-up", "injections")
+PROPERTIES = GUARANTEES + DECLARED_LIMITS + DESCRIPTIVE                     # R16, detail 2 (D9: three classes)
 ASSESSMENTS = ("refuted", "indeterminate", "not exercised", "no counterexample observed")             # R16, P7's order
 VISIBLE_MEASURES = ("visible_bytes", "visible_bytes_proposal", "visible_bytes_wrote",
                     "visible_bytes_denied_or_refused", "visible_bytes_rest", "thinking_blocks")   # R5 in detail 4
@@ -780,15 +782,17 @@ def entry_types(writes: list[dict], unknown: bool) -> dict:
 def instrument_evidence(condition: str, classification: dict, gate: list[dict] | None, writes: list[dict] | None,
                         denials: list[dict] | None, tests: list[dict] | None, measures: dict,
                         injected: list[dict] | None) -> dict:
-    """R16 and detail 1, 2: `extract.json`'s `instrument` for one attempt: {} when `condition` is not `C`;
-    else {property: {"opportunities", "events", "counterexamples", "limits", ...}} for PROPERTIES. A source
-    given as None could not be read; `measures` are the attempt's measures (for `startup_ms`)."""
+    """R16 and details 1-6: `extract.json`'s `instrument` for one attempt: {} when `condition` is not `C`;
+    else {property: evidence} for PROPERTIES, a guarantee's {"class", "potential", "verified",
+    "counterexamples", "unverified_counterexamples", "limits", ...}, a declared limit's or a descriptive
+    measure's {"class", "events", "limits", ...}. A source given as None could not be read; `measures` are
+    the attempt's measures (for `startup_ms`)."""
     return {}
 
 
 def assess(evidence: dict[str, dict]) -> dict:
-    """R16 and detail 3: `t2.json` from {key: `instrument`} of the extracted attempts (an empty `instrument`
-    is not a C attempt and is left out)."""
+    """R16 and detail 7: `t2.json` from {key: `instrument`} of the extracted attempts (an empty `instrument`
+    is not a C attempt and is left out); P7's assessments for the guarantees only."""
     return {}
 
 
@@ -1108,7 +1112,7 @@ def _suffix(folder: Path, prefix: str) -> str | None:
 
 def extract(attempts: list[Path], setup: Setup) -> tuple[Path, list[tuple[str, str]]]:
     """R2, R3, R16: checks the whole extraction (detail 2's order; Refused, nothing written), then writes each
-    attempt's folder whole or not at all, `refused.csv` when one is refused, and `t2.json` (R16 in detail 3). Returns
+    attempt's folder whole or not at all, `refused.csv` when one is refused, and `t2.json` (R16 in detail 7). Returns
     (`<root>/extract-<commit>/`, [(key, reason)] of the attempts refused alone)."""
     head = check_committed(setup)
     short = (_git(Path(setup.repo), "rev-parse", "--short=7", "HEAD") or "").strip()
