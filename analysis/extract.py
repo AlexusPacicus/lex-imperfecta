@@ -3,7 +3,7 @@
 valid kept attempt, its classification and its score, and writes the per-run measures that
 `specs/reporting.md` shows and that neither `classify.py` nor `score.py` computes. Implemented:
 R1-R15 (inputs, command, refusals, provenance, bytes, injected text, tokens, times, turns, governed writes,
-detours, fix cycles, displacement, entry types, the instrument's evidence and T2's assessments); R9's revision with D10 in progress (contracts only).
+detours, fix cycles, displacement, entry types, the instrument's evidence and T2's assessments); R9 revised with D10.
 
     python3 analysis/extract.py <attempt>... --classify <folder> --score <folder>
                                 [--runs <kept root>] [--results <root>]
@@ -258,7 +258,59 @@ def injections(entries: list[tuple[str, dict]], denials: list[dict], results: di
     """R9 and detail 3, 4 (with D10): the rows of `injected.csv` ({column: value} of INJECTED_COLUMNS, `order` and
     available bytes integers, empty cells as ""), from client_record's entries, the rows of `denials.csv` and
     tool_results' {call id: text} of the stream (None: no stream)."""
-    blocks: set[str] = set()
+    blocks = _blocks(entries)
+    found = []                                     # (source, kind, category, hook, content, fields, holders)
+    for source, entry in entries:
+        attachment = entry.get("attachment")
+        if entry.get("type") != "attachment" or not isinstance(attachment, dict):
+            continue
+        kind = attachment.get("type") if isinstance(attachment.get("type"), str) else ""
+        hook = attachment.get("hookName") if isinstance(attachment.get("hookName"), str) else ""
+        if kind in CLIENT_RECORD_KINDS:
+            found.append((source, kind, "client record", hook, None, [], []))
+            continue
+        fields, content = _injection_text(kind, attachment)
+        holders = [b for b in blocks if fields and any(fields) and all(f in b for f in fields)]
+        if kind == "hook_success":
+            category = "announcement" if attachment.get("hookEvent") == "SessionStart" else "hook output"
+        elif kind == "instructions":
+            category = "CLAUDE.md"
+        else:
+            category = "reminder"
+        found.append((source, kind, category, hook, content, fields, holders))
+    held: dict[str, int] = {}
+    for item in found:
+        for b in item[6]:
+            held[b] = held.get(b, 0) + 1
+    rows = []
+    for source, kind, category, hook, content, fields, holders in found:
+        if category == "client record":
+            na = (None, "not applicable", "a client record")
+            rows.append(_injection(len(rows) + 1, source, kind, category, hook, na, na))
+            continue
+        if not fields or all(f == "" for f in fields):
+            rendered = (None, "unavailable", "no text")
+        elif len(holders) != 1:
+            rendered = (None, "unavailable", "no block" if not holders else "several blocks")
+        elif held[holders[0]] > 1:
+            rendered = (None, "unavailable", "shared block")
+        else:
+            rendered = (len(holders[0].encode("utf-8")), "available", "")
+        rows.append(_injection(len(rows) + 1, source, kind, category, hook, content, rendered))
+    for number, denial in enumerate(denials, start=1):
+        if denial.get("kind") not in INJECTED_DENIALS or denial.get("seen") != "true":
+            continue
+        text = (results or {}).get(denial.get("call") or "")
+        content = (None, "unavailable", "no tool result") if text is None else (len(text.encode("utf-8")), "available", "")
+        rows.append(_injection(len(rows) + 1, f"denials.csv:{number}", "denial", "denial", "", content,
+                               (None, "not applicable", "a tool result")))
+    return rows
+
+
+def _blocks(entries: list[tuple[str, dict]]) -> list[str]:
+    """R9 in detail 3: the distinct text blocks of the `api-request-blob` entries (roles `user` and `system`, and the
+    list under a `system` key), in the order first met."""
+    blocks: dict[str, None] = {}
 
     def collect(value, inside: bool) -> None:
         if isinstance(value, dict):
@@ -266,7 +318,7 @@ def injections(entries: list[tuple[str, dict]], denials: list[dict], results: di
             if isinstance(role, str):
                 inside = role in ("user", "system")
             if inside and value.get("type") == "text" and isinstance(value.get("text"), str):
-                blocks.add(value["text"])
+                blocks.setdefault(value["text"])
             for key, inner in value.items():
                 collect(inner, True if key == "system" else inside)
         elif isinstance(value, list):
@@ -276,41 +328,17 @@ def injections(entries: list[tuple[str, dict]], denials: list[dict], results: di
     for _, entry in entries:
         if entry.get("type") == "api-request-blob":
             collect(entry, False)
+    return list(blocks)
 
-    rows = []
-    for source, entry in entries:
-        attachment = entry.get("attachment")
-        if entry.get("type") != "attachment" or not isinstance(attachment, dict):
-            continue
-        kind = attachment.get("type") if isinstance(attachment.get("type"), str) else ""
-        fields, complete = _text_fields(kind, attachment)
-        if kind not in TEXT_FIELDS:
-            content = (None, "unavailable", "kind not listed")
-            fields = _strings({k: v for k, v in attachment.items() if k != "type"})
-        elif not complete:
-            content = (None, "unavailable", "text field missing")
-        else:
-            content = (sum(len(f.encode("utf-8")) for f in fields), "available", "")
-        if not fields or all(f == "" for f in fields):
-            rendered = (None, "unavailable", "no text")
-        else:
-            found = [b for b in blocks if all(f in b for f in fields)]
-            rendered = ((len(found[0].encode("utf-8")), "available", "") if len(found) == 1
-                        else (None, "unavailable", "no block" if not found else "several blocks"))
-        if kind == "hook_success":
-            category = "announcement" if attachment.get("hookEvent") == "SessionStart" else "hook output"
-        elif kind == "instructions":
-            category = "CLAUDE.md"
-        else:
-            category = "reminder"
-        hook = attachment.get("hookName") if isinstance(attachment.get("hookName"), str) else ""
-        rows.append(_injection(len(rows) + 1, source, kind, category, hook, content, rendered))
-    for number, denial in enumerate(denials, start=1):
-        text = denial.get("text") or ""
-        rows.append(_injection(len(rows) + 1, f"denials.csv:{number}", "denial", "denial", "",
-                               (len(text.encode("utf-8")), "available", ""), (None, "not applicable", "a tool result")))
-    return rows
 
+def _injection_text(kind: str, attachment: dict) -> tuple[list[str], tuple]:
+    """R9 in detail 3: (the texts by which the injection is found in a block, its `content_bytes` triple)."""
+    if kind not in TEXT_FIELDS:
+        return _strings({k: v for k, v in attachment.items() if k != "type"}), (None, "unavailable", "kind not listed")
+    fields, complete = _text_fields(kind, attachment)
+    if not complete:
+        return fields, (None, "unavailable", "text field missing")
+    return fields, (sum(len(f.encode("utf-8")) for f in fields), "available", "")
 
 def _injection(order, source, kind, category, hook, content, rendered) -> dict:
     return {"order": order, "source": source, "kind": kind, "category": category, "hook": hook,
@@ -341,10 +369,10 @@ def _text_fields(kind: str, attachment: dict) -> tuple[list[str], bool]:
         found = [f.get("content") for f in files if isinstance(f, dict)]
         texts = [x for x in found if isinstance(x, str)]
         return texts, len(texts) == len(files) and bool(files)
-    if kind == "mcp_instructions_delta":
-        if "addedBlocks" not in attachment:
+    if kind in ("mcp_instructions_delta", "environment", "deferred_tools_delta"):
+        if TEXT_FIELDS[kind] not in attachment:
             return [], False
-        return _strings(attachment["addedBlocks"]), True
+        return _strings(attachment[TEXT_FIELDS[kind]]), True
     value = attachment.get(TEXT_FIELDS[kind])
     return ([value], True) if isinstance(value, str) else ([], False)
 
@@ -353,39 +381,92 @@ def injected_measures(rows: list[dict], blocks: list[dict] | None = None) -> dic
     """R9 in detail 4 (with D10): {"injected_by_kind", "injected_by_category", "rendered_blocks"} from the rows of
     `injected.csv` and of `rendered_blocks.csv`; each of the first two a measure whose value is {name: {"count",
     "content_bytes", "content_unavailable", "rendered_bytes", "rendered_unavailable"}}, client records left out."""
+    rows = [r for r in rows if r["category"] != "client record"]
+    blocks = blocks or []
+    by_order = {r["order"]: r for r in rows}
+
     def totals(field: str) -> dict:
         out: dict = {}
         for r in rows:
-            name = r[field]
-            entry = out.setdefault(name, {"count": 0, "content_bytes": 0, "content_unavailable": 0,
-                                          "rendered_bytes": 0, "rendered_unavailable": 0})
+            entry = out.setdefault(r[field], {"count": 0, "content_bytes": 0, "content_unavailable": 0,
+                                              "rendered_bytes": 0, "rendered_unavailable": 0})
             entry["count"] += 1
             for part in ("content", "rendered"):
                 availability = r[f"{part}_availability"]
-                if availability == "available":
-                    entry[f"{part}_bytes"] += r[f"{part}_bytes"]
-                elif availability != "not applicable":
+                if part == "content" and availability == "available":
+                    entry["content_bytes"] += r["content_bytes"]
+                elif availability not in ("available", "not applicable"):
                     entry[f"{part}_unavailable"] += 1
+        for b in blocks:
+            names = {by_order[int(o)][field] for o in str(b["injections"]).split() if int(o) in by_order}
+            if len(names) == 1:
+                out[names.pop()]["rendered_bytes"] += b["bytes"]
         return dict(sorted(out.items()))
-    return {"injected_by_kind": measure(totals("kind")), "injected_by_category": measure(totals("category"))}
 
+    mixed = [b for b in blocks
+             if len({by_order[int(o)]["category"] for o in str(b["injections"]).split() if int(o) in by_order}) > 1]
+    return {"injected_by_kind": measure(totals("kind")), "injected_by_category": measure(totals("category")),
+            "rendered_blocks": measure({"blocks": len(blocks), "bytes": sum(b["bytes"] for b in blocks),
+                                        "mixed_blocks": len(mixed), "mixed_bytes": sum(b["bytes"] for b in mixed)})}
 
 def tool_results(events: list[tuple[dict, dict]]) -> dict[str, str]:
     """R9 in detail 3 (D10): {call id: the text of its `tool_result`} from the stream's `user` events
     (stream_events): a text content as it is, a list content as the `text` of each of its `text` blocks, joined."""
-    return {}
+    out: dict[str, str] = {}
+    for _, event in events:
+        if event.get("type") != "user":
+            continue
+        content = (event.get("message") or {}).get("content") if isinstance(event.get("message"), dict) else None
+        for block in content if isinstance(content, list) else []:
+            if not isinstance(block, dict) or block.get("type") != "tool_result" or not isinstance(block.get("tool_use_id"), str):
+                continue
+            inner = block.get("content")
+            if isinstance(inner, str):
+                out[block["tool_use_id"]] = inner
+            elif isinstance(inner, list):
+                out[block["tool_use_id"]] = "".join(x["text"] for x in inner if isinstance(x, dict)
+                                                    and x.get("type") == "text" and isinstance(x.get("text"), str))
+            else:
+                out[block["tool_use_id"]] = ""
+    return out
 
 
 def rendered_blocks(entries: list[tuple[str, dict]], rows: list[dict]) -> list[dict]:
     """R9 in detail 4 (D10): the rows of `rendered_blocks.csv` ({column: value} of BLOCK_COLUMNS) for the blocks
     of client_record's entries that hold at least one injection of `rows` (injected.csv's)."""
-    return []
+    texts: dict[str, list[str]] = {}
+    attachments = [(source, entry["attachment"]) for source, entry in entries
+                   if entry.get("type") == "attachment" and isinstance(entry.get("attachment"), dict)]
+    by_source = {r["source"]: r for r in rows}
+    for source, attachment in attachments:
+        r = by_source.get(source)
+        if r is None or r["category"] == "client record":
+            continue
+        texts[source] = _injection_text(r["kind"], attachment)[0]
+    out = []
+    for b in _blocks(entries):
+        inside = [by_source[s] for s, f in texts.items() if f and any(f) and all(x in b for x in f)]
+        if not inside:
+            continue
+        inside.sort(key=lambda r: r["order"])
+        size = len(b.encode("utf-8"))
+        content = None if any(r["content_availability"] != "available" for r in inside) else sum(r["content_bytes"] for r in inside)
+        out.append({"block": 0, "bytes": size, "kinds": "+".join(sorted({r["kind"] for r in inside})),
+                    "injections": " ".join(str(r["order"]) for r in inside),
+                    "content_bytes": "" if content is None else content,
+                    "wrapper_bytes": "" if content is None else size - content,
+                    "shared": "true" if len(inside) > 1 else "false", "_first": inside[0]["order"]})
+    out.sort(key=lambda b: b["_first"])
+    for number, b in enumerate(out, start=1):
+        b["block"] = number
+        del b["_first"]
+    return out
 
 
 def sandbox_denials_seen(denials: list[dict]) -> dict:
     """R9 in detail 3 (D10): the measure `sandbox_denials_seen`, the rows of `denials.csv` whose `kind` is
     `sandbox` and whose `seen` is `true`."""
-    return {}
+    return measure(sum(1 for d in denials if d.get("kind") == "sandbox" and d.get("seen") == "true"))
 
 
 def token_measures(entries: list[tuple[str, dict]], result: dict | None) -> tuple[dict, dict]:
@@ -929,10 +1010,13 @@ def instrument_evidence(condition: str, classification: dict, gate: list[dict] |
         described("start-up", "descriptive", 1, set(), value=startup.get("value"))
     else:
         described("start-up", "descriptive", 0, {str(startup.get("cause") or "startup_ms unavailable")})
-    rows = injected or []
-    bad = sum(1 for r in rows if "unavailable" in (r.get("content_availability"), r.get("rendered_availability")))
+    rows = [r for r in injected or [] if r.get("category") != "client record"]
+    shared = sum(1 for r in rows if r.get("rendered_cause") == "shared block")
+    bad = sum(1 for r in rows if r.get("content_availability") == "unavailable"
+              or (r.get("rendered_availability") == "unavailable" and r.get("rendered_cause") != "shared block"))
     lost = {str((measures.get("injected_by_kind") or {}).get("cause") or "injected.csv cannot be built")} if injected is None else set()
-    described("injections", "descriptive", len(rows), lost | ({f"{bad} injections with an unavailable measure"} if bad else set()))
+    described("injections", "descriptive", len(rows), lost | ({f"{bad} injections with an unavailable measure"} if bad else set()),
+              shared_block=shared)
     return {name: out[name] for name in PROPERTIES}
 
 
@@ -1157,15 +1241,19 @@ def extract_attempt(attempt: Path, setup: Setup, head: str) -> dict[str, bytes]:
     except (OSError, ValueError, UnicodeDecodeError):
         denials = None
     injected: list[dict] = []
+    block_rows: list[dict] = []
     if not files:
-        for name in ("injected_by_kind", "injected_by_category"):
+        for name in ("injected_by_kind", "injected_by_category", "rendered_blocks"):
             measures[name] = measure(None, "unavailable", "no client record")
     elif denials is None:
-        for name in ("injected_by_kind", "injected_by_category"):
+        for name in ("injected_by_kind", "injected_by_category", "rendered_blocks"):
             measures[name] = measure(None, "unavailable", "denials.csv cannot be read")
     else:
-        injected = injections(entries, denials)
-        measures.update(injected_measures(injected))
+        injected = injections(entries, denials, None if lines is None else tool_results(events))
+        block_rows = rendered_blocks(entries, injected)
+        measures.update(injected_measures(injected, block_rows))
+    measures["sandbox_denials_seen"] = (measure(None, "unavailable", "denials.csv cannot be read") if denials is None
+                                        else sandbox_denials_seen(denials))
     if files:
         tokens, checks = token_measures(entries, result[1] if result else None)
     else:
@@ -1252,6 +1340,7 @@ def extract_attempt(attempt: Path, setup: Setup, head: str) -> dict[str, bytes]:
             "visible.csv": _csv(VISIBLE_COLUMNS, blocks),
             "test_bytes.csv": _csv(TEST_BYTES_COLUMNS, rows),
             "injected.csv": _csv(INJECTED_COLUMNS, injected),
+            "rendered_blocks.csv": _csv(BLOCK_COLUMNS, block_rows),
             "governed_sequence.csv": _csv(SEQUENCE_COLUMNS, sequence),
             "detours.csv": _csv(DETOUR_COLUMNS, detour_rows),
             "fix_cycles.csv": _csv(FIX_CYCLE_COLUMNS, cycle_rows)}
