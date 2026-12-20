@@ -7,6 +7,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
 import os
 import platform
@@ -18,7 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tables import Refused
-from tables import frozen, releases
+from tables import confirmatory, cost, describe, frozen, levels, releases, svg
 from tables.frozen import git, head_file, sha256
 
 ANALYSIS = Path(__file__).resolve().parents[1]
@@ -104,11 +106,15 @@ def run(args, setup: Setup) -> Path:
     if args.stage != "enumerate":
         checked = releases.check(setup, args, matrix)
     files.update(checked["files"])
+    tables: dict[str, bytes] = {}
+    if args.stage == "results":
+        tables = results_outputs(repo, checked, matrix, files)
     inputs = {"stage": args.stage, "commit": head, "python": platform.python_version(),
               "spec_sha256": None if spec is None else sha256(spec),
               "matrix_sha256": info["matrix_sha256"], "margin_sha256": info["margin_sha256"],
               "segment": checked["segment"], "releases": checked["releases"], "files": dict(sorted(files.items()))}
-    outputs = {"inputs.json": (json.dumps(inputs, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")}
+    outputs = dict(tables)
+    outputs["inputs.json"] = (json.dumps(inputs, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
 
     results.mkdir(parents=True, exist_ok=True)
     temporary = Path(tempfile.mkdtemp(prefix=f".tables-{short}-", dir=results))
@@ -122,3 +128,68 @@ def run(args, setup: Setup) -> Path:
         shutil.rmtree(temporary, ignore_errors=True)
         raise
     return folder
+
+
+def csv_bytes(columns, rows: list[dict]) -> bytes:
+    """Cycle 2 detail 3: UTF-8, LF, the header, every field through describe.text."""
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(columns)
+    for row in rows:
+        writer.writerow([describe.text(row.get(c)) for c in columns])
+    return buffer.getvalue().encode("utf-8")
+
+
+def _csv(data: bytes) -> tuple[list[str], list[dict]]:
+    reader = csv.DictReader(io.StringIO(data.decode("utf-8"), newline=""))
+    rows = list(reader)
+    return list(reader.fieldnames or []), rows
+
+
+def results_outputs(repo: Path, checked: dict, matrix, files: dict) -> dict[str, bytes]:
+    """Cycle 2 detail 2, 3, 5–9: the matrix release's own files checked, then the outputs of `results`."""
+    folder = Path(checked["matrix_folder"])
+    names = ["cells.csv", "pairs.csv", "matrix.svg"] + [matrix.FOREST.format(column=c) for c in matrix.COLUMNS]
+    data = {}
+    for name in names:
+        try:
+            data[name] = releases.read(folder / name)
+        except OSError as exc:
+            raise Refused(f"{name} cannot be read in the matrix release {folder} ({exc})")
+        files[f"matrix/{name}"] = sha256(data[name])
+    try:
+        cells_header, cells = _csv(data["cells.csv"])
+        pairs_header, pairs = _csv(data["pairs.csv"])
+    except (UnicodeDecodeError, csv.Error) as exc:
+        raise Refused(f"cells.csv or pairs.csv does not parse ({exc})")
+    confirmatory.check_matrix_files(cells, cells_header, pairs, pairs_header, matrix)
+    predictions = head_file(repo, "protocol/PREDICTIONS.md")
+    if predictions is None:
+        raise Refused("protocol/PREDICTIONS.md is not in HEAD")
+    files["S1/protocol/PREDICTIONS.md"] = sha256(predictions)
+
+    label = levels.label
+    sections = confirmatory.prediction_sections(predictions.decode("utf-8"), sorted(matrix.CONFIRMATORY.values()))
+    out = {"t3.csv": csv_bytes(confirmatory.t3_columns(matrix), confirmatory.t3_rows(cells, matrix, sections, label)),
+           "predictions.md": predictions,
+           "f1-matrix.svg": data["matrix.svg"]}
+    for column in matrix.COLUMNS:
+        out[f"f2-{matrix.FOREST.format(column=column)}"] = data[matrix.FOREST.format(column=column)]
+    f3 = confirmatory.f3_rows(pairs, checked["measures"], checked["schedule"], matrix)
+    out["f3.csv"] = csv_bytes(confirmatory.F3_COLUMNS, f3)
+    out["f3.svg"] = svg.f3_svg(f3, [f"{a} {matrix.MINUS} {b}" for a, b in matrix.COMPARISONS]).encode("utf-8")
+    h3 = next(k for k, v in matrix.CONFIRMATORY.items() if v == "H3")
+    h3_blocks = {p["block"] for p in pairs
+                 if p.get("comparison") == f"{h3[0]} {matrix.MINUS} {h3[1]}" and p.get("column") == h3[2]}
+    r4_rows, r4_blocks = cost.r4(checked["runs"], checked["measures"], checked["schedule"], h3_blocks, label)
+    out["r4.csv"] = csv_bytes(cost.R4_COLUMNS, r4_rows)
+    out["r4_blocks.csv"] = csv_bytes(cost.R4_BLOCK_COLUMNS, r4_blocks)
+    out["h3_bytes.csv"] = csv_bytes(cost.H3_BYTES_COLUMNS, cost.h3_bytes(checked["runs"], label))
+    t6 = cost.t6(checked["runs"], label)
+    out["t6.csv"] = csv_bytes(cost.T6_COLUMNS, t6)
+    out["t6_summary.csv"] = csv_bytes(cost.T6_SUMMARY_COLUMNS, cost.t6_summary(t6, label))
+    for name in ("f1-matrix.svg",) + tuple(f"f2-{matrix.FOREST.format(column=c)}" for c in matrix.COLUMNS):
+        source = "matrix.svg" if name == "f1-matrix.svg" else name[3:]
+        if sha256(out[name]) != files[f"matrix/{source}"]:
+            raise Refused(f"{name} differs from the release's {source}")
+    return out

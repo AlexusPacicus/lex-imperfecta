@@ -120,6 +120,7 @@ def check(setup, args, matrix) -> dict:
     margin = head_file(repo, "protocol/margin.py")
     if margin is None or matrix_inputs.get("margin_sha256") != sha256(margin):
         raise Refused("the matrix release was made with another margin.py than HEAD's")
+    seal(repo, keys, folders["extract"], str(matrix_inputs.get("commit", "")), files)
 
     schedule_bytes = head_file(repo, "protocol/schedule.csv")
     if schedule_bytes is None:
@@ -130,7 +131,9 @@ def check(setup, args, matrix) -> dict:
         matrix._read_measures(measures_csv, schedule)
     except matrix.Refused as exc:
         raise Refused(f"measures.csv fails specs/analysis.md's R1 or R2: {exc}")
-    validity = {row.get("row"): row.get("valid") for row in _rows(measures_csv)}
+    measures_list = _rows(measures_csv)
+    measures_rows = {row.get("row"): row for row in measures_list}
+    validity = {row.get("row"): row.get("valid") for row in measures_list}
 
     try:
         index_bytes = read(runs / "index.csv")
@@ -154,7 +157,7 @@ def check(setup, args, matrix) -> dict:
         if lines:
             valid.append((row, lines[0]))
 
-    records, read_bytes = {}, {}
+    records, read_bytes, runs_out = {}, {}, []
     for row, line in valid:
         key = line["key"]
         sources = (("run.json", runs / key / "run.json", f"runs/{key}/run.json", "the kept root"),
@@ -194,6 +197,10 @@ def check(setup, args, matrix) -> dict:
         if sj.get("status") != "scored":
             raise Refused(f"{key}: its score is {sj.get('status')}")
         records[key] = run
+        mrow = measures_rows[row["row"]]
+        runs_out.append({"key": key, "row": row["row"], "block": row["block"], "condition": row["condition"],
+                         "classify_commit": mrow.get("classify_commit", ""), "score_commit": mrow.get("score_commit", ""),
+                         "measures": ej.get("measures") if isinstance(ej.get("measures"), dict) else {}})
 
     recorded = measures_inputs.get("records")
     if not isinstance(recorded, dict) or set(recorded) != set(records):
@@ -209,4 +216,38 @@ def check(setup, args, matrix) -> dict:
         raise Refused("version segments: " + "; ".join(
             f"model {s['model']}, client {s['client_version']} ({s['runs']} runs)" for s in segs))
     segment = {"model": segs[0]["model"], "client_version": segs[0]["client_version"]} if segs else None
-    return {"releases": releases, "files": files, "segment": segment}
+    return {"releases": releases, "files": files, "segment": segment, "runs": runs_out,
+            "measures": measures_list, "schedule": schedule, "matrix_folder": folders["matrix"],
+            "pairs_blocks": None}
+
+
+SEAL = "SEALED.md"                                                            # cycle 2 detail 1
+SEALED_ITEMS = ("lock-1.json", "lock-2.json", "t2.json")
+
+
+def seal(repo: Path, keys: Path, extract: Path, matrix_commit: str, files: dict) -> None:
+    """Cycle 2 detail 1 (ADDITIONS.md, B2): both locks and t2.json sealed in SEALED.md, in the tree of
+    the matrix release's commit and unchanged at HEAD. Raises Refused; adds the files read."""
+    from score import fixed_items
+    from tables.frozen import git
+    try:
+        t2 = read(extract / "t2.json")
+    except OSError as exc:
+        raise Refused(f"t2.json cannot be read in {extract} ({exc})")
+    files["extract/t2.json"] = sha256(t2)
+    sealed = None
+    if matrix_commit:
+        done = git(repo, "cat-file", "blob", f"{matrix_commit}:{SEAL}")
+        sealed = done.stdout if done.returncode == 0 else None
+    if sealed is None:
+        raise Refused(f"no seal: {SEAL} is not in the matrix release's commit, so the matrix was not produced after the seal")
+    at_head = head_file(repo, SEAL)
+    if at_head != sealed:
+        raise Refused(f"the seal at HEAD is absent or differs from the one in the matrix release's commit ({SEAL})")
+    files[f"S1/{SEAL}"] = sha256(at_head)
+    items = fixed_items(sealed.decode("utf-8", "replace"))
+    actual = {"lock-1.json": sha256(read(keys / "lock-1.json")), "lock-2.json": sha256(read(keys / "lock-2.json")),
+              "t2.json": sha256(t2)}
+    for name in SEALED_ITEMS:
+        if items.get(name) != actual[name]:
+            raise Refused(f"the seal has no row for {name}, or another SHA-256 than the file read")

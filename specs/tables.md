@@ -342,7 +342,8 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   8. **R4 beside H3** (`tables/cost.py`; deviation 7). For each block of the schedule, ascending, its
      C and B-hook rows. Reasons, in this order: `C row invalid`, `B-hook row invalid`; for each of
      `visible_bytes`, `output_tokens`, `reasoning_tokens` (extract's), `<measure> <availability> in
-     C`, then `in B-hook`, when not known; then `<measure> 0 in B-hook`. A block with none is in the
+     C`, then `in B-hook`, when not known; then `<measure> 0 in B-hook`, all three for one measure
+     before the next (the green's reading, 20 December 2026). A block with none is in the
      common subset, its ratios C/B-hook exact (`Fraction`), a zero numerator kept. `r4_blocks.csv`:
      `label("R4_ratios")`, `block`, `c_key`, `b_hook_key`, `c_classify_commit`, `c_score_commit`,
      `b_hook_classify_commit`, `b_hook_score_commit` (empty for an invalid row), `included` (`yes`,
