@@ -79,9 +79,13 @@ Study 1 · Report template · 15 December 2026 · No results entered
 
 ## Appendices
 
+### Per-mutant detection profiles
+
+[Post-registration exploratory, 20 December 2026. Include the T5 appendix count table and heatmap for all 154 non-floor mutants by rule and condition. Report first-verdict detections over evaluable runs, exclusions by cause and the four paired C versus B-hook counts per mutant with their own denominators. Distinguish missing cells from zero.]
+
 ### Binary sensitivity
 
-[Show attainable H1, H2 and H4 configurations for 16, 18 and 20 pairs. Distinguish configuration counts from power. Report bounds for missing binary outcomes, possible sign changes and invalid rows separately from official intervals and verdicts.]
+[Show attainable H1, H2 and H4 configurations for each complete pair count from 16 through 20. Distinguish configuration counts from power. Report bounds for missing binary outcomes, possible sign changes and invalid rows separately from official intervals and verdicts.]
 
 ### Write mechanisms by entry type
 

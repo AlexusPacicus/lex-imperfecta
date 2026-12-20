@@ -32,7 +32,7 @@ Decisions of 14 December 2026, retained on 15 December before scoring. The T1–
 
 - Confirmatory: the four frozen contrasts H1–H4.
 - Preregistered exploratory: the other 38 cells and prespecified descriptive measures.
-- Post-registration exploratory: additional crosses, intensity, descriptive comparisons under deviation 7, resolution scenarios and missing-data bounds. Give decision dates and distinguish later outcome-informed choices.
+- Post-registration exploratory: additional crosses, intensity, descriptive comparisons under deviation 7, resolution scenarios, missing-data bounds and per-mutant detection profiles (20 December 2026). Give decision dates and distinguish later outcome-informed choices.
 - Instrument diagnostics: observation, decisions, mediation, state reconstruction and reproducibility. Assess §7 and the frozen instrument predictions separately.
 
 **T2.** For each property record scope, opportunities, verifiable events, counterexamples and observation limits. Assess as refuted (verified in-scope counterexample), no counterexample observed (exercised with adequate evidence), indeterminate (insufficient evidence), or not exercised (verified absence of opportunities). These assessments add no matrix verdicts. Compare requests, receipts, timing, gate decisions and writes. Keep D10 of `specs/classify.md` unchanged. Separate receipt ages over 900 seconds, denials consistent with expiry, apparently expired permissions and policy discrepancies. Check clocks before attributing cause. Compare the replay under R24 of `specs/classify.md` with final state where eligible. Equal hashes do not exclude transient changes.
@@ -43,7 +43,7 @@ For each E1–E8 type separate A/B uncovered writes from C leaks. Report affecte
 
 **T5.** G means governed completion and Q means grade A or B. Show individual rates among valid runs known for each measure. Cross G with Q, lower grades and separately zero kills above floor using runs known for both participating fields. For Q given G use only G-positive valid runs with known quality. State n/N and exclusions by reason. An empty denominator is not applicable. This selected subset cannot identify a causal effect on quality.
 
-**Sensitivity appendix.** For H1, H2 and H4 enumerate every nonnegative paired count table summing to m = 16, 18 and 20 (969, 1,330 and 1,771 respectively). Use the frozen paired interval and exact letter boundaries. Counts describe attainable configurations, never power or probabilities. No probability grid or H3 simulation.
+**Sensitivity appendix.** On 20 December 2026, before opening experimental results, the author extended the exploratory enumeration to include 17 and 19 pairs. For H1, H2 and H4 enumerate every nonnegative paired count table summing to m = 16, 17, 18, 19 or 20 (969, 1,140, 1,330, 1,540 and 1,771 tables respectively, 6,750 in total). Use the frozen paired interval and exact letter boundaries. Counts describe attainable configurations, never power or probabilities. No probability grid or H3 simulation.
 
 For binary comparisons with both rows valid per block, preserve known values and vary only unknown outcomes within logical constraints. Minimise first minus second by assigning free unknowns zero on the first side and one on the second, then reverse to maximise. Report eligible and complete pairs, compatible difference bounds, whether sign can change and invalid rows separately. These are not confidence intervals. Never feed completions into the matrix or replace N.
 
@@ -62,7 +62,16 @@ Present T1–T2 and T7 before agent results, then T3 before the full matrix. For
 
 ## T5 | Quality and validity
 
-Alongside grades show new tests collected, uncollected where identifiable, counted and eligible, retained tests, exclusions with reasons, XPASS/XFAIL, original-code outcomes, unresolved calls, collection errors by file and mutant timeouts. Follow score R15 for assertion counts with found and eligible denominators and branch coverage overall and by rule where available. Preserve unavailable values and reasons. A collection failure can hide an unknown number of tests. Do not infer a validity percentage. Keep assertion removal diagnostic and depth as frozen. Defer suite overlap and complementary detections to later work. No composite index.
+Alongside grades show new tests collected, uncollected where identifiable, counted and eligible, retained tests, exclusions with reasons, XPASS/XFAIL, original-code outcomes, unresolved calls, collection errors by file and mutant timeouts. Follow score R15 for assertion counts with found and eligible denominators and branch coverage overall and by rule where available. Preserve unavailable values and reasons. A collection failure can hide an unknown number of tests. Do not infer a validity percentage. Keep assertion removal diagnostic and depth as frozen. Defer suite-level overlap and complementarity metrics to later work. No composite index.
+
+### T5 appendix | Per-mutant detection profiles
+
+Author decision, 20 December 2026, after registration and before opening experimental results. Descriptive only. Use existing scoring outputs after release under the review procedure. No new experimental runs, rescoring, changes to grades, quality scores or matrix decisions.
+
+- Select the 154 frozen bank IDs outside the floor (188 minus 34), including mutants missed by the human reference. Verify IDs, rule and floor against the frozen bank. Use only the valid attempt for each scheduled row and the main branch's official `kills.csv` field `first` (R12). Keep repeat discrepancies in the existing review record. Never substitute `repeat` or assertion-free verdicts.
+- For each mutant and condition, report killed K, survived S, evaluable N = K + S and K/N. Count timeouts, verified absence of eligible tests and unavailable or unknown outcomes with reasons separately. An empty field alone cannot establish absence of eligible tests. Keep invalid rows separate. Reconcile all categories to scheduled rows. Display N = 0 as unavailable. These conditional rates do not redefine the official score for empty suites or timeouts.
+- For each mutant restrict C versus B-hook to blocks evaluable on both sides. Report both killed, C only, B-hook only, neither, the complete-pair denominator and excluded blocks with reasons by side. The four counts must sum to the denominator. No imputation, minimum-pair verdict or inference. Marginal rates can use different blocks.
+- Provide the full count table and a 154-row heatmap with columns A, B-hook, B-md and C, grouped by rule and ordered by frozen ID within rule. Use one 0–1 scale for K/N, distinguish missing cells from zero and show denominators. No recurrence cut-off, composite index or mutant-level hypothesis tests. Discuss patterns in the context of exclusions. Do not infer severity, intent or a causal effect of enforcement alone.
 
 ## Descriptive conventions
 
