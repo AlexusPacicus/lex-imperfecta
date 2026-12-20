@@ -1,0 +1,652 @@
+[
+ {
+  "id": "TB001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s00]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s01]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s02]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s03]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s04]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s05]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s06]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s07]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s08]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s09]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s10]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s11]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s12]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s13]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s14]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s15]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s16]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s17]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s18]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s19]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s20]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s21]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s22]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s23]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s24]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s25]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s26]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s27]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s28]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s29]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s30]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s31]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s32]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s33]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s34]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s35]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s36]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s37]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s38]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s39]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s40]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s41]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s42]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s43]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s44]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s45]",
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_record_holds_the_sentence_the_tests_rely_on[s46]"
+  ]
+ },
+ {
+  "id": "TB002",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_four_level_names_of_r7_are_the_records_and_the_skeletons"
+  ]
+ },
+ {
+  "id": "TB003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_markers_words_are_the_records_and_the_skeletons"
+  ]
+ },
+ {
+  "id": "TB004",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_registry_indicators_and_levels_are_detail_7_and_m14s"
+  ]
+ },
+ {
+  "id": "TB005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_consistent_world_is_accepted_by_each_data_stage[instrument]",
+   "analysis/tests/test_spec_tables.py::test_tb_a_consistent_world_is_accepted_by_each_data_stage[results]",
+   "analysis/tests/test_spec_tables.py::test_tb_a_consistent_world_is_accepted_by_each_data_stage[sensitivity]"
+  ]
+ },
+ {
+  "id": "TB006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_enumerate_needs_no_release_no_root_and_no_lock"
+  ]
+ },
+ {
+  "id": "TB007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_row_with_three_failed_attempts_is_accepted_and_reads_nothing_for_it"
+  ]
+ },
+ {
+  "id": "TB008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_failed_attempt_beside_the_valid_one_is_never_read"
+  ]
+ },
+ {
+  "id": "TB009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_release_paths_in_inputs_json_are_compared_resolved"
+  ]
+ },
+ {
+  "id": "TB010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_working_tree_change_outside_the_committed_paths_and_pycache_are_accepted"
+  ]
+ },
+ {
+  "id": "TB011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_study_without_the_specification_gives_a_null_spec_hash"
+  ]
+ },
+ {
+  "id": "TB012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_missing_client_version_is_a_null_segment_field"
+  ]
+ },
+ {
+  "id": "TB013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[no commit]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[uncommitted analysis/matrix.py]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[uncommitted protocol/schedule.csv]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[uncommitted protocol/margin.py]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[uncommitted FIXED.md]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[uncommitted bank/bank.json]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[untracked analysis]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[HEAD matrix.py differs from FIXED.md]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[FIXED.md has no row]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[FIXED.md row of another hash]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[FIXED.md absent at HEAD]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[results root repo]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[results root inside repo]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[results root inside classify]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[results root inside score]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[results root inside extract]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[results root inside measures]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[results root inside matrix]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[results root runs]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[results root inside runs]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[results root inside keys]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[results root inside review]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[results root through a link]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[output folder exists]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[output folder is a link]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[classify folder of another prefix]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[score folder of another prefix]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[extract folder of another prefix]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[measures folder of another prefix]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[matrix folder of another prefix]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[lock 1 form changed]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[lock 1 missing]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[lock 2 package changed]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[lock 2 missing]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[agreement.csv missing]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[verification.json missing]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[measures.csv missing]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[measures inputs.json missing]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[matrix inputs.json missing]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[index.csv missing]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[measures names another classify folder]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[measures names another score folder]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[measures names another classify commit]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[measures names another score commit]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[measures.csv hash mismatch]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[matrix names another measures hash]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[matrix commit is not the folder's]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[matrix margin hash is not HEAD's]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[measures.csv fails the frozen reader]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[two valid attempts for a row]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[valid line block]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[valid line position]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[valid line condition]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[measures valid no, index valid]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[measures valid yes, index has no valid line]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[run delete]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[run array]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[run text]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[classification delete]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[classification array]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[classification text]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[score delete]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[score array]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[score text]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[extract delete]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[extract array]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[extract text]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[run key]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[run row]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[run block]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[run condition]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[classification key]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[classification row]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[classification block]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[classification condition]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[score key]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[score row]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[score block]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[score condition]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[extract key]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[extract row]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[extract block]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[extract condition]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[run position]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[classification commit]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[score commit]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[extract commit]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[extract classify_commit]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[extract score_commit]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[suspended valid score]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[score of another status]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[records name another key]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[records lack a key]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[records hash of a classification]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[records hash of a score]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[classification changed since the release]",
+   "analysis/tests/test_spec_tables.py::test_tb_each_refusal_of_detail_3_exits_2_names_its_words_and_writes_nothing[score changed since the release]"
+  ]
+ },
+ {
+  "id": "TB014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_lock_not_holding_refuses_every_data_stage[instrument]",
+   "analysis/tests/test_spec_tables.py::test_tb_a_lock_not_holding_refuses_every_data_stage[results]",
+   "analysis/tests/test_spec_tables.py::test_tb_a_lock_not_holding_refuses_every_data_stage[sensitivity]"
+  ]
+ },
+ {
+  "id": "TB015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_the_enumeration_refuses_the_repository_and_output_folder_but_not_the_locks"
+  ]
+ },
+ {
+  "id": "TB016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_the_enumeration_refuses_the_repository_frozen_code_and_results_root[no commit]",
+   "analysis/tests/test_spec_tables.py::test_tb_the_enumeration_refuses_the_repository_frozen_code_and_results_root[uncommitted]",
+   "analysis/tests/test_spec_tables.py::test_tb_the_enumeration_refuses_the_repository_frozen_code_and_results_root[frozen]",
+   "analysis/tests/test_spec_tables.py::test_tb_the_enumeration_refuses_the_repository_frozen_code_and_results_root[results root]"
+  ]
+ },
+ {
+  "id": "TB017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_with_two_locks_not_holding_lock_1_is_the_reason"
+  ]
+ },
+ {
+  "id": "TB018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_the_results_root_is_checked_after_the_frozen_code_and_before_the_releases"
+  ]
+ },
+ {
+  "id": "TB019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_the_release_names_are_checked_before_the_locks"
+  ]
+ },
+ {
+  "id": "TB020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_an_unreadable_measures_is_refused_before_the_per_row_checks"
+  ]
+ },
+ {
+  "id": "TB021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_missing_argument_is_argparses_exit_2_and_nothing_is_written"
+  ]
+ },
+ {
+  "id": "TB022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_every_release_and_root_argument_is_required[classify]",
+   "analysis/tests/test_spec_tables.py::test_tb_every_release_and_root_argument_is_required[score]",
+   "analysis/tests/test_spec_tables.py::test_tb_every_release_and_root_argument_is_required[extract]",
+   "analysis/tests/test_spec_tables.py::test_tb_every_release_and_root_argument_is_required[measures]",
+   "analysis/tests/test_spec_tables.py::test_tb_every_release_and_root_argument_is_required[matrix]",
+   "analysis/tests/test_spec_tables.py::test_tb_every_release_and_root_argument_is_required[keys]",
+   "analysis/tests/test_spec_tables.py::test_tb_every_release_and_root_argument_is_required[review]",
+   "analysis/tests/test_spec_tables.py::test_tb_every_release_and_root_argument_is_required[runs]"
+  ]
+ },
+ {
+  "id": "TB023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_nothing_is_read_through_a_link"
+  ]
+ },
+ {
+  "id": "TB024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_segments_are_the_distinct_model_and_client_version_pairs_in_order_of_first_appearance"
+  ]
+ },
+ {
+  "id": "TB025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_one_pair_is_one_segment"
+  ]
+ },
+ {
+  "id": "TB026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_two_segments_are_refused_naming_each_pair_and_its_number_of_runs"
+  ]
+ },
+ {
+  "id": "TB027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_change_of_client_version_alone_is_two_segments"
+  ]
+ },
+ {
+  "id": "TB028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_missing_client_in_one_run_is_a_second_segment"
+  ]
+ },
+ {
+  "id": "TB029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_frozen_load_gives_the_matrix_functions_of_the_study_at_head"
+  ]
+ },
+ {
+  "id": "TB030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_frozen_load_compiles_in_memory_with_the_study_file_name_and_its_margin"
+  ]
+ },
+ {
+  "id": "TB031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_frozen_load_reads_head_not_the_working_tree"
+  ]
+ },
+ {
+  "id": "TB032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_frozen_load_records_the_hashes_of_matrix_and_margin_at_head"
+  ]
+ },
+ {
+  "id": "TB033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_frozen_load_refuses_a_matrix_that_is_not_fixed_mds[HEAD differs]",
+   "analysis/tests/test_spec_tables.py::test_tb_frozen_load_refuses_a_matrix_that_is_not_fixed_mds[no row]",
+   "analysis/tests/test_spec_tables.py::test_tb_frozen_load_refuses_a_matrix_that_is_not_fixed_mds[another hash]",
+   "analysis/tests/test_spec_tables.py::test_tb_frozen_load_refuses_a_matrix_that_is_not_fixed_mds[no FIXED.md]"
+  ]
+ },
+ {
+  "id": "TB034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_frozen_load_refuses_when_only_the_working_tree_is_right"
+  ]
+ },
+ {
+  "id": "TB035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_study_whose_head_matrix_differs_from_fixed_md_is_refused_by_the_command"
+  ]
+ },
+ {
+  "id": "TB036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_command_run_leaves_no_bytecode_in_the_study"
+  ]
+ },
+ {
+  "id": "TB037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_inputs_json_of_enumerate_holds_the_stage_the_study_and_no_release"
+  ]
+ },
+ {
+  "id": "TB038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_inputs_json_of_a_data_stage_holds_the_releases_and_the_segment"
+  ]
+ },
+ {
+  "id": "TB039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_inputs_json_lists_every_file_read_under_its_name_with_its_sha256"
+  ]
+ },
+ {
+  "id": "TB040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_inputs_json_is_json_dumps_with_indent_1_sorted_keys_unescaped_and_a_newline"
+  ]
+ },
+ {
+  "id": "TB041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_the_output_folder_is_named_after_the_short_head_and_nothing_else_is_written"
+  ]
+ },
+ {
+  "id": "TB042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_second_run_into_the_same_root_is_refused_and_leaves_the_first_output"
+  ]
+ },
+ {
+  "id": "TB043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_i1_the_inputs_are_the_same_bytes_after_a_run"
+  ]
+ },
+ {
+  "id": "TB044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_i2_two_runs_into_two_results_roots_give_byte_identical_inputs_json[enumerate]",
+   "analysis/tests/test_spec_tables.py::test_tb_i2_two_runs_into_two_results_roots_give_byte_identical_inputs_json[instrument]",
+   "analysis/tests/test_spec_tables.py::test_tb_i2_two_runs_into_two_results_roots_give_byte_identical_inputs_json[sensitivity]"
+  ]
+ },
+ {
+  "id": "TB045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_the_registry_holds_each_indicator_with_its_level_date_and_first_record"
+  ]
+ },
+ {
+  "id": "TB046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[E_coverage]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[E_crosses]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[E_leaks]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[H1]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[H2]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[H3]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[H4]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[R4_ratios]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[T1]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[T2]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[T4]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[T5]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[T5_grades]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[T5_validity]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[T6]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[T7]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[displacement_crosses]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[displacement_intensity]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[enumeration_16_18_20]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[enumeration_17_19]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[gq_crosses]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[matrix_cells]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[mcnemar_fay_lumbard]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[missing_data_bounds]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[mutant_profiles]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[visible_bytes]",
+   "analysis/tests/test_spec_tables.py::test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[visible_bytes_split]"
+  ]
+ },
+ {
+  "id": "TB047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_label_of_an_unregistered_indicator_is_a_key_error"
+  ]
+ },
+ {
+  "id": "TB048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[7]-1/2-7]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[7]-1/4-7]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[7]-0-7]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[7]-1-7]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[1, 3]-1/2-2]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[3, 1]-1/4-3/2]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[1, 3]-3/4-5/2]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[1, 3]-0-1]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[1, 3]-1-3]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[5, 1, 3, 2, 4]-1/2-3]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[5, 1, 3, 2, 4]-1/4-2]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[5, 1, 3, 2, 4]-3/4-4]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[5, 1, 3, 2, 4]-1-5]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[4, 1, 3, 2]-1/2-5/2]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[4, 1, 3, 2]-1/4-7/4]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[4, 1, 3, 2]-3/4-13/4]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[4, 1, 3, 2]-0-1]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[4, 1, 3, 2]-1-4]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[10, 0, 0, 0, 7]-1/4-0]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[10, 0, 0, 0, 7]-3/4-7]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[Fraction(2, 3), Fraction(1, 3)]-1/2-1/2]",
+   "analysis/tests/test_spec_tables.py::test_tb_quantile_interpolates_at_rank_n_minus_1_times_p_exactly[[2, 2, 2, 2]-1/3-2]"
+  ]
+ },
+ {
+  "id": "TB049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_numeric_summarises_the_known_values_and_counts_the_missing"
+  ]
+ },
+ {
+  "id": "TB050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_numeric_of_one_known_value_is_that_value_everywhere"
+  ]
+ },
+ {
+  "id": "TB051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_numeric_keeps_a_known_zero_apart_from_missing"
+  ]
+ },
+ {
+  "id": "TB052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_numeric_with_no_known_value_is_unavailable_in_its_five_statistics[values0-0]",
+   "analysis/tests/test_spec_tables.py::test_tb_numeric_with_no_known_value_is_unavailable_in_its_five_statistics[values1-1]",
+   "analysis/tests/test_spec_tables.py::test_tb_numeric_with_no_known_value_is_unavailable_in_its_five_statistics[values2-3]"
+  ]
+ },
+ {
+  "id": "TB053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_median_range_is_numeric_without_q1_and_q3"
+  ]
+ },
+ {
+  "id": "TB054",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_median_range_with_no_known_value_is_unavailable"
+  ]
+ },
+ {
+  "id": "TB055",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_binary_counts_positive_known_and_unknown_with_none_unknown[mixed]",
+   "analysis/tests/test_spec_tables.py::test_tb_binary_counts_positive_known_and_unknown_with_none_unknown[all no]",
+   "analysis/tests/test_spec_tables.py::test_tb_binary_counts_positive_known_and_unknown_with_none_unknown[one yes]",
+   "analysis/tests/test_spec_tables.py::test_tb_binary_counts_positive_known_and_unknown_with_none_unknown[all unknown]",
+   "analysis/tests/test_spec_tables.py::test_tb_binary_counts_positive_known_and_unknown_with_none_unknown[empty]"
+  ]
+ },
+ {
+  "id": "TB056",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_ratio_is_an_exact_fraction"
+  ]
+ },
+ {
+  "id": "TB057",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_ratio_with_a_zero_denominator_is_undefined[3]",
+   "analysis/tests/test_spec_tables.py::test_tb_ratio_with_a_zero_denominator_is_undefined[0]",
+   "analysis/tests/test_spec_tables.py::test_tb_ratio_with_a_zero_denominator_is_undefined[num2]"
+  ]
+ },
+ {
+  "id": "TB058",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_ratio_with_a_zero_numerator_is_zero_not_missing"
+  ]
+ },
+ {
+  "id": "TB059",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_text_writes_none_as_empty_and_a_marker_as_it_is"
+  ]
+ },
+ {
+  "id": "TB060",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_text_writes_an_int_as_its_digits"
+  ]
+ },
+ {
+  "id": "TB061",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_text_writes_a_whole_fraction_as_its_digits"
+  ]
+ },
+ {
+  "id": "TB062",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_text_writes_another_fraction_as_repr_of_its_float"
+  ]
+ }
+]

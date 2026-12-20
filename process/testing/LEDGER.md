@@ -2352,3 +2352,48 @@ documented and not changed: `session_context`'s `context` is an empty object on 
 **Closed** (20 December 2026). The author kept `session_context`'s `context` `unavailable`, cause `text field missing`, with R16's
 limit (D11 of the record): in the four pilot attempts the field holds an empty object. No code changed; `specs/extraction.md`
 is closed at `e21eec0`.
+
+## analysis/tests, the tables (cycle 1: R1–R8)
+
+The first cycle of `specs/tables.md` (R1–R8 and "R1–R8 in detail" items 1–8: the command and its refusals in order, the frozen code, the version segments, the output folder's
+`inputs.json`, the levels registry, the descriptive conventions; section 8's I1–I4 and section 9's items 1, 3 and 10 as they apply; M1, M10 and M14) was written test-first, blind, by
+a Sonnet subagent that read the record, the skeleton (`f15c787`: `entry`, `frozen`, `releases`, `levels`, `describe`, each function returning an empty value), the producers' layouts
+(`matrix.py`'s `_read_measures` and `inputs.json`, `score.py`'s `table()` and `fixed_items`, extract's `provenance`, `review_packages.py`'s `lock_holds` and lock record, the harness's
+`run.json` head and index columns, `FIXED.md`'s table, `protocol/schedule.csv`) and the earlier cycles' builders, and nothing else. `test_spec_tables.py` and `tables_builders.py`
+build a synthetic world under `tmp_path` (a copy of a committed study repository holding a copy of `analysis/matrix.py` with a matching `FIXED.md` row, `protocol/margin.py`, a schedule of
+eight rows, `bank/bank.json` and a stand-in `specs/tables.md`; the five release folders; a key root and a review root whose two locks hold; a kept root with a failed attempt beside row 2's
+valid one) and run `entry.main(argv, setup=Setup(repo=<that copy>))` with HOME moved. They cover: the world accepted by `instrument`, `results` and `sensitivity` (exit 0, the folder's path
+as the one line of stdout, `inputs.json` alone) and `enumerate` with no release, root or lock; one test per refusal of detail 3 built from that world by one change (no commit, an uncommitted
+change in each of five paths and an untracked file, a HEAD `matrix.py` that is not FIXED.md's, no row, another hash, no FIXED.md, the results root in each given folder and root and through
+a link, the output folder existing as a folder and as a link, each release folder of another prefix, each lock not holding, each unreadable file, the measures release naming other folders or
+commits, the matrix release's three hashes and commit, `measures.csv` failing the frozen reader, two valid attempts, the valid line's block, position and condition, both disagreements on
+validity, each of the four per-attempt records missing, an array or not JSON, key, row, block, condition and position naming another, each commit field, a suspended score, `records` extra,
+missing and with another hash, and two version segments by model, by client version and by a missing client), each exit 2, stderr starting `tables: refused:` with the detail's words, nothing
+on stdout and the whole `tmp_path` unchanged; the order of detail 3 in five pairs; argparse's exit 2 for each missing argument and an unknown stage; acceptance criterion 1's accepted case (a row
+with three failed attempts and no folder anywhere, nothing of it among the files read; a failed attempt beside the valid one never read); detail 4 (`frozen.load` against `matrix.py` imported
+directly on six tables at two levels, `__file__` and the margin, HEAD and not the working tree, the two hashes, each refusal also when only the working tree is right, no bytecode); detail 5
+(`segments` by hand, two segments end to end with each pair and number of runs, a missing field `null`); detail 6 (the exact keys and values of `inputs.json` for `enumerate` and a data stage,
+every file read under its detail-6 name with its SHA-256, the bytes as `json.dumps(indent=1, sort_keys=True, ensure_ascii=False)` with a non-ASCII model, the folder named by the short HEAD,
+nothing else written, an existing folder refused, I1, I2 for three stages); detail 7 (the 27 indicators with level, date and first record, `label` for each, `KeyError`); detail 8 and criterion 3
+(`quantile` at (n − 1)p on 22 hand-computed sets, `numeric`, `median_range`, `binary`, `ratio`, `text`). 62 test functions, 278 cases (228 red, 50 guard), `process/testing/red_green_tables_1.json`
+(TB001–TB062: 58 red entries, 4 guard entries). Where the record is open the tests assert nothing or read it as the test's docstring says: `numeric`'s `n` is the number of known values;
+`frozen.load` returns the module beside its two hashes (the skeleton's docstring; the record says "the module"), and the tests accept either; a release's `commit` in `inputs.json` begins with the
+folder's suffix; `keys`, `review` and `runs` are `{"path"}` alone; the registry's date for the instrument diagnostic indicators is `None` or `2026-12-14`, for the confirmatory and
+preregistered ones `None`; a `review/` name is tolerated among the files read; the `run.json`, `classification.json`, `score.json` and `extract.json` identifiers are strings in the synthetic
+records and compared as strings.
+
+**Red.** `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_tables.py -q -p no:cacheprovider --basetemp=<scratch>/pt-red` (HOME in a temporary folder) at the skeleton `f15c787`:
+228 failed, 50 passed. The junit report shows each of the 228 failing in an `AssertionError` of its own (the exit code, then the folder, or the value) and none in an `ImportError`, `NameError`,
+`TypeError`, `KeyError`, `IndexError`, `FileNotFoundError` or fixture error; the 50 passing are the guard ids. To check the fixtures, a throwaway implementation of the five modules written in the
+scratch folder from the record (never in the repository) was loaded through a pytest plugin ahead of the skeleton: all 278 passed; it was not kept and the green does not come from it.
+
+**Guards.** Each guard was shown red alone on a copy of the record (`LEX_SPEC`, whitespace normalised) with one guarded text changed: for each of the 47 sentences `s00`–`s46` the last character of
+the sentence replaced (only that id failed); R7's list `instrument diagnostic` renamed (the level-names guard); every `` `undefined` `` unquoted (the markers guard and `s39`, which quotes it); detail 7's
+`2026-12-20` of `enumeration_17_19` and `mutant_profiles` changed to `2026-12-21` (the registry guard).
+
+Left untested: the exit 3 of detail 2 (an error of its own, nothing left under the folder's name) and the temporary name's own spelling (only that nothing but the folder remains); the default results
+root and the launcher `analysis/tables.py` (they point at the real repository and home); a results root that does not exist yet (the tests create it); the refusal's reason for a link read through
+(only the refusal); which of `agreement.csv` and `verification.json` the reason names; the order of the per-attempt checks among themselves beyond the pairs listed; a release folder whose name is
+`<prefix>-` with no commit; a repository whose `git status` fails; the lock reasons' text beyond "lock <n> does not hold"; a `run.json` whose `client` is not an object; non-string identifiers in
+the records; the second segment's reason with more than two segments; the contents of the matrix release beyond `inputs.json`; `S1/specs/tables.md` among the files read (neither required nor
+forbidden); `quantile` of values with `None` or a `p` as a float; `text` of a `bool` or a non-marker string; I2 across separate processes.
