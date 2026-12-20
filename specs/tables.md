@@ -315,27 +315,28 @@ checked against the documents).
   none), `unknown` (an empty `first` otherwise, or no `kills.csv`), `invalid row`.
 - **M13 · Heatmap scale.** One sequential ColorBrewer scale (9 steps, colour-blind safe), white with a
   cross for missing, N printed in each cell.
-- **M14 · Levels and dates**, checked against the documents on 20 December 2026. "Recorded" is the
-  first commit holding the text; the three working documents are not yet committed, so their dates rest
-  on their own text until the author commits them.
+- **M14 · Levels and dates**, checked against the documents on 20 December 2026 and confirmed by the
+  author the same day. The date of the decision and the first documentary record are kept apart: the
+  decision date is the one the decision's own text states; the first record is the earliest commit
+  holding that text. The three working documents are not yet committed, so their first record is
+  pending and this table names the commit once the author's commit exists.
 
-  | Indicator | Level | Decided | Evidence |
+  | Indicator | Level | Decision | First documentary record |
   |---|---|---|---|
   | H1–H4 (T3; the four solid cells of F1–F2) | confirmatory | protocol `v1.0` | tag `v1.0`, DOI 10.5281/zenodo.24763212 |
-  | The other 38 cells; T4–T6 prespecified descriptive measures; T5 grades | preregistered exploratory | protocol `v1.0` | §8, §9 ("Descriptive", "Exploratory") |
-  | R4 beside H3 (three ratio medians) | post-registration exploratory | 15 Dec 2026 | `DEVIATIONS.md` row 7; commit `142bc03` (15 Dec) |
-  | Additional crosses (displacement, G×Q), displacement intensity, missing-data bounds | post-registration exploratory | 14 Dec 2026 | reporting, "Decisions of 14 December 2026, retained on 15 December"; first recorded `142bc03` (15 Dec) |
-  | Configuration enumeration, m = 16, 18, 20 | post-registration exploratory | 14 Dec 2026 | as above, `142bc03` |
-  | Its extension to m = 17, 19 | post-registration exploratory | 20 Dec 2026 | working `specs/reporting.md` (`5b52a93d…`), "Sensitivity appendix"; guide, 20 December section; not committed |
-  | Per-mutant detection profiles | post-registration exploratory | 20 Dec 2026 | working `specs/reporting.md`, "T5 appendix" and the evidence-level list; not committed |
-  | Supplementary McNemar and Fay–Lumbard | post-registration exploratory | 18 Dec 2026 | `specs/binary_sensitivity.md` (untracked; file dated 18 Dec); guide, 18 December section; not committed |
-  | T1, T2, T5 validity, T7 | instrument diagnostic | — | reporting, "Instrument diagnostics" |
+  | The other 38 cells; T4–T6 prespecified descriptive measures; T5 grades | preregistered exploratory | protocol `v1.0` | tag `v1.0` (§8, §9 "Descriptive", "Exploratory") |
+  | F4 and the per-run visible bytes beside H3 | preregistered exploratory where §9's "Bytes of the visible output" covers them, post-registration otherwise (confirmed reading) | protocol `v1.0`; reporting R5, 15 Dec 2026 | tag `v1.0`; `142bc03` (15 Dec 2026) |
+  | R4 beside H3 (three ratio medians) | post-registration exploratory | 15 Dec 2026 (`DEVIATIONS.md` row 7) | `142bc03` (15 Dec 2026) |
+  | Additional crosses (displacement, G×Q), displacement intensity, missing-data bounds | post-registration exploratory | 14 Dec 2026 (reporting, "Decisions of 14 December 2026") | `142bc03` (15 Dec 2026) |
+  | Resolution scenarios, read as the configuration enumeration, m = 16, 18, 20 (confirmed reading) | post-registration exploratory | 14 Dec 2026 (as above) | `142bc03` (15 Dec 2026) |
+  | Its extension to m = 17, 19 | post-registration exploratory | 20 Dec 2026 (working `specs/reporting.md`, "Sensitivity appendix") | pending: the author's commit of `specs/reporting.md` |
+  | Per-mutant detection profiles | post-registration exploratory | 20 Dec 2026 (working `specs/reporting.md`, "T5 appendix") | pending: the author's commit of `specs/reporting.md` |
+  | Supplementary McNemar and Fay–Lumbard | post-registration exploratory | 18 Dec 2026 (`specs/binary_sensitivity.md`, first line) | pending: the author's commit of `specs/binary_sensitivity.md` |
+  | E1–E8 appendix | not stated in reporting (confirmed as such) | 14 Dec 2026 (reporting, "T4 and appendix") | `142bc03` (15 Dec 2026) |
+  | T1, T2, T5 validity, T7 | instrument diagnostic | reporting, "Evidence levels", 14 Dec 2026 | `142bc03` (15 Dec 2026) |
 
-  Three entries rest on Claude's reading and are the author's to confirm: "resolution scenarios" in
-  reporting's list has no output of its own here and is read as the configuration enumeration; F4 and
-  the visible bytes beside H3 are read as preregistered exploratory where §9's "Bytes of the visible
-  output" covers them and post-registration otherwise; the E1–E8 appendix's level is not stated in
-  reporting.
+  The publication guide (an untracked note) corroborates the 18 and 20 December decisions; it is no
+  documentary record here.
 
 ## 11. Proposed cycles (plain TDD, blind red, no blind review)
 
