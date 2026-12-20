@@ -2466,3 +2466,30 @@ repository) was loaded through a pytest plugin ahead of the skeleton: all 404 pa
 the ADDITIONS.md guard (`LEX_ADDITIONS`) with "sealed before" changed; the DEVIATIONS.md guard (`LEX_DEVIATIONS`) with "Retain zero numerators." changed; the builders' layout guard (`LEX_MATRIX`) on a copy of `analysis/matrix.py` with `CONDITIONS` reordered.
 
 Left untested: the exit 3; the order of the first three seal refusals among themselves (all say "seal"); the first_row, second_row and values of a missing F3 block, and the `<text class="missing">` content; the F3 SVG's other attributes and size; which of `y1`/`y2` and `cy` the SVG writes beyond the names the tests read; the reasons' separator in `r4_blocks.csv` beyond `;`; the ratio columns' names beyond containing the measure; the order of a block's reasons when a zero-denominator reason of an earlier measure meets a not-known reason of a later one (the item reads two ways); a heading holding two IDs; a heading inside a fenced block; CRLF predictions; `H1a`; a `cells.csv` with an extra row flagged `confirmatory` for a non-key comparison; blocks that are not integers; T3's behaviour when H3's `pairs.csv` rows are absent; `t6` for a measure absent from a run's `measures`; the default results root and launcher.
+
+**Gate** (the main session, 20 December 2026). Both tables files at the skeleton `f780dd5`: 92 failed, 312 passed. The junit
+report shows each of the 92 failing in an assertion, every red id of `red_green_tables_2.json` failing and every guard id
+passing, and no failing case outside the manifest (53 entries: 47 red, 6 guard). The sentence guard s00 of the second file
+(item 1's `SEALED.md`) was shown red alone on a copy of the record naming `SEAL.md` instead. Red committed as `1ec6291`.
+
+**The subagent's conduct** (its transcript, parsed: 49 tool calls over two runs; the first stopped on an API usage limit and
+was resumed with one message saying only that, the brief unchanged). It read the record, `ADDITIONS.md`, `DEVIATIONS.md`, the
+code and tests named in its brief and nothing else. `protocol/PREDICTIONS.md` appears in its commands only as the fictitious
+file its builders write into the study copies; the author's file was never opened. No command named a real data root or a
+forbidden document. It listed the scratchpad (`ls | head -20`), and so saw the names of the main session's files there
+(`tables2_green/`, the green prepared from the record, among them), opening none. As in cycle 1 it wrote an implementation of
+its own in the scratchpad (`ref/`) to test its fixtures, loaded through a pytest plugin; unlike cycle 1 it left it there, with
+its other scratch files, and said so. It deleted only folders it had made. To show its guards red it added three variables
+of its own beside `LEX_SPEC` (`LEX_ADDITIONS`, `LEX_DEVIATIONS`, `LEX_MATRIX`). It listed three changed cycle 1 cases that
+pass at the skeleton as `guard`, the manifest having no third kind.
+
+**Green** (`6d400f9`, the main session, written from the record while the red was written and before it was read). Both files
+pass at once, 404 cases, no test changed. One reading the subagent called open is put into the record in the green commit:
+item 8's reasons run per measure (C not known, B-hook not known, 0 in B-hook) before the next measure; the tests use only
+cases where both readings agree. Its other readings agree with the code: a section holds its heading line and deeper
+headings; a missing F3 block keeps its schedule rows; `value unknown` only for a valid row.
+
+**Proof.** `process/testing/verify_red_green.py --base 1ec6291 --final 6d400f9 --tests process/testing/red_green_tables_2.json
+--suite analysis/tests`: exit 0; 47 red entries fail at the base and pass at the final commit, each alone, 6 guard entries pass at
+both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-tables2-1-6d400f9.txt`.
+The repository has no CI.
