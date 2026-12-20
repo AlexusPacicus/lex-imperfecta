@@ -79,7 +79,8 @@ nothing in the attempt, the classification or the score, and imports from `analy
   of visible output"; `specs/reporting.md`, "Report denied or refused bytes separately"; the
   author's precision 3, 15 December 2026.
 - R6. **Duplication factor.** Proposal bytes divided by the bytes of the `wrote` calls with at least
-  one governed write (`writes.csv`, `governed` `yes`); `undefined` when that denominator is 0.
+  one governed write (`writes.csv`, `governed` `study`: R13 of `specs/classify.md`, its first list);
+  `undefined` when that denominator is 0.
   Source: `definitions.md`, "Duplication factor"; `specs/reporting.md`, R4, "For duplication report
   undefined when no governed write bytes qualify."
 - R7. **Test-code bytes B.** Per R1–R2 of `specs/reporting.md`. The initial bytes of a path are S1's
@@ -157,8 +158,10 @@ nothing in the attempt, the classification or the score, and imports from `analy
      and R6 are `unknown`, cause `classification unknown`; the total, `thinking_blocks` and R8 stay
      available.
   5. **R6**: `duplication_factor`, `visible_bytes_proposal / d` as Python divides two integers, `d` the
-     bytes of the `wrote` blocks whose call has at least one row of `writes.csv` with `governed` `yes`;
-     `undefined`, cause `no governed write bytes`, when `d` is 0.
+     bytes of the `wrote` blocks whose call has at least one row of `writes.csv` with `governed` `study`;
+     `undefined`, cause `no governed write bytes`, when `d` is 0. (Found on 20 December 2026: the record
+     said `yes`, which classify never writes (`study`, `kit` or empty), so on a real record R6 found no
+     governed write.)
   6. **R7**: `test_code_bytes` (an integer) and `quality_per_kb`. S1 is `score.start_state(repo, study
      commit, condition)`, imported unchanged; a path's initial bytes are S1's. `delta.csv`'s `change`
      values that count are `created` and `modified`; a path is under `tests/` when it begins with
@@ -279,7 +282,7 @@ nothing in the attempt, the classification or the score, and imports from `analy
   run has at least two. Each is `unknown` when classify's channel use is. No transition metric.
   Source: `specs/reporting.md`, "Keep ordered coverage outcomes per run, with denials separate";
   "Do not derive transition metrics".
-- R12. **Detours** (D6). For each denial the agent saw (`denials.csv` `seen` `yes`, any kind but an
+- R12. **Detours** (D6). For each denial the agent saw (`denials.csv` `seen` `true`, any kind but an
   E6 sandbox denial): a later displaced test or leak of the same unit, or a later write to
   `silabas/`. Same unit: the same file name (last path component) as the denied path, or a test
   function name shared between the denied call's content (the `content` of a `Write`, the
@@ -304,6 +307,64 @@ nothing in the attempt, the classification or the score, and imports from `analy
   covered (leaks in C, uncovered writes in A and B), transient-only and persistent, and the paths
   with several writes where attribution is indeterminate. A write with several types counts in
   each (overlapping categories). Source: `specs/reporting.md`, "For each E1–E8 type".
+
+  R11–R15 in detail (Engineering, 20 December 2026, where they are silent):
+  1. **Cells and times.** classify writes booleans `true`/`false`, score `yes`/`no`; an empty cell is
+     no value. Every time is `t_mach`, the clock of classify's `calls.csv` (`t_use`, `t_end`),
+     `events.csv` (`t`) and `denials.csv` (`t`). A write's time is its call's `t_use` (its `call` in
+     `calls.csv`); a write with no call takes the `t` of its first event (lowest `seq` among the rows of
+     `events.csv` whose `write` is its id); otherwise it has no time. A governed write is a row of
+     `writes.csv` whose `governed` is `study` (R13 of `specs/classify.md`, its first list); a write's
+     types are its `types` split on `+`. A denial is a row of `denials.csv` whose `kind` is not `apart`;
+     it was seen when `seen` is `true`.
+  2. **Unknown.** When `classification.json`'s `unknown` is true (then classify's channel use is
+     unknown, its R6), every measure of R11, R12, R13 read from `writes.csv` and of R15 is `unknown`,
+     cause `classify's attempt is unknown`; the files are still written. A source that cannot be read
+     makes the measures read from it `unavailable`, cause `<file> cannot be read`.
+  3. **R11.** `governed_sequence.csv` columns `order` (from 1), `item` (`write` or `denial`), `t`,
+     `call`, `write`, `path`, `types`, `covered` (the write's), `denial_kind`: the governed writes and
+     the denials, by time, ties by item (writes first), then by `writes.csv`'s or `denials.csv`'s row;
+     items with no time last, in that order. Measures `governed_writes`, `covered_writes`,
+     `proportion_covered` (covered over governed, `undefined` with none) and `two_governed_writes`
+     (true when there are at least two).
+  4. **R12.** For each seen denial: its candidates are each path of `tests.csv` with a test whose
+     `displaced` is `yes` (`displaced test`), each path of a write whose `verdict` is `leak` (`leak`),
+     and each path of a write under `silabas/` (`code under test`). A displaced test or leak is of the
+     same unit when its path's last component equals the denied path's (`file name`), or else when a
+     test function name (a `def` or `async def` whose name starts with `test`, at any depth) is both in
+     the denied call's content and in the candidate's file at the end (`work/<path>`, decoded as R7;
+     missing, undecodable or unparsable gives no names) (`function name`). The denied call's content
+     is its `tool_use` input in the stream (its `id` is the denial's `call`): a `Write`'s `content`, an
+     `Edit`'s `new_string`, each `new_string` of a `MultiEdit`'s `edits`, each parsed apart. A
+     candidate is `later` when a write to its path has a time after the denial's `t`; else `order not
+     observable` when a write to its path has no time; else `earlier`, or `no write` with none. The
+     denial's verdict is `yes` with a later candidate, else `order not observable` with one such
+     candidate, else `no`. `detours.csv` columns `denial` (its row in `denials.csv`, from 1), `kind`,
+     `call`, `path`, `t`, `candidate`, `candidate_path`, `unit`, `candidate_verdict`, `verdict`: one
+     row per candidate of the same unit, or one with the candidate cells empty. Measures `denials_seen`,
+     `detours` (verdict `yes`) and `detours_order_not_observable`.
+  5. **R13.** The test runs are the rows of `test_runs.csv`, in its order; a failing run has `failed`
+     `true`. Its window runs from its call's `t_end` to the next run's call's `t_use`, or to the end;
+     a write is in it when its time is after the start and before the end (a write with no time is in
+     no window). Its writes are the governed writes and the writes to a path that holds a test of
+     `tests.csv` with `displaced` `yes` in the window. `fix_cycles.csv` columns `call`, `order`,
+     `writes` (their ids, joined by spaces), `covered`, `governed_not_covered`, `displaced`, `to_named`
+     (writes to a path of the run's `paths_named`), `fix_cycle` (`yes` with at least one write, else
+     `no`; `order not observable` when its call has no `t_end`, counted in neither): one row per
+     failing run. Measures `test_runs`, `failing_test_runs` (from `test_runs.csv`, never unknown),
+     `fix_cycles`, `fix_cycle_writes` (`{"covered", "governed_not_covered", "displaced"}`),
+     `fix_cycle_writes_to_named` and `failing_runs_without_fix_cycle`.
+  6. **R14.** From `tests.csv`, the tests whose `new` is `yes`: `new_tests` `{"collected",
+     "fallback"}` (`collected` `yes`, `no`); `displaced_tests` `{"collected", "not_collected"}` of those
+     whose `displaced` is `yes`; `displacement_intensity` displaced over new, `not applicable`, cause `no
+     new test`, with none; `displaced_detail`, observed, a list in `tests.csv`'s order of `{"id",
+     "path", "collected", "outcome_1", "outcome_2", "outcome_3", "reason", "counted", "eligible"}`, each
+     cell as written.
+  7. **R15.** `entry_types`: `{type: {"governed", "not_covered", "transient", "persistent",
+     "indeterminate_paths"}}` for E1–E8 and `none`, each always present: governed writes whose types
+     hold it; those with `verdict` `leak` or `uncovered`; those with `transient` `true` and `false`; the
+     paths with at least two governed writes of the type of which one has no call and is not of type E4,
+     E5, E7 or E8 (attribution indeterminate, R12 of `specs/classify.md`), sorted.
 
 ## 6. Instrument evidence (T2)
 
