@@ -362,7 +362,7 @@ nothing in the attempt, the classification or the score, and imports from `analy
      cell as written.
   7. **R15.** `entry_types`: `{type: {"governed", "not_covered", "transient", "persistent",
      "indeterminate_paths"}}` for E1–E8 and `none`, each always present: governed writes whose types
-     hold it; those with `verdict` `leak` or `uncovered`; those with `transient` `true` and `false`; the
+     hold it (`none`: those whose `types` is empty, since classify writes no type for none); those with `verdict` `leak` or `uncovered`; those with `transient` `true` and `false`; the
      paths with at least two governed writes of the type of which one has no call and is not of type E4,
      E5, E7 or E8 (attribution indeterminate, R12 of `specs/classify.md`), sorted.
 

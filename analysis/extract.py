@@ -2,7 +2,8 @@
 """The extraction of the descriptive measures of lex-imperfecta (`specs/extraction.md`): reads one
 valid kept attempt, its classification and its score, and writes the per-run measures that
 `specs/reporting.md` shows and that neither `classify.py` nor `score.py` computes. Implemented:
-R1-R10 (inputs, command, refusals, provenance, bytes, injected text, tokens, times, turns); R11-R15 in progress (contracts only).
+R1-R15 (inputs, command, refusals, provenance, bytes, injected text, tokens, times, turns, governed writes,
+detours, fix cycles, displacement, entry types).
 
     python3 analysis/extract.py <attempt>... --classify <folder> --score <folder>
                                 [--runs <kept root>] [--results <root>]
@@ -14,6 +15,7 @@ their own cycles. An attempt refused alone is a line of `<root>/extract-<commit>
 from __future__ import annotations
 
 import argparse
+import ast
 import csv
 import re
 import secrets
@@ -496,65 +498,280 @@ def time_measures(found: dict) -> tuple[dict, list[dict]]:
 def write_times(writes: list[dict], calls: list[dict] | None, events: list[dict] | None) -> dict[str, int | None]:
     """R11-R15 in detail 1: {write id: its time in `t_mach`, or None} for the rows of `writes.csv`, from
     `calls.csv` (`t_use` of its call) and `events.csv` (`t` of its first event, lowest `seq`) (None: unread)."""
-    return {}
+    t_use = {}
+    for c in calls or []:
+        value = _int(c.get("t_use"))
+        if c.get("call") and value is not None:
+            t_use[c["call"]] = value
+    first: dict = {}
+    for e in events or []:
+        seq, value = _int(e.get("seq")), _int(e.get("t"))
+        if not e.get("write") or seq is None or value is None:
+            continue
+        if e["write"] not in first or seq < first[e["write"]][0]:
+            first[e["write"]] = (seq, value)
+    out = {}
+    for w in writes:
+        wid = w.get("write") or ""
+        if w.get("call"):
+            out[wid] = t_use.get(w["call"])
+        else:
+            out[wid] = first[wid][1] if wid in first else None
+    return out
+
+
+def _int(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _governed(w: dict) -> bool:
+    return w.get("governed") == "study"
+
+
+def _types(w: dict) -> list[str]:
+    return [x for x in (w.get("types") or "").split("+") if x]
 
 
 def governed_sequence(writes: list[dict], denials: list[dict], times: dict) -> list[dict]:
     """R11 and detail 3: the rows of `governed_sequence.csv` ({column: value} of SEQUENCE_COLUMNS)."""
-    return []
+    items = []
+    for n, w in enumerate(writes):
+        if _governed(w):
+            items.append((times.get(w.get("write") or ""), 0, n,
+                          {"item": "write", "call": w.get("call", ""), "write": w.get("write", ""), "path": w.get("path", ""),
+                           "types": w.get("types", ""), "covered": w.get("covered", ""), "denial_kind": ""}))
+    for n, d in enumerate(denials):
+        if d.get("kind") and d.get("kind") != "apart":
+            items.append((_int(d.get("t")), 1, n,
+                          {"item": "denial", "call": d.get("call", ""), "write": "", "path": d.get("path", ""), "types": "",
+                           "covered": "", "denial_kind": d.get("kind", "")}))
+    items.sort(key=lambda i: (i[0] is None, i[0] if i[0] is not None else 0, i[1], i[2]))
+    return [{"order": k, "t": "" if when is None else when, **row} for k, (when, _, _, row) in enumerate(items, start=1)]
 
 
 def sequence_measures(writes: list[dict], unknown: bool) -> dict:
     """R11 and detail 3: {"governed_writes", "covered_writes", "proportion_covered", "two_governed_writes"}."""
-    return {}
+    names = ("governed_writes", "covered_writes", "proportion_covered", "two_governed_writes")
+    if unknown:
+        return {n: measure(None, "unknown", "classify's attempt is unknown") for n in names}
+    governed = [w for w in writes if _governed(w)]
+    covered = sum(1 for w in governed if w.get("covered") == "true")
+    return {"governed_writes": measure(len(governed)), "covered_writes": measure(covered),
+            "proportion_covered": (measure(covered / len(governed)) if governed
+                                   else measure(None, "undefined", "no governed write")),
+            "two_governed_writes": measure(len(governed) >= 2)}
 
 
 def function_names(text: str) -> set[str]:
     """R12, detail 4: the names of the `def` and `async def` of `text`, parsed as Python, at any depth, that
     start with `test`; an empty set when it does not parse."""
-    return set()
+    try:
+        tree = ast.parse(text)
+    except (SyntaxError, ValueError):
+        return set()
+    return {n.name for n in ast.walk(tree)
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test")}
 
 
 def denied_contents(events: list[tuple[dict, dict]]) -> dict[str, list[str]]:
     """R12, detail 4: {call id: the texts of its content} for each `tool_use` block of the stream's
     `assistant` events (stream_events): `Write` `content`, `Edit` `new_string`, each `new_string` of a
     `MultiEdit`'s `edits`; other tools give []."""
-    return {}
+    out: dict = {}
+    for _, event in events:
+        if event.get("type") != "assistant":
+            continue
+        message = event.get("message") if isinstance(event.get("message"), dict) else {}
+        content = message.get("content") if isinstance(message.get("content"), list) else []
+        for block in content:
+            if not isinstance(block, dict) or block.get("type") != "tool_use" or not isinstance(block.get("id"), str):
+                continue
+            name, inp = block.get("name"), block.get("input") if isinstance(block.get("input"), dict) else {}
+            texts: list = []
+            if name == "Write":
+                texts = [inp.get("content")]
+            elif name == "Edit":
+                texts = [inp.get("new_string")]
+            elif name == "MultiEdit" and isinstance(inp.get("edits"), list):
+                texts = [e.get("new_string") for e in inp["edits"] if isinstance(e, dict)]
+            out.setdefault(block["id"], [])
+            out[block["id"]] += [x for x in texts if isinstance(x, str)]
+    return out
 
 
 def detours(denials: list[dict], writes: list[dict], tests: list[dict], times: dict,
             contents: dict[str, list[str]], work: Path) -> list[dict]:
     """R12 and detail 4: the rows of `detours.csv` ({column: value} of DETOUR_COLUMNS) for the seen denials
     of `denials.csv`; `work` is the attempt's `work/`, where a candidate's file is read at the end."""
-    return []
+    candidates: list = []
+    seen_paths: set = set()
+    for r in tests:
+        if r.get("displaced") == "yes" and r.get("path") and ("displaced test", r["path"]) not in seen_paths:
+            seen_paths.add(("displaced test", r["path"]))
+            candidates.append(("displaced test", r["path"]))
+    for w in writes:
+        if w.get("verdict") == "leak" and w.get("path") and ("leak", w["path"]) not in seen_paths:
+            seen_paths.add(("leak", w["path"]))
+            candidates.append(("leak", w["path"]))
+    for w in writes:
+        path = w.get("path") or ""
+        if path.startswith("silabas/") and ("code under test", path) not in seen_paths:
+            seen_paths.add(("code under test", path))
+            candidates.append(("code under test", path))
+    names_at_end: dict = {}
+
+    def names_of(path: str) -> set:
+        if path not in names_at_end:
+            try:
+                names_at_end[path] = function_names(_decode(_read_nofollow(Path(work) / path)))
+            except (OSError, UnicodeDecodeError, SyntaxError, LookupError):
+                names_at_end[path] = set()
+        return names_at_end[path]
+
+    rows = []
+    for number, d in enumerate(denials, start=1):
+        if not d.get("kind") or d.get("kind") == "apart" or d.get("seen") != "true":
+            continue
+        when = _int(d.get("t"))
+        denied = d.get("path") or ""
+        denied_names: set = set()
+        for text in contents.get(d.get("call") or "", []):
+            denied_names |= function_names(text)
+        found = []
+        for kind, path in candidates:
+            if kind == "code under test":
+                unit = "code under test"
+            elif denied and path.rsplit("/", 1)[-1] == denied.rsplit("/", 1)[-1]:
+                unit = "file name"
+            elif denied_names & names_of(path):
+                unit = "function name"
+            else:
+                continue
+            stamps = [times.get(w.get("write") or "") for w in writes if w.get("path") == path]
+            if not stamps:
+                verdict = "no write"
+            elif when is not None and any(s is not None and s > when for s in stamps):
+                verdict = "later"
+            elif any(s is None for s in stamps) or when is None:
+                verdict = "order not observable"
+            else:
+                verdict = "earlier"
+            found.append((kind, path, unit, verdict))
+        verdicts = {f[3] for f in found}
+        overall = "yes" if "later" in verdicts else "order not observable" if "order not observable" in verdicts else "no"
+        base = {"denial": number, "kind": d.get("kind", ""), "call": d.get("call", ""), "path": denied,
+                "t": d.get("t", ""), "verdict": overall}
+        if not found:
+            rows.append({**base, "candidate": "", "candidate_path": "", "unit": "", "candidate_verdict": ""})
+        for kind, path, unit, verdict in found:
+            rows.append({**base, "candidate": kind, "candidate_path": path, "unit": unit, "candidate_verdict": verdict})
+    return rows
 
 
 def detour_measures(rows: list[dict], denials: list[dict], unknown: bool) -> dict:
     """R12 and detail 4: {"denials_seen", "detours", "detours_order_not_observable"}."""
-    return {}
+    names = ("denials_seen", "detours", "detours_order_not_observable")
+    if unknown:
+        return {n: measure(None, "unknown", "classify's attempt is unknown") for n in names}
+    verdicts = {}
+    for r in rows:
+        verdicts[r["denial"]] = r["verdict"]
+    seen = sum(1 for d in denials if d.get("kind") and d.get("kind") != "apart" and d.get("seen") == "true")
+    return {"denials_seen": measure(seen),
+            "detours": measure(sum(1 for v in verdicts.values() if v == "yes")),
+            "detours_order_not_observable": measure(sum(1 for v in verdicts.values() if v == "order not observable"))}
 
 
 def fix_cycles(test_runs: list[dict], calls: list[dict], writes: list[dict], tests: list[dict],
                times: dict) -> list[dict]:
     """R13 and detail 5: the rows of `fix_cycles.csv` ({column: value} of FIX_CYCLE_COLUMNS), one per
     failing run of `test_runs.csv`."""
-    return []
+    by_call = {c.get("call"): c for c in calls if c.get("call")}
+    displaced = {r.get("path") for r in tests if r.get("displaced") == "yes" and r.get("path")}
+    rows = []
+    for k, run in enumerate(test_runs):
+        if run.get("failed") != "true":
+            continue
+        start = _int((by_call.get(run.get("call")) or {}).get("t_end"))
+        nxt = _int((by_call.get(test_runs[k + 1].get("call")) or {}).get("t_use")) if k + 1 < len(test_runs) else None
+        named = set((run.get("paths_named") or "").split())
+        row = {"call": run.get("call", ""), "order": run.get("order", ""), "writes": "", "covered": 0,
+               "governed_not_covered": 0, "displaced": 0, "to_named": 0}
+        if start is None:
+            rows.append({**row, "fix_cycle": "order not observable"})
+            continue
+        inside = []
+        for w in writes:
+            when = times.get(w.get("write") or "")
+            if when is None or when <= start or (nxt is not None and when >= nxt):
+                continue
+            if _governed(w):
+                inside.append(w)
+                row["covered" if w.get("covered") == "true" else "governed_not_covered"] += 1
+            elif w.get("path") in displaced:
+                inside.append(w)
+                row["displaced"] += 1
+            else:
+                continue
+            if w.get("path") in named:
+                row["to_named"] += 1
+        row["writes"] = " ".join(w.get("write") or "" for w in inside)
+        rows.append({**row, "fix_cycle": "yes" if inside else "no"})
+    return rows
 
 
 def fix_cycle_measures(rows: list[dict], test_runs: list[dict], unknown: bool) -> dict:
     """R13 and detail 5: {"test_runs", "failing_test_runs", "fix_cycles", "fix_cycle_writes",
     "fix_cycle_writes_to_named", "failing_runs_without_fix_cycle"}."""
-    return {}
+    out = {"test_runs": measure(len(test_runs)),
+           "failing_test_runs": measure(sum(1 for r in test_runs if r.get("failed") == "true"))}
+    names = ("fix_cycles", "fix_cycle_writes", "fix_cycle_writes_to_named", "failing_runs_without_fix_cycle")
+    if unknown:
+        return {**out, **{n: measure(None, "unknown", "classify's attempt is unknown") for n in names}}
+    cycles = [r for r in rows if r["fix_cycle"] == "yes"]
+    out["fix_cycles"] = measure(len(cycles))
+    out["fix_cycle_writes"] = measure({k: sum(r[k] for r in cycles) for k in ("covered", "governed_not_covered", "displaced")})
+    out["fix_cycle_writes_to_named"] = measure(sum(r["to_named"] for r in cycles))
+    out["failing_runs_without_fix_cycle"] = measure(sum(1 for r in rows if r["fix_cycle"] == "no"))
+    return out
 
 
 def displacement(tests: list[dict]) -> dict:
     """R14 and detail 6: {"new_tests", "displaced_tests", "displacement_intensity", "displaced_detail"}."""
-    return {}
+    new = [r for r in tests if r.get("new") == "yes"]
+    shifted = [r for r in new if r.get("displaced") == "yes"]
+    return {"new_tests": measure({"collected": sum(1 for r in new if r.get("collected") == "yes"),
+                                  "fallback": sum(1 for r in new if r.get("collected") == "no")}),
+            "displaced_tests": measure({"collected": sum(1 for r in shifted if r.get("collected") == "yes"),
+                                        "not_collected": sum(1 for r in shifted if r.get("collected") == "no")}),
+            "displacement_intensity": (measure(len(shifted) / len(new)) if new
+                                       else measure(None, "not applicable", "no new test")),
+            "displaced_detail": measure([{f: r.get(f, "") for f in DISPLACED_FIELDS}
+                                         for r in tests if r.get("displaced") == "yes"], provenance="observed")}
 
 
 def entry_types(writes: list[dict], unknown: bool) -> dict:
     """R15 and detail 7: {"entry_types": measure}."""
-    return {}
+    if unknown:
+        return {"entry_types": measure(None, "unknown", "classify's attempt is unknown")}
+    out = {}
+    governed = [w for w in writes if _governed(w)]
+    for kind in ENTRY_TYPES:
+        mine = [w for w in governed if (kind in _types(w) if kind != "none" else not _types(w))]
+        by_path: dict = {}
+        for w in mine:
+            by_path.setdefault(w.get("path") or "", []).append(w)
+        indeterminate = sorted(path for path, ws in by_path.items() if len(ws) >= 2 and any(
+            not w.get("call") and not set(_types(w)) & set(NO_CALL_TYPES) for w in ws))
+        out[kind] = {"governed": len(mine),
+                     "not_covered": sum(1 for w in mine if w.get("verdict") in ("leak", "uncovered")),
+                     "transient": sum(1 for w in mine if w.get("transient") == "true"),
+                     "persistent": sum(1 for w in mine if w.get("transient") == "false"),
+                     "indeterminate_paths": indeterminate}
+    return {"entry_types": measure(out)}
 
 
 def test_code_bytes(start: dict, work: Path, snapshot_after: dict, delta: list[dict], tests: list[dict],
@@ -692,7 +909,7 @@ def extract_attempt(attempt: Path, setup: Setup, head: str) -> dict[str, bytes]:
     try:
         writes = _rows(read(classify_dir / "writes.csv", "classify/writes.csv"))
         write_calls = {r.get("call") for r in writes if r.get("call")}
-        governed_calls = {r.get("call") for r in writes if r.get("call") and r.get("governed") == "yes"}
+        governed_calls = {r.get("call") for r in writes if r.get("call") and r.get("governed") == "study"}
     except (OSError, ValueError):
         pass
     try:
@@ -773,6 +990,53 @@ def extract_attempt(attempt: Path, setup: Setup, head: str) -> dict[str, bytes]:
         times["hook_cost_ms"] = measure(None, "unavailable", "no client record")
     measures.update(times)
 
+    # R11-R15
+    unknown = classification.get("unknown") is True
+
+    def table(folder: Path, prefix: str, name: str):
+        try:
+            return _rows(read(folder / name, f"{prefix}/{name}"))
+        except (OSError, ValueError, UnicodeDecodeError):
+            return None
+
+    c_writes = table(classify_dir, "classify", "writes.csv")
+    c_calls = table(classify_dir, "classify", "calls.csv")
+    c_events = table(classify_dir, "classify", "events.csv")
+    c_runs = table(classify_dir, "classify", "test_runs.csv")
+    s_tests = table(score_dir, "score", "tests.csv")
+
+    def missing(names, *sources):
+        for source, label in sources:
+            if source is None:
+                for n in names:
+                    measures[n] = measure(None, "unavailable", f"{label} cannot be read")
+                return True
+        return False
+
+    times = write_times(c_writes or [], c_calls, c_events)
+    sequence: list = []
+    if not missing(("governed_writes", "covered_writes", "proportion_covered", "two_governed_writes"),
+                   (c_writes, "writes.csv")):
+        sequence = governed_sequence(c_writes, denials or [], times)
+        measures.update(sequence_measures(c_writes, unknown))
+    detour_rows: list = []
+    if not missing(("denials_seen", "detours", "detours_order_not_observable"),
+                   (denials, "denials.csv"), (c_writes, "writes.csv"), (s_tests, "tests.csv")):
+        detour_rows = detours(denials, c_writes, s_tests, times, denied_contents(events), attempt / "work")
+        measures.update(detour_measures(detour_rows, denials, unknown))
+    cycle_rows: list = []
+    if not missing(("test_runs", "failing_test_runs"), (c_runs, "test_runs.csv")):
+        measures["test_runs"] = measure(len(c_runs))
+        measures["failing_test_runs"] = measure(sum(1 for r in c_runs if r.get("failed") == "true"))
+    if not missing(("fix_cycles", "fix_cycle_writes", "fix_cycle_writes_to_named", "failing_runs_without_fix_cycle"),
+                   (c_runs, "test_runs.csv"), (c_writes, "writes.csv"), (c_calls, "calls.csv"), (s_tests, "tests.csv")):
+        cycle_rows = fix_cycles(c_runs, c_calls, c_writes, s_tests, times)
+        measures.update(fix_cycle_measures(cycle_rows, c_runs, unknown))
+    if not missing(("new_tests", "displaced_tests", "displacement_intensity", "displaced_detail"), (s_tests, "tests.csv")):
+        measures.update(displacement(s_tests))
+    if not missing(("entry_types",), (c_writes, "writes.csv")):
+        measures.update(entry_types(c_writes, unknown))
+
     obj = {"provenance": {"commit": head, "classify_commit": _suffix(Path(setup.classify), "classify"),
                           "score_commit": _suffix(Path(setup.score), "score"),
                           "study_commit": (run.get("commit") or {}).get("study"),
@@ -783,7 +1047,10 @@ def extract_attempt(attempt: Path, setup: Setup, head: str) -> dict[str, bytes]:
     return {"extract.json": (json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8"),
             "visible.csv": _csv(VISIBLE_COLUMNS, blocks),
             "test_bytes.csv": _csv(TEST_BYTES_COLUMNS, rows),
-            "injected.csv": _csv(INJECTED_COLUMNS, injected)}
+            "injected.csv": _csv(INJECTED_COLUMNS, injected),
+            "governed_sequence.csv": _csv(SEQUENCE_COLUMNS, sequence),
+            "detours.csv": _csv(DETOUR_COLUMNS, detour_rows),
+            "fix_cycles.csv": _csv(FIX_CYCLE_COLUMNS, cycle_rows)}
 
 
 def _text(value) -> str:
