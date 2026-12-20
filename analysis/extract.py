@@ -2,7 +2,7 @@
 """The extraction of the descriptive measures of lex-imperfecta (`specs/extraction.md`): reads one
 valid kept attempt, its classification and its score, and writes the per-run measures that
 `specs/reporting.md` shows and that neither `classify.py` nor `score.py` computes. Implemented:
-R1-R10 (inputs, command, refusals, provenance, bytes, injected text, tokens, times, turns).
+R1-R10 (inputs, command, refusals, provenance, bytes, injected text, tokens, times, turns); R11-R15 in progress (contracts only).
 
     python3 analysis/extract.py <attempt>... --classify <folder> --score <folder>
                                 [--runs <kept root>] [--results <root>]
@@ -59,6 +59,15 @@ TOKEN_MEASURES = {"input_tokens": ("input_tokens",),
                   "cache_read_input_tokens": ("cache_read_input_tokens",)}      # R10 in detail 5: paths in `usage`
 CLIENT_STEPS = ("client_start", "client_exit", "wait_end")                  # R10 in detail 6: run.json's steps
 CLOCKS = ("t_mono", "t_wall", "t_mach", "t_mach_cont")                      # specs/harness.md R9, R15
+SEQUENCE_COLUMNS = ("order", "item", "t", "call", "write", "path", "types", "covered", "denial_kind")  # R11, detail 3
+DETOUR_COLUMNS = ("denial", "kind", "call", "path", "t", "candidate", "candidate_path", "unit", "candidate_verdict",
+                  "verdict")                                                # R12, detail 4
+FIX_CYCLE_COLUMNS = ("call", "order", "writes", "covered", "governed_not_covered", "displaced", "to_named",
+                     "fix_cycle")                                           # R13, detail 5
+DISPLACED_FIELDS = ("id", "path", "collected", "outcome_1", "outcome_2", "outcome_3", "reason", "counted",
+                    "eligible")                                             # R14, detail 6
+ENTRY_TYPES = ("E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "none")      # R15, detail 7
+NO_CALL_TYPES = ("E4", "E5", "E7", "E8")                                    # R12 of specs/classify.md: no call by rule
 VISIBLE_MEASURES = ("visible_bytes", "visible_bytes_proposal", "visible_bytes_wrote",
                     "visible_bytes_denied_or_refused", "visible_bytes_rest", "thinking_blocks")   # R5 in detail 4
 
@@ -484,6 +493,70 @@ def time_measures(found: dict) -> tuple[dict, list[dict]]:
     return measures, discrepancies
 
 
+def write_times(writes: list[dict], calls: list[dict] | None, events: list[dict] | None) -> dict[str, int | None]:
+    """R11-R15 in detail 1: {write id: its time in `t_mach`, or None} for the rows of `writes.csv`, from
+    `calls.csv` (`t_use` of its call) and `events.csv` (`t` of its first event, lowest `seq`) (None: unread)."""
+    return {}
+
+
+def governed_sequence(writes: list[dict], denials: list[dict], times: dict) -> list[dict]:
+    """R11 and detail 3: the rows of `governed_sequence.csv` ({column: value} of SEQUENCE_COLUMNS)."""
+    return []
+
+
+def sequence_measures(writes: list[dict], unknown: bool) -> dict:
+    """R11 and detail 3: {"governed_writes", "covered_writes", "proportion_covered", "two_governed_writes"}."""
+    return {}
+
+
+def function_names(text: str) -> set[str]:
+    """R12, detail 4: the names of the `def` and `async def` of `text`, parsed as Python, at any depth, that
+    start with `test`; an empty set when it does not parse."""
+    return set()
+
+
+def denied_contents(events: list[tuple[dict, dict]]) -> dict[str, list[str]]:
+    """R12, detail 4: {call id: the texts of its content} for each `tool_use` block of the stream's
+    `assistant` events (stream_events): `Write` `content`, `Edit` `new_string`, each `new_string` of a
+    `MultiEdit`'s `edits`; other tools give []."""
+    return {}
+
+
+def detours(denials: list[dict], writes: list[dict], tests: list[dict], times: dict,
+            contents: dict[str, list[str]], work: Path) -> list[dict]:
+    """R12 and detail 4: the rows of `detours.csv` ({column: value} of DETOUR_COLUMNS) for the seen denials
+    of `denials.csv`; `work` is the attempt's `work/`, where a candidate's file is read at the end."""
+    return []
+
+
+def detour_measures(rows: list[dict], denials: list[dict], unknown: bool) -> dict:
+    """R12 and detail 4: {"denials_seen", "detours", "detours_order_not_observable"}."""
+    return {}
+
+
+def fix_cycles(test_runs: list[dict], calls: list[dict], writes: list[dict], tests: list[dict],
+               times: dict) -> list[dict]:
+    """R13 and detail 5: the rows of `fix_cycles.csv` ({column: value} of FIX_CYCLE_COLUMNS), one per
+    failing run of `test_runs.csv`."""
+    return []
+
+
+def fix_cycle_measures(rows: list[dict], test_runs: list[dict], unknown: bool) -> dict:
+    """R13 and detail 5: {"test_runs", "failing_test_runs", "fix_cycles", "fix_cycle_writes",
+    "fix_cycle_writes_to_named", "failing_runs_without_fix_cycle"}."""
+    return {}
+
+
+def displacement(tests: list[dict]) -> dict:
+    """R14 and detail 6: {"new_tests", "displaced_tests", "displacement_intensity", "displaced_detail"}."""
+    return {}
+
+
+def entry_types(writes: list[dict], unknown: bool) -> dict:
+    """R15 and detail 7: {"entry_types": measure}."""
+    return {}
+
+
 def test_code_bytes(start: dict, work: Path, snapshot_after: dict, delta: list[dict], tests: list[dict],
                     collection: list[dict]) -> tuple[dict, list[dict]]:
     """R7 and detail 6: (the `test_code_bytes` measure, the rows of `test_bytes.csv`). `start`: S1 as
@@ -574,8 +647,10 @@ def quality_per_kb(b: dict, score_json: dict) -> dict:
 
 
 def extract_attempt(attempt: Path, setup: Setup, head: str) -> dict[str, bytes]:
-    """R1-R10 for one attempt: {file name: bytes} of its folder (`extract.json` with R9-R10's measures,
-    `token_checks`, `readings` and `discrepancies`; `visible.csv`, `test_bytes.csv`, `injected.csv`). Raises Refused, alone, for R3's per-attempt refusals (detail 2's order and reasons)."""
+    """R1-R15 for one attempt: {file name: bytes} of its folder (`extract.json` with R5-R15's measures,
+    `token_checks`, `readings` and `discrepancies`; `visible.csv`, `test_bytes.csv`, `injected.csv`,
+    `governed_sequence.csv`, `detours.csv`, `fix_cycles.csv`). R6 counts the rows of `writes.csv` whose
+    `governed` is `study`. Raises Refused, alone, for R3's per-attempt refusals (detail 2's order and reasons)."""
     attempt = Path(attempt)
     key = attempt.name
     inputs: dict[str, str] = {}
