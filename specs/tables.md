@@ -1,13 +1,16 @@
 # The companion tables and figures (Normative Specification)
 
 Status: DRAFT, 20 December 2026, written by Claude at the author's request before any experimental
-result was opened. Not approved; no code written. It implements, without changing them, the working
+result was opened. Revised the same day: the author approved the architecture (section 2) and the cycles
+(section 11), resolved M1–M14 as proposed in the first draft (`e4055fc`), and asked for four
+corrections (R2's valid attempts, acceptance criterion 7, M6 split, M14's dates checked against the
+documents); synthetic tests are kept apart from earlier diagnostic figures (section 9). No code written. It implements, without changing them, the working
 versions of three documents not yet committed (SHA-256 prefixes): `specs/reporting.md` `5b52a93d2928dd44`,
 `REPORT_TEMPLATE.md` `3350de7f5347de34`, `specs/binary_sensitivity.md` `ae92b4112bbfb4e2`. They are
 committed by the author before the first TDD cycle, and this line then names their commits.
 Source of truth: the protocol at `v1.0`, `FIXED.md`, `DEVIATIONS.md`, `ERRATA.md`, then the three
 documents above, `specs/analysis.md`, `specs/human_review.md` and the producers' records. They prevail.
-Open questions are marked **[Mn]** and listed in section 10; they are the author's.
+Decisions are marked **[Mn]** and stated in section 10.
 
 ## 1. Scope
 
@@ -65,7 +68,10 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   read; every valid row of `measures.csv` has a folder in classify, score and extract, with the same
   key, row, block and condition as `index.csv` and `protocol/schedule.csv`; each folder records its
   own commit; no valid attempt's score is `suspended`; both locks hold and `agreement.csv` exists;
-  one valid attempt per row (reporting, "Use a single valid attempt per row").
+  no row has more than one valid attempt. A row's measures come only from the valid attempt the index
+  gives it (reporting, "Use a single valid attempt per row"); a row with none (three failed attempts,
+  R16 of `specs/harness.md`) is an invalid row, kept with `valid` `no`, listed in T1 with every attempt,
+  and never refused; a failed or superseded attempt never supplies a measure.
 - R3. **What each table reads** (fields as the producers' records define them):
 
   | Output | Reads |
@@ -186,11 +192,14 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   `matrix.proportions` at 0.9875 and `matrix.letter` against 0.31. Output: every table with its
   limits, letter and sign, and per m the counts by letter and sign **[M2]**. Counts of configurations,
   never power or probability; no probability grid, no H3 simulation.
-- R25. **Missing-data bounds** (reporting, second paragraph). For each comparison in scope **[M3]**,
-  over blocks with both rows valid: known values kept; unknowns varied within the logical constraints
-  **[M4]**; minimum of first minus second by free unknowns 0 on the first side and 1 on the second,
-  maximum reversed. Reported: eligible and complete pairs **[M5]**, the bounds, whether the sign can
-  change **[M6]**, invalid rows apart. Not intervals; never fed into the matrix; N never replaced.
+- R25. **Missing-data bounds** (reporting, second paragraph). For H1, H2 and H4 **[M3]**, over
+  the eligible blocks (both rows valid, any value unknown) **[M5]**: known values kept; an unknown fixed
+  by its run's known fields under the logical constraints takes the implied value, every other unknown
+  is free **[M4]**; the minimum of first minus second gives free unknowns 0 on the first side and 1 on
+  the second, the maximum the reverse, each over the eligible blocks. Reported per hypothesis: eligible
+  pairs, complete pairs, the official m and letter from `cells.csv`, the free and the fixed unknowns by
+  side, the two bounds, `sign_inversion` and `zero_reachable` (kept apart, **[M6]**), invalid rows
+  apart. Not intervals; never fed into the matrix; N never replaced.
 - R26. **Supplementary McNemar and Fay–Lumbard** (`specs/binary_sensitivity.md` R1–R7). For H1, H2,
   H4, from the matrix release's eligible blocks only: a–d reconstructed and checked against the cell
   (R2 there); m < 16 keeps N, m and its cause, inferential fields empty; exact central p (R3), Fay–Lumbard
@@ -208,10 +217,17 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
 
 ## 9. Acceptance criteria
 
-On synthetic fixtures only; no index, kept root, classification, score or result of the study is read.
+Synthetic tests and diagnostic figures are kept apart. A **synthetic test** builds its inputs by hand
+and derives its expectation from the records' words, from a combinatorial identity or from an
+independent reference fixture; it never reads the study's index, kept root, classifications, scores or
+results. A **diagnostic figure** is a count recorded before this specification by another computation
+(the publication guide's audits of 18 and 20 December 2026); it is never written into a test, and the
+code is never adjusted to reproduce it (item 12).
 
 1. R1–R5: each refusal, with nothing written; mixed releases, a hash mismatch, a suspended valid
-   score, a missing lock, two valid attempts for a row, two version segments.
+   score, a missing lock, two valid attempts for a row, two version segments. A row with three failed
+   attempts is accepted, listed in T1 and never supplies a measure; a failed attempt beside the valid
+   one of its row is listed and never read for measures.
 2. Reporting's own checks: missing one measure removes only its own pairs; the R4 common subset drops
    a block missing any required value; m = 15 yields N; invalid retries never inflate n; zero
    denominators never become zero scores.
@@ -221,60 +237,105 @@ On synthetic fixtures only; no index, kept root, classification, score or result
    its source keys and commits; each level label from the registry.
 5. Profiles: 154 IDs exactly; floor mutants excluded; an empty `first` with eligible tests is
    `unknown`, not absence; the four paired counts sum to their denominator; reconciliation to 20 rows.
-6. R24: 6,750 tables, the per-m counts above; letters equal to the frozen `matrix.letter` on the
-   frozen limits; no C at any m (publication guide, 18 and 20 December).
-7. R25: hand-built blocks with constrained and free unknowns; bounds bracket the complete-pair
-   estimate; sign-change flag on a constructed case; invalid rows never enter.
-8. R26 (`binary_sensitivity.md` R8–R9): 955 distinct (m, b, c); p against the binomial sum within
-   1e−12; limits within 1e−4 of the R reference fixture, no boundary decision changed; swapped
-   conditions negate and reverse limits and keep p; (12, 7, 0, 1) gives p = 0.015625, primary excludes
-   zero, supplementary includes it; (10, 0, 0, 10) gives p = 1 and a nonzero width; against Newcombe
-   with the same edges, 937 of 6,750 tables change letter (500 B→E, 309 D→E, 128 A→B); m = 15, both N
+6. R24: the number of tables at each m equals C(m + 3, 3) (969, 1,140, 1,330, 1,540, 1,771; 6,750),
+   each table exactly once; on hand-chosen tables of each m, limits and letter equal those the frozen
+   `matrix.proportions` and `matrix.letter` give, called directly; the counts by letter and sign sum to
+   the tables of their m; swapping b and c negates and reverses the limits within 1e−12.
+7. R25: on small hand-built sets of blocks, every completion consistent with the constraints is
+   enumerated by brute force in the test, and the bounds equal the least and the greatest difference
+   over those completions, each attained by R25's assignment, with every integer numerator between
+   them attained; an unknown fixed by its run's fields keeps its implied value in every completion;
+   the denominator is the eligible pairs, not the complete ones; a block with an invalid row never
+   enters; `sign_inversion` and `zero_reachable` each on its own constructed case: zero reachable
+   without inversion (complete estimate positive, minimum exactly 0), inversion (complete estimate
+   positive, minimum below 0), and a complete estimate of 0 or no complete pair (`not applicable`
+   inversion). The bounds need not contain the complete-pair estimate, and no test asks them to.
+8. R26 (`binary_sensitivity.md` R8–R9): every (m, b, c) with b + c ≤ m for m = 16…20 (955, an
+   identity: the sum of (m + 1)(m + 2)/2); p against the binomial sum within 1e−12; limits within 1e−4
+   of the R reference fixture **[M7]**, with no boundary decision changed; swapped conditions negate and
+   reverse limits and keep p; constant margins, all concordant, all discordant, each direction of
+   one-sided discordance; (12, 7, 0, 1) gives p = 0.015625, primary excludes zero, supplementary
+   includes it; (10, 0, 0, 10) gives p = 1 and a nonzero width (both from R9 there); m = 15, both N
    causes, duplicate blocks, mismatched counts, reversed rows, unknowns, mixed releases refused or N.
 9. Figures: SVGs parsed; F1–F2 byte-identical to the release; F3 points, labels and missing marks;
    F4 multiplicities; heatmap cells, scale, missing marks and denominators.
 10. I1–I4: inputs hashed before and after; two runs in separate processes byte-identical.
 11. A final check on disposable copies of the four pilot attempts (as check 12 of
     `specs/extraction.md`), only with the author's authorisation.
+12. **Diagnostic comparison, after green and apart from the tests** (`binary_sensitivity.md` R9, "Compare
+    all tables with the pre-opening diagnostic counts"). The outputs of R24 and R26 are compared once
+    with the guide's figures: no C at any m from 16 to 20 under Newcombe at 98.75% and ±0.31; 937 of
+    6,750 tables changing letter from Newcombe to Fay–Lumbard (500 B→E, 309 D→E, 128 A→B); a maximum
+    deviation of 5.731e−5 per endpoint between two Fay–Lumbard implementations. The comparison and its
+    result go to an evidence record. A difference is investigated table by table (inputs, method,
+    edge rule, which computation is wrong) and documented before any interpretation; it is never closed
+    by changing the code or a test to reproduce a count, and a code change it leads to is a defect fix
+    with its own regression test written from the records.
 
-## 10. Pending decisions (the author's)
+## 10. Decisions (the author's, 20 December 2026)
 
-- **M1 · Release gate.** Refuse every table that uses an automatic label before both locks, T1–T2
-  included (the author is the reviewer), or allow T1–T2 earlier. Proposed: refuse; only `enumerate`
-  runs before.
-- **M2 · One enumeration or three.** H1, H2 and H4 share level, method and band, so their 6,750 tables
-  are the same up to labels. Proposed: one enumeration, labelled as applying to the three, with counts
-  by letter and sign per m.
-- **M3 · Scope of the bounds.** H1, H2, H4 only (the appendix's paragraph), or every binary cell of
-  the matrix. Proposed: H1, H2, H4.
-- **M4 · Logical constraints.** Proposed: those of R1 of `specs/analysis.md` and R17 of
-  `specs/score.md` (governed completion yes needs strict compliance and task finished yes; strict
-  compliance yes needs channel use yes and no governed write without receipt). An unknown is free
-  unless a run's known fields fix it; a fixed one takes the implied value.
-- **M5 · Denominator of the bounds.** Proposed: the eligible pairs (both valid, any unknown), with the
-  complete pairs and the official m beside them; bounds reported whatever m, N never replaced.
-- **M6 · "Sign can change".** Proposed: true when the bounds lie on opposite sides of zero or one of
-  them is zero while the complete-pair estimate is not.
-- **M7 · Fay–Lumbard in the standard library.** The integration method and its tolerance, and the R
-  reference fixture (`exact2x2::mcnemarExactDP`, code SHA-256 `5d930f10…` from the guide): written
-  once by a script beside it with R's and exact2x2's versions, as R19 of `specs/analysis.md`. Who runs
-  R, and whether the guide's audit (maximum deviation 5.731e−5) is reused as the fixture.
-- **M8 · Refinement near an edge.** Proposed: an endpoint within 1e−9 of 0 or ±0.31 triggers a tighter
+Resolved as proposed in `e4055fc`, with the corrections asked the same day (M6 split, M7 settled, M14
+checked against the documents).
+
+- **M1 · Release gate.** Every table that uses an automatic label, T1–T2 included, is refused before
+  both human-review locks hold (the author is the reviewer); only `enumerate` runs before.
+- **M2 · One enumeration.** H1, H2 and H4 share level, method and band, so their tables are the same
+  up to labels: one enumeration, labelled as applying to the three, with counts by letter and sign per m.
+- **M3 · Scope of the bounds.** H1, H2 and H4 only.
+- **M4 · Logical constraints.** Those of R1 of `specs/analysis.md` and R17 of `specs/score.md`:
+  governed completion yes needs strict compliance and task finished yes; strict compliance yes needs
+  channel use yes and no governed write without receipt. An unknown is free unless its run's known
+  fields fix it (for H4, governed completion is no when task finished is known no); a fixed one takes
+  the implied value. Each run's outcome is one binary and the constraints act within a run, so R25's
+  assignment reaches the extremes.
+- **M5 · Denominator.** The eligible pairs, with the complete pairs and the official m beside them;
+  bounds reported whatever m; N never replaced.
+- **M6 · Two flags, kept apart.** The reference sign is that of b − c over the complete pairs.
+  `sign_inversion` is `true` when some completion's difference has the opposite strict sign (reference
+  positive and minimum below 0, or reference negative and maximum above 0), `false` otherwise, and
+  `not applicable` when the reference is 0 or there is no complete pair. `zero_reachable` is `true` when
+  the minimum is at most 0 and the maximum at least 0: each free unknown moves the numerator by one, so
+  a completion with difference exactly 0 then exists. Reaching zero is not an inversion, and neither
+  flag is a test.
+- **M7 · Fay–Lumbard.** The R reference fixture is written once by a script beside it, run with R 4.6.2
+  (installed on the machine) on `mcnemarExactDP.R` of exact2x2 at SHA-256 `5d930f108d3f8b77ab754ef91eb182d3859bab6701235595922a0d28ca46840f`,
+  the code the guide's audit consulted; exact2x2 is not installed, so fetching that file needs the
+  author's permission, asked at cycle 3. The fixture records R's version and the file's SHA-256. The
+  guide's audit is a diagnostic figure (item 12), never the fixture. The integration method and its
+  tolerance are set in cycle 3's detail, before its red.
+- **M8 · Refinement near an edge.** An endpoint within 1e−9 of 0 or ±0.31 triggers a tighter
   integration; still within 1e−12, the boundary is `unresolved` and flagged.
-- **M9 · Frozen predictions in T3.** Print `protocol/PREDICTIONS.md`'s text verbatim beside each
-  hypothesis, with the outcome column left to the author, or leave both to the report. Proposed: the
-  former, no automatic "confirmed".
-- **M10 · Version segments.** On a model or client change (§6, a deviation): separate tables per
-  segment, or refuse until `DEVIATIONS.md` names the segments. Proposed: refuse, naming the segments.
-- **M11 · T2 anchors.** Proposed: §7's sentence per property copied verbatim into `instrument.py`,
-  guarded by a test against `protocol/PROTOCOL.md`.
-- **M12 · Profiles' categories.** Proposed: `killed`, `survived`, `timeout`, `no eligible tests`
-  (score shows none), `unknown` (empty `first` otherwise, or no `kills.csv`), `invalid row`.
-- **M13 · Heatmap scale.** Proposed: one sequential ColorBrewer scale (9 steps, colour-blind safe),
-  white with a cross for missing, N printed in each cell.
-- **M14 · Levels and dates.** The registry's content: each indicator's level and decision date
-  (deviation 7; displacement intensity; resolution scenarios; per-mutant profiles 20 December;
-  binary sensitivity 18 December; enumeration 15 and 20 December). The author confirms the list.
+- **M9 · Frozen predictions in T3.** `protocol/PREDICTIONS.md`'s text printed verbatim beside each
+  hypothesis; the outcome column is left empty for the author; no automatic "confirmed".
+- **M10 · Version segments.** On a model or client change the command refuses, naming the segments,
+  until `DEVIATIONS.md` names them.
+- **M11 · T2 anchors.** §7's sentence per property copied verbatim into `instrument.py`, guarded by a
+  test against `protocol/PROTOCOL.md`.
+- **M12 · Profiles' categories.** `killed`, `survived`, `timeout`, `no eligible tests` (score shows
+  none), `unknown` (an empty `first` otherwise, or no `kills.csv`), `invalid row`.
+- **M13 · Heatmap scale.** One sequential ColorBrewer scale (9 steps, colour-blind safe), white with a
+  cross for missing, N printed in each cell.
+- **M14 · Levels and dates**, checked against the documents on 20 December 2026. "Recorded" is the
+  first commit holding the text; the three working documents are not yet committed, so their dates rest
+  on their own text until the author commits them.
+
+  | Indicator | Level | Decided | Evidence |
+  |---|---|---|---|
+  | H1–H4 (T3; the four solid cells of F1–F2) | confirmatory | protocol `v1.0` | tag `v1.0`, DOI 10.5281/zenodo.24763212 |
+  | The other 38 cells; T4–T6 prespecified descriptive measures; T5 grades | preregistered exploratory | protocol `v1.0` | §8, §9 ("Descriptive", "Exploratory") |
+  | R4 beside H3 (three ratio medians) | post-registration exploratory | 15 Dec 2026 | `DEVIATIONS.md` row 7; commit `142bc03` (15 Dec) |
+  | Additional crosses (displacement, G×Q), displacement intensity, missing-data bounds | post-registration exploratory | 14 Dec 2026 | reporting, "Decisions of 14 December 2026, retained on 15 December"; first recorded `142bc03` (15 Dec) |
+  | Configuration enumeration, m = 16, 18, 20 | post-registration exploratory | 14 Dec 2026 | as above, `142bc03` |
+  | Its extension to m = 17, 19 | post-registration exploratory | 20 Dec 2026 | working `specs/reporting.md` (`5b52a93d…`), "Sensitivity appendix"; guide, 20 December section; not committed |
+  | Per-mutant detection profiles | post-registration exploratory | 20 Dec 2026 | working `specs/reporting.md`, "T5 appendix" and the evidence-level list; not committed |
+  | Supplementary McNemar and Fay–Lumbard | post-registration exploratory | 18 Dec 2026 | `specs/binary_sensitivity.md` (untracked; file dated 18 Dec); guide, 18 December section; not committed |
+  | T1, T2, T5 validity, T7 | instrument diagnostic | — | reporting, "Instrument diagnostics" |
+
+  Three entries rest on Claude's reading and are the author's to confirm: "resolution scenarios" in
+  reporting's list has no output of its own here and is read as the configuration enumeration; F4 and
+  the visible bytes beside H3 are read as preregistered exploratory where §9's "Bytes of the visible
+  output" covers them and post-registration otherwise; the E1–E8 appendix's level is not stated in
+  reporting.
 
 ## 11. Proposed cycles (plain TDD, blind red, no blind review)
 
