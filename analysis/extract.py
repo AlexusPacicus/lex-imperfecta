@@ -3,7 +3,7 @@
 valid kept attempt, its classification and its score, and writes the per-run measures that
 `specs/reporting.md` shows and that neither `classify.py` nor `score.py` computes. Implemented:
 R1-R15 (inputs, command, refusals, provenance, bytes, injected text, tokens, times, turns, governed writes,
-detours, fix cycles, displacement, entry types).
+detours, fix cycles, displacement, entry types); R16 in progress (contracts only).
 
     python3 analysis/extract.py <attempt>... --classify <folder> --score <folder>
                                 [--runs <kept root>] [--results <root>]
@@ -70,6 +70,9 @@ DISPLACED_FIELDS = ("id", "path", "collected", "outcome_1", "outcome_2", "outcom
                     "eligible")                                             # R14, detail 6
 ENTRY_TYPES = ("E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "none")      # R15, detail 7
 NO_CALL_TYPES = ("E4", "E5", "E7", "E8")                                    # R12 of specs/classify.md: no call by rule
+PROPERTIES = ("P1", "P2", "P3", "P4", "P5", "U1", "U2", "U3", "U4", "unlisted path", "gate decisions", "receipt timing",
+              "protected state", "commit record", "hook and validator cost", "start-up", "injections")  # R16, detail 2
+ASSESSMENTS = ("refuted", "indeterminate", "not exercised", "no counterexample observed")             # R16, P7's order
 VISIBLE_MEASURES = ("visible_bytes", "visible_bytes_proposal", "visible_bytes_wrote",
                     "visible_bytes_denied_or_refused", "visible_bytes_rest", "thinking_blocks")   # R5 in detail 4
 
@@ -774,6 +777,21 @@ def entry_types(writes: list[dict], unknown: bool) -> dict:
     return {"entry_types": measure(out)}
 
 
+def instrument_evidence(condition: str, classification: dict, gate: list[dict] | None, writes: list[dict] | None,
+                        denials: list[dict] | None, tests: list[dict] | None, measures: dict,
+                        injected: list[dict] | None) -> dict:
+    """R16 and detail 1, 2: `extract.json`'s `instrument` for one attempt: {} when `condition` is not `C`;
+    else {property: {"opportunities", "events", "counterexamples", "limits", ...}} for PROPERTIES. A source
+    given as None could not be read; `measures` are the attempt's measures (for `startup_ms`)."""
+    return {}
+
+
+def assess(evidence: dict[str, dict]) -> dict:
+    """R16 and detail 3: `t2.json` from {key: `instrument`} of the extracted attempts (an empty `instrument`
+    is not a C attempt and is left out)."""
+    return {}
+
+
 def test_code_bytes(start: dict, work: Path, snapshot_after: dict, delta: list[dict], tests: list[dict],
                     collection: list[dict]) -> tuple[dict, list[dict]]:
     """R7 and detail 6: (the `test_code_bytes` measure, the rows of `test_bytes.csv`). `start`: S1 as
@@ -866,7 +884,7 @@ def quality_per_kb(b: dict, score_json: dict) -> dict:
 def extract_attempt(attempt: Path, setup: Setup, head: str) -> dict[str, bytes]:
     """R1-R15 for one attempt: {file name: bytes} of its folder (`extract.json` with R5-R15's measures,
     `token_checks`, `readings` and `discrepancies`; `visible.csv`, `test_bytes.csv`, `injected.csv`,
-    `governed_sequence.csv`, `detours.csv`, `fix_cycles.csv`). R6 counts the rows of `writes.csv` whose
+    `governed_sequence.csv`, `detours.csv`, `fix_cycles.csv`; `extract.json`'s `instrument`, R16). R6 counts the rows of `writes.csv` whose
     `governed` is `study`. Raises Refused, alone, for R3's per-attempt refusals (detail 2's order and reasons)."""
     attempt = Path(attempt)
     key = attempt.name
@@ -1089,8 +1107,8 @@ def _suffix(folder: Path, prefix: str) -> str | None:
 
 
 def extract(attempts: list[Path], setup: Setup) -> tuple[Path, list[tuple[str, str]]]:
-    """R2, R3: checks the whole extraction (detail 2's order; Refused, nothing written), then writes each
-    attempt's folder whole or not at all, and `refused.csv` when one is refused. Returns
+    """R2, R3, R16: checks the whole extraction (detail 2's order; Refused, nothing written), then writes each
+    attempt's folder whole or not at all, `refused.csv` when one is refused, and `t2.json` (R16 in detail 3). Returns
     (`<root>/extract-<commit>/`, [(key, reason)] of the attempts refused alone)."""
     head = check_committed(setup)
     short = (_git(Path(setup.repo), "rev-parse", "--short=7", "HEAD") or "").strip()
