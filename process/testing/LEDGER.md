@@ -2397,3 +2397,30 @@ root and the launcher `analysis/tables.py` (they point at the real repository an
 `<prefix>-` with no commit; a repository whose `git status` fails; the lock reasons' text beyond "lock <n> does not hold"; a `run.json` whose `client` is not an object; non-string identifiers in
 the records; the second segment's reason with more than two segments; the contents of the matrix release beyond `inputs.json`; `S1/specs/tables.md` among the files read (neither required nor
 forbidden); `quantile` of values with `None` or a `p` as a float; `text` of a `bool` or a non-marker string; I2 across separate processes.
+
+**Gate** (the main session, 20 December 2026). `test_spec_tables.py` at the skeleton `f15c787`: 228 failed, 50 passed. The
+junit report shows each of the 228 failing in an assertion, every red id of `red_green_tables_1.json` failing and every guard id
+passing, and no case outside the manifest (62 entries: 58 red, 4 guard). The registry guard was shown red alone on a copy of the
+record with detail 7's `mcnemar_fay_lumbard` dated 2026-12-19. Red committed as `fe34e09`.
+
+**The subagent's conduct** (its transcript, parsed: 35 tool calls). It read the record, the skeleton and the producers' code and
+builders named in its brief, and nothing else; no command named a real data root, a forbidden document or a file of the main
+session. It listed the scratchpad once at its end, by name only, and so saw the names of the main session's files there
+(`tables1_green/`, the green prepared from the record, among them), opening none. As in cycle 5 of the extraction, it wrote an
+implementation of its own in the scratchpad to test its fixtures, loaded through a pytest plugin, and deleted it; the green does
+not come from it. It deleted only files it had created.
+
+**Green** (`4980335`, the main session, written from the record while the red was written and before it was read).
+`test_spec_tables.py` passes at once, 278 cases, no test changed. Two of the subagent's readings are put into the record in the
+green commit, with no change to the code's behaviour: detail 4 now states that `frozen.load` returns the module beside its hashes
+and the HEAD files read (the skeleton's docstring); detail 7 now states the dates the registry keeps, in a sentence of its own
+after the one the registry guard holds (`T1`, `T2`, `T5_validity`, `T7` with M14's 2026-12-14 and `142bc03`; the confirmatory,
+preregistered and §7 coverage indicators with no date and `v1.0`). A first wording quoted `None` in backticks inside detail 7 and
+so failed the registry guard, which reads every backticked name there as an indicator; it was rewritten before the commit. The
+other readings (`numeric`'s `n` the known values; `keys`, `review`, `runs` as `{"path"}`; identifiers compared as strings) agree
+with the code.
+
+**Proof.** `process/testing/verify_red_green.py --base fe34e09 --final 4980335 --tests process/testing/red_green_tables_1.json
+--suite analysis/tests`: exit 0; 58 red entries fail at the base and pass at the final commit, each alone, 4 guard entries pass at
+both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-tables1-1-4980335.txt`.
+The repository has no CI.
