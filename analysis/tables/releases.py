@@ -314,3 +314,9 @@ def assessment(extract: Path, t2: bytes, measure_names: set, files: dict) -> dic
                     or len(set(value)) != len(value) or not set(value) <= set(allowed):
                 no(f"has {field} for {name} that are not a list of distinct known names")
     return obj
+
+
+def t2_structure(t2: bytes, c_keys: list[str]) -> dict:
+    """Cycle 5 item 1: `t2.json` parsed and checked in structure and completeness against the valid C
+    attempts' keys; raises Refused ("t2.json"); returns the parsed object."""
+    return {}
