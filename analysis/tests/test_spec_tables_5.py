@@ -232,8 +232,7 @@ SENTENCES = [
     "`displacement_crosses.csv` (`label(\"displacement_crosses\")`), per condition and each of `strict_compliance`, `task_finished`, "
     "`governed_completion`: `condition`, `with`, `displacement`, `value`, `count`, every pair of values present (unknowns kept), sorted. "
     "`displacement_c_order.csv` (`label(\"displacement_crosses\")`), per valid C run: `key`, `row`, `denials_seen`, `detours`, "
-    "`detours_order_not_observable` (only where order is observable: the last counted apart), `covered_after_denial` (covered writes of its "
-    "`governed_sequence.csv` after its first denial, both with a time; `not applicable` with no denial with a time).",
+    "`detours_order_not_observable` (only where order is observable: the last counted apart), `covered_after_denial` (corrected, item 10).",
     "9. **E1–E8 appendix** (R14), types E1–E8 and `none` in that order; each file holds one level (M14). `e_leaks.csv` (`label(\"E_leaks\")`), per "
     "valid C run and type: `key`, `row`, `type`, `governed`, `leaks` (`entry_types`' `not_covered`).",
     "`e_breakdown.csv` (`label(\"E_crosses\")`), per condition and type: `condition`, `type`, `kind` (`leak` in C, `uncovered` in A, B-hook, B-md), "
@@ -242,8 +241,7 @@ SENTENCES = [
     "`indeterminate_paths` (the count of paths),",
     "`requests`, `refusals` and `prior_denials` written `unavailable` (`denials.csv` gives an entry type to sandbox denials only), `cause` `no "
     "producer records a request's or a refusal's entry type`. `e_coverage.csv` (`label(\"E_coverage\")`), per valid C run and each `leak_path` "
-    "value of its `writes.csv` leaks (`verdict` `leak`): `key`, `row`, `leak_path`, `leaks`, `assessment` (`instrument failure` for `P1`–`P5` and "
-    "`none`, an unlisted path; `declared limit` for `U1`), sorted by `leak_path`.",
+    "value of its `writes.csv` leaks (`verdict` `leak`): `key`, `row`, `leak_path`, `leaks`, `assessment` (corrected, item 11).",
 ]
 
 
@@ -1064,21 +1062,21 @@ def test_tf_displacement_crosses_keep_non_completion_without_displacement(dr):
 
 
 def test_tf_displacement_c_order_covers_the_valid_c_runs_only(dr):
-    """Item 8: `displacement_c_order.csv`, per valid C run (rows 4, 5, 10, 17, 23): the denials, detours and detours with no observable order as the
-    extract measures give them, and `covered_after_denial`: covered writes with a time after the first denial that has a time. By hand: row 4 two;
-    row 5 no denial (`not applicable`); row 10 a denial with no time (`not applicable`); row 17 one (a covered write with no time is not counted);
-    row 23 two (the covered write before the first denial and the uncovered ones are not)."""
+    """Item 8, CHANGED for the corrective cycle (item 10): `displacement_c_order.csv`, per valid C run (rows 4, 5, 10, 17, 23): the denials, detours
+    and detours with no observable order as the extract measures give them, and `covered_after_denial` from the run's `denials.csv` (here one seen
+    denial for each denial row of its sequence). By hand: row 4 two; row 5 no denial (`not applicable`); row 10 a seen denial with no time and
+    row 17 a covered write with no time (both `order not observable`, where the old rule gave `not applicable` and 1); row 23 two."""
     rows = table(dr.folder(), "displacement_c_order.csv", T5.DISP_ORDER_COLUMNS)
     same(rows, T5.disp_order_rows(dr.facts), T5.DISP_ORDER_COLUMNS, "displacement_c_order.csv")
-    assert [(r["row"], r["covered_after_denial"]) for r in rows] == [("4", "2"), ("5", "not applicable"), ("10", "not applicable"), ("17", "1"),
-                                                                     ("23", "2")]
+    assert [(r["row"], r["covered_after_denial"]) for r in rows] == [("4", "2"), ("5", "not applicable"), ("10", "order not observable"),
+                                                                     ("17", "order not observable"), ("23", "2")]
     assert [(r["row"], r["denials_seen"], r["detours"], r["detours_order_not_observable"]) for r in rows][:3] == [
         ("4", "1", "1", "0"), ("5", "0", "0", "0"), ("10", "1", "0", "1")]
     levelled(rows, POST, DATE, "displacement_c_order.csv")
 
 
 def test_tf_displacement_files_from_the_unit_runs():
-    """Item 8, `behaviour.outputs`: the five displacement files' rows equal the expectation; the labels asked are `T4` (runs, detail),
+    """Item 8, `behaviour.outputs` (CHANGED for the corrective cycle: the C runs carry `denials`, and `covered_after_denial` follows item 10): the five displacement files' rows equal the expectation; the labels asked are `T4` (runs, detail),
     `displacement_intensity` and `displacement_crosses` (crosses, order)."""
     facts = T5.disp_facts()
     out = unit_out(facts)
@@ -1168,19 +1166,22 @@ def test_tf_e_breakdown_writes_requests_refusals_and_prior_denials_as_unavailabl
 
 
 def test_tf_e_coverage_lists_each_leak_path_of_each_valid_c_run_with_its_assessment(er):
-    """Item 9: `e_coverage.csv`, per valid C run and each `leak_path` of its `writes.csv` leaks (verdict `leak`), sorted by `leak_path`: row 5 has P1 twice,
-    P2, U1 and none once each: P1 and P2 and none are `instrument failure`, U1 a `declared limit`; row 10 P3; rows 4, 17, 23 no leak; a B-hook uncovered
-    write and a covered or own-record write give no row. Level `E_coverage` (instrument diagnostic)."""
+    """Item 9, CHANGED for the corrective cycle (item 11): `e_coverage.csv`, per valid C run and each (`leak_path`, `assessment`) of its `writes.csv`
+    leaks, sorted by both. Row 4 (an unknown run, its P1 leak 1 with independent evidence, the others unverified): P1 one `instrument failure`, P1 one
+    `unverified counterexample`, P4 and none one `unverified counterexample` each, U1 a `declared limit`; row 5: P1 twice, P2 and none
+    `instrument failure`, U1 a `declared limit`; row 10 P3 `instrument failure`; rows 17 and 23 no leak. Level `E_coverage` (instrument diagnostic)."""
     rows = table(er.folder(), "e_coverage.csv", T5.E_COVERAGE_COLUMNS)
     same(rows, T5.e_coverage_rows(er.facts), T5.E_COVERAGE_COLUMNS, "e_coverage.csv")
     assert [(r["row"], r["leak_path"], r["leaks"], r["assessment"]) for r in rows] == [
+        ("4", "P1", "1", "instrument failure"), ("4", "P1", "1", "unverified counterexample"), ("4", "P4", "1", "unverified counterexample"),
+        ("4", "U1", "1", "declared limit"), ("4", "none", "1", "unverified counterexample"),
         ("5", "P1", "2", "instrument failure"), ("5", "P2", "1", "instrument failure"), ("5", "U1", "1", "declared limit"),
         ("5", "none", "1", "instrument failure"), ("10", "P3", "1", "instrument failure")]
     levelled(rows, DIAG, "", "e_coverage.csv")
 
 
 def test_tf_e_files_from_the_unit_runs():
-    """Item 9, `behaviour.outputs`: `e_leaks.csv`, `e_breakdown.csv` and `e_coverage.csv` equal the expectation with the labels `E_leaks`, `E_crosses`
+    """Item 9, `behaviour.outputs` (CHANGED for the corrective cycle: the C runs carry `instrument`, and `assessment` follows item 11): `e_leaks.csv`, `e_breakdown.csv` and `e_coverage.csv` equal the expectation with the labels `E_leaks`, `E_crosses`
     and `E_coverage`; an unknown run enters no `e_breakdown.csv` sum."""
     facts = T5.e_facts()
     out = unit_out(facts)

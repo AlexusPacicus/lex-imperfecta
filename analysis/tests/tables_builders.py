@@ -540,6 +540,49 @@ FIX_CYCLE_COLUMNS = ("call", "order", "writes", "covered", "governed_not_covered
 WRITES_COLUMNS = ("write", "path", "call", "types", "events", "governed", "covered", "verdict", "leak_path", "mark", "transient", "cost_ms",
                   "receipt")
 E_TYPES = ("E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "none")
+# corrective cycle (the T4 appendices): classify's `denials.csv` layout and the route of a leak to the guarantee extract names for it
+DENIALS_COLUMNS = ("kind", "call", "path", "type", "hook", "operation", "target", "reports", "t", "approximate", "seen", "retry", "text")
+LEAK_ROUTES = {"P1": "P1", "P2": "P2", "P3": "P3", "P4": "P4", "none": "unlisted path"}
+
+
+def denial_row(kind: str, call: str, t, seen: str = "true", **over) -> dict:
+    """A row of classify's `denials.csv`, every cell a string as classify writes it (`seen` `true` or `false`)."""
+    row = {"kind": kind, "call": call, "path": "tests/x.py", "type": "", "hook": "", "operation": "", "target": "", "reports": "1",
+           "t": str(t), "approximate": "false", "seen": seen, "retry": "", "text": "denied"}
+    row.update(over)
+    return row
+
+
+def derived_denials(seq: list[dict]) -> list[dict]:
+    """The `denials.csv` a world writes for a C run that gives none: one seen denial for each `denial` row of its sequence."""
+    return [denial_row(s["denial_kind"], s["call"], s["t"], path=s["path"]) for s in seq if s["item"] == "denial"]
+
+
+def instrument_for(row: int, cond: str, writes: list[dict], unknown: bool, over: dict | None = None) -> dict:
+    """extract.json's `instrument` of an attempt as R16 detail 3 and 4 give it for its leaks: `{}` outside C; in C `instrument_of(row)` whose
+    guarantees P1-P4 and `unlisted path` hold the ids of the leaks through that route as `counterexamples` (a known attempt) or as
+    `unverified_counterexamples` (an unknown one), sorted as strings; then `over` ({property: {field: value}}) applied."""
+    if cond != "C":
+        return {}
+    ins = instrument_of(row)
+    for route, name in LEAK_ROUTES.items():
+        ids = sorted(str(w["write"]) for w in writes if w["verdict"] == "leak" and w["leak_path"] == route)
+        ins[name]["counterexamples"], ins[name]["unverified_counterexamples"] = ([], ids) if unknown else (ids, [])
+    for name, fields in (over or {}).items():
+        ins[name].update(fields)
+    return ins
+
+
+def derived_assessments(instruments: dict) -> dict:
+    """The assessments of a world's `t2.json` for the guarantees its C attempts give a counterexample: `refuted` with a verified one, else
+    `indeterminate` with an unverified one (R16's order); nothing for the others."""
+    out = {}
+    for name in GUARANTEES:
+        if any(i[name]["counterexamples"] for i in instruments.values()):
+            out[name] = "refuted"
+        elif any(i[name]["unverified_counterexamples"] for i in instruments.values()):
+            out[name] = "indeterminate"
+    return out
 
 
 def default_class_measures(row: int) -> dict:
@@ -607,7 +650,7 @@ class World:
         self.attempt_over, self.t2_assess, self.t2_over = attempt_over or {}, t2_assess or {}, t2_over
         self.assessment_over, self.assessment_bytes = assessment_over, assessment_bytes
         self.agreement_lines, self.agreement_json_over, self.verification_over = agreement_lines, agreement_json_over, verification_over
-        self.behaviour = behaviour or {}      # cycle 5: {row: {"cm", "unknown", "task", "ex", "seq", "fix", "writes"}}
+        self.behaviour = behaviour or {}      # cycle 5: {row: {"cm", "unknown", "task", "ex", "seq", "fix", "writes"; corrective cycle: "denials", "instrument"}}
         self.t2_mutate, self.t2_bytes = t2_mutate, t2_bytes
         self.instruments: dict = {}
         self.pre_seal = head(self.repo)
@@ -638,7 +681,7 @@ class World:
         self.write_measures()
         self.write_locks()
         self.write_agreement()
-        t2 = make_t2(self.instruments, self.t2_assess)
+        t2 = make_t2(self.instruments, {**derived_assessments(self.instruments), **self.t2_assess})
         if self.t2_over:
             self.t2_over(t2)
         asm = make_assessment(t2, "")
@@ -678,7 +721,8 @@ class World:
                                                    "outcome": "failure 3"}))
         for folder, name in ((self.classify, "classification.json"), (self.score, "score.json"), (self.extract, "extract.json"),
                              (self.classify, "writes.csv"), (self.extract, "governed_sequence.csv"), (self.extract, "fix_cycles.csv"),
-                             (self.score, "kills.csv"), (self.score, "tests.csv")):               # cycle 6: kills.csv and tests.csv too
+                             (self.score, "kills.csv"), (self.score, "tests.csv"),               # cycle 6: kills.csv and tests.csv too
+                             (self.classify, "denials.csv")):                                   # corrective cycle: denials.csv too
             write(folder / key / name, b"not json at all\n")
 
     def token(self, row: int, block: int, cond: str):
@@ -717,7 +761,8 @@ class World:
                           **default_score_fields(row), **beh.get("score", {})},          # cycle 6: the fields T5 and the profiles read
                 "extract": {"provenance": {**ids, "position": str(position), "commit": FULL["extract"], "classify_commit": CLASSIFY,
                                            "score_commit": SCORE, "study_commit": "0" * 40, "inputs": {}},
-                            "measures": self.run_measures(row, block, cond), "instrument": instrument_of(row) if cond == "C" else {}}}
+                            "measures": self.run_measures(row, block, cond), "instrument": instrument_for(row, cond, beh.get("writes", []), beh.get("unknown", False),
+                                                         beh.get("instrument"))}}
         for name, doc in docs.items():
             change = self.attempt_over.get((key, name))
             if change:
@@ -731,6 +776,8 @@ class World:
         write(self.score / key / "kills.csv", csv_bytes(KILLS_COLUMNS, beh["kills"] if "kills" in beh else default_kills(row)))     # cycle 6
         write(self.score / key / "tests.csv", csv_bytes(TESTS_COLUMNS, beh["tests"] if "tests" in beh else default_tests(row)))
         write(self.classify / key / "writes.csv", csv_bytes(WRITES_COLUMNS, beh.get("writes", [])))
+        if cond == "C":                         # corrective cycle: `results` reads a C run's denials.csv
+            write(self.classify / key / "denials.csv", csv_bytes(DENIALS_COLUMNS, beh["denials"] if "denials" in beh else derived_denials(beh.get("seq", []))))
         write(self.extract / key / "governed_sequence.csv", csv_bytes(SEQUENCE_COLUMNS, beh.get("seq", [])))
         write(self.extract / key / "fix_cycles.csv", csv_bytes(FIX_CYCLE_COLUMNS, beh.get("fix", [])))
 

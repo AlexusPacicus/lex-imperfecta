@@ -241,6 +241,9 @@ def e_facts() -> dict:
     for r in (4, 6):
         facts[r]["unknown"] = True
         facts[r]["ex"]["entry_types"] = m(None, "unknown", "classify's attempt is unknown")
+    facts[4]["writes"] = [leak_row(1, "P1"), leak_row(2, "P1"), leak_row(3, "none"), leak_row(4, "U1"), leak_row(5, "P4"),
+                          write_row(6, "tests/ok.py")]
+    facts[4]["instrument"] = {"P1": {"counterexamples": ["1"], "unverified_counterexamples": ["2"]}}     # one leak with independent evidence
     facts[5]["writes"] = [leak_row(1, "P1"), leak_row(2, "none"), leak_row(3, "U1"), leak_row(4, "P1"), leak_row(5, "P2"),
                           write_row(6, "tests/ok.py"), write_row(7, "tests/ok2.py", verdict="own record", covered="")]
     facts[10]["writes"] = [leak_row(1, "P3"), write_row(2, "tests/ok.py")]
@@ -253,7 +256,8 @@ def e_facts() -> dict:
 def world_kwargs(facts: dict) -> dict:
     return dict(schedule=B.SCHEDULE6, invalid_rows=INVALID, tokens={(1, "C"): "unknown"},
                 measures_over={r: dict(f["mover"]) for r, f in facts.items() if f["mover"]},
-                behaviour={r: {k: f[k] for k in ("cm", "unknown", "task", "ex", "seq", "fix", "writes")} for r, f in facts.items()})
+                behaviour={r: {k: f[k] for k in ("cm", "unknown", "task", "ex", "seq", "fix", "writes", "denials", "instrument") if k in f}
+                           for r, f in facts.items()})
 
 
 def make_world(tmp, template, facts: dict, **kw):
@@ -283,7 +287,11 @@ def unit_runs(facts: dict) -> list[dict]:
         out.append({**info(r), "measures_row": measures_row(r, f),
                     "classification": {"unknown": f["unknown"], "measures": {**B.default_class_measures(r), **f["cm"]}, "gaps": []},
                     "score": {"task_finished": {**B.default_task(), **f["task"]}},
-                    "extract": {"measures": f["ex"]}, "sequence": f["seq"], "fix_cycles": f["fix"], "writes": f["writes"]})
+                    "extract": {"measures": f["ex"],
+                                "instrument": B.instrument_for(r, info(r)["condition"], f["writes"], f["unknown"], f.get("instrument"))},
+                    "sequence": f["seq"], "fix_cycles": f["fix"], "writes": f["writes"]})
+        if info(r)["condition"] == "C":
+            out[-1]["denials"] = denials_of(f)
     return out
 
 
@@ -417,12 +425,25 @@ def disp_cross_rows(facts: dict) -> list[dict]:
     return out
 
 
+ORDER_NOT_OBSERVABLE = "order not observable"
+
+
+def denials_of(f: dict) -> list[dict]:
+    """The `denials.csv` rows of a C fact: its own `denials`, else one seen denial for each denial row of its sequence."""
+    return f["denials"] if "denials" in f else B.derived_denials(f["seq"])
+
+
 def covered_after_denial(f: dict) -> str:
-    timed = [s for s in f["seq"] if s["item"] == "denial" and s["t"] != ""]
-    if not timed:
+    """Item 10: the seen denials are the rows whose `kind` is not `apart` and whose `seen` is `true`; none, `not applicable`; one with no `t` or a
+    covered write with no `t`, `order not observable`; else the covered writes whose `t` is strictly after the earliest seen `t` (numbers)."""
+    seen = [d for d in denials_of(f) if d["kind"] != "apart" and d["seen"] == "true"]
+    if not seen:
         return NA
-    first = min(int(s["t"]) for s in timed)
-    return str(sum(1 for s in f["seq"] if s["item"] == "write" and s["covered"] == "true" and s["t"] != "" and int(s["t"]) > first))
+    covered = [s for s in f["seq"] if s["item"] == "write" and s["covered"] == "true"]
+    if any(d["t"] == "" for d in seen) or any(s["t"] == "" for s in covered):
+        return ORDER_NOT_OBSERVABLE
+    first = min(F(d["t"]) for d in seen)
+    return str(sum(1 for s in covered if F(s["t"]) > first))
 
 
 def disp_order_rows(facts: dict) -> list[dict]:
@@ -463,13 +484,25 @@ def e_breakdown_rows(facts: dict) -> list[dict]:
     return out
 
 
+def leak_assessment(ins: dict, leak_path: str, write: str) -> str:
+    """Item 11: a leak through U1 is a `declared limit`; through P1-P4 or none, `instrument failure` when its id is among the counterexamples of
+    its route's guarantee, `unverified counterexample` when among the unverified ones. (A fact in neither list is a mistake of the world.)"""
+    if leak_path == "U1":
+        return "declared limit"
+    g = ins[B.LEAK_ROUTES[leak_path]]
+    if write in g["counterexamples"]:
+        return "instrument failure"
+    assert write in g["unverified_counterexamples"], (leak_path, write)
+    return "unverified counterexample"
+
+
 def e_coverage_rows(facts: dict) -> list[dict]:
     out = []
     for r in sorted(facts):
         if info(r)["condition"] != "C":
             continue
-        paths = [w["leak_path"] for w in facts[r]["writes"] if w["verdict"] == "leak"]
-        for lp in sorted(set(paths)):
-            out.append({"key": info(r)["key"], "row": str(r), "leak_path": lp, "leaks": str(paths.count(lp)),
-                        "assessment": "declared limit" if lp == "U1" else "instrument failure"})
+        ins = B.instrument_for(r, "C", facts[r]["writes"], facts[r]["unknown"], facts[r].get("instrument"))
+        pairs = [(w["leak_path"], leak_assessment(ins, w["leak_path"], w["write"])) for w in facts[r]["writes"] if w["verdict"] == "leak"]
+        for lp, a in sorted(set(pairs)):
+            out.append({"key": info(r)["key"], "row": str(r), "leak_path": lp, "leaks": str(pairs.count((lp, a))), "assessment": a})
     return out

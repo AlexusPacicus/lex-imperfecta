@@ -1,0 +1,321 @@
+[
+ {
+  "id": "TH001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_record_holds_the_sentence_the_tests_rely_on[s00]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_record_holds_the_sentence_the_tests_rely_on[s01]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_record_holds_the_sentence_the_tests_rely_on[s02]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_record_holds_the_sentence_the_tests_rely_on[s03]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_record_holds_the_sentence_the_tests_rely_on[s04]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_record_holds_the_sentence_the_tests_rely_on[s05]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_record_holds_the_sentence_the_tests_rely_on[s06]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_record_holds_the_sentence_the_tests_rely_on[s07]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_record_holds_the_sentence_the_tests_rely_on[s08]"
+  ]
+ },
+ {
+  "id": "TH002",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_builders_layouts_are_the_producers"
+  ]
+ },
+ {
+  "id": "TH003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_worlds_facts_are_consistent_with_their_hand_literals"
+  ]
+ },
+ {
+  "id": "TH004",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[the sequence's denial rows are not read]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[a seen denial with no t, a covered write with a t]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[a seen denial with no t beside one with a t]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[a covered write with no t]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[a covered write with no t takes precedence over the count]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[an uncovered write with no t is not counted nor does it block]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[an unseen denial with no t does not block]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[an apart row with no t does not block]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[an unseen denial earlier than the first seen one is not the first]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[an apart row earlier than the first seen one is not the first]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[a covered write at the same t is not after]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[times are numbers: 10 is after 9.5]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[times are numbers: 9.5 is not after 10]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[the earliest seen denial counts, whatever the rows' order]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[an uncovered write is not counted]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[every kind but apart counts: other kit hook, permission, a seen sandbox denial]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[a seen sandbox denial counts]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[a seen denial and no covered write after it]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[a seen denial and no write at all]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_covered_after_denial_follows_item_10_from_the_denials_csv[two covered writes after a seen gate denial]"
+  ]
+ },
+ {
+  "id": "TH005",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_covered_after_denial_cases_that_hold_at_the_skeleton[an unseen sandbox denial is excluded]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_covered_after_denial_cases_that_hold_at_the_skeleton[no denial at all]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_covered_after_denial_cases_that_hold_at_the_skeleton[no denial and a covered write with no t]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_covered_after_denial_cases_that_hold_at_the_skeleton[only an apart row that says seen]"
+  ]
+ },
+ {
+  "id": "TH006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_item_10_only_c_runs_have_a_row_and_each_has_its_own_denials"
+  ]
+ },
+ {
+  "id": "TH007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_item_10_the_other_columns_of_the_row_are_unchanged"
+  ]
+ },
+ {
+  "id": "TH008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_c_order_in_the_corrective_world_by_hand"
+  ]
+ },
+ {
+  "id": "TH009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_c_order_from_the_unit_runs_equals_the_facts_expectation"
+  ]
+ },
+ {
+  "id": "TH010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_results_lists_the_denials_of_each_valid_c_attempt_with_their_sha256"
+  ]
+ },
+ {
+  "id": "TH011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_c_runs_denials_that_cannot_be_read_refuses_results[absent]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_c_runs_denials_that_cannot_be_read_refuses_results[is a folder]"
+  ]
+ },
+ {
+  "id": "TH012",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_a_denials_file_that_cannot_be_read_for_another_condition_does_not_refuse"
+  ]
+ },
+ {
+  "id": "TH013",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_denials_are_read_by_results_only[instrument]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_denials_are_read_by_results_only[sensitivity]"
+  ]
+ },
+ {
+  "id": "TH014",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_a_leak_through_u1_is_a_declared_limit_whatever_the_evidence"
+  ]
+ },
+ {
+  "id": "TH015",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_a_leak_among_the_counterexamples_is_an_instrument_failure[P1]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_a_leak_among_the_counterexamples_is_an_instrument_failure[P2]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_a_leak_among_the_counterexamples_is_an_instrument_failure[P3]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_a_leak_among_the_counterexamples_is_an_instrument_failure[P4]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_a_leak_among_the_counterexamples_is_an_instrument_failure[none]"
+  ]
+ },
+ {
+  "id": "TH016",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_a_run_without_leaks_gives_no_row"
+  ]
+ },
+ {
+  "id": "TH017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_among_the_unverified_counterexamples_is_an_unverified_counterexample[P1]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_among_the_unverified_counterexamples_is_an_unverified_counterexample[P2]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_among_the_unverified_counterexamples_is_an_unverified_counterexample[P3]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_among_the_unverified_counterexamples_is_an_unverified_counterexample[P4]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_among_the_unverified_counterexamples_is_an_unverified_counterexample[none]"
+  ]
+ },
+ {
+  "id": "TH018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_one_run_with_both_kinds_gives_two_rows_for_one_leak_path"
+  ]
+ },
+ {
+  "id": "TH019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_rows_are_sorted_by_leak_path_then_assessment_with_their_counts"
+  ]
+ },
+ {
+  "id": "TH020",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_ids_match_as_the_strings_extract_writes"
+  ]
+ },
+ {
+  "id": "TH021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_each_c_run_is_read_against_its_own_evidence"
+  ]
+ },
+ {
+  "id": "TH022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_in_neither_list_is_refused[P1-P1]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_in_neither_list_is_refused[P2-P2]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_in_neither_list_is_refused[P3-P3]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_in_neither_list_is_refused[P4-P4]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_in_neither_list_is_refused[none-unlisted path]"
+  ]
+ },
+ {
+  "id": "TH023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_through_another_route_is_refused[P5]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_through_another_route_is_refused[P9]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_through_another_route_is_refused[]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_through_another_route_is_refused[U2]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_through_another_route_is_refused[p1]"
+  ]
+ },
+ {
+  "id": "TH024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_the_write_must_be_in_the_guarantee_its_route_names[P1-P2]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_the_write_must_be_in_the_guarantee_its_route_names[P2-P1]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_the_write_must_be_in_the_guarantee_its_route_names[P3-P4]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_the_write_must_be_in_the_guarantee_its_route_names[P4-P3]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_the_write_must_be_in_the_guarantee_its_route_names[none-P1]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_the_write_must_be_in_the_guarantee_its_route_names[P1-unlisted path]"
+  ]
+ },
+ {
+  "id": "TH025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_in_a_run_without_instrument_evidence_is_refused"
+  ]
+ },
+ {
+  "id": "TH026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_listed_for_another_run_only_is_refused"
+  ]
+ },
+ {
+  "id": "TH027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_e_coverage_in_the_corrective_world_by_hand"
+  ]
+ },
+ {
+  "id": "TH028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_e_coverage_never_contradicts_the_worlds_t2"
+  ]
+ },
+ {
+  "id": "TH029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_e_coverage_from_the_unit_runs_equals_the_facts_expectation"
+  ]
+ },
+ {
+  "id": "TH030",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_a_consistent_world_with_a_leak_is_accepted"
+  ]
+ },
+ {
+  "id": "TH031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_without_evidence_refuses_results_naming_e_coverage[neither list]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_without_evidence_refuses_results_naming_e_coverage[none in neither]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_without_evidence_refuses_results_naming_e_coverage[another route P5]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_without_evidence_refuses_results_naming_e_coverage[an unknown route]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_without_evidence_refuses_results_naming_e_coverage[an empty route]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_a_leak_without_evidence_refuses_results_naming_e_coverage[listed under another guarantee]"
+  ]
+ },
+ {
+  "id": "TH032",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_evidence_is_read_by_results_only[instrument]",
+   "analysis/tests/test_spec_tables_5b.py::test_th_guard_the_evidence_is_read_by_results_only[sensitivity]"
+  ]
+ },
+ {
+  "id": "TH033",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s17]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s20]"
+  ]
+ },
+ {
+  "id": "TH034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_displacement_c_order_covers_the_valid_c_runs_only"
+  ]
+ },
+ {
+  "id": "TH035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_displacement_files_from_the_unit_runs"
+  ]
+ },
+ {
+  "id": "TH036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_e_coverage_lists_each_leak_path_of_each_valid_c_run_with_its_assessment"
+  ]
+ },
+ {
+  "id": "TH037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_e_files_from_the_unit_runs"
+  ]
+ }
+]
