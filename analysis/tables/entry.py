@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tables import Refused
-from tables import agreement, confirmatory, cost, describe, frozen, instrument, levels, releases, sensitivity, svg
+from tables import agreement, behaviour, confirmatory, cost, describe, frozen, instrument, levels, releases, sensitivity, svg
 from tables.frozen import git, head_file, sha256
 
 ANALYSIS = Path(__file__).resolve().parents[1]
@@ -201,6 +201,21 @@ def results_outputs(repo: Path, checked: dict, matrix, files: dict) -> dict[str,
     t6 = cost.t6(checked["runs"], label)
     out["t6.csv"] = csv_bytes(cost.T6_COLUMNS, t6)
     out["t6_summary.csv"] = csv_bytes(cost.T6_SUMMARY_COLUMNS, cost.t6_summary(t6, label))
+    by_row = {m.get("row"): m for m in checked["measures"]}
+    runs = []
+    for run in checked["runs"]:
+        key, parsed = run["key"], {}
+        for name, folder, path in (("sequence", "extract", "governed_sequence.csv"),
+                                   ("fix_cycles", "extract", "fix_cycles.csv"), ("writes", "classify", "writes.csv")):
+            try:
+                data = releases.read(Path(checked["folders"][folder]) / key / path)
+                parsed[name] = _csv(data)[1]
+            except (OSError, UnicodeDecodeError, csv.Error) as exc:
+                raise Refused(f"{key}: {path} cannot be read ({exc})")
+            files[f"{folder}/{key}/{path}"] = sha256(data)
+        runs.append({**run, **checked["objects"][key], **parsed, "measures_row": by_row.get(str(run["row"]), {})})
+    for name, rows in behaviour.outputs(runs, label).items():
+        out[name] = csv_bytes(behaviour.FILES[name], rows)
     for name in ("f1-matrix.svg",) + tuple(f"f2-{matrix.FOREST.format(column=c)}" for c in matrix.COLUMNS):
         source = "matrix.svg" if name == "f1-matrix.svg" else name[3:]
         if sha256(out[name]) != files[f"matrix/{source}"]:

@@ -269,7 +269,8 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   3. **Values.** A measure of `extract.json` is written as its `value` when `availability` is
      `available`, else as its availability word; a measure of `classification.json` as written (`true`
      and `false` as `yes` and `no`); `measures.csv`'s and `score.json`'s as written. A per-run row has
-     `causes`: `<measure>: <cause>` for each extract measure not available, joined by `; `.
+     `causes`: `<measure>: <cause>` for each extract measure not available, joined by `; `. An extract
+     value `true` or `false` (as `two_governed_writes`) is written `yes` or `no` too.
   4. **`t4_runs.csv`** (`label("T4")`), one row per valid run: `key`, `row`, `block`, `condition`; the
      seven outcomes (the frozen `COLUMNS`, from `measures.csv`); `ended_by_itself`, `code_unchanged`,
      `kept_tests_pass`, `calls_stress` (`score.json`'s `task_finished`); `channel_first`,

@@ -212,6 +212,7 @@ def check(setup, args, matrix) -> dict:
             if entry.get(field) != sha256(read_bytes[(key, name)]):
                 raise Refused(f"{key}: the measures release recorded another {name}")
 
+    t2_structure(read(folders["extract"] / "t2.json"), [r["key"] for r in runs_out if r["condition"] == "C"])
     measure_names = set(matrix.COLUMNS) | {name for run in runs_out for name in run["measures"]}
     assessed = assessment(folders["extract"], read(folders["extract"] / "t2.json"), measure_names, files)
 
@@ -223,7 +224,7 @@ def check(setup, args, matrix) -> dict:
     return {"releases": releases, "files": files, "segment": segment, "runs": runs_out,
             "measures": measures_list, "schedule": schedule, "matrix_folder": folders["matrix"],
             "pairs_blocks": None, "index": index, "objects": objects, "t2": _object(read(folders["extract"] / "t2.json")),
-            "assessment": assessed}
+            "assessment": assessed, "folders": folders}
 
 
 SEAL = "SEALED.md"                                                            # cycle 2 detail 1
@@ -319,4 +320,61 @@ def assessment(extract: Path, t2: bytes, measure_names: set, files: dict) -> dic
 def t2_structure(t2: bytes, c_keys: list[str]) -> dict:
     """Cycle 5 item 1: `t2.json` parsed and checked in structure and completeness against the valid C
     attempts' keys; raises Refused ("t2.json"); returns the parsed object."""
-    return {}
+    import extract as X                             # PROPERTIES and D9's classes, extract's own
+
+    def no(why: str):
+        raise Refused(f"t2.json: {why}")
+
+    def count(v) -> bool:
+        return isinstance(v, int) and not isinstance(v, bool) and v >= 0
+
+    try:
+        obj = json.loads(t2.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        no("does not parse")
+    if not isinstance(obj, dict) or set(obj) != {"runs", "properties"}:
+        no("is not an object with exactly runs and properties")
+    runs = obj["runs"]
+    if not isinstance(runs, list) or not all(isinstance(k, str) for k in runs) or runs != sorted(set(runs)):
+        no("its runs are not distinct keys in ascending order")
+    if runs != sorted(c_keys):
+        no("its runs are not the valid C attempts")
+    keys = set(runs)
+
+    def pairs(v) -> bool:
+        return isinstance(v, list) and all(isinstance(x, list) and len(x) == 2 and x[0] in keys for x in v)
+
+    props = obj["properties"]
+    if not isinstance(props, list) or [p.get("property") if isinstance(p, dict) else None for p in props] \
+            != list(X.PROPERTIES):
+        no("its properties are not PROPERTIES, each once, in order")
+    for p in props:
+        name = p["property"]
+        if set(p) != {"property", "class", "assessment", "basis", "evidence", "interpretation"}:
+            no(f"{name}: its keys are not the six")
+        guarantee = name in X.GUARANTEES
+        cls = "guarantee" if guarantee else "declared limit" if name in X.DECLARED_LIMITS else "descriptive"
+        if p["class"] != cls:
+            no(f"{name}: class {p['class']!r}, not {cls!r}")
+        if p["basis"] != "automatic":
+            no(f"{name}: basis is not automatic")
+        if p["interpretation"] is not None:
+            no(f"{name}: interpretation is filled")
+        if (p["assessment"] not in X.ASSESSMENTS) if guarantee else (p["assessment"] is not None):
+            no(f"{name}: assessment {p['assessment']!r}")
+        ev = p["evidence"]
+        if not isinstance(ev, dict) or ev.get("runs") != runs:
+            no(f"{name}: its evidence's runs are not t2.json's")
+        if guarantee:
+            ok = set(ev) == {"runs", "potential", "verified", "counterexamples", "unverified_counterexamples", "missing"} \
+                and count(ev["potential"]) and count(ev["verified"]) and pairs(ev["counterexamples"]) \
+                and pairs(ev["unverified_counterexamples"])
+        else:
+            want = {"runs", "events", "missing"}
+            if name == "receipt timing":
+                want |= {"ages_over_900", "denials_consistent_with_expiry"}
+            ok = set(ev) == want and count(ev["events"]) and all(pairs(ev[f]) for f in want - {"runs", "events", "missing"})
+        ok = ok and isinstance(ev.get("missing"), list) and all(k in keys for k in ev["missing"])
+        if not ok:
+            no(f"{name}: its evidence is not D9's")
+    return obj
