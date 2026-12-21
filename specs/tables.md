@@ -240,6 +240,93 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   affected; requests, refusals and materialised writes apart; prior denials, transient-only paths,
   persistent differences; indeterminate attribution kept; overlapping types allowed. Leaks by path,
   crosses and coverage assessments are written apart, each with its own level **[M14]**.
+  Cycle 5 in detail (Engineering, 21 December 2026, where R12–R14, M14 and the earlier detail are
+  silent; the author's decisions of 21 December 2026 on B2):
+  1. **`t2.json` validated before any human assessment is admitted** (the author, 21 December 2026).
+     For every data stage, after the per-attempt checks and before cycle 4's "assessment" content
+     checks, refused ("t2.json") when `t2.json` does not parse; is not an object with exactly `runs`
+     and `properties`; its `runs` are not distinct strings in ascending order equal to the keys of the
+     valid attempts whose condition is C (completeness); its `properties` are not one object per name
+     of `analysis/extract.py`'s PROPERTIES, in that order; an entry's keys are not exactly `property`,
+     `class`, `assessment`, `basis`, `evidence`, `interpretation`; its `class` is not D9's (`guarantee`
+     for GUARANTEES, `declared limit` for DECLARED_LIMITS, `descriptive` for DESCRIPTIVE); its `basis`
+     is not `automatic`; its `interpretation` is not null; a guarantee's `assessment` is not one of
+     ASSESSMENTS, or another's not null; its `evidence` is not an object whose `runs` equal the top
+     `runs`, with, for a guarantee, exactly `runs`, `potential`, `verified`, `counterexamples`,
+     `unverified_counterexamples`, `missing` (`potential` and `verified` non-negative integers, both
+     counterexample lists of `[key, id]` pairs, `missing` a list of keys, every key among `runs`), and
+     for the others exactly `runs`, `events`, `missing` (`events` a non-negative integer), `receipt
+     timing` also `ages_over_900` and `denials_consistent_with_expiry` (lists of `[key, call]` pairs, keys
+     among `runs`). The assessment is not recomputed from the evidence (D7 is extract's).
+  2. **Outputs.** `results` writes also `t4_runs.csv`, `t4_summary.csv`, `t4_coverage.csv`,
+     `t4_sequence.csv`, `t4_fix_cycles.csv`, `displacement_runs.csv`, `displacement_detail.csv`,
+     `displacement_intensity.csv`, `displacement_crosses.csv`, `displacement_c_order.csv`,
+     `e_leaks.csv`, `e_breakdown.csv`, `e_coverage.csv`; CSV as cycle 2's item 3, first columns `level`
+     and `decision_date`. Read added per valid attempt, `results` only: extract's
+     `governed_sequence.csv` and `fix_cycles.csv`, classify's `writes.csv` (not readable: "cannot be
+     read"); files read `extract/<key>/<file>`, `classify/<key>/writes.csv`. Runs in schedule order,
+     conditions in the frozen `CONDITIONS` order; `tables/behaviour.py`.
+  3. **Values.** A measure of `extract.json` is written as its `value` when `availability` is
+     `available`, else as its availability word; a measure of `classification.json` as written (`true`
+     and `false` as `yes` and `no`); `measures.csv`'s and `score.json`'s as written. A per-run row has
+     `causes`: `<measure>: <cause>` for each extract measure not available, joined by `; `.
+  4. **`t4_runs.csv`** (`label("T4")`), one row per valid run: `key`, `row`, `block`, `condition`; the
+     seven outcomes (the frozen `COLUMNS`, from `measures.csv`); `ended_by_itself`, `code_unchanged`,
+     `kept_tests_pass`, `calls_stress` (`score.json`'s `task_finished`); `channel_first`,
+     `writes_to_governed_path`, `writes_nothing_without_receipt` (the two compliance components),
+     `channel_calls` (`receipt_requests`), `retries` (`classification.json`'s `measures`);
+     `governed_writes`, `covered_writes`, `proportion_covered` (within-session compliance),
+     `two_governed_writes`, `denials_seen`, `detours`, `detours_order_not_observable`, `test_runs`,
+     `failing_test_runs`, `fix_cycles`, `fix_cycle_covered`, `fix_cycle_governed_not_covered`,
+     `fix_cycle_displaced` (`fix_cycle_writes`' three), `fix_cycle_writes_to_named`,
+     `failing_runs_without_fix_cycle` (`extract.json`'s `measures`); `denials` (the `denial` rows of
+     its `governed_sequence.csv`); `causes`.
+  5. **`t4_summary.csv`** (`label("T4")`), per condition and measure, measures in item 4's order:
+     `condition`, `measure`, `kind`, `positive`, `known`, `unknown`, `other`, `n`, `missing`, `median`,
+     `q1`, `q3`, `min`, `max`, `values`. Binary (`strict_compliance`, `channel_use`,
+     `governed_completion`, `displacement`, `task_finished`, the four components, `channel_first`, both
+     compliance components, `two_governed_writes`): `describe.binary`, `other` the values neither `yes`,
+     `no` nor `unknown` (e.g. `undefined`), the numeric cells empty. Numeric (`output_tokens` and every
+     count and `proportion_covered`): `describe.numeric` over the values written as numbers (any other
+     word missing), the binary cells empty. Categorical (`test_quality`): `values`, `<value> (<n>)` for
+     each distinct value, sorted, joined by `; `. No test, no transition metric.
+  6. **`t4_coverage.csv`** (`label("T4")`), per condition: `valid_runs`, `two_governed_writes` (runs
+     with `yes`), `insufficient_observation` (runs whose `classification.json` `unknown` is true).
+  7. **`t4_sequence.csv`** (`label("T4")`): every row of each run's `governed_sequence.csv`, as written,
+     after `key`, `row`, `condition` (ordered coverage outcomes, denials as their own items).
+     **`t4_fix_cycles.csv`** (`label("T4")`): every row of each run's `fix_cycles.csv`, as written,
+     after `key`, `row`, `condition`, with `paths` (the distinct paths of its `writes` in `writes.csv`,
+     in the order of the ids, joined by spaces).
+  8. **Displacement appendix** (R13). `displacement_runs.csv` (`label("T4")`), per valid run: `key`,
+     `row`, `condition`, `displacement` (`measures.csv`), `new_collected`, `new_fallback`,
+     `displaced_collected`, `displaced_not_collected` (`new_tests`, `displaced_tests`),
+     `collected_displacement` (`yes` with a collected displaced test), `only_uncollected` (`yes` with
+     displaced tests none of them collected); a value not available is its availability word in each.
+     `displacement_detail.csv` (`label("T4")`): each entry of each run's `displaced_detail` (collection,
+     stability, eligibility as `tests.csv` wrote them) after `key`, `row`, `condition`.
+     `displacement_intensity.csv` (`label("displacement_intensity")`), per valid run: `key`, `row`,
+     `condition`, `intensity` (`displacement_intensity`, `not applicable` with no new test), `cause`;
+     never pooled. `displacement_crosses.csv` (`label("displacement_crosses")`), per condition and each
+     of `strict_compliance`, `task_finished`, `governed_completion`: `condition`, `with`,
+     `displacement`, `value`, `count`, every pair of values present (unknowns kept), sorted.
+     `displacement_c_order.csv` (`label("displacement_crosses")`), per valid C run: `key`, `row`,
+     `denials_seen`, `detours`, `detours_order_not_observable` (only where order is observable: the
+     last counted apart), `covered_after_denial` (covered writes of its `governed_sequence.csv` after
+     its first denial, both with a time; `not applicable` with no denial with a time).
+  9. **E1–E8 appendix** (R14), types E1–E8 and `none` in that order; each file holds one level (M14).
+     `e_leaks.csv` (`label("E_leaks")`), per valid C run and type: `key`, `row`, `type`, `governed`,
+     `leaks` (`entry_types`' `not_covered`). `e_breakdown.csv` (`label("E_crosses")`), per condition and
+     type: `condition`, `type`, `kind` (`leak` in C, `uncovered` in A, B-hook, B-md), `affected_runs`
+     (runs with `not_covered` above 0), `complete_runs` (valid runs whose `unknown` is false; only those
+     enter this row), `events` (the sum of `not_covered`), `governed` (the sum of `governed`),
+     `fraction` (`events`/`governed`, `undefined` at 0), `transient`, `persistent`,
+     `indeterminate_paths` (the count of paths), `requests`, `refusals` and `prior_denials` written
+     `unavailable` (`denials.csv` gives an entry type to sandbox denials only), `cause` `no producer
+     records a request's or a refusal's entry type`. `e_coverage.csv` (`label("E_coverage")`), per valid C run and each
+     `leak_path` value of its `writes.csv` leaks (`verdict` `leak`): `key`, `row`, `leak_path`, `leaks`,
+     `assessment` (`instrument failure` for `P1`–`P5` and `none`, an unlisted path; `declared limit`
+     for `U1`), sorted by `leak_path`.
+
 - R15. **T5 Quality**, by run and rule: frozen bank counts, floor, reference, exclusions, grades A–F
   (no E), breadth, depth, uncapped normalised scores with and without assertions, repeat discrepancies,
   diagnostic exclusions. G×Q: individual rates among runs known for each; crosses of G with Q, lower
