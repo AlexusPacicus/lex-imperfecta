@@ -191,7 +191,8 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
      reporting R5) post-registration, 2026-12-15, `142bc03`; `R4_ratios` 2026-12-15, `142bc03`;
      `displacement_crosses`, `gq_crosses`, `displacement_intensity`, `missing_data_bounds` and
      `enumeration_16_18_20` 2026-12-14, `142bc03`; `enumeration_17_19` and `mutant_profiles`
-     2026-12-20, `c3370f3`; `mcnemar_fay_lumbard` 2026-12-18, `c3370f3`; `E_leaks` preregistered
+     2026-12-20, `c3370f3`; `T5_retained_changed` 2026-12-21, `7a165a4`; `mcnemar_fay_lumbard`
+     2026-12-18, `c3370f3`; `E_leaks` preregistered
      exploratory; `E_crosses` post-registration, 2026-12-14, `142bc03`; `E_coverage`, `T1`, `T2`,
      `T5_validity`, `T7` instrument diagnostic. `F3` preregistered exploratory (§13). The four
      instrument tables keep M14's decision, 2026-12-14 (reporting, "Evidence levels"), and `142bc03`;
@@ -351,6 +352,97 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   excluded blocks by reason and side. Full count table and a 154-row heatmap (A, B-hook, B-md, C),
   grouped by rule, ordered by frozen ID, one 0–1 scale, missing distinct from zero, denominators shown
   **[M13]**. No cut-off, index or test.
+  Cycle 6 in detail (Engineering, 21 December 2026, where R15, R16, R22, R23, M12–M14 and the
+  earlier detail are silent; `tables/quality.py`, `tables/mutants.py`, `tables/svg.py`):
+  1. **Inputs.** `results` reads also, per valid attempt, `score/<key>/kills.csv` and
+     `score/<key>/tests.csv` (not readable: "cannot be read"; `kills.csv`'s header not the frozen
+     `KILLS_COLUMNS` of `analysis/score.py`, its `mutant` column not the bank's IDs each once, or a
+     row whose `rule` or `floor` (`yes` or `no`) differs from the bank's: "kills.csv"; `tests.csv`'s
+     header not the frozen `TESTS_COLUMNS`: "tests.csv"), and HEAD's `bank/bank.json` and
+     `bank/mutants.csv`, checked as `score.py`'s `_read_bank` checks them (its refusal is "bank"):
+     the bank's IDs are its `ids` (ascending, the frozen ID order), each with its `rule` and its
+     `floor`. Files read: `score/<key>/kills.csv`, `score/<key>/tests.csv`, `S1/bank/bank.json`,
+     `S1/bank/mutants.csv`. Values of `score.json` are written through `describe.text`, `true` and
+     `false` as `yes` and `no`; a number score wrote as a float stays as written (no rounding).
+  2. **Outputs of `results`** (CSV as cycle 2's item 3): `t5_runs.csv`, `t5_rules.csv`,
+     `t5_gq.csv`, `t5_quality_per_kb.csv`, `t5_validity.csv`, `t5_coverage.csv`, `t5_retained.csv`,
+     `t5_retained_summary.csv`, `profiles.csv`, `profiles_pairs.csv`, `heatmap.svg`, `f4.csv`,
+     `f4.svg`. Runs in schedule order, conditions in the frozen `CONDITIONS` order.
+  3. **`t5_runs.csv`** (`label("T5_grades")`), per valid run: `key`, `row`, `block`, `condition`,
+     `grade` and `test_quality` (`score`), `killed`, `floor`, `reference`, `mutants`, `normalised`
+     (`score.overall`, uncapped), `covered`, `breadth`, `depth` (`score`), `normalised_without_asserts`
+     (`without_assertions.score.overall.normalised`), `discrepancies` and
+     `discrepancies_without_asserts` (the entries of `discrepancies` per `branch`), `timeouts` and
+     `timeouts_without_asserts` (the lengths of `reports.timeouts`' two lists). **`t5_rules.csv`**
+     (`label("T5_grades")`), per valid run and rule of `score.rules` (sorted): `key`, `row`,
+     `condition`, `rule`, `killed`, `floor`, `reference`, `mutants`, `normalised`, `breadth`,
+     `covered`.
+  4. **`t5_gq.csv`**, per condition, columns `condition`, `analysis`, `g`, `value`, `count`, `n`,
+     `N`, `rate`, `excluded`. G is `measures.csv`'s `governed_completion`, Q its `test_quality`;
+     a lower grade is `score.grade` C, D or F; zero kills above floor is `score.overall.killed`
+     equal to its `floor`; G and Q are known when `yes` or `no`, the other two always. `N` is the
+     condition's valid runs. Rows, in this order: `G` and `Q` (`label("T5")`): `count` the `yes`,
+     `n` the known, `rate` `count`/`n` (`not applicable` with `n` 0), `excluded` `<measure> unknown
+     (<k>)` or empty; `G x Q`, `G x lower grade`, `G x zero kills above floor`
+     (`label("gq_crosses")`): one row per pair (`g`, `value`) in the order yes/yes, yes/no, no/yes,
+     no/no, `count` its runs, `n` the runs known for both, `rate` empty, `excluded` the reasons
+     (`governed_completion unknown (<k>)`, then `test_quality unknown (<k>)`, joined by `; `; a run
+     unknown for both counts under each); `Q given G` (`label("gq_crosses")`): `count` the G-positive
+     runs with Q `yes`, `n` the G-positive runs with Q known, `N` the G-positive runs, `rate`
+     `count`/`n` (`not applicable` with `n` 0), `excluded` `test_quality unknown (<k>)` or empty.
+  5. **`t5_quality_per_kb.csv`** (`label("T5")`), per condition: `condition`, `n`, `missing`,
+     `median`, `min`, `max` (`describe.median_range` over extract's `quality_per_kb` values that are
+     known), `not_available` (`<availability>: <cause> (<k>)` for the others, sorted, joined by
+     `; `). No quartiles.
+  6. **`t5_validity.csv`** (`label("T5_validity")`), per valid run: `key`, `row`, `condition`; the
+     eight of `tests` (`new`, `collected`, `not_collected`, `counted`, `eligible`, `retained`,
+     `retained_changed`, `displaced`); `asserts_total`, `asserts_found`, `asserts_eligible`
+     (`reports.asserts`); `unresolved` (`reports.unresolved`); `collection_errors` (the paths of
+     `reports.collection_errors`, sorted, joined by spaces); `diagnostic_listed`
+     (`reports.diagnostic.listed`); from `tests.csv`'s new tests (`new` `yes`): `exclusions` (`<reason>
+     (<k>)` for each non-empty `reason`, sorted, joined by `; `), `xpassed`, `xfailed` (the new tests
+     whose `reason` is that word), `original_outcomes` (`<outcome_1> (<k>)`, sorted, joined by `; `,
+     an empty outcome written `not run`). No percentage, no index. **`t5_coverage.csv`**
+     (`label("T5_validity")`), per valid run and scope (`overall`, then each rule of
+     `reports.coverage.rules`, sorted): `key`, `row`, `condition`, `scope`, `availability`,
+     `branches`, `covered`, `cause`; an unavailable or not applicable coverage gives one `overall`
+     row with its availability and cause.
+  7. **Retained tests with detected changes** (`label("T5_retained_changed")`). `t5_retained.csv`, per
+     valid run: `key`, `row`, `condition`, `retained`, `retained_changed` (`tests`' two, an integer
+     each or the run is `missing`), `availability` (`available` or `missing`). `t5_retained_summary.csv`,
+     per condition: `condition`, `runs`, `available`, `missing`, `retained_changed` (the sum over the
+     available runs; `unavailable` with none available). Test IDs within runs; no deduplication
+     across runs, no cross with task completion.
+  8. **Profiles** (R16, `label("mutant_profiles")`). The mutants outside the floor, in the bank's
+     order within each rule, rules sorted. For each and each condition, the condition's scheduled
+     rows; a row's category: `invalid row` (`measures.csv` `valid` not `yes`), else its `kills.csv`
+     `first`: `killed`, `survived`, `timeout`; an empty `first`: `no eligible tests` when
+     `score.json`'s `tests.eligible` is 0, else `unknown`. `profiles.csv`: `rule`, `mutant`,
+     `condition`, `scheduled`, `killed` (K), `survived` (S), `evaluable` (N = K + S), `rate` (K/N;
+     `unavailable` with N 0), `timeout`, `no_eligible_tests`, `unknown`, `invalid_row`; the six
+     categories sum to `scheduled` (M12). `profiles_pairs.csv`, per mutant: `rule`, `mutant`,
+     `both`, `c_only`, `b_hook_only`, `neither`, `pairs` (their sum: the blocks with both sides
+     `killed` or `survived`), `excluded_blocks`, `excluded` (`C <category> (<k>)`, then `B-hook
+     <category> (<k>)`, for the non-evaluable categories in M12's order, joined by `; `; a block
+     non-evaluable on both sides counts under each side).
+  9. **Heatmap** (`heatmap.svg`, M13). A `<g class="rule" data-rule="<rule>">` per rule in item 8's
+     order; inside, per mutant a `<g class="mutant" data-mutant="<id>">` with, per condition of the
+     frozen `CONDITIONS`, a `<rect class="cell" data-condition="<c>" data-k="<K>" data-n="<N>"
+     data-step="<s>" fill="<colour>">` and a `<text class="n">` holding N; with N 0 the rect's class is
+     `cell missing`, fill `#ffffff`, no `data-step`, and a `<path class="cross">` crosses it. Scale:
+     ColorBrewer Blues, 9 classes (`#f7fbff`, `#deebf7`, `#c6dbef`, `#9ecae1`, `#6baed6`, `#4292c6`,
+     `#2171b5`, `#08519c`, `#08306b`); a rate's step is min(8, ⌊9·K/N⌋) on the one 0–1 scale; a
+     `<g class="scale">` holds the nine as `<rect class="step" data-step="<s>" fill="<colour>">`.
+  10. **F4** (R22, reporting R5; `label("visible_bytes")`). `f4.csv`, per valid run: `key`, `row`,
+     `condition`, `visible_text_bytes` (extract's measure: its value when known, else empty),
+     `availability`, `cause`, `grade` (`score.grade`). `f4.svg`: a `<g class="panel"
+     data-condition="<c>">` per condition; one x axis for all, the grades A, B, C, D, F (no E), x = 40
+     + 40·i; one y axis for all, y = 20 + 200·(max − v)/max over every known value of every panel
+     (y = 120 when max is 0), two decimals; per distinct (grade, bytes) of a panel a `<circle
+     class="point" data-grade="<g>" data-bytes="<v>" data-n="<runs>">`, and a `<text
+     class="multiplicity">` holding the count when it is above 1; each run whose bytes are not known a
+     `<text class="unknown" data-key="<key>">`, apart from the points.
+
 - R17. **T6 Cost**, by run and condition: output and reasoning tokens (reasoning within output),
   uncached inputs, cache writes by lifetime, cache reads, API and remaining local time, turns,
   injected bytes and counts by origin (content and rendered apart, P5, D10–D11 of
