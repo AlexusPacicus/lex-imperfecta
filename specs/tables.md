@@ -78,7 +78,7 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
 
   | Output | Reads |
   |---|---|
-  | T1 | `index.csv` (key, row, block, position, condition, outcome); every attempt's `run.json` (outcome and failure cause, model, client version); classification's `gaps`; score R16's token check; `pairs.csv` for H3 blocks lost |
+  | T1 | `index.csv` (key, row, block, position, condition, outcome); every attempt's `run.json` (outcome and failure cause, model, client version); classification's `gaps`; score R16's token check; `measures.csv` for H3 blocks lost (cycle 4's item 4) |
   | T2 | extract's per-run `instrument` and `t2.json`; classify's `gate.csv` and `classification.json` `instrument` for timing |
   | T3 | `cells.csv` rows of H1–H4 (m, a–d, counts, compliance counts, estimate, limits, letter, reading); `protocol/PREDICTIONS.md` **[M9]** |
   | T4 | `measures.csv`; `classification.json`; `writes.csv`, `denials.csv`, `calls.csv`; extract's `governed_sequence.csv`, `detours.csv`, `fix_cycles.csv` and measures; `score.json` displacement and new tests |
@@ -325,7 +325,8 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
        `client_version`, `cause` (why a `run.json` field is `unavailable`, else empty).
      - `t1_gaps.csv`, every entry of every valid attempt's `classification.json` `gaps`, attempts in
        schedule order, gaps as listed: `key`, `row`, `condition`, `before`, `after`, `lost`, `where`,
-       `counts_as`, `why`, `measures` (space-joined).
+       `counts_as`, `why`, `measures` (space-joined). `lost`, a list of numbers in classify, is
+       space-joined too.
      - `t1_unknown.csv`, every valid attempt whose `unknown` is true, schedule order: `key`, `row`,
        `condition`, `reasons` (its `unknown_reasons` joined by `; `), `inside_gaps` (its gaps whose
        `counts_as` is `inside`).
@@ -333,7 +334,8 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
        `key`, `row`, `condition`, `cause`, `record_sum`, `result` (`unavailable` when null).
      - `t1_h3.csv`, the H3 comparison's (the frozen `CONFIRMATORY`) missing blocks as F3 finds them:
        `block`, `cause` (F3's causes); with none missing, one row with `block` empty and `cause`
-       `none missing`.
+       `none missing`. Its pairs are formed from `measures.csv` as the matrix forms them (both rows
+       valid, both values known), so that `instrument` reads none of the matrix release's own files.
   5. **T2** (R10, M11; `tables/instrument.py`). Read, never recomputed.
      - `t2.csv`, one row per entry of `t2.json`'s `properties`, in its order: `property`, `class`,
        `assessment` (`not applicable` when null), `basis`, `runs` (the count of `t2.json`'s `runs`),

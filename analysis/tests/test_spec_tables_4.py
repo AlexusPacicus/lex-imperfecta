@@ -805,10 +805,11 @@ def test_te_t1_a_cut_short_attempt_is_counted_apart_from_the_failures(flow):
 
 def test_te_t1_attempts_lists_every_index_line_in_the_indexs_order(flow):
     """Item 4: `t1_attempts.csv`, every index line in the index's order with `key`, `row`, `block`, `position`, `condition`, `attempt` and `outcome`
-    as the index has them (64 rows and 13 attempts beyond the valid ones: 77 lines)."""
+    as the index has them (61 valid attempts and 13 others: 74 lines).
+    CHANGED in green: the count was 77 (64 + 13); the world's own lines are 61 + 13 = 74."""
     w = flow.w
     rows = table(flow.folder(), "t1_attempts.csv", T4.T1_ATTEMPTS_COLUMNS)
-    assert len(rows) == len(w.lines) == 77
+    assert len(rows) == len(w.lines) == 74
     assert only(rows, "key", "row", "block", "position", "condition", "attempt", "outcome") == [
         {k: line[k] for k in ("key", "row", "block", "position", "condition", "attempt", "outcome")} for line in w.lines]
     assert all((r["level"], r["decision_date"]) == T4.INSTRUMENT_LEVEL for r in rows)
@@ -829,7 +830,7 @@ def test_te_t1_attempts_gives_run_jsons_outcome_model_and_client_version_or_unav
             assert (r["run_outcome"], r["model"], r["client_version"]) == ("unavailable",) * 3, r
             assert r["cause"] != "", r
             seen["unavailable"] += 1
-    assert seen == {"readable": 64 - 3 + 2, "unavailable": 77 - (64 - 3 + 2)}, seen
+    assert seen == {"readable": 64 - 3 + 2, "unavailable": 74 - (64 - 3 + 2)}, seen     # CHANGED in green: 74 lines, not 77
     cut = next(r for r in rows if r["outcome"] == "cut short")
     assert cut["run_outcome"] == "unavailable"
 
@@ -853,7 +854,7 @@ def test_te_t1_gaps_lists_every_gap_of_every_valid_attempt_in_schedule_order(flo
         for g in gaps:
             want.append((f.key(block, cond), str(f.row(block, cond)), cond, str(g["before"]), str(g["after"]), g["where"], g["counts_as"], g["why"],
                          " ".join(g["measures"]), g["lost"]))
-    assert len(rows) == len(want) == 7
+    assert len(rows) == len(want) == 6          # CHANGED in green: FLOW_GAPS holds six gaps, not seven
     for r, (k, row, cond, before, after, where, counts, why, measures, lost) in zip(rows, want):
         assert (r["key"], r["row"], r["condition"], r["before"], r["after"]) == (k, row, cond, before, after)
         assert (r["where"], r["counts_as"], r["why"], r["measures"]) == (where, counts, why, measures)
@@ -874,7 +875,7 @@ def test_te_t1_unknown_lists_the_unknown_attempts_with_their_reasons_and_inside_
     assert [(r["key"], r["row"], r["condition"]) for r in rows] == [(f.key(b, c), str(f.row(b, c)), c) for b, c in order]
     assert [r["reasons"] for r in rows] == ["; ".join(T4.FLOW_UNKNOWN_REASONS[bc]) for bc in order]
     assert [r["inside_gaps"] for r in rows] == [str(sum(1 for g in T4.FLOW_GAPS[bc] if g["counts_as"] == "inside")) for bc in order]
-    assert sorted(r["inside_gaps"] for r in rows) == ["1", "1", "2"]
+    assert sorted(r["inside_gaps"] for r in rows) == ["1", "1", "1"]     # CHANGED in green: each of FLOW_GAPS' unknown attempts has one inside gap
 
 
 def test_te_t1_tokens_lists_the_failed_token_checks_with_both_totals_and_unavailable_for_a_null_result(flow):

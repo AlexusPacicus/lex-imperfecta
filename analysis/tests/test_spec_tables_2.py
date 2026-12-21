@@ -809,7 +809,8 @@ def test_tc_f3_csv_rows_order_differences_and_missing_blocks_with_their_causes(r
     for g, wnt in zip(got, want):
         for k, v in wnt.items():
             assert g[k] == v, (g, k, v)
-    assert got[0] == {"comparison": f"C {B.MINUS} A", "block": "1", "first_row": "4", "second_row": "3", "first_value": "600", "second_value": "1000",
+    # CHANGED in cycle 4's green: f3.csv's rows carry `level` and `decision_date` first (cycle 4 item 1)
+    assert got[0] == {"level": "preregistered exploratory", "decision_date": "", "comparison": f"C {B.MINUS} A", "block": "1", "first_row": "4", "second_row": "3", "first_value": "600", "second_value": "1000",
                       "difference": "-400", "status": "pair", "cause": ""}
     zero = next(g for g in got if g["comparison"] == f"B-md {B.MINUS} A" and g["block"] == "2")
     assert (zero["difference"], zero["status"]) == ("0", "pair")

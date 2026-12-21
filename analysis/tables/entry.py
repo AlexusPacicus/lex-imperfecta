@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tables import Refused
-from tables import confirmatory, cost, describe, frozen, levels, releases, sensitivity, svg
+from tables import agreement, confirmatory, cost, describe, frozen, instrument, levels, releases, sensitivity, svg
 from tables.frozen import git, head_file, sha256
 
 ANALYSIS = Path(__file__).resolve().parents[1]
@@ -117,6 +117,8 @@ def run(args, setup: Setup) -> Path:
                                                       sensitivity.enumeration_counts(rows, levels.label))}
     elif args.stage == "sensitivity":
         tables, integration = sensitivity_outputs(checked, matrix, files)
+    elif args.stage == "instrument":
+        tables = instrument_outputs(repo, args, checked, matrix, files)
     inputs = {"stage": args.stage, "commit": head, "python": platform.python_version(),
               "spec_sha256": None if spec is None else sha256(spec),
               "matrix_sha256": info["matrix_sha256"], "margin_sha256": info["margin_sha256"],
@@ -186,7 +188,8 @@ def results_outputs(repo: Path, checked: dict, matrix, files: dict) -> dict[str,
     for column in matrix.COLUMNS:
         out[f"f2-{matrix.FOREST.format(column=column)}"] = data[matrix.FOREST.format(column=column)]
     f3 = confirmatory.f3_rows(pairs, checked["measures"], checked["schedule"], matrix)
-    out["f3.csv"] = csv_bytes(confirmatory.F3_COLUMNS, f3)
+    out["f3.csv"] = csv_bytes(("level", "decision_date") + confirmatory.F3_COLUMNS,
+                              [{**levels.label("F3"), **r} for r in f3])
     out["f3.svg"] = svg.f3_svg(f3, [f"{a} {matrix.MINUS} {b}" for a, b in matrix.COMPARISONS]).encode("utf-8")
     h3 = next(k for k, v in matrix.CONFIRMATORY.items() if v == "H3")
     h3_blocks = {p["block"] for p in pairs
@@ -226,3 +229,75 @@ def sensitivity_outputs(checked: dict, matrix, files: dict) -> tuple[dict[str, b
                                                       levels.label)),
            "supplementary.csv": csv_bytes(sensitivity.SUPPLEMENTARY_COLUMNS, rows)}
     return out, integration
+
+
+def instrument_outputs(repo: Path, args, checked: dict, matrix, files: dict) -> dict[str, bytes]:
+    """Cycle 4 items 3–6: T1, T2 and T7."""
+    import review_packages as RP                    # agreement.csv's columns (join detail 4)
+    runs_root, keys = Path(args.runs), Path(args.keys)
+    records = {}
+    for line in checked["index"]:
+        key = line.get("key")
+        try:
+            data = releases.read(runs_root / key / "run.json")
+        except OSError:
+            records[key] = (None, "run.json cannot be read")
+            continue
+        files[f"runs/{key}/run.json"] = sha256(data)
+        try:
+            obj = json.loads(data.decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            obj = None
+        records[key] = (obj, "") if isinstance(obj, dict) else (None, "run.json is not a JSON object")
+    runs = [{**run, **checked["objects"][run["key"]]} for run in checked["runs"]]
+    out_rows = instrument.t1(checked["schedule"], checked["index"], records, checked["measures"], runs, levels.label)
+
+    first, second, _ = next(k for k, v in matrix.CONFIRMATORY.items() if v == "H3")
+    by = {(m.get("block"), m.get("condition")): m for m in checked["measures"]}
+    pairs = []                                      # the H3 pairs as the matrix forms them, from measures.csv
+    for block in sorted({int(r["block"]) for r in checked["schedule"]}):
+        one, two = by.get((str(block), first), {}), by.get((str(block), second), {})
+        values = (one.get(matrix.TOKENS), two.get(matrix.TOKENS))
+        if one.get("valid") == "yes" and two.get("valid") == "yes" and all(v not in (None, "", "unknown") for v in values):
+            pairs.append({"comparison": f"{first} {matrix.MINUS} {second}", "column": matrix.TOKENS, "block": str(block),
+                          "first_row": one.get("row"), "second_row": two.get("row"),
+                          "first_value": values[0], "second_value": values[1]})
+    f3 = confirmatory.f3_rows(pairs, checked["measures"], checked["schedule"], matrix)
+    out_rows["t1_h3.csv"] = instrument.t1_h3(f3, matrix, levels.label)
+
+    protocol = head_file(repo, "protocol/PROTOCOL.md")
+    extracts = {run["key"]: (run["row"], run["extract"]) for run in runs if run["condition"] == "C"}
+    out_rows.update(instrument.t2(checked["t2"], extracts, checked["assessment"], checked["schedule"],
+                                  "" if protocol is None else protocol.decode("utf-8", "replace"), levels.label))
+
+    try:
+        agreement_bytes = releases.read(keys / "agreement.csv")
+        _, agreement_rows = _csv(agreement_bytes)
+        json_bytes = releases.read(keys / "agreement.json")
+        verification_bytes = releases.read(keys / "verification.json")
+    except (OSError, UnicodeDecodeError, csv.Error) as exc:
+        raise Refused(f"agreement: the key root's agreement files cannot be read ({exc})")
+    files["keys/agreement.json"] = sha256(json_bytes)
+    try:
+        agreement_json = json.loads(json_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        raise Refused("agreement: agreement.json does not parse")
+    try:
+        verification = json.loads(verification_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        raise Refused("verification: verification.json does not parse")
+    agreement.check(agreement_rows, agreement_json, verification,
+                    {name: files[f"keys/{name}"] for name in ("lock-1.json", "lock-2.json")})
+    t7 = agreement.t7(agreement_rows, agreement_json, verification, levels.label)
+
+    columns = {"t1.csv": instrument.T1_COLUMNS, "t1_attempts.csv": instrument.T1_ATTEMPTS_COLUMNS,
+               "t1_gaps.csv": instrument.T1_GAPS_COLUMNS, "t1_unknown.csv": instrument.T1_UNKNOWN_COLUMNS,
+               "t1_tokens.csv": instrument.T1_TOKENS_COLUMNS, "t1_h3.csv": instrument.T1_H3_COLUMNS,
+               "t2.csv": instrument.T2_COLUMNS, "t2_runs.csv": instrument.T2_RUNS_COLUMNS,
+               "t2_timing.csv": instrument.T2_TIMING_COLUMNS, "t2_cost.csv": instrument.T2_COST_COLUMNS,
+               "t2_assessment.csv": instrument.T2_ASSESSMENT_COLUMNS, "t7.csv": agreement.T7_COLUMNS,
+               "t7_cross.csv": agreement.T7_CROSS_COLUMNS,
+               "t7_disagreements.csv": ("level", "decision_date") + RP.AGREEMENT_COLUMNS,
+               "t7_sample.csv": agreement.T7_SAMPLE_COLUMNS}
+    tables = {name: csv_bytes(columns[name], rows) for name, rows in {**out_rows, **t7}.items()}
+    return tables

@@ -24,6 +24,7 @@ REGISTRY: dict[str, tuple[str, str | None, str]] = {                        # de
     "E_coverage": (_I, None, "v1.0"),
     "T1": (_I, "2026-12-14", "142bc03"), "T2": (_I, "2026-12-14", "142bc03"),
     "T5_validity": (_I, "2026-12-14", "142bc03"), "T7": (_I, "2026-12-14", "142bc03"),
+    "F3": (_P, None, "v1.0"),                                                # cycle 4 item 1: §13
 }
 
 

@@ -157,7 +157,7 @@ def check(setup, args, matrix) -> dict:
         if lines:
             valid.append((row, lines[0]))
 
-    records, read_bytes, runs_out = {}, {}, []
+    records, read_bytes, runs_out, objects = {}, {}, [], {}
     for row, line in valid:
         key = line["key"]
         sources = (("run.json", runs / key / "run.json", f"runs/{key}/run.json", "the kept root"),
@@ -197,6 +197,7 @@ def check(setup, args, matrix) -> dict:
         if sj.get("status") != "scored":
             raise Refused(f"{key}: its score is {sj.get('status')}")
         records[key] = run
+        objects[key] = {"classification": cj, "score": sj, "extract": ej}
         mrow = measures_rows[row["row"]]
         runs_out.append({"key": key, "row": row["row"], "block": row["block"], "condition": row["condition"],
                          "classify_commit": mrow.get("classify_commit", ""), "score_commit": mrow.get("score_commit", ""),
@@ -211,6 +212,9 @@ def check(setup, args, matrix) -> dict:
             if entry.get(field) != sha256(read_bytes[(key, name)]):
                 raise Refused(f"{key}: the measures release recorded another {name}")
 
+    measure_names = set(matrix.COLUMNS) | {name for run in runs_out for name in run["measures"]}
+    assessed = assessment(folders["extract"], read(folders["extract"] / "t2.json"), measure_names, files)
+
     segs = segments(list(records.values()))
     if len(segs) > 1:
         raise Refused("version segments: " + "; ".join(
@@ -218,13 +222,14 @@ def check(setup, args, matrix) -> dict:
     segment = {"model": segs[0]["model"], "client_version": segs[0]["client_version"]} if segs else None
     return {"releases": releases, "files": files, "segment": segment, "runs": runs_out,
             "measures": measures_list, "schedule": schedule, "matrix_folder": folders["matrix"],
-            "pairs_blocks": None}
+            "pairs_blocks": None, "index": index, "objects": objects, "t2": _object(read(folders["extract"] / "t2.json")),
+            "assessment": assessed}
 
 
 SEAL = "SEALED.md"                                                            # cycle 2 detail 1
 ASSESSMENT = "t2_assessment.json"                                            # cycle 4 item 2
 DISCREPANCIES = ("refuted", "indeterminate")                                 # cycle 4 item 2
-SEALED_ITEMS = ("lock-1.json", "lock-2.json", "t2.json")
+SEALED_ITEMS = ("lock-1.json", "lock-2.json", "t2.json", "t2_assessment.json")     # cycle 4 item 2
 
 
 def seal(repo: Path, keys: Path, extract: Path, matrix_commit: str, files: dict) -> None:
@@ -237,6 +242,11 @@ def seal(repo: Path, keys: Path, extract: Path, matrix_commit: str, files: dict)
     except OSError as exc:
         raise Refused(f"t2.json cannot be read in {extract} ({exc})")
     files["extract/t2.json"] = sha256(t2)
+    try:
+        assessed = read(extract / ASSESSMENT)
+    except OSError as exc:
+        raise Refused(f"{ASSESSMENT} cannot be read in {extract} ({exc})")
+    files[f"extract/{ASSESSMENT}"] = sha256(assessed)
     sealed = None
     if matrix_commit:
         done = git(repo, "cat-file", "blob", f"{matrix_commit}:{SEAL}")
@@ -249,7 +259,7 @@ def seal(repo: Path, keys: Path, extract: Path, matrix_commit: str, files: dict)
     files[f"S1/{SEAL}"] = sha256(at_head)
     items = fixed_items(sealed.decode("utf-8", "replace"))
     actual = {"lock-1.json": sha256(read(keys / "lock-1.json")), "lock-2.json": sha256(read(keys / "lock-2.json")),
-              "t2.json": sha256(t2)}
+              "t2.json": sha256(t2), ASSESSMENT: sha256(assessed)}
     for name in SEALED_ITEMS:
         if items.get(name) != actual[name]:
             raise Refused(f"the seal has no row for {name}, or another SHA-256 than the file read")
@@ -258,4 +268,49 @@ def seal(repo: Path, keys: Path, extract: Path, matrix_commit: str, files: dict)
 def assessment(extract: Path, t2: bytes, measure_names: set, files: dict) -> dict:
     """Cycle 4 item 2: `<extract>/t2_assessment.json` read and checked against `t2.json`; raises
     Refused ("cannot be read", "assessment"); returns the parsed object and adds the file read."""
-    return {}
+    try:
+        data = read(Path(extract) / ASSESSMENT)
+    except OSError as exc:
+        raise Refused(f"{ASSESSMENT} cannot be read in {extract} ({exc})")
+    files[f"extract/{ASSESSMENT}"] = sha256(data)
+
+    def no(why: str):
+        raise Refused(f"assessment: {ASSESSMENT} {why}")
+    try:
+        obj = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        no("does not parse")
+    if not isinstance(obj, dict) or set(obj) != {"t2_sha256", "status", "discrepancies"}:
+        no("is not an object with exactly t2_sha256, status and discrepancies")
+    if obj["t2_sha256"] != sha256(t2):
+        no("assesses another t2.json")
+    try:
+        t2_obj = json.loads(t2.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        no("assesses a t2.json that does not parse")
+    properties = t2_obj.get("properties") if isinstance(t2_obj, dict) else None
+    properties = [p for p in properties if isinstance(p, dict)] if isinstance(properties, list) else []
+    found = [p for p in properties if p.get("assessment") in DISCREPANCIES]
+    entries = obj["discrepancies"]
+    if not isinstance(entries, list):
+        no("has no list of discrepancies")
+    status = obj["status"]
+    if not ((status == "no discrepancies" and entries == [] and not found)
+            or (status == "assessed" and entries)):
+        no(f"has status {status!r} against {len(entries)} entries and {len(found)} discrepancies in t2.json")
+    if [e.get("property") if isinstance(e, dict) else None for e in entries] != [p.get("property") for p in found]:
+        no("does not assess t2.json's discrepancies, each once, in its order")
+    runs = set(t2_obj["runs"]) if isinstance(t2_obj, dict) and isinstance(t2_obj.get("runs"), list) else set()
+    for entry, prop in zip(entries, found):
+        name = prop.get("property")
+        if entry.get("assessment") != prop.get("assessment"):
+            no(f"gives {name} another assessment than t2.json's")
+        text = entry.get("interpretation")
+        if not isinstance(text, str) or not text.strip():
+            no(f"has no interpretation for {name}")
+        for field, allowed in (("measures", measure_names), ("attempts", runs)):
+            value = entry.get(field)
+            if not isinstance(value, list) or not all(isinstance(v, str) for v in value) \
+                    or len(set(value)) != len(value) or not set(value) <= set(allowed):
+                no(f"has {field} for {name} that are not a list of distinct known names")
+    return obj
