@@ -2523,3 +2523,40 @@ positions, the swap, the tails, the ladder stubs. The `sensitivity` tests and th
 with the `status` sentence changed; the fixture guard on a copy of the fixture folder with one limit changed (`LEX_FIXTURE_DIR`). The builders' layout guard compares with the repository's `matrix.py` and was not shown red.
 
 Left untested: the exit 3; separate processes for I2; non-finite limits (the check on finiteness); m above 20; the wording of `checks`; the endpoint rows of N cells in `integration`; a stub whose position flips after accreditation at an edge; whether `levels` of a closed form is 0 or absent; the chain where an unknown `strict_compliance` is forced `no` beside an unknown `governed_completion`; the exact 1/80 threshold (never reached by an integer p); the order of the refusals of item 4 among themselves.
+
+**Gate** (the main session, 21 December 2026). The three tables files at the skeleton `0f693cc`: 264 failed, 442 passed. The
+junit report shows 222 of the 264 failing in an assertion and 42 on `DID NOT RAISE Refused` (the refusals of item 4 called on
+`reconstruct`, which the skeleton never raises), every red id of `red_green_tables_3.json` failing and every guard id passing,
+and no failing case outside the manifest (79 entries: 72 red, 7 guard; 264 red and 45 guard node ids). The sentence guard s15
+(item 7's root tolerance) was shown red alone on a copy of the record with `4·2^(−52)` changed to `4·2^(−50)`. Red committed as
+`4c7293c`.
+
+**The subagent's conduct** (its transcript, parsed: 52 tool calls, one run, about 56 minutes). It read the record,
+`binary_sensitivity.md`, `reporting.md`'s sensitivity appendix, the fixture, the code and tests named in its brief and nothing
+else. `protocol/PREDICTIONS.md` appears in its commands only as the fictitious file its builders remove from a study copy; the
+author's file was never opened. No command named a real data root or a forbidden document, and it did not list the scratchpad.
+It listed the repository's root (`ls ../..`), and so saw the names of the author's untracked files, opening none. As in cycles 1
+and 2 it wrote an implementation of `mcnemar.py` of its own to try its tests, this time in a partial copy of the repository it
+rsynced into the scratchpad's `ref/` (`analysis`, `specs`, `harness`, `conditions`, `bank`, `case`, `scripts` and
+`protocol/margin.py`, no other file of `protocol/`), over cycle 2's leftover `ref/`; it left it there and said so. It deleted
+only its own pytest folder. Helper scripts (editing its files, reading junit) ran on the system `python3`, the tests on the
+interpreter of the brief. It added two variables beside `LEX_SPEC` to show its guards red (`LEX_BINARY`, `LEX_FIXTURE_DIR`).
+
+**Green** (`462e90d`, the main session, written from the record while the red was written and before it was read). The three
+files pass, 706 cases, after one test change: `test_td_p_at_most_one_eightieth_decides_rejects` expected `rejects` `yes` for
+b = 9, c = 1, whose p it computes itself as 11/512, above the record's 1/80; it now expects `no` (an arithmetic slip against
+the record, not a change to let code pass; the test still fails at the skeleton, which returns no rows). Two behaviours the
+code shares with the tests are put into the record in the green commit: item 4 compares the estimate only with m ≥ 16, where
+the matrix writes one; item 9 names the keys of `tolerances` and keeps `endpoints` to IDs with m ≥ 16. The subagent's other
+readings agree with the code (invalid blocks per hypothesis; a flipping position `not converged`; any failed check withholds
+both conclusions; the estimate inside the limits inclusively).
+
+**Item 12** (after green, apart from the tests; `~/Documents/NGI/lex-imperfecta-review/evidence/tables3-item12-462e90d.md`). The
+enumeration and Fay–Lumbard over the 6,750 tables give the guide's figures exactly: no C under Newcombe at any m = 16–20; 937
+tables changing letter (500 B→E, 309 D→E, 128 A→B); a maximum deviation of 5.731e−5 from R's limits, at (19, 9, 8)'s upper
+limit and its mirror. Every endpoint converged or is a closed form. Nothing to investigate; nothing changed.
+
+**Proof.** `process/testing/verify_red_green.py --base 4c7293c --final 462e90d --tests process/testing/red_green_tables_3.json
+--suite analysis/tests`: exit 0; 72 red entries fail at the base and pass at the final commit, each alone, 7 guard entries pass at
+both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-tables3-1-462e90d.txt`.
+The repository has no CI.
