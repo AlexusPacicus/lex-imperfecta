@@ -2560,3 +2560,46 @@ limit and its mirror. Every endpoint converged or is a closed form. Nothing to i
 --suite analysis/tests`: exit 0; 72 red entries fail at the base and pass at the final commit, each alone, 7 guard entries pass at
 both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-tables3-1-462e90d.txt`.
 The repository has no CI.
+
+## analysis/tests, the tables (cycle 4: T1, T2, T7)
+
+The fourth cycle of `specs/tables.md` ("Cycle 4 in detail" items 1–6, commit `8c5048f`: F3's level in the registry and in `f3.csv`; the author's assessment of `t2.json`'s discrepancies, `t2_assessment.json`, its refusals and its fourth
+`SEALED.md` row; the sixteen files of `instrument`; T1's flow by condition, attempts, gaps, unknowns, token checks and H3's missing blocks; T2's properties, M11's anchors, runs, timing, cost and the assessment's rows; T7's agreement, cross
+table, disagreements and sample; I1, I2 and M1) was written test-first, blind, by a Sonnet subagent that read the record, the skeleton (`6519f2d`: `instrument.py`, `agreement.py` and `releases.assessment` returning empty values, `entry.py` still
+writing only `inputs.json` for `instrument`), cycles 1–3's green code and tests, the producers' layouts it needed (`extract.py`'s PROPERTIES and `instrument` evidence, `classify.py`'s `gaps`, `score.py`'s `output_tokens`, the harness's index
+outcomes, `review_packages`' `agreement.csv`, `agreement.json` and `verification.json`) and `protocol/PROTOCOL.md` §7, and nothing else. `test_spec_tables_4.py` and `tables4_builders.py` (with additions to `tables_builders.py`: a real-layout
+`t2.json`, `t2_assessment.json` and its seal row, `agreement.csv`, `agreement.json` and `verification.json`, per-attempt `run.json` outcomes, the committed `protocol/PROTOCOL.md`) cover: F3's registry entry and `f3.csv`'s first columns; every
+content, seal and readability refusal of the assessment, end to end and on `releases.assessment` (about 40 cases, each with its word and nothing written), its order among the other refusals, the accepted worlds including a scope of none and
+the recorded absence; the sixteen files, canonical CSV with `label("T1"/"T2"/"T7")` first, `inputs.json` listing `run.json` of every attempt that has a readable one (failed ones too) and the assessment and `agreement.json`; T1 against a
+sixteen-block world designed by hand (64 rows, 77 attempts, three invalid rows, an unreadable and a missing `run.json`, a cut-short attempt, four kinds of gap, three unknown attempts, three failed token checks, a null result) with every
+count of the four conditions, below the minimum or not; `t1_h3` end to end and as the function over F3's rows; T2's 17 properties against a world written by hand (potential, verified, counterexamples, missing keys, events, limits), the 15 anchors
+(table rows verbatim, the wrapped sentence normalised, `receipt timing` not applicable) as the function and as a refusal of a committed study whose protocol lacks each line, `t2_runs`, `t2_timing` with its two unavailable rows, `t2_cost` with
+values, one missing and none (the quartiles and the published 1875), `t2_assessment.csv` with discrepancies and with none; T7 by hand over four items (percent as an exact Fraction, `undefined`, the exclusions, the cross table, two disagreements,
+the sample in position order with the distinct values joined) end to end and as `agreement.t7`; the refusals "agreement" and "verification" (each lock, `comparable`, `matching`, `disagreements`, each check) end to end and on `agreement.check`;
+M1 (a lock fails before `agreement.json` is read); I1 (the tree unchanged); I2 (two runs, sixteen identical files); guards on the record's sentences (29), on ADDITIONS.md and the protocol, on the anchors, on the skeleton's constants, on the
+builders' layouts and on the flow world's outcomes. 255 cases in the new file (216 red, 39 guard).
+
+**Changed earlier tests** (`levels.REGISTRY` and `INDICATORS` gain `F3`; `f3.csv` gains `level` and `decision_date`; `instrument` writes sixteen files and now reads every `run.json`, `agreement.json` and the assessment; the seal has four rows): `test_tb_a_consistent_world_is_accepted_by_each_data_stage[instrument]` (the folder holds
+`T4.INSTRUMENT_FILES`; red); `test_tb_the_registry_holds_each_indicator_with_its_level_date_and_first_record` and `test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration[F3]` (the expected indicators include F3, from the builders; red, the
+`[F3]` case asserts that F3 is registered before `label` so that the skeleton gives an assertion and not a `KeyError`); `test_tc_every_table_is_a_canonical_csv_with_level_and_decision_date_first[f3.csv-F3]` (`f3.csv` is led by `level` and `decision_date`, the
+other nine columns after them; red); `test_tb_guard_the_registry_indicators_and_levels_are_detail_7_and_m14s` (28 indicators, the F3 sentence and M14's F3 row; it failed at the skeleton against the new record before it was changed, passes now);
+`test_tc_guard_the_record_holds_the_sentence_the_tests_rely_on[s01]` and `[s20]` (the seal's four files; `f3.csv`'s two first columns; pass); `test_tb_a_failed_attempt_beside_the_valid_one_is_never_read` (the stage is now `results`, since
+`instrument` reads a failed attempt's `run.json`; pass); `test_tb_inputs_json_lists_every_file_read_under_its_name_with_its_sha256` (its allowed names now include `extract/t2_assessment.json` and `runs/<key>/run.json`; pass). Every other
+earlier test is unchanged; `tables_builders.py`'s default world gains the cycle 4 files without altering what an earlier test reads (the three earlier files passed as before with it).
+
+**Red.** `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_tables.py analysis/tests/test_spec_tables_2.py analysis/tests/test_spec_tables_3.py analysis/tests/test_spec_tables_4.py -q -p no:cacheprovider --basetemp=<scratch>/pt-red`
+(HOME in a temporary folder) at the skeleton `6519f2d`: 220 failed, 742 passed (962 cases): the 216 red cases of the new file and the 4 changed earlier red cases fail, each in an assertion of its own (junit: no `ImportError`, `NameError`, `TypeError`, `KeyError`,
+`IndexError`, `FileNotFoundError`, `AttributeError`, fixture error or syntax error; 157 fail on an assertion, 63 on `DID NOT RAISE Refused`, the unit refusals the skeleton never raises; the end to end refusals fail on the exit code 0 the skeleton gives);
+the 39 new guards, the 5 changed earlier guards and the 698 unchanged earlier cases pass. `process/testing/red_green_tables_4.json`: 92 entries (77 red, 15 guard; 220 red and 44 guard node ids). The tests were not run against any implementation of the
+cycle 4 code; the hand expectations of the worlds (T1's counts, T2's cost quartiles, T7's percentages) are the subagent's arithmetic, checked only by reading.
+
+**Guards.** Each of the 29 sentence guards was shown red alone on a copy of the record (`LEX_SPEC`, whitespace normalised, the last four characters of its sentence changed), `s01` and `s20` of cycle 2 and the registry guard of cycle 1 likewise (for the latter, the F3 sentence
+changed to `confirmatory`); the ADDITIONS.md guard with B2's sentence changed (`LEX_ADDITIONS`) and the protocol guard with §13's phrase changed (`LEX_PROTOCOL`); the anchors guard on a protocol copy without the `| P1 |` row. The five behavioural guards
+(`t2.json` unreadable before the assessments, M1's order, a failed attempt without `run.json`, `agreement.json` read by `instrument` only, `agreement.check` accepting a consistent set), the skeleton-constants guard, the layouts guard, the flow-outcomes guard and the two
+changed earlier behavioural guards were shown red in a throwaway pytest plugin outside the repository (`<scratch>/guardred/redplug.py`) that patches the imported module in memory (`entry.main` exiting 0 or 2, `instrument.T1_COLUMNS` reversed,
+`review_packages.AGREEMENT_COLUMNS` reversed, `harness.py`'s text with `cut short` changed, `agreement.check` raising); no file under `analysis/tables/` was touched. The anchors guard compares with the real protocol only for the table rows; its wrapped-sentence check
+was not shown red separately.
+
+Left untested: the exit 3; separate processes for I2; the refusal word for a missing `agreement.json`; whether an unreadable `run.json` is listed in `inputs.json`; the order of the anchor and T7 refusals among the others; the cause text of an unavailable `run.json` field (only that it is not empty); whether `lost` in `t1_gaps.csv` is a count or the numbers joined (either is accepted);
+whether `S1/protocol/PROTOCOL.md` is listed in `inputs.json` (its hash is checked only if present); `receipt timing`'s anchor from the function (`None` or `not applicable` accepted); `t2.csv`'s `runs` read as the length of `runs`; the `reviewer` order in `t7_sample.csv` beyond the line order; the figures (`f3.svg` unchanged);
+the real data roots, which no test touches.

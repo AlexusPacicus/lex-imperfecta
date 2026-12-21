@@ -125,7 +125,8 @@ def txt(row: dict) -> dict:
 # ====================================================================================================== guards (pass at the skeleton)
 SENTENCES = [
     "The seal record is `SEALED.md` at the repository's root, a table read as `FIXED.md`'s",
-    "with a row for `lock-1.json`, `lock-2.json` and `t2.json`; any other row (the author's assessments of the discrepancies) is recorded, not checked",
+    "with a row for `lock-1.json`, `lock-2.json`, `t2.json` and `t2_assessment.json` (the author's assessment of the discrepancies, cycle 4's item 2); "
+    "any other row is recorded, not checked",     # CHANGED in cycle 4: the seal holds a fourth row
     "`<extract>/t2.json` not readable (\"cannot be read\"); `SEALED.md` absent from the tree of the matrix release's `commit` (its `inputs.json`; a commit "
     "the repository does not hold counts as absent), so that the matrix was not produced after the seal (\"seal\")",
     "`SEALED.md` at HEAD absent or not byte-identical to that one (\"seal\"); a row of the three missing, or its SHA-256 not that of `<keys>/lock-1.json`, "
@@ -156,7 +157,7 @@ SENTENCES = [
     "`f3.csv` columns `comparison`, `block`, `first_row`, `second_row`, `first_value`, `second_value`, `difference` (first − second, integers), "
     "`status` (`pair` or `missing`), `cause`",
     "(a missing block: those of `first row invalid`, `second row invalid`, `first value unknown`, `second value unknown` that hold, from `measures.csv`, "
-    "joined by `; `), no `level` column (a figure's data)",
+    "joined by `; `), preceded by `level` and `decision_date` (`label(\"F3\")`, cycle 4's item 1)",     # CHANGED in cycle 4: f3.csv gains two columns
     "per comparison a `<g class=\"panel\" data-comparison=\"<comparison>\">`; inside, one `<line class=\"zero\">`, per pair a `<circle class=\"pair\" "
     "data-block=\"<b>\" data-difference=\"<d>\">` and a `<text class=\"label\">` holding the block, per missing block a `<text class=\"missing\" "
     "data-block=\"<b>\">`",
@@ -558,18 +559,17 @@ def test_tc_results_writes_exactly_the_files_of_item_3(res6):
 
 
 @pytest.mark.parametrize("name,indicator", [("t3.csv", None), ("r4.csv", "R4_ratios"), ("r4_blocks.csv", "R4_ratios"), ("h3_bytes.csv", None),
-                                            ("t6.csv", "T6"), ("t6_summary.csv", "T6"), ("f3.csv", "none")])
+                                            ("t6.csv", "T6"), ("t6_summary.csv", "T6"), ("f3.csv", "F3")])
 def test_tc_every_table_is_a_canonical_csv_with_level_and_decision_date_first(res6, name, indicator):
-    """Item 3: UTF-8, LF, `csv.writer(lineterminator="\\n")`, a header; every table's first two columns are `level` and `decision_date`; `f3.csv`
-    (a figure's data) has no `level` column and its header is the item 7 list."""
+    """Item 3: UTF-8, LF, `csv.writer(lineterminator="\\n")`, a header; every table's first two columns are `level` and `decision_date`.
+    CHANGED in cycle 4 (item 1): `f3.csv` too has them first, followed by the item 7 list (it had no `level` column)."""
     _, a, _ = res6
     header, rows = T.read_table(a / name)
     assert rows, name
+    assert header[:2] == ["level", "decision_date"], header
+    assert all(r[0] in B.LEVELS for r in rows)
     if name == "f3.csv":
-        assert list(confirmatory.F3_COLUMNS) == header and "level" not in header
-    else:
-        assert header[:2] == ["level", "decision_date"], header
-        assert all(r[0] in B.LEVELS for r in rows)
+        assert header[2:] == ["comparison", "block", "first_row", "second_row", "first_value", "second_value", "difference", "status", "cause"]
 
 
 def test_tc_the_levels_of_each_table_come_from_the_registry(res6):

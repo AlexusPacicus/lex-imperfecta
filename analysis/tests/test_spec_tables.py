@@ -25,6 +25,7 @@ import tables
 from tables import describe, entry, frozen, levels, releases
 
 import tables3_builders as T3
+import tables4_builders as T4
 import tables_builders as B
 from tables_builders import World, norm, sha
 
@@ -178,7 +179,8 @@ def test_tb_guard_the_markers_words_are_the_records_and_the_skeletons():
 
 
 def test_tb_guard_the_registry_indicators_and_levels_are_detail_7_and_m14s():
-    """Guard: the indicators detail 7 names are exactly the 27 the tests expect; each one's level and date is stated in detail 7's own words
+    """Guard (CHANGED in cycle 4: `F3`, which detail 7 now names, is among the expected indicators, and its sentence and M14's row are guarded;
+    the guard failed at the cycle 4 skeleton against the new record): the indicators detail 7 names are exactly the 28 the tests expect; each one's level and date is stated in detail 7's own words
     (group by group), and M14's table states the same levels and dates. The tests' expectations are tables_builders.INDICATORS."""
     text = norm(SPEC.read_text(encoding="utf-8"))
     start = text.index("7. **Levels**")
@@ -198,7 +200,8 @@ def test_tb_guard_the_registry_indicators_and_levels_are_detail_7_and_m14s():
             "`mcnemar_fay_lumbard` 2026-12-18, `c3370f3`;",
             "`E_leaks` preregistered exploratory;",
             "`E_crosses` post-registration, 2026-12-14, `142bc03`;",
-            "`E_coverage`, `T1`, `T2`, `T5_validity`, `T7` instrument diagnostic."):
+            "`E_coverage`, `T1`, `T2`, `T5_validity`, `T7` instrument diagnostic.",
+            "`F3` preregistered exploratory (§13)."):
         assert phrase in detail, phrase
     for row in (
             "| H1–H4 (T3; the four solid cells of F1–F2) | confirmatory | protocol `v1.0` |",
@@ -210,7 +213,8 @@ def test_tb_guard_the_registry_indicators_and_levels_are_detail_7_and_m14s():
             "| E1–E8 appendix: leaks by path in C | preregistered exploratory | protocol `v1.0`",
             "| post-registration exploratory (level assigned by the author, 20 Dec 2026) | 14 Dec 2026 (reporting, \"T4 and appendix\") | `142bc03` (15 Dec 2026); the level, this revision |",
             "| E1–E8 appendix: coverage assessments (a leak on P1–P5 or an unlisted path as instrument failure) | instrument diagnostic | protocol `v1.0` (§7) | tag `v1.0` |",
-            "| T1, T2, T5 validity, T7 | instrument diagnostic | reporting, \"Evidence levels\", 14 Dec 2026 | `142bc03` (15 Dec 2026) |"):
+            "| T1, T2, T5 validity, T7 | instrument diagnostic | reporting, \"Evidence levels\", 14 Dec 2026 | `142bc03` (15 Dec 2026) |",
+            "| F3, the within-block differences of output tokens | preregistered exploratory (the author, 21 Dec 2026) | protocol `v1.0` (§13, "):
         assert row in text, row
 
 
@@ -220,7 +224,8 @@ def test_tb_a_consistent_world_is_accepted_by_each_data_stage(mk, stage):
     """Detail 2-3, end to end: a consistent synthetic world (eight rows, a failed attempt beside row 2's valid one, locks holding) is
     accepted by `instrument`, `results` and `sensitivity`: exit 0, stdout the folder's path. CHANGED in cycle 2 (detail 3 of "Cycle 2 in
     detail"): the world is now sealed and its matrix release complete, and `results` writes the files of the detail beside `inputs.json`
-    (`B.RESULTS_FILES`); `instrument` and `sensitivity` still write `inputs.json` alone."""
+    (`B.RESULTS_FILES`); `instrument` and `sensitivity` still write `inputs.json` alone. CHANGED in cycle 4: `instrument` writes the sixteen
+    files of "Cycle 4 in detail" item 3 (`T4.INSTRUMENT_FILES`)."""
     w = mk()
     if stage == "sensitivity":
         T3.make_consistent(w)           # CHANGED in cycle 3: `sensitivity` reconstructs a-d from pairs.csv and refuses a cell that disagrees
@@ -228,7 +233,7 @@ def test_tb_a_consistent_world_is_accepted_by_each_data_stage(mk, stage):
     folder = accepted(w, out)
     assert w.written() == [folder.name]
     # CHANGED in cycle 3: `sensitivity` now writes `bounds.csv` and `supplementary.csv` beside `inputs.json`
-    want = {"results": B.RESULTS_FILES, "sensitivity": T3.SENSITIVITY_FILES}.get(stage, ["inputs.json"])
+    want = {"results": B.RESULTS_FILES, "sensitivity": T3.SENSITIVITY_FILES, "instrument": T4.INSTRUMENT_FILES}.get(stage, ["inputs.json"])
     assert sorted(p.name for p in folder.iterdir()) == want
     assert inputs_of(folder)["stage"] == stage
 
@@ -261,9 +266,10 @@ def test_tb_a_row_with_three_failed_attempts_is_accepted_and_reads_nothing_for_i
 
 def test_tb_a_failed_attempt_beside_the_valid_one_is_never_read(mk):
     """Acceptance criterion 1: k02x failed beside the valid k02 and holds unreadable records and another model: accepted, one segment,
-    no file of k02x read."""
+    no file of k02x read. CHANGED in cycle 4: stage `results` (the stage `instrument` now reads every attempt's `run.json`, "Cycle 4 in
+    detail" item 3, and lists k02x's; its model and client version stay out of the segments, tested in test_spec_tables_4)."""
     w = mk()
-    out = run(w)
+    out = run(w, "results")
     folder = accepted(w, out)
     files = inputs_of(folder)["files"]
     assert files and not any("k02x" in name for name in files)
@@ -886,7 +892,9 @@ def test_tb_inputs_json_lists_every_file_read_under_its_name_with_its_sha256(mk)
     """Detail 6: every file read is named `S1/<path>`, `classify/<key>/classification.json`, `score/<key>/score.json`,
     `extract/<key>/extract.json`, `measures/<file>`, `matrix/<file>`, `keys/<file>` or `runs/<file>`, with its SHA-256; the named files
     include the frozen code, the schedule, the index, the locks and each valid attempt's four records. CHANGED in cycle 2: detail 1 of
-    "Cycle 2 in detail" adds `S1/SEALED.md` and `extract/t2.json` to the files read by every data stage."""
+    "Cycle 2 in detail" adds `S1/SEALED.md` and `extract/t2.json` to the files read by every data stage. CHANGED in cycle 4: item 2 adds
+    `extract/t2_assessment.json` to them, and the stage `instrument` also reads every attempt's `run.json` (item 3): the allowed names widen
+    (the new files are required in test_spec_tables_4)."""
     w = mk()
     folder = accepted(w, run(w))
     files = inputs_of(folder)["files"]
@@ -897,8 +905,9 @@ def test_tb_inputs_json_lists_every_file_read_under_its_name_with_its_sha256(mk)
         required |= {f"classify/{k}/classification.json", f"score/{k}/score.json", f"extract/{k}/extract.json", f"runs/{k}/run.json"}
     assert required <= set(files), sorted(required - set(files))
     allowed = re.compile(r"^(S1/.+|measures/[^/]+|matrix/[^/]+|keys/[^/]+|review/.+|runs/index\.csv"
-                         r"|extract/t2\.json|classify/(%s)/classification\.json|score/(%s)/score\.json|extract/(%s)/extract\.json|runs/(%s)/run\.json)$"
-                         % tuple("|".join(w.valid_keys) for _ in range(4)))
+                         r"|extract/t2\.json|extract/t2_assessment\.json|runs/[^/]+/run\.json"
+                         r"|classify/(%s)/classification\.json|score/(%s)/score\.json|extract/(%s)/extract\.json)$"
+                         % tuple("|".join(w.valid_keys) for _ in range(3)))
     for name, digest in files.items():
         assert allowed.match(name), name
         assert re.fullmatch(r"[0-9a-f]{64}", digest) and digest == expected_hash(w, name), name
@@ -982,6 +991,7 @@ def test_tb_the_registry_holds_each_indicator_with_its_level_date_and_first_reco
 def test_tb_label_gives_the_level_and_the_date_empty_unless_post_registration(indicator):
     """Detail 7: `label(indicator)` is `{"level", "decision_date"}`, the date `""` unless the level is post-registration exploratory."""
     level, date, _ = B.INDICATORS[indicator]
+    assert indicator in levels.REGISTRY, f"{indicator} is not registered"  # a KeyError from `label` is not this test's assertion
     assert levels.label(indicator) == {"level": level, "decision_date": date if level == B.POST else ""}
 
 
