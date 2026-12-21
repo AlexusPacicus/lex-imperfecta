@@ -2723,3 +2723,29 @@ To check the hand-written counts, the unit-mode cases were run against a throwaw
 **Guards.** Each of the 39 sentence guards was shown red alone on a copy of the record (`LEX_SPEC`, its sentence replaced by `REMOVED`; the other 38 passed). The three behavioural guards were shown red in a throwaway pytest plugin outside the repository (in-memory patches): the columns guard (`quality.T5_RUN_COLUMNS` reversed; `mutants.PAIR_COLUMNS` shortened), the layouts guard (`score.TESTS_COLUMNS` shortened; `score.REASONS` without `xpassed`) and the facts guard (`PROFILE_ORDER` reversed; a kills string shortened). The changed registry guard was shown red on two copies of the record (the date of `T5_retained_changed` in detail 7, and in M14's row). No file under `analysis/tables/` was touched.
 
 Left untested: the exit 3; separate processes for I2; the order of the new "cannot be read" and "kills.csv"/"tests.csv" refusals among the other per-attempt refusals; an unparsable `score.json` field the tables do not read; the `g` and `value` cells of the `G`, `Q` and `Q given G` rows of `t5_gq.csv` and the `retained` cell of a run that lacks only `retained_changed` (the record leaves them open); which of `retained`'s keys marks a run `missing` beyond the cases built; the SVG attributes the record does not name (`cx` and `cy` of F4's points, panel and cell sizes, labels, the order of elements inside a group); the exact `normalised` of a rule whose denominator is zero (written empty); a bank whose `kills.csv` rows are in a different order from the bank's (accepted or refused); condition-level `profiles` with a row scheduled twice; real data roots, which no test touches.
+
+**Gate** (the main session, 21 December 2026). The six tables files at the skeleton `f63b4e7` with the new tests: 148 failed,
+1238 passed. The junit report shows 135 of the 148 failing in an assertion and 13 on `DID NOT RAISE Refused` (`check_kills`),
+every red id of `red_green_tables_6.json` failing, every guard id passing, and no failing case outside the manifest (72
+entries: 64 red, 8 guard; 148 red and 47 guard node ids). Sentence guards were shown red on a copy of the record naming
+`t5_retain_summary.csv` for `t5_retained_summary.csv`. Red committed as `a981056`.
+
+**The subagent's conduct** (its transcript, parsed: 119 tool calls, about two hours). It read the record, the producers'
+records and code named in its brief, the earlier cycles' tests and builders, and nothing else; no command named a forbidden
+document or a real data root. `PREDICTIONS.md` appears in its commands only as an `rsync` exclusion. Unlike the brief's "under
+`/private/tmp`, nothing but the pytest folder", it worked in a system temporary folder of its own (`mktemp -d`, under
+`/var/folders/`): a copy of `analysis`, `specs` and `protocol` without `PREDICTIONS.md`, a throwaway in-memory reference to check
+its unit-mode hand counts (which caught one wrong literal it corrected), its guard plugins and junit files; it deleted that
+folder at the end. It left only pytest's basetemp in the scratchpad. It changed `tables_builders.py`'s template bank from an
+empty stub to a valid 12-mutant bank, which every earlier world now carries.
+
+**Green** (`e9acd55`, the main session, drafted from the record while the red was written and installed after the red was
+committed). The six files pass, 1386 cases, with no test changed. One rule the record lacked was added to item 8: a scheduled
+row's attempt is the valid attempt whose `score.json` names that row (`measures.csv` holds no key); the skeleton's contract had
+said "the index line `measures` names", which `measures.csv` cannot give. The sentence first went inside two guarded
+sentences (s25, then s28) and was moved before the green commit was final.
+
+**Proof.** `process/testing/verify_red_green.py --base a981056 --final e9acd55 --tests process/testing/red_green_tables_6.json
+--suite analysis/tests`: exit 0; 64 red entries fail at the base and pass at the final commit, each alone, 8 guard entries pass
+at both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-tables6-1-e9acd55.txt`.
+The repository has no CI.
