@@ -432,6 +432,7 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
      second (the schedule's), when a value is not `yes` or `no`, or when m, a–d, `first_count`,
      `second_count` or the estimate (`format((b − c)/m, ".17g")`) differ from the cell's. With m < 16
      the row keeps the cell's N, m and `n_cause`, its inferential fields empty.
+     The estimate is compared only with m ≥ 16, where the matrix writes one.
   5. **Exact p** (binary_sensitivity R3). s = b + c; p = min(1, 2·Σ_{j=0}^{min(b,c)} C(s, j)/2^s) as an
      exact `Fraction` (s = 0 gives 1); `rejects` `yes` when p ≤ 1/80, else `no`.
   6. **Fay–Lumbard** (binary_sensitivity R4, M7), as `mcnemarExactDP` with x = b, its m = s, its
@@ -479,6 +480,8 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
      `upper_status`. `inputs.json` of `sensitivity` adds `"integration"`: `{"rule": "Gauss-Legendre
      16, composite", "panels_k0": 8, "levels": "0-6", "root": "Brent", "tolerances": {…}, "endpoints":
      {ID: {"lower": {"levels", "last_change", "status"}, "upper": {…}}}}`.
+     `tolerances` holds `root_k0` (1e−10), `move` (1e−10), `near` (1e−9) and `at` (1e−12);
+     `endpoints` holds only the IDs with m ≥ 16.
   10. **The reference** (M7). `analysis/tests/fixtures/mcnemar_fay_lumbard.csv` (`bafd0e5`) holds R's
       limits and p for the 955 (m, b, c), with the call, R's version and the source's SHA-256 in the
       `.json` beside it; R's `integrate` and `uniroot` run at their default tolerances (about 1.2e−4),

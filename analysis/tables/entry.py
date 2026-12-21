@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tables import Refused
-from tables import confirmatory, cost, describe, frozen, levels, releases, svg
+from tables import confirmatory, cost, describe, frozen, levels, releases, sensitivity, svg
 from tables.frozen import git, head_file, sha256
 
 ANALYSIS = Path(__file__).resolve().parents[1]
@@ -107,12 +107,22 @@ def run(args, setup: Setup) -> Path:
         checked = releases.check(setup, args, matrix)
     files.update(checked["files"])
     tables: dict[str, bytes] = {}
+    integration = None
     if args.stage == "results":
         tables = results_outputs(repo, checked, matrix, files)
+    elif args.stage == "enumerate":
+        rows = sensitivity.enumeration(matrix, levels.label)
+        tables = {"enumeration.csv": csv_bytes(sensitivity.ENUMERATION_COLUMNS, rows),
+                  "enumeration_counts.csv": csv_bytes(sensitivity.COUNT_COLUMNS,
+                                                      sensitivity.enumeration_counts(rows, levels.label))}
+    elif args.stage == "sensitivity":
+        tables, integration = sensitivity_outputs(checked, matrix, files)
     inputs = {"stage": args.stage, "commit": head, "python": platform.python_version(),
               "spec_sha256": None if spec is None else sha256(spec),
               "matrix_sha256": info["matrix_sha256"], "margin_sha256": info["margin_sha256"],
               "segment": checked["segment"], "releases": checked["releases"], "files": dict(sorted(files.items()))}
+    if integration is not None:
+        inputs["integration"] = integration
     outputs = dict(tables)
     outputs["inputs.json"] = (json.dumps(inputs, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
 
@@ -193,3 +203,26 @@ def results_outputs(repo: Path, checked: dict, matrix, files: dict) -> dict[str,
         if sha256(out[name]) != files[f"matrix/{source}"]:
             raise Refused(f"{name} differs from the release's {source}")
     return out
+
+
+def sensitivity_outputs(checked: dict, matrix, files: dict) -> tuple[dict[str, bytes], dict]:
+    """Cycle 3 detail 1, 3, 4–9: bounds.csv and supplementary.csv, and inputs.json's "integration"."""
+    folder = Path(checked["matrix_folder"])
+    data = {}
+    for name in ("cells.csv", "pairs.csv"):
+        try:
+            data[name] = releases.read(folder / name)
+        except OSError as exc:
+            raise Refused(f"{name} cannot be read in the matrix release {folder} ({exc})")
+        files[f"matrix/{name}"] = sha256(data[name])
+    try:
+        _, cells = _csv(data["cells.csv"])
+        _, pairs = _csv(data["pairs.csv"])
+    except (UnicodeDecodeError, csv.Error) as exc:
+        raise Refused(f"cells.csv or pairs.csv does not parse ({exc})")
+    rows, integration = sensitivity.supplementary(cells, pairs, checked["schedule"], matrix, levels.label)
+    out = {"bounds.csv": csv_bytes(sensitivity.BOUNDS_COLUMNS,
+                                   sensitivity.bounds(checked["measures"], checked["schedule"], cells, matrix,
+                                                      levels.label)),
+           "supplementary.csv": csv_bytes(sensitivity.SUPPLEMENTARY_COLUMNS, rows)}
+    return out, integration

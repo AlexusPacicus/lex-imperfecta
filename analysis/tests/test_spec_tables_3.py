@@ -948,8 +948,9 @@ def test_td_exact_p_of_the_two_named_inputs_and_the_threshold():
 
 def test_td_p_at_most_one_eightieth_decides_rejects(pure_main, fm):
     """Item 5: `rejects` is `yes` when p <= 1/80 and `no` otherwise (the threshold is never reached with equality: 160 does not divide a power of
-    2): b = 8, c = 0 gives p = 1/128 (yes), b = 7, c = 0 gives 1/64 (no), b = 3, c = 3 gives 1 (no), b = 9, c = 1: 2(1 + 10)/1024 = 11/512 (yes)."""
-    cases = [(8, 0, "yes", F(1, 128)), (7, 0, "no", F(1, 64)), (3, 3, "no", F(1)), (9, 1, "yes", F(11, 512))]
+    2): b = 8, c = 0 gives p = 1/128 (yes), b = 7, c = 0 gives 1/64 (no), b = 3, c = 3 gives 1 (no), b = 9, c = 1: 2(1 + 10)/1024 = 11/512 (no)."""
+    # CHANGED in green: (9, 1) was expected `yes`, but 11/512 > 1/80 (the record's threshold); now `no`
+    cases = [(8, 0, "yes", F(1, 128)), (7, 0, "no", F(1, 64)), (3, 3, "no", F(1)), (9, 1, "no", F(11, 512))]
     for b, c, rejects, p in cases:
         assert T.p_ref(b, c) == p and (p <= F(1, 80)) == (rejects == "yes")
         tables = {i: T.table(0, b, c, 20 - b - c) for i in T.IDS}
