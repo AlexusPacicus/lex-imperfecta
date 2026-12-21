@@ -1,0 +1,11 @@
+{
+ "about": "specs/tables.md M7: R26's reference, written once on 21 December 2026 by mcnemar_fay_lumbard.R beside it",
+ "r_version": "R version 4.6.2 (2026-10-29)",
+ "source": "exact2x2 1.7.0 (CRAN, 2025-08-20), R/mcnemarExactDP.R, sourced alone",
+ "source_sha256": "5d930f108d3f8b77ab754ef91eb182d3859bab6701235595922a0d28ca46840f",
+ "tarball_sha256": "d35c01e4d27bda346a3e23cb2f589cef47b758a5fd742486fd59133550b05058",
+ "call": "mcnemarExactDP(x = b, m = b + c, n = m, nullparm = 0, alternative = \"two.sided\", conf.level = 0.9875, nmc = 0)",
+ "r_tolerances": "integrate() and uniroot() at their defaults (rel.tol and tol .Machine$double.eps^0.25)",
+ "output_sha256": "2f4e56193fc6338f9db480bca430e140b591e05982135e657dd48b97c6119033",
+ "rows": 955
+}
