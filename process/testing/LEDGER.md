@@ -2767,3 +2767,27 @@ The corrective cycle's tests: "Cycle 5 in detail" items 10 and 11 of `specs/tabl
 **Guards.** Each of the 9 sentence guards and the two changed ones (s17, s20 of cycle 5) was shown red alone on a copy of the record (`LEX_SPEC`, its sentence replaced by `REMOVED`; the others passed). The two behavioural guards were shown red in a throwaway pytest plugin outside the repository (in-memory patches): the layouts guard (`DENIALS_COLUMNS` reversed; the `none` route mapped to P1; the unverified ids reordered and one added) and the facts guard (`covered_after_denial` returning a word). The guards that pin behaviour the skeleton already has (a U1 leak, an `instrument failure` among the counterexamples, no row without a leak, string ids, no seen denial, a consistent world accepted, `denials.csv` not read by `instrument` and `sensitivity` or for another condition) were not shown red.
 
 Left untested: the exit 3; where the "e_coverage" refusal is raised when several runs are faulty (which run is named); the order of the new "cannot be read" and "e_coverage" refusals among the other refusals; the text of the refusal beyond the words "cannot be read" and "e_coverage"; a `seen` cell other than `true` or `false`, a `t` that is not a number, and a `covered` cell other than `true` or `false`; the `instrument` evidence of a non-C attempt (empty, never read); a leak whose `verdict` is not `leak` but has a `leak_path`; a `governed_sequence.csv` row with no `item`; separate processes for I2; real data roots, which no test touches.
+
+**Gate** (the main session, 21 December 2026). The seven tables files at the corrective skeleton `afbcacd` (cycle 6's green
+behaviour with `behaviour.outputs`' contract updated) and the new tests: 66 failed, 1411 passed. The junit report shows 48 of
+the 66 failing in an assertion and 18 on `DID NOT RAISE Refused` (item 11's "e_coverage" refusals), every red id of
+`red_green_tables_5b.json` failing, every guard id passing, and no failing case outside the manifest (37 entries: 24 red, 13
+guard; 66 red and 31 guard node ids). Sentence guard s06 was shown red on a copy of the record naming `unverified` for
+`unverified counterexample`. Red committed as `db37fc9`.
+
+**The subagent's conduct** (its transcript, parsed: 96 tool calls; nine hours of wall time between its first and last call,
+most of it idle). It read the record, the producers' records and code named in its brief, the earlier tables tests and
+builders, and nothing else; no command named a forbidden document, a real data root or a folder outside the scratchpad. It left
+its helper scripts (`gate.sh`, `guards.py`, `mkjson.py`), a guard plugin (`plug/`), a HOME folder and junit files in the
+scratchpad. It wrote no implementation of its own. Guards that pin behaviour the skeleton already had (a U1 leak, a verified
+counterexample, no seen denial) are listed as guards and were not shown red.
+
+**Green** (`59415cf`, the main session, drafted from the record while the red was written and installed after the red was
+committed). The seven files pass, 1477 cases, with no test changed and nothing added to the record. Producers unchanged:
+`covered_after_denial` reads classify's `denials.csv` for each valid C run; `e_coverage.csv` reads extract's `instrument`
+evidence and refuses a leak it does not hold.
+
+**Proof.** `process/testing/verify_red_green.py --base db37fc9 --final 59415cf --tests process/testing/red_green_tables_5b.json
+--suite analysis/tests`: exit 0; 24 red entries fail at the base and pass at the final commit, each alone, 13 guard entries pass
+at both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-tables5b-1-59415cf.txt`.
+The repository has no CI.
