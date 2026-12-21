@@ -21,11 +21,140 @@ import re
 import shutil
 import subprocess
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 GIT_ENV = {"GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"}
+
+# ---- cycle 6: the synthetic bank (`bank/bank.json` and `bank/mutants.csv` in the layout score.py's `_read_bank` reads) and the layouts of the two
+# files `results` now reads per valid attempt (score's `kills.csv` and `tests.csv`). Twelve mutants in three rules, four of them in the floor;
+# written ids sort as strings ("10:" < "7:" < "70:" < "9:"), the order the record calls the frozen ID order.
+MUTANTS_COLUMNS = ("id", "line", "rule", "operator", "occurrence", "kept", "reference", "calling", "kept_calling", "killers", "fate", "reason", "class")
+KILLS_COLUMNS = ("mutant", "rule", "floor", "first", "repeat", "af_first", "af_repeat")
+TESTS_COLUMNS = ("id", "path", "collected", "new", "retained_changed", "displaced", "outcome_1", "outcome_2", "outcome_3", "reason", "counted",
+                 "baseline_round", "eligible", "calls", "unresolved", "asserts", "af_collected", "af_outcome_1", "af_outcome_2", "af_outcome_3",
+                 "af_reason", "af_counted", "af_baseline_round", "af_eligible")
+BANK_SPEC = (   # (id, rule, kept, reference)
+    ("10:core/AddNot:0", "Nouns", "killed", "killed"), ("10:core/NumberReplacer:1", "Nouns", "survived", "killed"),
+    ("9:core/NumberReplacer:0", "Nouns", "survived", "killed"), ("9:core/ReplaceBinaryOperator_Add_Sub:0", "Nouns", "killed", "killed"),
+    ("12:core/NumberReplacer:2", "Adverbs", "survived", "killed"), ("12:core/NumberReplacer:3", "Adverbs", "survived", "survived"),
+    ("30:core/AddNot:0", "Adverbs", "survived", "killed"), ("5:core/ZeroIterationForLoop:0", "Adverbs", "killed", "killed"),
+    ("70:core/NumberReplacer:0", "Contract", "survived", "killed"), ("7:core/NumberReplacer:4", "Contract", "survived", "killed"),
+    ("7:core/NumberReplacer:5", "Contract", "survived", "survived"), ("70:core/AddNot:0", "Contract", "killed", "killed"))
+BANK_EXTRA = (("11:core/AddNot:0", "Nouns", "survived", "killed", "calling"),)      # a mutant of mutants.csv that is not in the bank
+BANK_IDS = sorted(i for i, *_ in BANK_SPEC)
+BANK_RULE = {i: r for i, r, *_ in BANK_SPEC}
+BANK_FLOOR = {i: k == "killed" for i, _, k, _ in BANK_SPEC}
+RULE_FRAME = {"Nouns": (2, 4), "Adverbs": (1, 3), "Contract": (1, 3)}     # (floor, reference) of each rule; four mutants each; 12 / 4 / 10 overall
+
+
+def bank_counts_of(spec) -> dict:
+    """bank.json's `counts` by hand from the spec: mutants, floor (kept killed), reference (reference killed), breadth (>= 8 mutants and
+    reference - floor >= 5)."""
+    def one(rows):
+        n, fl, ref = len(rows), sum(k == "killed" for _, _, k, _ in rows), sum(r == "killed" for _, _, _, r in rows)
+        return {"mutants": n, "floor": fl, "reference": ref}
+    out = {"overall": one(spec), "rules": {}}
+    for rule in sorted({r for _, r, _, _ in spec}):
+        scope = one([x for x in spec if x[1] == rule])
+        scope["breadth"] = scope["mutants"] >= 8 and scope["reference"] - scope["floor"] >= 5
+        out["rules"][rule] = scope
+    return out
+
+
+def bank_files(spec=BANK_SPEC, extra=BANK_EXTRA) -> tuple[bytes, bytes]:
+    """(bank.json, mutants.csv) bytes of a bank spec, as `_read_bank` reads them."""
+    rows = []
+    for ident, rule, kept, ref in spec:
+        line, op, occ = ident.split(":")
+        rows.append({"id": ident, "line": line, "rule": rule, "operator": op, "occurrence": occ, "kept": kept, "reference": ref, "calling": ref,
+                     "kept_calling": kept, "killers": "0" * 64, "fate": "bank", "reason": "", "class": ""})
+    for ident, rule, kept, ref, fate in extra:
+        line, op, occ = ident.split(":")
+        rows.append({"id": ident, "line": line, "rule": rule, "operator": op, "occurrence": occ, "kept": kept, "reference": ref, "calling": ref,
+                     "kept_calling": kept, "killers": "0" * 64, "fate": fate, "reason": "killed by the calling suite", "class": ""})
+    rows.sort(key=lambda r: r["id"])
+    counts = bank_counts_of(spec)
+    bank = {"bank": sorted(i for i, *_ in spec), "commit": "0" * 40, "counts": counts, "inputs": {}, "versions": {}}
+    return (json.dumps(bank, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8"), csv_bytes_plain(MUTANTS_COLUMNS, rows)
+
+
+def csv_bytes_plain(columns, rows: list[dict]) -> bytes:
+    buf = io.StringIO(newline="")
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(columns)
+    for r in rows:
+        w.writerow([r.get(c, "") for c in columns])
+    return buf.getvalue().encode("utf-8")
+
+
+def bank_dict() -> dict:
+    """What `score._read_bank` returns of the default bank, by hand: ids, rule and floor (a bool) per id."""
+    return {"ids": list(BANK_IDS), "rule": dict(BANK_RULE), "floor": dict(BANK_FLOOR)}
+
+
+def kills_row(mutant: str, first: str = "", repeat: str = "", af_first: str = "", af_repeat: str = "") -> dict:
+    return {"mutant": mutant, "rule": BANK_RULE[mutant], "floor": "yes" if BANK_FLOOR[mutant] else "no", "first": first, "repeat": repeat,
+            "af_first": af_first, "af_repeat": af_repeat}
+
+
+def default_kills(row: int) -> list[dict]:
+    """kills.csv's rows of a valid attempt of the earlier worlds: every bank mutant; the floor ones killed, the others survived."""
+    return [kills_row(i, "killed" if BANK_FLOOR[i] else "survived", "killed" if BANK_FLOOR[i] else "survived") for i in BANK_IDS]
+
+
+def test_row_of(ident: str, new: bool = True, outcome: str = "passed", reason: str = "", **over) -> dict:
+    out = {c: "" for c in TESTS_COLUMNS}
+    out.update({"id": ident, "path": ident.split("::")[0], "collected": "yes", "new": "yes" if new else "no", "retained_changed": "no",
+                "displaced": "no", "outcome_1": outcome, "outcome_2": outcome, "outcome_3": outcome, "reason": reason,
+                "counted": "yes" if not reason else "no"})
+    out.update(over)
+    return out
+
+
+def default_tests(row: int) -> list[dict]:
+    """tests.csv's rows of a valid attempt of the earlier worlds: three new tests and two retained ones."""
+    return [test_row_of(f"tests/test_x.py::t{i}") for i in range(3)] + [test_row_of(f"tests/test_old.py::t{i}", new=False) for i in range(2)]
+
+
+def score_block(killed: int, grade: str | None = None, breadth=("Nouns", "Adverbs")) -> dict:
+    """score.py's `grade()` shape by hand for the default bank (overall 12 / 4 / 10; the rules of RULE_FRAME): `killed` mutants dead in all, the
+    surplus over the floor shared out 0, 1, 2 ... among the rules by integer division; `breadth` the rules marked breadth (copied, not derived
+    from the bank's counts). Without `grade` the dict has no `grade` and `test_quality` (the without-assertions branch)."""
+    extra = killed - 4
+    share = {"Nouns": extra // 3, "Adverbs": (extra + 1) // 3, "Contract": (extra + 2) // 3}
+    rules, covered = {}, 0
+    for rule, (floor, ref) in RULE_FRAME.items():                  # written unsorted on purpose
+        k = floor + share[rule]
+        norm = Fraction(k - floor, ref - floor)
+        cov = norm >= Fraction(3, 5)
+        rules[rule] = {"killed": k, "floor": floor, "reference": ref, "mutants": 4, "normalised": float(norm), "breadth": rule in breadth,
+                       "covered": cov}
+        covered += (rule in breadth) and cov
+    norm = Fraction(killed - 4, 6)
+    out = {"overall": {"killed": killed, "floor": 4, "reference": 10, "mutants": 12, "normalised": float(norm)}, "rules": rules,
+           "covered": covered, "breadth": len(breadth), "depth": float(norm)}
+    if grade is not None:
+        out.update(grade=grade, test_quality="yes" if grade in ("A", "B") else "no")
+    return out
+
+
+def default_score_fields(row: int) -> dict:
+    """The fields of `score.json` that cycle 6 reads (score_attempt's docstring), for an attempt of the earlier worlds."""
+    killed = 4 + row % 5
+    return {"tests": {"new": 3, "collected": 3, "not_collected": 0, "counted": 3, "eligible": 3, "retained": 2, "retained_changed": 0, "displaced": 0},
+            "score": score_block(killed, "C"),
+            "without_assertions": {"score": score_block(killed), "omitted": [], "reports": []},
+            "reports": {"asserts": {"total": 6, "found": 3, "eligible": 3},
+                        "coverage": {"availability": "available", "version": "7.0", "overall": {"branches": 40, "covered": 30},
+                                     "rules": {rule: {"branches": 10, "covered": 8} for rule in RULE_FRAME}},
+                        "diagnostic": {"availability": "available", "cause": "", "listed": 0}, "collection_errors": {},
+                        "timeouts": {"primary": [], "without_assertions": []}, "unresolved": 0,
+                        "kept_tests": {"collected": 5, "missing": 0}, "read_as_kept": [], "differs_from_snapshot": []},
+            "discrepancies": []}
+
 
 # ---- the synthetic schedule: (row, block, position, condition)
 SCHEDULE = [(1, 1, 1, "B-hook"), (2, 1, 2, "B-md"), (3, 1, 3, "A"), (4, 1, 4, "C"),
@@ -265,7 +394,9 @@ def make_template(root: Path) -> Path:
     shutil.copy(REPO / "protocol" / "margin.py", root / "protocol" / "margin.py")
     (root / "protocol" / "schedule.csv").write_bytes(schedule_bytes())
     (root / "FIXED.md").write_bytes(fixed_md(sha((root / "analysis" / "matrix.py").read_bytes())))
-    (root / "bank" / "bank.json").write_bytes(b'{"mutants": []}\n')
+    bank_json, mutants_csv = bank_files()                                              # cycle 6: a bank `_read_bank` accepts
+    (root / "bank" / "bank.json").write_bytes(bank_json)
+    (root / "bank" / "mutants.csv").write_bytes(mutants_csv)
     (root / "specs" / "tables.md").write_bytes(SPEC_TEXT)
     (root / "protocol" / "PREDICTIONS.md").write_bytes(PREDICTIONS_TEXT)
     (root / "protocol" / "PROTOCOL.md").write_bytes(PROTOCOL_TEXT)                       # cycle 4: T2's anchors (M11)
@@ -361,7 +492,9 @@ CONDITIONS = ("A", "B-hook", "B-md", "C")
 BEHAVIOUR_FILES = ["t4_runs.csv", "t4_summary.csv", "t4_coverage.csv", "t4_sequence.csv", "t4_fix_cycles.csv", "displacement_runs.csv",
                    "displacement_detail.csv", "displacement_intensity.csv", "displacement_crosses.csv", "displacement_c_order.csv",
                    "e_leaks.csv", "e_breakdown.csv", "e_coverage.csv"]          # cycle 5, item 2
-RESULTS_FILES = sorted([*BEHAVIOUR_FILES, "inputs.json", "t3.csv", "predictions.md", "f1-matrix.svg", *[f"f2-forest-{c}.svg" for c in COLUMNS], "f3.csv",
+QUALITY_FILES = ["t5_runs.csv", "t5_rules.csv", "t5_gq.csv", "t5_quality_per_kb.csv", "t5_validity.csv", "t5_coverage.csv", "t5_retained.csv",
+                 "t5_retained_summary.csv", "profiles.csv", "profiles_pairs.csv", "heatmap.svg", "f4.csv", "f4.svg"]          # cycle 6, item 2
+RESULTS_FILES = sorted([*BEHAVIOUR_FILES, *QUALITY_FILES, "inputs.json", "t3.csv", "predictions.md", "f1-matrix.svg", *[f"f2-forest-{c}.svg" for c in COLUMNS], "f3.csv",
                         "f3.svg", "r4.csv", "r4_blocks.csv", "h3_bytes.csv", "t6.csv", "t6_summary.csv"])
 # the six-block schedule of cycle 2 (a block per line; the conditions in the order of their positions)
 ORDERS = (("B-hook", "B-md", "A", "C"), ("C", "A", "B-md", "B-hook"), ("A", "C", "B-hook", "B-md"),
@@ -544,7 +677,8 @@ class World:
         write(self.runs / key / "run.json", dumps({"key": key, "model": "model-of-a-failed-attempt", "client": {"version": "0.0.1"},
                                                    "outcome": "failure 3"}))
         for folder, name in ((self.classify, "classification.json"), (self.score, "score.json"), (self.extract, "extract.json"),
-                             (self.classify, "writes.csv"), (self.extract, "governed_sequence.csv"), (self.extract, "fix_cycles.csv")):
+                             (self.classify, "writes.csv"), (self.extract, "governed_sequence.csv"), (self.extract, "fix_cycles.csv"),
+                             (self.score, "kills.csv"), (self.score, "tests.csv")):               # cycle 6: kills.csv and tests.csv too
             write(folder / key / name, b"not json at all\n")
 
     def token(self, row: int, block: int, cond: str):
@@ -558,6 +692,7 @@ class World:
             out[name] = m(value)
         out["duplication_factor"] = m(None, "undefined", "no governed write bytes")
         out["injected_by_category"] = m(default_injected(row, cond))
+        out.update({"quality_per_kb": m(0.5), "test_code_bytes": m(1000), "visible_text_bytes": m(100 + row)})      # cycle 6: T5 and F4 read them
         out.update(default_t4_extract())
         out.update(self.extract_over.get(row, {}))
         out.update(self.behaviour.get(row, {}).get("ex", {}))
@@ -578,7 +713,8 @@ class World:
                                    "measures": {**default_class_measures(row), **beh.get("cm", {})},
                                    "unknown": beh.get("unknown", False), "unknown_reasons": [], "gaps": []},
                 "score": {**ids, "status": "scored", "provenance": {"commit": FULL["score"], "study_commit": "0" * 40},
-                          "output_tokens": output_tokens, "task_finished": {**default_task(), **beh.get("task", {})}},
+                          "output_tokens": output_tokens, "task_finished": {**default_task(), **beh.get("task", {})},
+                          **default_score_fields(row), **beh.get("score", {})},          # cycle 6: the fields T5 and the profiles read
                 "extract": {"provenance": {**ids, "position": str(position), "commit": FULL["extract"], "classify_commit": CLASSIFY,
                                            "score_commit": SCORE, "study_commit": "0" * 40, "inputs": {}},
                             "measures": self.run_measures(row, block, cond), "instrument": instrument_of(row) if cond == "C" else {}}}
@@ -592,6 +728,8 @@ class World:
         write(self.classify / key / "classification.json", dumps(docs["classification"]))
         write(self.score / key / "score.json", dumps(docs["score"]))
         write(self.extract / key / "extract.json", dumps(docs["extract"]))
+        write(self.score / key / "kills.csv", csv_bytes(KILLS_COLUMNS, beh["kills"] if "kills" in beh else default_kills(row)))     # cycle 6
+        write(self.score / key / "tests.csv", csv_bytes(TESTS_COLUMNS, beh["tests"] if "tests" in beh else default_tests(row)))
         write(self.classify / key / "writes.csv", csv_bytes(WRITES_COLUMNS, beh.get("writes", [])))
         write(self.extract / key / "governed_sequence.csv", csv_bytes(SEQUENCE_COLUMNS, beh.get("seq", [])))
         write(self.extract / key / "fix_cycles.csv", csv_bytes(FIX_CYCLE_COLUMNS, beh.get("fix", [])))
@@ -802,6 +940,7 @@ INDICATORS = {   # detail 7 and M14: indicator -> (level, decision date, a strin
     **{i: ("post-registration exploratory", "2026-12-14", "142bc03")
        for i in ("displacement_crosses", "gq_crosses", "displacement_intensity", "missing_data_bounds", "enumeration_16_18_20")},
     **{i: ("post-registration exploratory", "2026-12-20", "c3370f3") for i in ("enumeration_17_19", "mutant_profiles")},
+    "T5_retained_changed": ("post-registration exploratory", "2026-12-21", "7a165a4"),       # cycle 6: the levels detail names it (M14)
     "mcnemar_fay_lumbard": ("post-registration exploratory", "2026-12-18", "c3370f3"),
     "F3": ("preregistered exploratory", None, "v1.0"),                 # cycle 4, item 1: §13 of v1.0
     "E_leaks": ("preregistered exploratory", None, "v1.0"),

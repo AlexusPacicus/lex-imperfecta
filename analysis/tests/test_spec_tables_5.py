@@ -266,7 +266,7 @@ def test_tf_guard_the_skeletons_columns_are_the_records_lists():
     assert list(behaviour.E_BREAKDOWN_COLUMNS) == T5.E_BREAKDOWN_COLUMNS
     assert list(behaviour.E_COVERAGE_COLUMNS) == T5.E_COVERAGE_COLUMNS
     assert callable(releases.t2_structure)
-    assert len(NEW_FILES) == 13 and len(B.RESULTS_FILES) == 31
+    assert len(NEW_FILES) == 13 and len(B.RESULTS_FILES) == 31 + 13      # CHANGED in cycle 6: the thirteen files of "Cycle 6 in detail" item 2 (44)
 
 
 def test_tf_guard_the_builders_layouts_are_the_producers():

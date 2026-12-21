@@ -553,10 +553,11 @@ def test_tc_results_lists_the_matrix_files_and_the_predictions_among_the_files_r
 def test_tc_results_writes_exactly_the_files_of_item_3(res6):
     """Item 3: beside `inputs.json`, `t3.csv`, `predictions.md`, `f1-matrix.svg`, seven `f2-forest-<column>.svg`, `f3.csv`, `f3.svg`, `r4.csv`,
     `r4_blocks.csv`, `h3_bytes.csv`, `t6.csv`, `t6_summary.csv`: eighteen files and nothing else. CHANGED in cycle 5: and the thirteen files of cycle 5's item 2
-    (T4, the displacement and E1-E8 appendices): thirty-one."""
+    (T4, the displacement and E1-E8 appendices): thirty-one. CHANGED in cycle 6: and the thirteen files of "Cycle 6 in detail" item 2 (T5, the profiles, the
+    heatmap, F4): forty-four, `B.RESULTS_FILES` holds them (it fails at the cycle 6 skeleton, which writes thirty-one)."""
     _, a, _ = res6
     assert sorted(p.name for p in a.iterdir()) == B.RESULTS_FILES
-    assert len(B.RESULTS_FILES) == 31      # CHANGED in cycle 5: the thirteen files of "Cycle 5 in detail" item 2
+    assert len(B.RESULTS_FILES) == 44      # CHANGED in cycle 5: the thirteen files of "Cycle 5 in detail" item 2 (31); CHANGED in cycle 6: and the thirteen of its item 2 (44)
 
 
 @pytest.mark.parametrize("name,indicator", [("t3.csv", None), ("r4.csv", "R4_ratios"), ("r4_blocks.csv", "R4_ratios"), ("h3_bytes.csv", None),

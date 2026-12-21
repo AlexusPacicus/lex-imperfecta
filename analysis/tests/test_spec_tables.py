@@ -180,7 +180,8 @@ def test_tb_guard_the_markers_words_are_the_records_and_the_skeletons():
 
 def test_tb_guard_the_registry_indicators_and_levels_are_detail_7_and_m14s():
     """Guard (CHANGED in cycle 4: `F3`, which detail 7 now names, is among the expected indicators, and its sentence and M14's row are guarded;
-    the guard failed at the cycle 4 skeleton against the new record): the indicators detail 7 names are exactly the 28 the tests expect; each one's level and date is stated in detail 7's own words
+    the guard failed at the cycle 4 skeleton against the new record. CHANGED in cycle 6: `T5_retained_changed`, which detail 7 now names, is among the
+    expected indicators with its sentence and M14's row; the guard failed against the cycle 6 record before this change): the indicators detail 7 names are exactly the 29 the tests expect; each one's level and date is stated in detail 7's own words
     (group by group), and M14's table states the same levels and dates. The tests' expectations are tables_builders.INDICATORS."""
     text = norm(SPEC.read_text(encoding="utf-8"))
     start = text.index("7. **Levels**")
@@ -196,7 +197,7 @@ def test_tb_guard_the_registry_indicators_and_levels_are_detail_7_and_m14s():
             "`visible_bytes_split` (the split by destination and the duplication factor, reporting R5) post-registration, 2026-12-15, `142bc03`;",
             "`R4_ratios` 2026-12-15, `142bc03`;",
             "`displacement_crosses`, `gq_crosses`, `displacement_intensity`, `missing_data_bounds` and `enumeration_16_18_20` 2026-12-14, `142bc03`;",
-            "`enumeration_17_19` and `mutant_profiles` 2026-12-20, `c3370f3`;",
+            "`enumeration_17_19` and `mutant_profiles` 2026-12-20, `c3370f3`; `T5_retained_changed` 2026-12-21, `7a165a4`;",
             "`mcnemar_fay_lumbard` 2026-12-18, `c3370f3`;",
             "`E_leaks` preregistered exploratory;",
             "`E_crosses` post-registration, 2026-12-14, `142bc03`;",
@@ -209,6 +210,7 @@ def test_tb_guard_the_registry_indicators_and_levels_are_detail_7_and_m14s():
             "| Additional crosses (displacement, G×Q), displacement intensity, missing-data bounds | post-registration exploratory | 14 Dec 2026",
             "| Its extension to m = 17, 19 | post-registration exploratory | 20 Dec 2026 (`specs/reporting.md`, \"Sensitivity appendix\") | `c3370f3` (20 Dec 2026) |",
             "| Per-mutant detection profiles | post-registration exploratory | 20 Dec 2026 (`specs/reporting.md`, \"T5 appendix\") | `c3370f3` (20 Dec 2026) |",
+            "| T5, retained tests with detected changes | post-registration exploratory | 21 Dec 2026 (`specs/reporting.md`, \"Retained tests with detected changes\") | `7a165a4` (21 Dec 2026) |",
             "| Supplementary McNemar and Fay–Lumbard | post-registration exploratory | 18 Dec 2026 (`specs/binary_sensitivity.md`, first line) | `c3370f3` (20 Dec 2026) |",
             "| E1–E8 appendix: leaks by path in C | preregistered exploratory | protocol `v1.0`",
             "| post-registration exploratory (level assigned by the author, 20 Dec 2026) | 14 Dec 2026 (reporting, \"T4 and appendix\") | `142bc03` (15 Dec 2026); the level, this revision |",
@@ -226,7 +228,8 @@ def test_tb_a_consistent_world_is_accepted_by_each_data_stage(mk, stage):
     detail"): the world is now sealed and its matrix release complete, and `results` writes the files of the detail beside `inputs.json`
     (`B.RESULTS_FILES`); `instrument` and `sensitivity` still write `inputs.json` alone. CHANGED in cycle 4: `instrument` writes the sixteen
     files of "Cycle 4 in detail" item 3 (`T4.INSTRUMENT_FILES`). CHANGED in cycle 5: `results` also writes the thirteen files of "Cycle 5 in
-    detail" item 2 (`B.RESULTS_FILES` now holds them; 31 files)."""
+    detail" item 2 (`B.RESULTS_FILES` now holds them; 31 files). CHANGED in cycle 6: and the thirteen files of "Cycle 6 in detail" item 2 (44 files; it fails at
+    the cycle 6 skeleton, which writes thirty-one)."""
     w = mk()
     if stage == "sensitivity":
         T3.make_consistent(w)           # CHANGED in cycle 3: `sensitivity` reconstructs a-d from pairs.csv and refuses a cell that disagrees
@@ -969,7 +972,7 @@ def test_tb_i2_two_runs_into_two_results_roots_give_byte_identical_inputs_json(m
 
 # ====================================================================================================== detail 7: levels
 def test_tb_the_registry_holds_each_indicator_with_its_level_date_and_first_record():
-    """Detail 7 and M14: `REGISTRY` maps each of the 27 indicators to (level, decision date or None, first record). The dates are ISO
+    """Detail 7 and M14: `REGISTRY` maps each of the 29 indicators (CHANGED in cycle 6: `T5_retained_changed`, 2026-12-21, `7a165a4`, registered by the cycle 6 skeleton) to (level, decision date or None, first record). The dates are ISO
     strings for the post-registration ones; the first record contains the commit the record names (`142bc03`, `c3370f3`) or the tag
     (`v1.0`) for the protocol's. Dates of the others: `None` (for the instrument diagnostic ones, which M14 dates 14 Dec 2026, `None` or
     that date)."""

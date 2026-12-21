@@ -1,0 +1,629 @@
+[
+ {
+  "id": "TG001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_guard_the_registry_indicators_and_levels_are_detail_7_and_m14s"
+  ]
+ },
+ {
+  "id": "TG002",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_consistent_world_is_accepted_by_each_data_stage[results]"
+  ]
+ },
+ {
+  "id": "TG003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_consistent_world_is_accepted_by_each_data_stage[instrument]",
+   "analysis/tests/test_spec_tables.py::test_tb_a_consistent_world_is_accepted_by_each_data_stage[sensitivity]"
+  ]
+ },
+ {
+  "id": "TG004",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_the_registry_holds_each_indicator_with_its_level_date_and_first_record"
+  ]
+ },
+ {
+  "id": "TG005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_results_writes_exactly_the_files_of_item_3"
+  ]
+ },
+ {
+  "id": "TG006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_i2_two_runs_into_two_roots_give_byte_identical_files"
+  ]
+ },
+ {
+  "id": "TG007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_i1_results_leaves_every_input_unchanged"
+  ]
+ },
+ {
+  "id": "TG008",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_skeletons_columns_are_the_records_lists"
+  ]
+ },
+ {
+  "id": "TG009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_results_writes_the_thirteen_files_beside_the_earlier_ones[t4r]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_results_writes_the_thirteen_files_beside_the_earlier_ones[dr]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_results_writes_the_thirteen_files_beside_the_earlier_ones[er]"
+  ]
+ },
+ {
+  "id": "TG010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_i2_two_runs_into_two_roots_give_byte_identical_files[t4r]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_i2_two_runs_into_two_roots_give_byte_identical_files[dr]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_i2_two_runs_into_two_roots_give_byte_identical_files[er]"
+  ]
+ },
+ {
+  "id": "TG011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_i1_results_leaves_every_input_unchanged"
+  ]
+ },
+ {
+  "id": "TG012",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s00]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s01]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s02]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s03]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s04]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s05]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s06]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s07]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s08]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s09]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s10]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s11]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s12]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s13]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s14]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s15]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s16]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s17]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s18]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s19]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s20]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s21]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s22]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s23]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s24]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s25]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s26]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s27]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s28]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s29]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s30]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s31]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s32]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s33]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s34]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s35]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s36]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s37]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_record_holds_the_sentence_the_tests_rely_on[s38]"
+  ]
+ },
+ {
+  "id": "TG013",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_skeletons_columns_are_the_records_lists"
+  ]
+ },
+ {
+  "id": "TG014",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_builders_layouts_are_the_producers"
+  ]
+ },
+ {
+  "id": "TG015",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_guard_the_facts_of_the_world_are_what_the_tests_assume"
+  ]
+ },
+ {
+  "id": "TG016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_accepts_a_kills_csv_of_the_bank_and_returns_its_rows"
+  ]
+ },
+ {
+  "id": "TG017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[header reversed]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[header renamed]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[header missing column]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[header extra column]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[missing]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[repeated]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[replaced by a repeat]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[foreign]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[calling mutant]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[rule]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[floor yes to no]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[floor no to yes]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_check_kills_refuses_a_kills_csv_that_is_not_the_banks[floor true]"
+  ]
+ },
+ {
+  "id": "TG018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[header reversed]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[header renamed]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[header missing column]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[header extra column]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[missing]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[repeated]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[replaced by a repeat]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[foreign]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[calling mutant]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[rule]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[floor yes to no]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[floor no to yes]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_kills_csv_that_is_not_the_banks_refuses_results[floor true]"
+  ]
+ },
+ {
+  "id": "TG019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_tests_csv_with_another_header_refuses_results[reversed]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_tests_csv_with_another_header_refuses_results[a column short]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_tests_csv_with_another_header_refuses_results[an extra column]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_tests_csv_with_another_header_refuses_results[a renamed column]"
+  ]
+ },
+ {
+  "id": "TG020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_file_that_cannot_be_read_refuses_results[kills.csv absent]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_file_that_cannot_be_read_refuses_results[tests.csv absent]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_file_that_cannot_be_read_refuses_results[kills.csv is a folder]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_file_that_cannot_be_read_refuses_results[tests.csv is a folder]"
+  ]
+ },
+ {
+  "id": "TG021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_bank_that_score_refuses_refuses_results[bank_without_an_id]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_bank_that_score_refuses_refuses_results[bank_with_another_count]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_bank_that_score_refuses_refuses_results[bank_with_another_floor]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_bank_that_score_refuses_refuses_results[bank_csv_without_a_rule]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_bank_that_score_refuses_refuses_results[bank_csv_with_another_kept]"
+  ]
+ },
+ {
+  "id": "TG022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_results_lists_the_two_files_per_valid_attempt_and_the_bank_with_their_sha256"
+  ]
+ },
+ {
+  "id": "TG023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_the_two_files_and_the_bank_are_read_by_results_only[instrument]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_the_two_files_and_the_bank_are_read_by_results_only[sensitivity]"
+  ]
+ },
+ {
+  "id": "TG024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_failed_attempts_files_are_never_read"
+  ]
+ },
+ {
+  "id": "TG025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_row_with_three_failed_attempts_reads_no_kills_csv"
+  ]
+ },
+ {
+  "id": "TG026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_refusal_leaves_nothing_in_the_results_root"
+  ]
+ },
+ {
+  "id": "TG027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_results_writes_the_thirteen_files_beside_the_earlier_ones"
+  ]
+ },
+ {
+  "id": "TG028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[unit-f4.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[unit-profiles.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[unit-profiles_pairs.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[unit-t5_coverage.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[unit-t5_quality_per_kb.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[unit-t5_retained.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[unit-t5_retained_summary.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[unit-t5_rules.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[unit-t5_runs.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[unit-t5_validity.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[e2e-f4.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[e2e-profiles.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[e2e-profiles_pairs.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[e2e-t5_coverage.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[e2e-t5_quality_per_kb.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[e2e-t5_retained.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[e2e-t5_retained_summary.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[e2e-t5_rules.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[e2e-t5_runs.csv]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_each_table_carries_its_level_and_decision_date[e2e-t5_validity.csv]"
+  ]
+ },
+ {
+  "id": "TG029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_the_gq_rows_carry_the_level_of_their_kind[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_the_gq_rows_carry_the_level_of_their_kind[e2e]"
+  ]
+ },
+ {
+  "id": "TG030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_the_module_returns_exactly_the_nine_tables_of_items_3_to_7_and_10"
+  ]
+ },
+ {
+  "id": "TG031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_runs_every_column_of_every_valid_run[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_runs_every_column_of_every_valid_run[e2e]"
+  ]
+ },
+ {
+  "id": "TG032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_runs_hand_values_of_two_runs[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_runs_hand_values_of_two_runs[e2e]"
+  ]
+ },
+ {
+  "id": "TG033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_rules_per_run_and_rule_sorted[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_rules_per_run_and_rule_sorted[e2e]"
+  ]
+ },
+ {
+  "id": "TG034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_rules_hand_values_of_one_run[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_rules_hand_values_of_one_run[e2e]"
+  ]
+ },
+ {
+  "id": "TG035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_normalised_score_that_score_could_not_give_stays_empty"
+  ]
+ },
+ {
+  "id": "TG036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_gq_by_hand_for_each_condition[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_gq_by_hand_for_each_condition[e2e]"
+  ]
+ },
+ {
+  "id": "TG037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_gq_every_row_against_the_facts[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_gq_every_row_against_the_facts[e2e]"
+  ]
+ },
+ {
+  "id": "TG038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_gq_uses_measures_csv_for_g_and_q_and_the_scores_grade_for_the_crosses[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_gq_uses_measures_csv_for_g_and_q_and_the_scores_grade_for_the_crosses[e2e]"
+  ]
+ },
+ {
+  "id": "TG039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_gq_with_a_condition_of_one_unknown_run_is_not_applicable"
+  ]
+ },
+ {
+  "id": "TG040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_quality_per_kb_median_and_range_by_condition[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_quality_per_kb_median_and_range_by_condition[e2e]"
+  ]
+ },
+ {
+  "id": "TG041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_quality_per_kb_of_a_condition_with_no_known_value_is_unavailable"
+  ]
+ },
+ {
+  "id": "TG042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_validity_every_column_of_every_valid_run[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_validity_every_column_of_every_valid_run[e2e]"
+  ]
+ },
+ {
+  "id": "TG043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_validity_hand_values[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_validity_hand_values[e2e]"
+  ]
+ },
+ {
+  "id": "TG044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_coverage_overall_then_each_rule_sorted[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_t5_coverage_overall_then_each_rule_sorted[e2e]"
+  ]
+ },
+ {
+  "id": "TG045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_retained_tests_per_run_with_the_missing_ones[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_retained_tests_per_run_with_the_missing_ones[e2e]"
+  ]
+ },
+ {
+  "id": "TG046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_retained_summary_sums_over_the_available_runs_and_counts_the_missing[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_retained_summary_sums_over_the_available_runs_and_counts_the_missing[e2e]"
+  ]
+ },
+ {
+  "id": "TG047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_retained_tests_are_counted_by_test_id_within_runs_without_a_cross"
+  ]
+ },
+ {
+  "id": "TG048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_f4_csv_per_valid_run[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_f4_csv_per_valid_run[e2e]"
+  ]
+ },
+ {
+  "id": "TG049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_every_t5_table_is_in_the_runs_order_and_the_conditions_order[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_every_t5_table_is_in_the_runs_order_and_the_conditions_order[e2e]"
+  ]
+ },
+ {
+  "id": "TG050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_every_row_against_the_facts[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_every_row_against_the_facts[e2e]"
+  ]
+ },
+ {
+  "id": "TG051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_hand_values_of_chosen_mutants[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_hand_values_of_chosen_mutants[e2e]"
+  ]
+ },
+ {
+  "id": "TG052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_categories_sum_to_the_scheduled_rows[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_categories_sum_to_the_scheduled_rows[e2e]"
+  ]
+ },
+ {
+  "id": "TG053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_invalid_rows_and_unknown_are_kept_apart[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_invalid_rows_and_unknown_are_kept_apart[e2e]"
+  ]
+ },
+ {
+  "id": "TG054",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_pairs_every_row_against_the_facts[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_pairs_every_row_against_the_facts[e2e]"
+  ]
+ },
+ {
+  "id": "TG055",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_pairs_hand_values[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_pairs_hand_values[e2e]"
+  ]
+ },
+ {
+  "id": "TG056",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_each_category_on_a_four_row_world"
+  ]
+ },
+ {
+  "id": "TG057",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_use_first_alone_and_the_valid_attempt_of_each_scheduled_row"
+  ]
+ },
+ {
+  "id": "TG058",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_profiles_hold_the_154_ids_outside_the_floor_of_a_188_bank"
+  ]
+ },
+ {
+  "id": "TG059",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_heatmap_groups_cells_steps_colours_and_missing_marks[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_heatmap_groups_cells_steps_colours_and_missing_marks[e2e]"
+  ]
+ },
+ {
+  "id": "TG060",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_heatmap_hand_cells[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_heatmap_hand_cells[e2e]"
+  ]
+ },
+ {
+  "id": "TG061",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_heatmap_function_steps_on_the_one_scale"
+  ]
+ },
+ {
+  "id": "TG062",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_heatmap_is_deterministic"
+  ]
+ },
+ {
+  "id": "TG063",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_f4_panels_points_axes_multiplicities_and_unknown_runs[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_f4_panels_points_axes_multiplicities_and_unknown_runs[e2e]"
+  ]
+ },
+ {
+  "id": "TG064",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_f4_hand_coordinates_and_multiplicities[unit]",
+   "analysis/tests/test_spec_tables_6.py::test_tg_f4_hand_coordinates_and_multiplicities[e2e]"
+  ]
+ },
+ {
+  "id": "TG065",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_f4_function_with_every_known_value_zero_puts_everything_at_y_120"
+  ]
+ },
+ {
+  "id": "TG066",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_f4_function_grades_x_axis_has_no_e_and_the_values_set_the_common_y"
+  ]
+ },
+ {
+  "id": "TG067",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_f4_is_deterministic"
+  ]
+ },
+ {
+  "id": "TG068",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_m12_and_m13_constants"
+  ]
+ },
+ {
+  "id": "TG069",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_i2_two_runs_into_two_roots_give_byte_identical_files"
+  ]
+ },
+ {
+  "id": "TG070",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_i1_results_leaves_every_input_unchanged"
+  ]
+ },
+ {
+  "id": "TG071",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_a_consistent_small_world_is_accepted_and_writes_the_tables"
+  ]
+ },
+ {
+  "id": "TG072",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_6.py::test_tg_i4_missing_unknown_undefined_not_applicable_and_zero_stay_apart"
+  ]
+ }
+]
