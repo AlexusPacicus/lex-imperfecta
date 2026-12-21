@@ -831,6 +831,7 @@ checked against the documents).
   | Resolution scenarios, read as the configuration enumeration, m = 16, 18, 20 (confirmed reading) | post-registration exploratory | 14 Dec 2026 (as above) | `142bc03` (15 Dec 2026) |
   | Its extension to m = 17, 19 | post-registration exploratory | 20 Dec 2026 (`specs/reporting.md`, "Sensitivity appendix") | `c3370f3` (20 Dec 2026) |
   | Per-mutant detection profiles | post-registration exploratory | 20 Dec 2026 (`specs/reporting.md`, "T5 appendix") | `c3370f3` (20 Dec 2026) |
+  | T5, retained tests with detected changes | post-registration exploratory | 21 Dec 2026 (`specs/reporting.md`, "Retained tests with detected changes") | `7a165a4` (21 Dec 2026) |
   | Supplementary McNemar and Fay–Lumbard | post-registration exploratory | 18 Dec 2026 (`specs/binary_sensitivity.md`, first line) | `c3370f3` (20 Dec 2026) |
   | F3, the within-block differences of output tokens | preregistered exploratory (the author, 21 Dec 2026) | protocol `v1.0` (§13, "with a plot of the differences within blocks for each comparison of tokens") | tag `v1.0` |
   | E1–E8 appendix: leaks by path in C | preregistered exploratory | protocol `v1.0` (§9, "leaks by path (they exist only in C)") | tag `v1.0` |
