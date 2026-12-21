@@ -40,3 +40,16 @@ def f3_svg(rows: list[dict], comparisons: list[str]) -> str:
         parts.append("</g>")
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
+
+
+BLUES = ()                                                                   # cycle 6 item 9: ColorBrewer Blues, 9
+
+
+def heatmap_svg(profiles: list[dict]) -> str:
+    """Cycle 6 item 9: the heatmap of `profiles.csv`'s rows (M13)."""
+    return ""
+
+
+def f4_svg(rows: list[dict]) -> str:
+    """Cycle 6 item 10: F4 from `f4.csv`'s rows."""
+    return ""

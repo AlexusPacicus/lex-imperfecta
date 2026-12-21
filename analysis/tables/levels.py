@@ -18,6 +18,7 @@ REGISTRY: dict[str, tuple[str, str | None, str]] = {                        # de
     "enumeration_16_18_20": (_X, "2026-12-14", "142bc03"),
     "enumeration_17_19": (_X, "2026-12-20", "c3370f3"),
     "mutant_profiles": (_X, "2026-12-20", "c3370f3"),
+    "T5_retained_changed": (_X, "2026-12-21", "7a165a4"),                    # cycle 6 item 7
     "mcnemar_fay_lumbard": (_X, "2026-12-18", "c3370f3"),
     "E_leaks": (_P, None, "v1.0"),
     "E_crosses": (_X, "2026-12-14", "142bc03"),
