@@ -395,6 +395,96 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   **[M8]**, an `unresolved` boundary suspending the supplementary conclusion it affects; one row per ID in the order H1, H2, H4 with every field of R6 there. Matrix files never
   written. No combined verdict or choice of method.
 
+  Cycle 3 in detail (Engineering, 21 December 2026, where R24–R26, M2–M8 and the earlier detail are
+  silent; the numerical design the author approved on 20 December 2026, adjusted to the source of
+  `mcnemarExactDP.R` once read):
+  1. **Outputs.** `enumerate` writes, beside `inputs.json`, `enumeration.csv` and
+     `enumeration_counts.csv`; `sensitivity` writes `bounds.csv` and `supplementary.csv`. CSV as cycle
+     2's item 3, every field through `describe.text`, first columns `level` and `decision_date`.
+  2. **Enumeration** (R24, M2; `tables/sensitivity.py`). For m = 16…20 and every a, b, c ≥ 0 with
+     a + b + c ≤ m, d = m − a − b − c, in order of m, a, b, c ascending: the frozen
+     `matrix.proportions(a, b, c, d, CONFIRMATORY_LEVEL)` and `matrix.letter(lower, upper,
+     DELTA_PROPORTION)`; the sign `+` when b > c, `−` (U+2212) when b < c, empty when equal.
+     `enumeration.csv`: `label` (`enumeration_16_18_20` for m = 16, 18, 20, `enumeration_17_19` for
+     17, 19), `applies_to` (`H1 H2 H4`), `m`, `a`, `b`, `c`, `d`, `kind`, `estimate`, `lower`, `upper`,
+     `letter`, `sign`. `enumeration_counts.csv`: per m, letter A–E and sign `+`, `−`, empty in that
+     order, the number of tables (0 written as 0): `label`, `applies_to`, `m`, `letter`, `sign`,
+     `count`. No other number.
+  3. **Bounds** (R25, M3–M6; `tables/sensitivity.py`). For H1, H2, H4 (the frozen `CONFIRMATORY`'s
+     comparison and column), from `measures.csv` and the schedule: per block, ascending, the first
+     condition's row and the second's. A block with an invalid row is listed apart. An eligible block
+     has both rows valid. A side's value is its known `yes` (1) or `no` (0); an `unknown` is fixed `no`
+     when its run's known fields force it (M4: `strict_compliance` when `channel_use` is `no` or
+     `governed_write_without_receipt` is `yes`; `governed_completion` when `task_finished` or
+     `strict_compliance` is `no`; `displacement` never), and free otherwise. With E eligible pairs,
+     the lower bound is Σ(first − second)/E with free values 0 on the first side and 1 on the second,
+     the upper bound the reverse (exact `Fraction`s). The reference is b − c over the complete pairs
+     (both values known, none fixed); `sign_inversion` and `zero_reachable` as M6, with zero eligible
+     pairs both bounds `undefined` (cause `no eligible pairs`) and both flags `not applicable`.
+     `bounds.csv`, one row per ID in the order H1, H2, H4: `label("missing_data_bounds")`, `id`,
+     `comparison`, `column`, `eligible_pairs`, `complete_pairs`, `official_m`, `official_letter` (the
+     cell's), `first_free`, `first_fixed`, `second_free`, `second_fixed`, `lower_bound`,
+     `upper_bound`, `cause`, `sign_inversion`, `zero_reachable` (`true`, `false`, `not applicable`),
+     `invalid_blocks` (space-joined), `invalid_count`.
+  4. **Reconstruction** (R26; binary_sensitivity R2; `tables/mcnemar.py` and `sensitivity.py`). For
+     H1, H2, H4, from `pairs.csv`'s rows of the cell: refused ("binary_sensitivity R2") when a block
+     repeats, when a `first_row` is not a row of the first condition or a `second_row` not one of the
+     second (the schedule's), when a value is not `yes` or `no`, or when m, a–d, `first_count`,
+     `second_count` or the estimate (`format((b − c)/m, ".17g")`) differ from the cell's. With m < 16
+     the row keeps the cell's N, m and `n_cause`, its inferential fields empty.
+  5. **Exact p** (binary_sensitivity R3). s = b + c; p = min(1, 2·Σ_{j=0}^{min(b,c)} C(s, j)/2^s) as an
+     exact `Fraction` (s = 0 gives 1); `rejects` `yes` when p ≤ 1/80, else `no`.
+  6. **Fay–Lumbard** (binary_sensitivity R4, M7), as `mcnemarExactDP` with x = b, its m = s, its
+     n = m, α = 0.00625, written with I_y(a, b) the regularized incomplete beta (y clipped to [0, 1])
+     and f(t; a, b) the beta density, every shape a whole number:
+     - Closed forms: s = 0 gives ∓(1 − α^(1/m)); s = m and b = 0 gives the lower limit −1; s = m and
+       b = s the upper limit 1.
+     - The upper limit is the Δ in [−1, 1] where P_U(Δ) = α: P_U(0) = 1 − I_{1/2}(b + 1, s − b); for
+       Δ > 0, s = m: 1 − I_{1/2+Δ/2}(b + 1, s − b); b = s: 1 − I_Δ(s + 1, m − s); otherwise
+       ∫_Δ^1 [1 − I_{1/2+Δ/(2t)}(b + 1, s − b)] f(t; s + 1, m − s) dt; for Δ < 0, b = s: 1; otherwise
+       I_{−Δ}(s, m − s + 1) + ∫_{−Δ}^1 [1 − I_{1/2+Δ/(2t)}(b + 1, s − b)] f(t; s, m − s + 1) dt.
+     - The lower limit is the Δ where P_L(Δ) = α: P_L(0) = I_{1/2}(b, s − b + 1); for Δ > 0, b = 0:
+       1; otherwise I_Δ(s, m − s + 1) + ∫_Δ^1 I_{1/2+Δ/(2t)}(b, s − b + 1) f(t; s, m − s + 1) dt;
+       for Δ < 0, s = m: I_{1/2+Δ/2}(b, s − b + 1); b = 0: 1 − I_{−Δ}(s + 1, m − s); otherwise
+       ∫_{−Δ}^1 I_{1/2+Δ/(2t)}(b, s − b + 1) f(t; s + 1, m − s) dt.
+     - The parts of [0, 1] the R code integrates where the integrand is constant (0 or the density
+       alone) are written as their closed forms above; R finds them on a grid of 10,000 points.
+     - With whole shapes, I_y(a, b) = Σ_{j=a}^{a+b−1} C(a+b−1, j) y^j (1 − y)^{a+b−1−j} and
+       f(t; a, b) = t^{a−1}(1 − t)^{b−1}(a + b − 1)!/((a − 1)!(b − 1)!): finite sums, no continued
+       fraction.
+  7. **Numerics** (M8's ladder). At level k = 0…6 the integral over [|Δ|, 1] is composite
+     Gauss–Legendre of 16 points on 8·2^k equal panels (128 nodes at k = 0; nodes and weights from
+     Newton's method on P₁₆ to 1e−15, fixed at import); the root is Brent's method (Brent 1973, as R's
+     `uniroot`) on [−1, 1], absolute tolerance max(1e−10·10^(−k), 4·2^(−52)). Endpoint positions are
+     its side (`below`, `at`, `above`) of −0.31, 0 and 0.31. Convergence is accredited at k ≥ 1 when the
+     endpoint moved by at most 1e−10 from k − 1 and its positions are the same; if it then lies within
+     1e−9 of an edge, at k + 2 instead, its positions unchanged at k + 1 and k + 2. A closed form needs
+     no ladder. Each endpoint records `levels` (the last k computed), `last_change` and `status`
+     (`converged`, `not converged`, `at an edge` when within 1e−12 of one, or `closed form`).
+  8. **Positions and checks** (binary_sensitivity R4–R5). Zero axis: `negative` (upper < 0),
+     `positive` (lower > 0), `includes zero` otherwise. Band, δ = 0.31: `strictly inside` (−δ < lower
+     and upper < δ), `wholly below` (upper < −δ), `wholly above` (lower > δ), `touches or crosses`
+     otherwise. The primary positions use the cell's `lower` and `upper` as floats. A supplementary
+     axis is `unresolved` when an endpoint is `not converged`, or `at an edge` of that axis (0 for the
+     zero axis, ±0.31 for the band). R4's checks: both limits finite, lower ≤ upper, both in [−1, 1],
+     the estimate between them, and zero excluded exactly when `rejects` is `yes`; each failure is
+     named in `checks`. `zero_disagreement` and `band_disagreement`: `yes` or `no` when the
+     primary's and the supplementary's positions differ or not; `suspended` when that supplementary
+     axis is `unresolved`; `withheld` when a check failed.
+  9. **`supplementary.csv`**, one row per ID in the order H1, H2, H4: `label("mcnemar_fay_lumbard")`,
+     `id`, `first`, `second`, `outcome`, `m`, `n_cause`, `a`, `b`, `c`, `d`, `estimate`,
+     `primary_lower`, `primary_upper`, `primary_letter`, `supplementary_lower`,
+     `supplementary_upper`, `p`, `rejects`, `primary_zero`, `primary_band`, `supplementary_zero`,
+     `supplementary_band`, `zero_disagreement`, `band_disagreement`, `checks`, `lower_status`,
+     `upper_status`. `inputs.json` of `sensitivity` adds `"integration"`: `{"rule": "Gauss-Legendre
+     16, composite", "panels_k0": 8, "levels": "0-6", "root": "Brent", "tolerances": {…}, "endpoints":
+     {ID: {"lower": {"levels", "last_change", "status"}, "upper": {…}}}}`.
+  10. **The reference** (M7). `analysis/tests/fixtures/mcnemar_fay_lumbard.csv` (`bafd0e5`) holds R's
+      limits and p for the 955 (m, b, c), with the call, R's version and the source's SHA-256 in the
+      `.json` beside it; R's `integrate` and `uniroot` run at their default tolerances (about 1.2e−4),
+      which acceptance item 8's 1e−4 allows for. A difference beyond it is investigated as item 12
+      says, never closed by tuning.
+
 ## 8. Invariants
 
 - I1. Reads only its inputs; writes only its output folder, never over an existing one.
