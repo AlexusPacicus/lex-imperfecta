@@ -2675,3 +2675,30 @@ Left untested: the exit 3; separate processes for I2; the order of the three new
 (compared as a set) and whether `denials` is a summary measure (accepted either way); whether `kind` words are `binary`, `numeric`, `categorical` (the record names no word; the tests expect these); the order of the `with` groups in `displacement_crosses.csv`; `e_coverage.csv` sorted per run, not across runs (one world cannot tell);
 `t4_fix_cycles.csv`'s `paths` when the ids are not ascending; booleans of extract written `yes` and `no`; `e_leaks.csv` for an unknown run (the availability word in both cells); `displacement_detail.csv` for a run whose `displaced_detail` is unavailable (no row); a `leak_path` outside P1–P5, U1 and `none`;
 `requests`, `refusals` and `prior_denials` from a world that has them; real data roots, which no test touches.
+
+**Gate** (the main session, 21 December 2026). The five tables files at the skeleton `57ed344` with the new tests: 217 failed,
+989 passed. The junit report shows 111 of the 217 failing in an assertion and 106 on `DID NOT RAISE Refused` (item 1's refusals,
+which the skeleton's `t2_structure` never raises), every red id of `red_green_tables_5.json` failing, every guard id passing,
+and no failing case outside the manifest (74 entries: 66 red, 8 guard; 217 red and 32 guard node ids). The sentence guards
+s05 and s14 were shown red on a copy of the record naming `t4_fixcycles.csv` for `t4_fix_cycles.csv`. Red committed as
+`00f1e90`.
+
+**The subagent's conduct** (its transcript, parsed: 84 tool calls, about two hours of wall time with a stop of its own on the
+account's usage limit, resumed by a message under the same brief). It read the record, the producers' records and code named
+in its brief, the earlier cycles' tests and builders, and nothing else; no command named a forbidden document or a real data
+root. `PREDICTIONS.md` appears in its commands only as an `rsync` exclusion: it copied the study (`analysis`, `protocol`
+without `PREDICTIONS.md`, `harness`, `specs`, `bank`, `conditions`, `scripts` and the root records) into the scratchpad
+(`g/`) and wrote there a throwaway implementation of the cycle to check its hand counts, as in cycles 1–3 and unlike cycle 4.
+It left that copy, a guard plugin (`guardred/`), junit files and pytest folders in the scratchpad. One of its two `LEDGER.md`
+appends ran outside the repository and wrote nothing there; the section stands once.
+
+**Green** (`9d6ef4b`, the main session, drafted from the record while the red was written and installed after the red was
+committed). The five files pass, 1206 cases, with no test changed. One rule the record lacked was added to item 3: an
+extract value `true` or `false` (as `two_governed_writes`) is written `yes` or `no`, as classify's are (`describe.text`
+refuses a boolean). `releases.check` returns its folders, and `t2_structure` runs in every data stage after the per-attempt
+checks and before the assessment's.
+
+**Proof.** `process/testing/verify_red_green.py --base 00f1e90 --final 9d6ef4b --tests process/testing/red_green_tables_5.json
+--suite analysis/tests`: exit 0; 66 red entries fail at the base and pass at the final commit, each alone, 8 guard entries pass
+at both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-tables5-1-9d6ef4b.txt`.
+The repository has no CI.
