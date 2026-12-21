@@ -64,6 +64,8 @@ Present T1–T2 and T7 before agent results, then T3 before the full matrix. For
 
 Alongside grades show new tests collected, uncollected where identifiable, counted and eligible, retained tests, exclusions with reasons, XPASS/XFAIL, original-code outcomes, unresolved calls, collection errors by file and mutant timeouts. Follow score R15 for assertion counts with found and eligible denominators and branch coverage overall and by rule where available. Preserve unavailable values and reasons. A collection failure can hide an unknown number of tests. Do not infer a validity percentage. Keep assertion removal diagnostic and depth as frozen. Defer suite-level overlap and complementarity metrics to later work. No composite index.
 
+**Retained tests with detected changes.** On 21 December 2026, after registration and before opening experimental results, the author approved this descriptive breakdown for T5 validity. For each valid run, show `tests.retained_changed` alongside `tests.retained` from the existing scoring output. Sum the detected changes by condition over runs with available counts and report missing counts separately. If no counts are available, report the total as unavailable. The unit is a test ID within a run. A zero means no detected AST differences, including when a comparison could not be made. A change alone does not establish weaker assertions. This breakdown does not affect task completion, grades or verdicts.
+
 ### T5 appendix | Per-mutant detection profiles
 
 Author decision, 20 December 2026, after registration and before opening experimental results. Descriptive only. Use existing scoring outputs after release under the review procedure. No new experimental runs, rescoring, changes to grades, quality scores or matrix decisions.
