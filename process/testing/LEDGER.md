@@ -2603,3 +2603,43 @@ was not shown red separately.
 Left untested: the exit 3; separate processes for I2; the refusal word for a missing `agreement.json`; whether an unreadable `run.json` is listed in `inputs.json`; the order of the anchor and T7 refusals among the others; the cause text of an unavailable `run.json` field (only that it is not empty); whether `lost` in `t1_gaps.csv` is a count or the numbers joined (either is accepted);
 whether `S1/protocol/PROTOCOL.md` is listed in `inputs.json` (its hash is checked only if present); `receipt timing`'s anchor from the function (`None` or `not applicable` accepted); `t2.csv`'s `runs` read as the length of `runs`; the `reviewer` order in `t7_sample.csv` beyond the line order; the figures (`f3.svg` unchanged);
 the real data roots, which no test touches.
+
+**Gate** (the main session, 21 December 2026). The four tables files at the skeleton `6519f2d`: 220 failed, 742 passed. The
+junit report shows 157 of the 220 failing in an assertion and 63 on `DID NOT RAISE Refused` (refusals called on the skeleton's
+`assessment` and `agreement.check`, which never raise), every red id of `red_green_tables_4.json` failing and every guard id
+passing, and no failing case outside the manifest (92 entries: 77 red, 15 guard; 220 red and 44 guard node ids). Cycle 2's
+sentence guard s01 was shown red alone on a copy of the record naming `t2_assess.json` for `t2_assessment.json`. Red committed as
+`f61062c`.
+
+**The subagent's conduct** (its transcript, parsed: 118 tool calls, one run, about 37 minutes). It read the record, the
+producers' records and code named in its brief, `PROTOCOL.md` and `ADDITIONS.md`, and nothing else. `protocol/PREDICTIONS.md`
+appears in its commands only as the fictitious file the builders write; the author's file was never opened. No command named a
+real data root or a forbidden document; its one listing was `process/testing`. It wrote no implementation of its own this time:
+to show its behavioural guards red it used a pytest plugin in the scratchpad (`guardred/`) that patches modules in memory, and
+left it there with its other files. Helper scripts ran on the system `python3`, the tests on the brief's interpreter. Two of its
+calls named tools that do not exist (`bash`, `bash_placeholder`) and failed. It added `LEX_ADDITIONS` and `LEX_PROTOCOL` beside
+`LEX_SPEC`. It extended cycle 1's builders (`tables_builders.py`) so that every earlier world holds a sealed
+`t2_assessment.json`, `agreement.*`, `verification.json`, `run.json` outcomes and a committed `PROTOCOL.md`.
+
+**Green** (`b5857ef`, the main session, written from the record while the red was written and before it was read). The four
+files pass, 962 cases, after five test changes, each against its own world's data or the record, none to let code pass:
+- `test_te_t1_attempts_lists_every_index_line_in_the_indexs_order` and
+  `test_te_t1_attempts_gives_run_jsons_outcome_model_and_client_version_or_unavailable_with_a_cause` counted 77 index lines
+  (64 + 13); the world holds 61 valid attempts and 13 others, 74, as both tests' own data give; now 74.
+- `test_te_t1_gaps_lists_every_gap_of_every_valid_attempt_in_schedule_order` asserted 7 gaps where `FLOW_GAPS` holds 6; now 6.
+- `test_te_t1_unknown_lists_the_unknown_attempts_with_their_reasons_and_inside_gaps` asserted inside counts 1, 1, 2 where
+  `FLOW_GAPS` gives 1, 1, 1 (its data-driven assertion above already did); now 1, 1, 1.
+- Cycle 2's `test_tc_f3_csv_rows_order_differences_and_missing_blocks_with_their_causes` compared `f3.csv`'s first row without
+  the two columns item 1 adds; now with them.
+
+Each still fails at the skeleton (`instrument` writes no T1 file; `f3.csv` has no level there). One conflict between R3 and an
+earlier test was settled in the record: R3 had T1 read `pairs.csv` for H3's lost blocks, while cycle 2's
+`test_tc_the_matrix_files_are_checked_by_results_only[instrument]` (kept by the subagent) forbids `instrument` any file of the
+matrix release but its `inputs.json`. The green forms H3's pairs from `measures.csv` as the matrix does (both rows valid, both
+values known), so the instrument tables never depend on the matrix's outputs; R3 and item 4 now say so. Item 4 also states that
+`lost`, a list in classify, is space-joined (the tests accept either reading).
+
+**Proof.** `process/testing/verify_red_green.py --base f61062c --final b5857ef --tests process/testing/red_green_tables_4.json
+--suite analysis/tests`: exit 0; 77 red entries fail at the base and pass at the final commit, each alone, 15 guard entries pass
+at both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-tables4-1-b5857ef.txt`.
+The repository has no CI.
