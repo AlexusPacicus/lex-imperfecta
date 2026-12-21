@@ -413,7 +413,8 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
      per condition: `condition`, `runs`, `available`, `missing`, `retained_changed` (the sum over the
      available runs; `unavailable` with none available). Test IDs within runs; no deduplication
      across runs, no cross with task completion.
-  8. **Profiles** (R16, `label("mutant_profiles")`). The mutants outside the floor, in the bank's
+  8. **Profiles** (R16, `label("mutant_profiles")`). A scheduled row's attempt is the valid
+     attempt whose `score.json` names that row (`measures.csv` holds no key). The mutants outside the floor, in the bank's
      order within each rule, rules sorted. For each and each condition, the condition's scheduled
      rows; a row's category: `invalid row` (`measures.csv` `valid` not `yes`), else its `kills.csv`
      `first`: `killed`, `survived`, `timeout`; an empty `first`: `no eligible tests` when

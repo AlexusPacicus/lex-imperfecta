@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tables import Refused
-from tables import agreement, behaviour, confirmatory, cost, describe, frozen, instrument, levels, releases, sensitivity, svg
+from tables import agreement, behaviour, confirmatory, cost, describe, mutants, quality, frozen, instrument, levels, releases, sensitivity, svg
 from tables.frozen import git, head_file, sha256
 
 ANALYSIS = Path(__file__).resolve().parents[1]
@@ -216,6 +216,7 @@ def results_outputs(repo: Path, checked: dict, matrix, files: dict) -> dict[str,
         runs.append({**run, **checked["objects"][key], **parsed, "measures_row": by_row.get(str(run["row"]), {})})
     for name, rows in behaviour.outputs(runs, label).items():
         out[name] = csv_bytes(behaviour.FILES[name], rows)
+    out.update(quality_outputs(repo, checked, runs, files))
     for name in ("f1-matrix.svg",) + tuple(f"f2-{matrix.FOREST.format(column=c)}" for c in matrix.COLUMNS):
         source = "matrix.svg" if name == "f1-matrix.svg" else name[3:]
         if sha256(out[name]) != files[f"matrix/{source}"]:
@@ -316,3 +317,52 @@ def instrument_outputs(repo: Path, args, checked: dict, matrix, files: dict) -> 
                "t7_sample.csv": agreement.T7_SAMPLE_COLUMNS}
     tables = {name: csv_bytes(columns[name], rows) for name, rows in {**out_rows, **t7}.items()}
     return tables
+
+
+def quality_outputs(repo: Path, checked: dict, runs: list[dict], files: dict) -> dict[str, bytes]:
+    """Cycle 6 items 1–10: T5, the profiles, the heatmap and F4."""
+    import score as S                               # the bank as score reads and checks it
+    bank_files = {}
+    for path in ("bank/bank.json", "bank/mutants.csv"):
+        data = head_file(repo, path)
+        if data is None:
+            raise Refused(f"bank: {path} is not in HEAD")
+        bank_files[path] = data
+        files[f"S1/{path}"] = sha256(data)
+    try:
+        bank = S._read_bank(bank_files)
+    except (S.Refused, KeyError, ValueError, UnicodeDecodeError) as exc:
+        raise Refused(f"bank: {exc}")
+    kills, scores = {}, {}
+    for run in runs:
+        key = run["key"]
+        folder = Path(checked["folders"]["score"]) / key
+        try:
+            kills_bytes = releases.read(folder / "kills.csv")
+            tests_bytes = releases.read(folder / "tests.csv")
+        except OSError as exc:
+            raise Refused(f"{key}: kills.csv or tests.csv cannot be read ({exc})")
+        files[f"score/{key}/kills.csv"] = sha256(kills_bytes)
+        files[f"score/{key}/tests.csv"] = sha256(tests_bytes)
+        try:
+            kills[key] = mutants.check_kills(kills_bytes, bank)
+        except Refused as exc:
+            raise Refused(f"{key}: {exc}")
+        try:
+            header, rows = _csv(tests_bytes)
+        except (UnicodeDecodeError, csv.Error) as exc:
+            raise Refused(f"{key}: tests.csv does not parse ({exc})")
+        if tuple(header) != S.TESTS_COLUMNS:
+            raise Refused(f"{key}: tests.csv's header is not TESTS_COLUMNS")
+        run["tests"] = rows
+        scores[key] = run["score"]
+    out = {}
+    q = quality.outputs(runs, levels.label)
+    for name, rows in q.items():
+        out[name] = csv_bytes(quality.FILES[name], rows)
+    m = mutants.outputs(checked["schedule"], checked["measures"], kills, scores, bank, levels.label)
+    out["profiles.csv"] = csv_bytes(mutants.PROFILE_COLUMNS, m["profiles.csv"])
+    out["profiles_pairs.csv"] = csv_bytes(mutants.PAIR_COLUMNS, m["profiles_pairs.csv"])
+    out["heatmap.svg"] = svg.heatmap_svg(m["profiles.csv"]).encode("utf-8")
+    out["f4.svg"] = svg.f4_svg(q["f4.csv"]).encode("utf-8")
+    return out
