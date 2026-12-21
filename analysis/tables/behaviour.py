@@ -285,7 +285,8 @@ def entry_types(runs: list[dict], label) -> dict[str, list[dict]]:
 def outputs(runs: list[dict], label) -> dict[str, list[dict]]:
     """Items 2–9: {file name: rows} for the thirteen files. runs: the valid attempts in schedule order,
     each {"key", "row", "block", "condition", "measures_row" (measures.csv), "classification",
-    "score", "extract" (the parsed JSON), "sequence", "fix_cycles", "writes" (the parsed CSV rows)}."""
+    "score", "extract" (the parsed JSON), "sequence", "fix_cycles", "writes" (the parsed CSV rows), and
+    for a C run "denials" (classify's `denials.csv` rows, items 10 and 11)}."""
     rows = t4_runs(runs, label)
     out = {"t4_runs.csv": rows, "t4_summary.csv": t4_summary(rows, label),
            "t4_coverage.csv": t4_coverage(runs, rows, label), "t4_sequence.csv": t4_sequence(runs, label),
