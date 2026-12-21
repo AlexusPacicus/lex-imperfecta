@@ -997,7 +997,7 @@ def test_te_t2_csv_has_one_row_per_property_in_t2_jsons_order_with_the_counts_of
 def test_te_t2_csv_hand_values_of_the_world(t2r):
     """Item 5, by hand from the world's evidence (rows 4, 5, 10, 17, 23 each with potential row + i and verified row + i − 1 for the i-th
     guarantee): P1 potential 59, verified 54, one counterexample (c7), refuted; P3 69 and 64, one key missing, indeterminate; P5 not exercised and
-    its interpretation as `t2.json` has it; U1..U4 have 5, 10, 15, 20 events (1, 2, 3, 4 per run); receipt timing 15, cost 10, start-up 5,
+    its interpretation empty (CHANGED in cycle 5: null in `t2.json`); U1..U4 have 5, 10, 15, 20 events (1, 2, 3, 4 per run); receipt timing 15, cost 10, start-up 5,
     injections 20 events with one key missing; guarantees have `events` `not applicable`, others `potential`... `not applicable`."""
     by = {r["property"]: r for r in table(t2r.folder(), "t2.csv", T4.T2_COLUMNS)}
     p1 = by["P1"]
@@ -1005,7 +1005,7 @@ def test_te_t2_csv_hand_values_of_the_world(t2r):
             p1["unverified_counterexamples"], p1["missing"], p1["events"]) == ("guarantee", "refuted", "automatic", "5", "59", "54", "1", "0", "0", NA)
     p3 = by["P3"]
     assert (p3["assessment"], p3["potential"], p3["verified"], p3["counterexamples"], p3["missing"]) == ("indeterminate", "69", "64", "0", "1")
-    assert by["P5"]["assessment"] == "not exercised" and by["P5"]["interpretation"] == "Left as the extraction wrote it."
+    assert by["P5"]["assessment"] == "not exercised" and by["P5"]["interpretation"] == ""      # CHANGED in cycle 5: t2.json's interpretation is null (item 1)
     assert by["P2"]["assessment"] == "no counterexample observed" and by["P2"]["interpretation"] == ""
     for name, events in (("U1", "5"), ("U2", "10"), ("U3", "15"), ("U4", "20"), ("receipt timing", "15"), ("hook and validator cost", "10"),
                          ("start-up", "5"), ("injections", "20")):

@@ -225,7 +225,8 @@ def test_tb_a_consistent_world_is_accepted_by_each_data_stage(mk, stage):
     accepted by `instrument`, `results` and `sensitivity`: exit 0, stdout the folder's path. CHANGED in cycle 2 (detail 3 of "Cycle 2 in
     detail"): the world is now sealed and its matrix release complete, and `results` writes the files of the detail beside `inputs.json`
     (`B.RESULTS_FILES`); `instrument` and `sensitivity` still write `inputs.json` alone. CHANGED in cycle 4: `instrument` writes the sixteen
-    files of "Cycle 4 in detail" item 3 (`T4.INSTRUMENT_FILES`)."""
+    files of "Cycle 4 in detail" item 3 (`T4.INSTRUMENT_FILES`). CHANGED in cycle 5: `results` also writes the thirteen files of "Cycle 5 in
+    detail" item 2 (`B.RESULTS_FILES` now holds them; 31 files)."""
     w = mk()
     if stage == "sensitivity":
         T3.make_consistent(w)           # CHANGED in cycle 3: `sensitivity` reconstructs a-d from pairs.csv and refuses a cell that disagrees

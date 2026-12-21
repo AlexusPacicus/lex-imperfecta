@@ -186,7 +186,7 @@ def t2_world(mk, sub=None, **kw):
     """Six blocks (SCHEDULE6), row 15 (block 4's C) invalid, so the valid C attempts are k04, k05, k10, k17, k23 (rows 4, 5, 10, 17, 23):
       k04 a receipt age over 900 s (call c3); k10 a counterexample c7 to P1 and two ages over 900 s (c1, c9) of which c9 a denial; k17 a limit
       on P3; k23 an injection limit; hook and validator costs by `T2_COST_VALUES`. Assessments: P1 refuted, P3 indeterminate, P5 not exercised;
-      P5's `interpretation` is a text in t2.json (the extraction's own field, copied)."""
+      CHANGED in cycle 5: P5's `interpretation` is no longer a text in t2.json (item 1 of cycle 5 refuses a `t2.json` whose `interpretation` is not null)."""
     def costs(k):
         return lambda ins: ins["hook and validator cost"].update(values=T2_COST_VALUES[k])
     over = {(k, "extract"): _set(costs(k)) for k in T2_COST_VALUES}
@@ -205,11 +205,8 @@ def t2_world(mk, sub=None, **kw):
     chain("k17", lambda ins: ins["P3"].update(limits=["1 gaps"]))
     chain("k23", lambda ins: ins["injections"].update(limits=["2 injections with an unavailable measure"]))
 
-    def interpretation(t2):
-        next(p for p in t2["properties"] if p["property"] == "P5")["interpretation"] = "Left as the extraction wrote it."
-
     args = dict(schedule=B.SCHEDULE6, invalid_rows={15}, attempt_over=over,
-                t2_assess={"P1": "refuted", "P3": "indeterminate", "P5": "not exercised"}, t2_over=interpretation)
+                t2_assess={"P1": "refuted", "P3": "indeterminate", "P5": "not exercised"})
     args.update(kw)
     return mk(sub, **args)
 

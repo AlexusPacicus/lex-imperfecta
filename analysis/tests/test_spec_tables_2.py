@@ -552,10 +552,11 @@ def test_tc_results_lists_the_matrix_files_and_the_predictions_among_the_files_r
 # ====================================================================================================== item 3: the outputs
 def test_tc_results_writes_exactly_the_files_of_item_3(res6):
     """Item 3: beside `inputs.json`, `t3.csv`, `predictions.md`, `f1-matrix.svg`, seven `f2-forest-<column>.svg`, `f3.csv`, `f3.svg`, `r4.csv`,
-    `r4_blocks.csv`, `h3_bytes.csv`, `t6.csv`, `t6_summary.csv`: eighteen files and nothing else."""
+    `r4_blocks.csv`, `h3_bytes.csv`, `t6.csv`, `t6_summary.csv`: eighteen files and nothing else. CHANGED in cycle 5: and the thirteen files of cycle 5's item 2
+    (T4, the displacement and E1-E8 appendices): thirty-one."""
     _, a, _ = res6
     assert sorted(p.name for p in a.iterdir()) == B.RESULTS_FILES
-    assert len(B.RESULTS_FILES) == 18
+    assert len(B.RESULTS_FILES) == 31      # CHANGED in cycle 5: the thirteen files of "Cycle 5 in detail" item 2
 
 
 @pytest.mark.parametrize("name,indicator", [("t3.csv", None), ("r4.csv", "R4_ratios"), ("r4_blocks.csv", "R4_ratios"), ("h3_bytes.csv", None),
@@ -593,7 +594,7 @@ def test_tc_the_levels_of_each_table_come_from_the_registry(res6):
 
 def test_tc_i2_two_runs_into_two_roots_give_byte_identical_files(res6):
     """I2, section 9 item 10: the same inputs give the same bytes, figures included: every file of two runs of `results` into two roots,
-    `inputs.json` too."""
+    `inputs.json` too. CHANGED in cycle 5: the list now holds the thirty-one files."""
     _, a, b = res6
     assert sorted(p.name for p in a.iterdir()) == B.RESULTS_FILES == sorted(p.name for p in b.iterdir())
     for name in B.RESULTS_FILES:
@@ -601,7 +602,7 @@ def test_tc_i2_two_runs_into_two_roots_give_byte_identical_files(res6):
 
 
 def test_tc_i1_results_leaves_every_input_unchanged(mk):
-    """I1: the study, the five releases and the roots have the same bytes, names and links after `results`; the folder holds the eighteen files."""
+    """I1: the study, the five releases and the roots have the same bytes, names and links after `results`; the folder holds the files of item 3. CHANGED in cycle 5: thirty-one."""
     w = world6(mk)
     before = B.tree_state(*w.input_roots())
     folder = accepted(w, run(w, "results"))

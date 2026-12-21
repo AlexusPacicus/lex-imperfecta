@@ -1,0 +1,695 @@
+[
+ {
+  "id": "TF001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s00]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s01]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s02]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s03]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s04]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s05]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s06]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s07]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s08]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s09]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s10]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s11]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s12]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s13]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s14]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s15]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s16]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s17]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s18]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s19]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_record_holds_the_sentence_the_tests_rely_on[s20]"
+  ]
+ },
+ {
+  "id": "TF002",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_skeletons_columns_are_the_records_lists"
+  ]
+ },
+ {
+  "id": "TF003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_builders_layouts_are_the_producers"
+  ]
+ },
+ {
+  "id": "TF004",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_valid_t2_is_accepted_and_the_parsed_object_returned"
+  ]
+ },
+ {
+  "id": "TF005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_default_worlds_t2_is_accepted_and_returned"
+  ]
+ },
+ {
+  "id": "TF006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_assessment_words_and_zero_counts_are_accepted"
+  ]
+ },
+ {
+  "id": "TF007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_world_with_no_valid_c_attempt_has_empty_runs"
+  ]
+ },
+ {
+  "id": "TF008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_keys_of_the_c_attempts_may_come_in_schedule_order"
+  ]
+ },
+ {
+  "id": "TF009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t2_that_does_not_parse_or_is_no_object_raises_t2_json[this is not json\\n-not JSON]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_t2_that_does_not_parse_or_is_no_object_raises_t2_json[\\xff\\xfe{-not UTF-8]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_t2_that_does_not_parse_or_is_no_object_raises_t2_json[-empty]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_t2_that_does_not_parse_or_is_no_object_raises_t2_json[[]\\n-a list]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_t2_that_does_not_parse_or_is_no_object_raises_t2_json[\"t2\"\\n-a string]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_t2_that_does_not_parse_or_is_no_object_raises_t2_json[null\\n-null]"
+  ]
+ },
+ {
+  "id": "TF010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[top: properties missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[top: runs missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[top: a third key]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[runs: a string]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[runs: holds a number]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[runs: unsorted]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[runs: repeated]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[runs: missing a valid C attempt]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[runs: holds a valid attempt of A]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[runs: holds a key of no attempt]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[runs: empty]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[properties: a dict]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[properties: empty]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[properties: the first missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[properties: the last missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[properties: a middle one missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[properties: an extra entry]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[properties: a name repeated]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[properties: two swapped]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[properties: an entry that is no object]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[properties: a wrong name]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[entry: basis missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[entry: a seventh key]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[entry: evidence missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[entry: interpretation missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[entry: assessment missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[entry: class missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[class: a guarantee as declared limit]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[class: a limit as guarantee]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[class: a descriptive as guarantee]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[class: receipt timing as declared limit]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[class: unlisted path as descriptive]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[class: another case]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[class: null]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[basis: manual]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[basis: null]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[basis: human]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[interpretation: filled on a guarantee]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[interpretation: empty string on a limit]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[interpretation: filled on a descriptive]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[assessment: a guarantee's outside ASSESSMENTS]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[assessment: a guarantee's null]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[assessment: another case]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[assessment: a limit's filled]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[assessment: a limit's empty string]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[assessment: a descriptive's filled]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[assessment: receipt timing's filled]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[evidence: a list]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[evidence: null]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[evidence: a string on a limit]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[evidence: runs of another set]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[evidence: runs reversed]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[evidence: runs with an extra key]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[evidence: runs missing (descriptive)]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: potential missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: verified missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: counterexamples missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: unverified_counterexamples missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: missing missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: a key of a limit]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: potential negative]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: potential not whole]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: potential a string]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: potential null]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: verified negative]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: verified not whole]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: counterexamples a string]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: a counterexample that is no pair]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: a counterexample of three items]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: a counterexample of one item]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: a counterexample's key not among runs]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: unverified counterexamples a string]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: an unverified counterexample that is no pair]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: an unverified counterexample's key not among runs]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: missing a string]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: missing holds a key not among runs]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[guarantee: missing holds a number]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[limit: events missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[limit: missing missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[limit: a key of a guarantee]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[limit: ages_over_900 on a limit]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[limit: events negative]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[limit: events not whole]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[limit: events a string]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[limit: missing holds a key not among runs]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[limit: missing a string]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[descriptive: events negative]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[descriptive: a key of a guarantee]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[descriptive: missing missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[descriptive: ages_over_900 outside receipt timing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[receipt timing: ages_over_900 missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[receipt timing: denials_consistent_with_expiry missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[receipt timing: an age whose key is not among runs]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[receipt timing: ages a string]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[receipt timing: an age that is no pair]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[receipt timing: an age of three items]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[receipt timing: a denial of one item]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[receipt timing: a denial whose key is not among runs]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[receipt timing: denials a string]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_fault_of_item_1_raises_t2_json[receipt timing: events negative]"
+  ]
+ },
+ {
+  "id": "TF011",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_a_valid_t2_is_accepted_by_every_data_stage[instrument]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_a_valid_t2_is_accepted_by_every_data_stage[results]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_a_valid_t2_is_accepted_by_every_data_stage[sensitivity]"
+  ]
+ },
+ {
+  "id": "TF012",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_t2_world_with_five_c_attempts_is_accepted[instrument]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_guard_the_t2_world_with_five_c_attempts_is_accepted[results]"
+  ]
+ },
+ {
+  "id": "TF013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[top: a third key]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[runs: unsorted]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[runs: missing a valid C attempt]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[runs: holds a valid attempt of A]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[properties: two swapped]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[properties: a middle one missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[entry: a seventh key]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[class: a limit as guarantee]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[basis: manual]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[interpretation: filled on a guarantee]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[assessment: a guarantee's outside ASSESSMENTS]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[assessment: a limit's filled]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[evidence: runs of another set]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[guarantee: potential negative]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[guarantee: a counterexample's key not among runs]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[limit: events not whole]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[receipt timing: ages_over_900 missing]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_t2_fault_refuses_instrument_exit_2_names_t2_json_and_writes_nothing[receipt timing: a denial whose key is not among runs]"
+  ]
+ },
+ {
+  "id": "TF014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_t2_checks_hold_for_every_data_stage[runs: missing a valid C attempt-results]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_t2_checks_hold_for_every_data_stage[runs: missing a valid C attempt-sensitivity]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_t2_checks_hold_for_every_data_stage[basis: manual-results]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_t2_checks_hold_for_every_data_stage[basis: manual-sensitivity]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_t2_checks_hold_for_every_data_stage[properties: two swapped-results]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_t2_checks_hold_for_every_data_stage[properties: two swapped-sensitivity]"
+  ]
+ },
+ {
+  "id": "TF015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_t2_that_does_not_parse_refuses_every_data_stage[this is not json\\n]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_t2_that_does_not_parse_refuses_every_data_stage[[]\\n]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_t2_that_does_not_parse_refuses_every_data_stage[\"t2\"\\n]"
+  ]
+ },
+ {
+  "id": "TF016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_valid_c_attempts_decide_completeness_when_a_c_row_is_invalid"
+  ]
+ },
+ {
+  "id": "TF017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_t2_check_comes_after_the_per_attempt_checks"
+  ]
+ },
+ {
+  "id": "TF018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_t2_check_comes_before_the_assessments_content_checks"
+  ]
+ },
+ {
+  "id": "TF019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_seal_is_checked_before_t2_jsons_structure"
+  ]
+ },
+ {
+  "id": "TF020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_results_writes_the_thirteen_files_beside_the_earlier_ones[t4r]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_results_writes_the_thirteen_files_beside_the_earlier_ones[dr]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_results_writes_the_thirteen_files_beside_the_earlier_ones[er]"
+  ]
+ },
+ {
+  "id": "TF021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[displacement_c_order.csv]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[displacement_crosses.csv]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[displacement_detail.csv]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[displacement_intensity.csv]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[displacement_runs.csv]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[e_breakdown.csv]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[e_coverage.csv]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[e_leaks.csv]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[t4_coverage.csv]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[t4_fix_cycles.csv]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[t4_runs.csv]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[t4_sequence.csv]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_every_file_is_a_canonical_csv_with_its_own_level_first[t4_summary.csv]"
+  ]
+ },
+ {
+  "id": "TF022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_each_files_level_does_not_mix_in_one_file"
+  ]
+ },
+ {
+  "id": "TF023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_runs_has_one_row_per_valid_run_in_schedule_order_with_item_4s_columns"
+  ]
+ },
+ {
+  "id": "TF024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_runs_every_cell_follows_the_rules_of_items_3_and_4"
+  ]
+ },
+ {
+  "id": "TF025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_runs_row_5_by_hand"
+  ]
+ },
+ {
+  "id": "TF026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_runs_the_unknown_run_by_hand"
+  ]
+ },
+ {
+  "id": "TF027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_runs_undefined_unavailable_and_not_applicable_words_are_kept_with_their_causes"
+  ]
+ },
+ {
+  "id": "TF028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_runs_a_known_zero_is_written_zero"
+  ]
+ },
+ {
+  "id": "TF029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_runs_covers_every_condition"
+  ]
+ },
+ {
+  "id": "TF030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_outputs_gives_the_thirteen_files_and_t4_runs_by_hand_from_the_runs"
+  ]
+ },
+ {
+  "id": "TF031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_summary_lists_each_condition_with_the_measures_in_item_4s_order"
+  ]
+ },
+ {
+  "id": "TF032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_summary_every_row_follows_item_5"
+  ]
+ },
+ {
+  "id": "TF033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_summary_by_hand_for_condition_a"
+  ]
+ },
+ {
+  "id": "TF034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_summary_a_measure_with_no_known_value_is_unavailable_not_zero"
+  ]
+ },
+ {
+  "id": "TF035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_summary_binary_other_counts_words_that_are_not_yes_no_or_unknown"
+  ]
+ },
+ {
+  "id": "TF036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_summary_by_hand_for_condition_c"
+  ]
+ },
+ {
+  "id": "TF037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_summary_does_not_pool_conditions_or_runs_of_other_conditions"
+  ]
+ },
+ {
+  "id": "TF038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_summary_from_the_unit_runs_follows_the_rules"
+  ]
+ },
+ {
+  "id": "TF039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_coverage_per_condition"
+  ]
+ },
+ {
+  "id": "TF040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_coverage_from_the_unit_runs"
+  ]
+ },
+ {
+  "id": "TF041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_sequence_holds_every_row_of_each_runs_sequence_as_written"
+  ]
+ },
+ {
+  "id": "TF042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_fix_cycles_holds_each_fix_cycle_row_with_the_distinct_paths_of_its_writes"
+  ]
+ },
+ {
+  "id": "TF043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_t4_sequence_and_fix_cycles_from_the_unit_runs"
+  ]
+ },
+ {
+  "id": "TF044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_world_with_no_sequence_row_has_header_only_files"
+  ]
+ },
+ {
+  "id": "TF045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_displacement_runs_follows_item_8"
+  ]
+ },
+ {
+  "id": "TF046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_displacement_runs_collected_versus_only_uncollected_by_hand"
+  ]
+ },
+ {
+  "id": "TF047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_displacement_detail_lists_each_displaced_test_with_its_columns_as_written"
+  ]
+ },
+ {
+  "id": "TF048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_displacement_intensity_is_per_run_never_pooled_with_not_applicable_for_no_new_test"
+  ]
+ },
+ {
+  "id": "TF049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_displacement_crosses_count_each_pair_of_values_present_with_unknowns_kept"
+  ]
+ },
+ {
+  "id": "TF050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_displacement_crosses_keep_non_completion_without_displacement"
+  ]
+ },
+ {
+  "id": "TF051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_displacement_c_order_covers_the_valid_c_runs_only"
+  ]
+ },
+ {
+  "id": "TF052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_displacement_files_from_the_unit_runs"
+  ]
+ },
+ {
+  "id": "TF053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_types_are_e1_to_e8_and_none_in_that_order"
+  ]
+ },
+ {
+  "id": "TF054",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_e_leaks_has_a_row_per_valid_c_run_and_type_with_its_governed_writes_and_leaks"
+  ]
+ },
+ {
+  "id": "TF055",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_e_leaks_by_hand_for_row_5"
+  ]
+ },
+ {
+  "id": "TF056",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_e_breakdown_has_a_row_per_condition_and_type_with_the_sums_of_the_complete_runs"
+  ]
+ },
+ {
+  "id": "TF057",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_e_breakdown_by_hand_for_condition_c_type_e1"
+  ]
+ },
+ {
+  "id": "TF058",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_e_breakdown_fraction_is_undefined_at_zero_governed_writes"
+  ]
+ },
+ {
+  "id": "TF059",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_e_breakdown_counts_the_paths_with_indeterminate_attribution"
+  ]
+ },
+ {
+  "id": "TF060",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_e_breakdown_writes_requests_refusals_and_prior_denials_as_unavailable_with_the_cause"
+  ]
+ },
+ {
+  "id": "TF061",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_e_coverage_lists_each_leak_path_of_each_valid_c_run_with_its_assessment"
+  ]
+ },
+ {
+  "id": "TF062",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_e_files_from_the_unit_runs"
+  ]
+ },
+ {
+  "id": "TF063",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_results_lists_the_three_files_read_per_valid_attempt_with_their_sha256[t4r]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_results_lists_the_three_files_read_per_valid_attempt_with_their_sha256[dr]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_results_lists_the_three_files_read_per_valid_attempt_with_their_sha256[er]"
+  ]
+ },
+ {
+  "id": "TF064",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_three_files_are_read_by_results_only[instrument]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_the_three_files_are_read_by_results_only[sensitivity]"
+  ]
+ },
+ {
+  "id": "TF065",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_file_that_cannot_be_read_refuses_results[writes.csv absent]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_file_that_cannot_be_read_refuses_results[writes.csv is a folder]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_file_that_cannot_be_read_refuses_results[governed_sequence.csv absent]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_file_that_cannot_be_read_refuses_results[governed_sequence.csv is a folder]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_file_that_cannot_be_read_refuses_results[fix_cycles.csv absent]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_file_that_cannot_be_read_refuses_results[fix_cycles.csv is a folder]"
+  ]
+ },
+ {
+  "id": "TF066",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_failed_attempts_files_are_never_read"
+  ]
+ },
+ {
+  "id": "TF067",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_i2_two_runs_into_two_roots_give_byte_identical_files[t4r]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_i2_two_runs_into_two_roots_give_byte_identical_files[dr]",
+   "analysis/tests/test_spec_tables_5.py::test_tf_i2_two_runs_into_two_roots_give_byte_identical_files[er]"
+  ]
+ },
+ {
+  "id": "TF068",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_i1_results_leaves_every_input_unchanged"
+  ]
+ },
+ {
+  "id": "TF069",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_5.py::test_tf_a_refusal_leaves_nothing_in_the_results_root"
+  ]
+ },
+ {
+  "id": "TF070",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_consistent_world_is_accepted_by_each_data_stage[results]"
+  ]
+ },
+ {
+  "id": "TF071",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_results_writes_exactly_the_files_of_item_3"
+  ]
+ },
+ {
+  "id": "TF072",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_i2_two_runs_into_two_roots_give_byte_identical_files"
+  ]
+ },
+ {
+  "id": "TF073",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_i1_results_leaves_every_input_unchanged"
+  ]
+ },
+ {
+  "id": "TF074",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_4.py::test_te_t2_csv_hand_values_of_the_world"
+  ]
+ }
+]

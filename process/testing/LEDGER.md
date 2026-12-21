@@ -2643,3 +2643,35 @@ values known), so the instrument tables never depend on the matrix's outputs; R3
 --suite analysis/tests`: exit 0; 77 red entries fail at the base and pass at the final commit, each alone, 15 guard entries pass
 at both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-tables4-1-b5857ef.txt`.
 The repository has no CI.
+
+## analysis/tests, the tables (cycle 5: T4 and appendices)
+
+The fifth tables cycle's tests: "Cycle 5 in detail" items 1–9 of `specs/tables.md` (commit `50c29ed`) against the skeleton `57ed344` (`behaviour.py`, `releases.t2_structure`), with R8, R12–R14, M14, I1, I2 and section 9's items 4 and 10 for them.
+`analysis/tests/test_spec_tables_5.py` (244 cases, 66 red and 8 guard functions in `process/testing/red_green_tables_5.json`) was written blind by a Sonnet subagent from the record, the producers' layouts and cycles 1–4's code and tests, with synthetic inputs only
+(`analysis/tests/tables5_builders.py`: three six-block worlds of 22 valid runs, hand-chosen facts and expectation functions that apply the record's words to them). It covers item 1 (a valid `t2.json` accepted by every data stage and by the module function; 106 faults of
+structure, completeness, classes, basis, interpretation, assessments and each evidence field raising "t2.json", 18 of them end to end, three of those on every data stage; the check after the per-attempt checks, after the seal and before the assessment's content checks),
+items 2–7 (the thirteen files, levels, every column of `t4_runs.csv` over available, unknown, unavailable, not applicable and undefined measures with `causes`, `t4_summary.csv` per kind, `t4_coverage.csv`, `t4_sequence.csv`, `t4_fix_cycles.csv` with `paths`), item 8
+(collected against only uncollected, detail, intensity `not applicable` and unavailable, crosses with unknowns, `covered_after_denial` with and without a timed denial), item 9 (each E file with its own level, every type, `kind`, `complete_runs` without the unknown runs, `fraction`
+`undefined` at 0, the three `unavailable` columns, coverage assessments), the three files read per valid attempt (listed with their SHA-256, "cannot be read" for each, absent or a folder, never for a failed attempt, `results` only), I1 and I2, and unit tests of
+`behaviour.outputs` and `releases.t2_structure`.
+
+**Changed earlier tests** (each against its own world's data or the record, none to let code pass):
+- `test_tb_a_consistent_world_is_accepted_by_each_data_stage[results]`, `test_tc_results_writes_exactly_the_files_of_item_3` (18 → 31 files), `test_tc_i2_two_runs_into_two_roots_give_byte_identical_files`, `test_tc_i1_results_leaves_every_input_unchanged`: `results` now writes the thirteen
+  files of item 2, and `B.RESULTS_FILES` lists them; each fails at the skeleton, which writes eighteen.
+- `test_te_t2_csv_hand_values_of_the_world` (cycle 4): the T2 world's `t2.json` held a text in P5's `interpretation`; item 1 refuses any `t2.json` whose `interpretation` is not null, so the builder no longer writes it and the test expects the empty cell (passes at the skeleton).
+- Builders: `tables_builders.World` now writes per valid attempt `classify/<key>/writes.csv`, `extract/<key>/governed_sequence.csv` and `fix_cycles.csv` (header only by default; garbage for a failed attempt), the classify measures T4 reads, `score.json`'s `task_finished` and the extract
+  R11–R15 measures, and takes `behaviour`, `t2_mutate` (a fault made after the assessment was built from the valid file) and `t2_bytes`. No other earlier test changed; every one passes with the new worlds.
+
+**Red.** `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_tables.py analysis/tests/test_spec_tables_2.py analysis/tests/test_spec_tables_3.py analysis/tests/test_spec_tables_4.py analysis/tests/test_spec_tables_5.py -q -p no:cacheprovider --basetemp=<scratch>/pt-red`
+(HOME in a temporary folder) at the skeleton `57ed344`: 217 failed, 989 passed (1206 cases): 213 red cases of the new file and the 4 changed earlier red cases fail, each in an assertion of its own (junit: 111 `AssertionError`, 106 `DID NOT RAISE Refused`; no `ImportError`, `NameError`,
+`TypeError`, `KeyError`, `IndexError`, `FileNotFoundError`, fixture error or syntax error); the 31 new guards, the changed earlier guard and the 957 unchanged earlier cases pass. `process/testing/red_green_tables_5.json`: 74 entries (66 red, 8 guard; 217 red and 32 guard node ids).
+To check the tests, a scratch implementation of the cycle (outside the repository, on a scratch copy of the study) was written from the same record: the five files pass against it, 1206 cases; the repository's code was not touched.
+
+**Guards.** Each of the 21 sentence guards was shown red alone on a copy of the record (`LEX_SPEC`, whitespace normalised, the last four characters of its sentence changed; the other 20 passed). The behavioural guards were shown red in a throwaway pytest plugin outside the repository
+(`<scratch>/guardred/redplug.py`, in-memory patches): the columns guard (`behaviour.T4_RUN_COLUMNS` reversed), the layouts guard (the builders' `SEQUENCE_COLUMNS` reversed), the five acceptance guards (`releases.assessment` raising), the three guards of the three files (`entry.main` exiting 2),
+and the changed cycle 4 guard (the interpretation text put back). No file under `analysis/tables/` was touched.
+
+Left untested: the exit 3; separate processes for I2; the order of the three new "cannot be read" among the other per-attempt refusals; an unparsable `writes.csv`, `governed_sequence.csv` or `fix_cycles.csv`; a condition with no valid run in `t4_summary.csv`; the exact order of `causes`
+(compared as a set) and whether `denials` is a summary measure (accepted either way); whether `kind` words are `binary`, `numeric`, `categorical` (the record names no word; the tests expect these); the order of the `with` groups in `displacement_crosses.csv`; `e_coverage.csv` sorted per run, not across runs (one world cannot tell);
+`t4_fix_cycles.csv`'s `paths` when the ids are not ascending; booleans of extract written `yes` and `no`; `e_leaks.csv` for an unknown run (the availability word in both cells); `displacement_detail.csv` for a run whose `displaced_detail` is unavailable (no row); a `leak_path` outside P1–P5, U1 and `none`;
+`requests`, `refusals` and `prior_denials` from a world that has them; real data roots, which no test touches.

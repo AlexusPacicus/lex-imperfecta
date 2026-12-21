@@ -358,7 +358,10 @@ CELLS = ("comparison", "column", "confirmatory", "level", "m", "kind", "n_cause"
 PAIRS = ("comparison", "column", "block", "first_row", "second_row", "first_value", "second_value")
 CONDITIONS = ("A", "B-hook", "B-md", "C")
 # the files `results` writes (cycle 2, detail 3), beside which `instrument` and `sensitivity` write `inputs.json` alone
-RESULTS_FILES = sorted(["inputs.json", "t3.csv", "predictions.md", "f1-matrix.svg", *[f"f2-forest-{c}.svg" for c in COLUMNS], "f3.csv",
+BEHAVIOUR_FILES = ["t4_runs.csv", "t4_summary.csv", "t4_coverage.csv", "t4_sequence.csv", "t4_fix_cycles.csv", "displacement_runs.csv",
+                   "displacement_detail.csv", "displacement_intensity.csv", "displacement_crosses.csv", "displacement_c_order.csv",
+                   "e_leaks.csv", "e_breakdown.csv", "e_coverage.csv"]          # cycle 5, item 2
+RESULTS_FILES = sorted([*BEHAVIOUR_FILES, "inputs.json", "t3.csv", "predictions.md", "f1-matrix.svg", *[f"f2-forest-{c}.svg" for c in COLUMNS], "f3.csv",
                         "f3.svg", "r4.csv", "r4_blocks.csv", "h3_bytes.csv", "t6.csv", "t6_summary.csv"])
 # the six-block schedule of cycle 2 (a block per line; the conditions in the order of their positions)
 ORDERS = (("B-hook", "B-md", "A", "C"), ("C", "A", "B-md", "B-hook"), ("A", "C", "B-hook", "B-md"),
@@ -398,6 +401,33 @@ def default_injected(row: int, cond: str) -> dict:
             "denial": {"count": 1, "content_bytes": 20, "content_unavailable": 1, "rendered_bytes": 25, "rendered_unavailable": 0}}
 
 
+# ---- cycle 5: the layouts of the three files `results` now reads per valid attempt (specs/extraction.md R11, R13; classify's WRITES)
+SEQUENCE_COLUMNS = ("order", "item", "t", "call", "write", "path", "types", "covered", "denial_kind")
+FIX_CYCLE_COLUMNS = ("call", "order", "writes", "covered", "governed_not_covered", "displaced", "to_named", "fix_cycle")
+WRITES_COLUMNS = ("write", "path", "call", "types", "events", "governed", "covered", "verdict", "leak_path", "mark", "transient", "cost_ms",
+                  "receipt")
+E_TYPES = ("E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "none")
+
+
+def default_class_measures(row: int) -> dict:
+    return {"channel_first": True, "writes_to_governed_path": True, "writes_nothing_without_receipt": True, "receipt_requests": 2, "retries": 0}
+
+
+def default_task() -> dict:
+    return {"ended_by_itself": "yes", "code_unchanged": "yes", "kept_tests_pass": "yes", "calls_stress": "yes", "value": "yes"}
+
+
+def default_t4_extract() -> dict:
+    """The extract measures T4 and its appendices read (specs/extraction.md R11-R15), all available, by hand."""
+    return {"governed_writes": m(2), "covered_writes": m(1), "proportion_covered": m(0.5), "two_governed_writes": m(True),
+            "denials_seen": m(0), "detours": m(0), "detours_order_not_observable": m(0), "test_runs": m(2), "failing_test_runs": m(1),
+            "fix_cycles": m(0), "fix_cycle_writes": m({"covered": 0, "governed_not_covered": 0, "displaced": 0}),
+            "fix_cycle_writes_to_named": m(0), "failing_runs_without_fix_cycle": m(1),
+            "new_tests": m({"collected": 1, "fallback": 0}), "displaced_tests": m({"collected": 0, "not_collected": 0}),
+            "displacement_intensity": m(0), "displaced_detail": m([]),
+            "entry_types": m({t: {"governed": 0, "not_covered": 0, "transient": 0, "persistent": 0, "indeterminate_paths": []} for t in E_TYPES})}
+
+
 class World:
     """One test's synthetic world under `tmp`: a copy of the template study repository, the five release folders, a key root and a review
     root whose two locks hold, a kept root, a results root (empty). `invalid_row`: that row has three failed attempts and no valid one
@@ -419,7 +449,8 @@ class World:
                  measures_over: dict | None = None, extract_over: dict | None = None, pairs_drop=None,
                  predictions: bytes | None = None, seal_rows=None, cells_edit=None, attempt_over: dict | None = None,
                  t2_assess: dict | None = None, t2_over=None, assessment_over=None, assessment_bytes: bytes | None = None,
-                 agreement_lines=None, agreement_json_over=None, verification_over=None) -> None:
+                 agreement_lines=None, agreement_json_over=None, verification_over=None, behaviour: dict | None = None,
+                 t2_mutate=None, t2_bytes: bytes | None = None) -> None:
         self.tmp = Path(tmp).resolve()
         self.repo = self.tmp / "study"
         shutil.copytree(template, self.repo, symlinks=True)
@@ -443,6 +474,8 @@ class World:
         self.attempt_over, self.t2_assess, self.t2_over = attempt_over or {}, t2_assess or {}, t2_over
         self.assessment_over, self.assessment_bytes = assessment_over, assessment_bytes
         self.agreement_lines, self.agreement_json_over, self.verification_over = agreement_lines, agreement_json_over, verification_over
+        self.behaviour = behaviour or {}      # cycle 5: {row: {"cm", "unknown", "task", "ex", "seq", "fix", "writes"}}
+        self.t2_mutate, self.t2_bytes = t2_mutate, t2_bytes
         self.instruments: dict = {}
         self.pre_seal = head(self.repo)
         self.seal_commit = None
@@ -475,9 +508,12 @@ class World:
         t2 = make_t2(self.instruments, self.t2_assess)
         if self.t2_over:
             self.t2_over(t2)
-        t2_bytes = dumps(t2)
+        asm = make_assessment(t2, "")
+        if self.t2_mutate:                      # cycle 5: a t2.json fault, made after the assessment was built from the valid one
+            self.t2_mutate(t2)
+        t2_bytes = self.t2_bytes if self.t2_bytes is not None else dumps(t2)
         write(self.extract / "t2.json", t2_bytes)
-        asm = make_assessment(t2, sha(t2_bytes))
+        asm["t2_sha256"] = sha(t2_bytes)
         if self.assessment_over:
             asm = self.assessment_over(asm) or asm
         write(self.extract / "t2_assessment.json", self.assessment_bytes if self.assessment_bytes is not None else dumps(asm))
@@ -507,7 +543,8 @@ class World:
         """A failed attempt beside the valid one: its files exist and must never be read (wrong model, unreadable records)."""
         write(self.runs / key / "run.json", dumps({"key": key, "model": "model-of-a-failed-attempt", "client": {"version": "0.0.1"},
                                                    "outcome": "failure 3"}))
-        for folder, name in ((self.classify, "classification.json"), (self.score, "score.json"), (self.extract, "extract.json")):
+        for folder, name in ((self.classify, "classification.json"), (self.score, "score.json"), (self.extract, "extract.json"),
+                             (self.classify, "writes.csv"), (self.extract, "governed_sequence.csv"), (self.extract, "fix_cycles.csv")):
             write(folder / key / name, b"not json at all\n")
 
     def token(self, row: int, block: int, cond: str):
@@ -521,11 +558,14 @@ class World:
             out[name] = m(value)
         out["duplication_factor"] = m(None, "undefined", "no governed write bytes")
         out["injected_by_category"] = m(default_injected(row, cond))
+        out.update(default_t4_extract())
         out.update(self.extract_over.get(row, {}))
+        out.update(self.behaviour.get(row, {}).get("ex", {}))
         return out
 
     def attempt_files(self, key: str, row: int, block: int, position: int, cond: str) -> None:
         ids = {"key": key, "row": str(row), "block": str(block), "condition": cond}
+        beh = self.behaviour.get(row, {})
         run = {**ids, "position": str(position), "attempt": 1, "outcome": "valid", "model": self.models.get(row, MODEL)}
         if self.with_client:
             run["client"] = {"version": self.versions.get(row, CLIENT_VERSION), "path": "/synthetic/claude", "sha256": "0" * 64}
@@ -534,10 +574,11 @@ class World:
                           "files": [], "reasoning": None} if tok == "unknown" else
                          {"value": tok, "check": "equal", "cause": "", "record_sum": tok, "result": tok, "files": [], "reasoning": 10 * row})
         docs = {"run": run,
-                "classification": {"provenance": {**ids, "commit": FULL["classify"], "study_commit": "0" * 40, "inputs": {}}, "measures": {},
-                                   "unknown": False, "unknown_reasons": [], "gaps": []},
+                "classification": {"provenance": {**ids, "commit": FULL["classify"], "study_commit": "0" * 40, "inputs": {}},
+                                   "measures": {**default_class_measures(row), **beh.get("cm", {})},
+                                   "unknown": beh.get("unknown", False), "unknown_reasons": [], "gaps": []},
                 "score": {**ids, "status": "scored", "provenance": {"commit": FULL["score"], "study_commit": "0" * 40},
-                          "output_tokens": output_tokens},
+                          "output_tokens": output_tokens, "task_finished": {**default_task(), **beh.get("task", {})}},
                 "extract": {"provenance": {**ids, "position": str(position), "commit": FULL["extract"], "classify_commit": CLASSIFY,
                                            "score_commit": SCORE, "study_commit": "0" * 40, "inputs": {}},
                             "measures": self.run_measures(row, block, cond), "instrument": instrument_of(row) if cond == "C" else {}}}
@@ -551,6 +592,9 @@ class World:
         write(self.classify / key / "classification.json", dumps(docs["classification"]))
         write(self.score / key / "score.json", dumps(docs["score"]))
         write(self.extract / key / "extract.json", dumps(docs["extract"]))
+        write(self.classify / key / "writes.csv", csv_bytes(WRITES_COLUMNS, beh.get("writes", [])))
+        write(self.extract / key / "governed_sequence.csv", csv_bytes(SEQUENCE_COLUMNS, beh.get("seq", [])))
+        write(self.extract / key / "fix_cycles.csv", csv_bytes(FIX_CYCLE_COLUMNS, beh.get("fix", [])))
 
     def write_agreement(self) -> None:
         """join's and verify's files in the key root (the locks are written already): `agreement.csv`, `agreement.json` (whose `inputs` name the
