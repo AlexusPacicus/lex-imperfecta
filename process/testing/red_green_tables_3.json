@@ -1,0 +1,785 @@
+[
+ {
+  "id": "TD001",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s00]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s01]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s02]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s03]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s04]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s05]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s06]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s07]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s08]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s09]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s10]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s11]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s12]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s13]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s14]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s15]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s16]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s17]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s18]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s19]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s20]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s21]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s22]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s23]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s24]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s25]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s26]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s27]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_record_holds_the_sentence_the_tests_rely_on[s28]"
+  ]
+ },
+ {
+  "id": "TD002",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_binary_sensitivity_holds_the_sentence_the_tests_rely_on[b00]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_binary_sensitivity_holds_the_sentence_the_tests_rely_on[b01]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_binary_sensitivity_holds_the_sentence_the_tests_rely_on[b02]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_binary_sensitivity_holds_the_sentence_the_tests_rely_on[b03]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_binary_sensitivity_holds_the_sentence_the_tests_rely_on[b04]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_binary_sensitivity_holds_the_sentence_the_tests_rely_on[b05]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_binary_sensitivity_holds_the_sentence_the_tests_rely_on[b06]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_binary_sensitivity_holds_the_sentence_the_tests_rely_on[b07]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_binary_sensitivity_holds_the_sentence_the_tests_rely_on[b08]",
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_binary_sensitivity_holds_the_sentence_the_tests_rely_on[b09]"
+  ]
+ },
+ {
+  "id": "TD003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_skeletons_constants_are_the_records_words"
+  ]
+ },
+ {
+  "id": "TD004",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_fixture_is_the_one_the_record_describes"
+  ]
+ },
+ {
+  "id": "TD005",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_guard_the_builders_confirmatory_cells_are_the_matrixs_own"
+  ]
+ },
+ {
+  "id": "TD006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_enumerate_writes_exactly_the_enumeration_files"
+  ]
+ },
+ {
+  "id": "TD007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_enumeration_has_each_table_once_in_order_with_c_m_plus_3_choose_3_per_m"
+  ]
+ },
+ {
+  "id": "TD008",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_hand_chosen_tables_have_the_matrixs_kind_limits_and_letter[16]",
+   "analysis/tests/test_spec_tables_3.py::test_td_hand_chosen_tables_have_the_matrixs_kind_limits_and_letter[17]",
+   "analysis/tests/test_spec_tables_3.py::test_td_hand_chosen_tables_have_the_matrixs_kind_limits_and_letter[18]",
+   "analysis/tests/test_spec_tables_3.py::test_td_hand_chosen_tables_have_the_matrixs_kind_limits_and_letter[19]",
+   "analysis/tests/test_spec_tables_3.py::test_td_hand_chosen_tables_have_the_matrixs_kind_limits_and_letter[20]"
+  ]
+ },
+ {
+  "id": "TD009",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_enumeration_csv_holds_every_table_with_the_matrixs_values"
+  ]
+ },
+ {
+  "id": "TD010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_swapping_b_and_c_negates_and_reverses_the_limits"
+  ]
+ },
+ {
+  "id": "TD011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_counts_by_letter_and_sign_sum_to_each_ms_tables_with_zeros_written"
+  ]
+ },
+ {
+  "id": "TD012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_enumeration_counts_csv_matches_the_brute_force"
+  ]
+ },
+ {
+  "id": "TD013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_levels_of_the_enumeration_by_m"
+  ]
+ },
+ {
+  "id": "TD014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_i1_i2_the_enumeration_changes_no_input_and_two_runs_are_byte_identical"
+  ]
+ },
+ {
+  "id": "TD015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_by_hand_on_a_small_set"
+  ]
+ },
+ {
+  "id": "TD016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[1]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[2]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[3]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[4]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[5]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[6]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[7]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[8]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[9]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[10]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[11]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[12]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[13]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[14]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[15]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[16]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[17]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[18]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[19]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[20]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[21]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[22]",
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_equal_the_least_and_greatest_completion_by_brute_force[23]"
+  ]
+ },
+ {
+  "id": "TD017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_denominator_is_the_eligible_pairs_not_the_complete_ones"
+  ]
+ },
+ {
+  "id": "TD018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_a_block_with_an_invalid_row_never_enters_and_is_listed_per_hypothesis"
+  ]
+ },
+ {
+  "id": "TD019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_sign_inversion_and_zero_reachable_each_on_its_own_case[zero reachable without an inversion-firsts0-want0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_sign_inversion_and_zero_reachable_each_on_its_own_case[an inversion-firsts1-want1]",
+   "analysis/tests/test_spec_tables_3.py::test_td_sign_inversion_and_zero_reachable_each_on_its_own_case[a negative reference and a positive maximum-firsts2-want2]",
+   "analysis/tests/test_spec_tables_3.py::test_td_sign_inversion_and_zero_reachable_each_on_its_own_case[a negative reference that stays negative-firsts3-want3]",
+   "analysis/tests/test_spec_tables_3.py::test_td_sign_inversion_and_zero_reachable_each_on_its_own_case[a positive reference that stays positive-firsts4-want4]",
+   "analysis/tests/test_spec_tables_3.py::test_td_sign_inversion_and_zero_reachable_each_on_its_own_case[a reference of 0-firsts5-want5]",
+   "analysis/tests/test_spec_tables_3.py::test_td_sign_inversion_and_zero_reachable_each_on_its_own_case[no complete pair-firsts6-want6]",
+   "analysis/tests/test_spec_tables_3.py::test_td_sign_inversion_and_zero_reachable_each_on_its_own_case[every value known and a positive reference-firsts7-want7]"
+  ]
+ },
+ {
+  "id": "TD020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_a_fixed_unknown_keeps_its_value_in_every_completion"
+  ]
+ },
+ {
+  "id": "TD021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_zero_eligible_pairs_give_undefined_bounds_and_not_applicable_flags"
+  ]
+ },
+ {
+  "id": "TD022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_rows_copy_the_cells_m_and_letter_and_carry_the_level"
+  ]
+ },
+ {
+  "id": "TD023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_csv_of_a_world_with_every_kind_of_unknown"
+  ]
+ },
+ {
+  "id": "TD024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_bounds_csv_with_every_cell_n_lists_the_invalid_blocks_and_keeps_n"
+  ]
+ },
+ {
+  "id": "TD025",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_gives_m_and_a_to_d_from_the_cells_pairs"
+  ]
+ },
+ {
+  "id": "TD026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-duplicate-block]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-first-row-of-another-condition]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-reversed-rows]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-second-row-of-the-first-condition]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-unknown-value]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-another-value]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-a-dropped-pair]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-m]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-a]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-b]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-d]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-first_count]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-second_count]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H1-estimate]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-duplicate-block]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-first-row-of-another-condition]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-reversed-rows]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-second-row-of-the-first-condition]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-unknown-value]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-another-value]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-a-dropped-pair]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-m]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-a]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-b]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-d]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-first_count]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-second_count]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H2-estimate]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-duplicate-block]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-first-row-of-another-condition]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-reversed-rows]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-second-row-of-the-first-condition]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-unknown-value]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-another-value]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-a-dropped-pair]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-m]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-a]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-b]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-d]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-first_count]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-second_count]",
+   "analysis/tests/test_spec_tables_3.py::test_td_reconstruct_refuses_each_inconsistent_input[H4-estimate]"
+  ]
+ },
+ {
+  "id": "TD027",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_an_n_cell_is_reconstructed_without_refusal"
+  ]
+ },
+ {
+  "id": "TD028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[duplicate-block]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[first-row-of-another-condition]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[reversed-rows]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[second-row-of-the-first-condition]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[unknown-value]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[another-value]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[a-dropped-pair]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[m]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[a]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[b]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[d]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[first_count]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[second_count]",
+   "analysis/tests/test_spec_tables_3.py::test_td_each_refusal_of_item_4_exits_2_names_its_words_and_writes_nothing[estimate]"
+  ]
+ },
+ {
+  "id": "TD029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_a_refusal_of_item_4_applies_to_every_hypothesis[H2]",
+   "analysis/tests/test_spec_tables_3.py::test_td_a_refusal_of_item_4_applies_to_every_hypothesis[H4]"
+  ]
+ },
+ {
+  "id": "TD030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_m_15_keeps_n_and_both_n_causes_and_empties_the_inferential_fields"
+  ]
+ },
+ {
+  "id": "TD031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_supplementary_unit_with_n_cells_keeps_n"
+  ]
+ },
+ {
+  "id": "TD032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_exact_p_equals_the_binomial_sum_for_all_955_inputs"
+  ]
+ },
+ {
+  "id": "TD033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_exact_p_of_the_two_named_inputs_and_the_threshold"
+  ]
+ },
+ {
+  "id": "TD034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_p_at_most_one_eightieth_decides_rejects"
+  ]
+ },
+ {
+  "id": "TD035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_incbeta_is_0_below_and_1_above_the_unit_interval"
+  ]
+ },
+ {
+  "id": "TD036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_density_vanishes_at_the_ends_where_the_shape_exceeds_one"
+  ]
+ },
+ {
+  "id": "TD037",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_incbeta_against_hand_values_and_the_clip[0.5-1-1-0.5]",
+   "analysis/tests/test_spec_tables_3.py::test_td_incbeta_against_hand_values_and_the_clip[0.3-1-1-0.3]",
+   "analysis/tests/test_spec_tables_3.py::test_td_incbeta_against_hand_values_and_the_clip[0.3-2-1-0.09]",
+   "analysis/tests/test_spec_tables_3.py::test_td_incbeta_against_hand_values_and_the_clip[0.3-1-2-0.51]",
+   "analysis/tests/test_spec_tables_3.py::test_td_incbeta_against_hand_values_and_the_clip[0.5-2-3-0.6875]",
+   "analysis/tests/test_spec_tables_3.py::test_td_incbeta_against_hand_values_and_the_clip[0.25-3-2-0.05078125]",
+   "analysis/tests/test_spec_tables_3.py::test_td_incbeta_against_hand_values_and_the_clip[1.0-3-4-1.0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_incbeta_against_hand_values_and_the_clip[1.5-2-3-1.0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_incbeta_against_hand_values_and_the_clip[0.5-4-4-0.5]"
+  ]
+ },
+ {
+  "id": "TD038",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_density_against_hand_values[0.3-1-1-1.0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_density_against_hand_values[0.5-2-3-1.5]",
+   "analysis/tests/test_spec_tables_3.py::test_td_density_against_hand_values[0.3-3-2-0.756]",
+   "analysis/tests/test_spec_tables_3.py::test_td_density_against_hand_values[0.5-4-1-0.5]",
+   "analysis/tests/test_spec_tables_3.py::test_td_density_against_hand_values[0.0-1-1-1.0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_density_against_hand_values[0.25-2-2-1.125]"
+  ]
+ },
+ {
+  "id": "TD039",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_gauss_legendre_rule_of_16_points"
+  ]
+ },
+ {
+  "id": "TD040",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-20-5-3-upper-0.0-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-20-5-3-upper-0.2-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-20-5-3-upper--0.2-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-8-5-3-upper-0.3-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-20-4-0-upper-0.2-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-20-4-0-upper--0.2-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-20-3-5-upper-0.05-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-17-2-6-upper--0.4-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-20-5-3-lower-0.0-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-20-5-3-lower-0.2-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-20-5-3-lower--0.2-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-20-0-4-lower-0.2-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-8-5-3-lower--0.3-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-20-0-4-lower--0.2-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-20-3-5-lower-0.05-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-19-6-1-lower--0.5-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[0-8-5-3-lower-0.3-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-20-5-3-upper-0.0-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-20-5-3-upper-0.2-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-20-5-3-upper--0.2-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-8-5-3-upper-0.3-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-20-4-0-upper-0.2-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-20-4-0-upper--0.2-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-20-3-5-upper-0.05-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-17-2-6-upper--0.4-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-20-5-3-lower-0.0-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-20-5-3-lower-0.2-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-20-5-3-lower--0.2-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-20-0-4-lower-0.2-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-8-5-3-lower--0.3-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-20-0-4-lower--0.2-True]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-20-3-5-lower-0.05-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-19-6-1-lower--0.5-False]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_tails_are_the_records_formulas[2-8-5-3-lower-0.3-False]"
+  ]
+ },
+ {
+  "id": "TD041",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_endpoint_solves_the_tail_equation_and_agrees_with_the_reference[20-5-3-upper]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_endpoint_solves_the_tail_equation_and_agrees_with_the_reference[20-5-3-lower]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_endpoint_solves_the_tail_equation_and_agrees_with_the_reference[20-3-5-upper]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_endpoint_solves_the_tail_equation_and_agrees_with_the_reference[17-2-6-lower]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_endpoint_solves_the_tail_equation_and_agrees_with_the_reference[19-0-3-upper]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_endpoint_solves_the_tail_equation_and_agrees_with_the_reference[18-4-0-lower]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_endpoint_solves_the_tail_equation_and_agrees_with_the_reference[16-4-6-upper]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_endpoint_solves_the_tail_equation_and_agrees_with_the_reference[20-7-0-lower]"
+  ]
+ },
+ {
+  "id": "TD042",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_closed_form_endpoints"
+  ]
+ },
+ {
+  "id": "TD043",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_fay_lumbard_closed_forms_and_the_shape_of_the_result"
+  ]
+ },
+ {
+  "id": "TD044",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_limits_are_within_1e_4_of_the_reference_for_all_955_inputs_and_no_position_changes"
+  ]
+ },
+ {
+  "id": "TD045",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_swapping_the_conditions_negates_and_reverses_the_limits_and_keeps_p"
+  ]
+ },
+ {
+  "id": "TD046",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[20-0-0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[16-0-0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[20-20-0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[20-0-20]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[16-16-0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[16-0-16]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[20-10-10]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[20-7-0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[20-0-7]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[18-5-0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[18-0-5]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[17-3-3]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[19-9-1]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[19-1-9]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[20-0-1]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[20-1-0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[16-8-8]",
+   "analysis/tests/test_spec_tables_3.py::test_td_the_named_shapes_against_the_reference[17-17-0]"
+  ]
+ },
+ {
+  "id": "TD047",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_exact_p_agrees_with_the_references_p_for_all_955_inputs"
+  ]
+ },
+ {
+  "id": "TD048",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_ladder_stops_at_the_first_level_that_settles"
+  ]
+ },
+ {
+  "id": "TD049",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_ladder_needs_a_change_of_at_most_1e_10_between_two_levels"
+  ]
+ },
+ {
+  "id": "TD050",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_a_stub_that_does_not_settle_by_the_last_level_is_not_converged"
+  ]
+ },
+ {
+  "id": "TD051",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_within_1e_12_of_an_edge_is_at_an_edge[0.31-an edge-exactly +0.31]",
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_within_1e_12_of_an_edge_is_at_an_edge[0.3100000000005-an edge-within 1e\\u221212 above +0.31]",
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_within_1e_12_of_an_edge_is_at_an_edge[-0.3100000000005-an edge-within 1e\\u221212 below \\u22120.31]",
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_within_1e_12_of_an_edge_is_at_an_edge[5e-13-an edge-within 1e\\u221212 above 0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_within_1e_12_of_an_edge_is_at_an_edge[-5e-13-an edge-within 1e\\u221212 below 0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_within_1e_12_of_an_edge_is_at_an_edge[0.0-an edge-exactly 0]"
+  ]
+ },
+ {
+  "id": "TD052",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_within_1e_9_of_an_edge_needs_two_further_levels[0.3100000005]",
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_within_1e_9_of_an_edge_needs_two_further_levels[-0.3099999995]",
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_within_1e_9_of_an_edge_needs_two_further_levels[5e-10]",
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_within_1e_9_of_an_edge_needs_two_further_levels[-5e-10]",
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_within_1e_9_of_an_edge_needs_two_further_levels[0.3099999992]"
+  ]
+ },
+ {
+  "id": "TD053",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_a_position_that_flips_between_levels_is_not_accredited"
+  ]
+ },
+ {
+  "id": "TD054",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_zero_position_on_hand_intervals[-0.5--0.1-negative]",
+   "analysis/tests/test_spec_tables_3.py::test_td_zero_position_on_hand_intervals[0.1-0.5-positive]",
+   "analysis/tests/test_spec_tables_3.py::test_td_zero_position_on_hand_intervals[-0.1-0.2-includes zero]",
+   "analysis/tests/test_spec_tables_3.py::test_td_zero_position_on_hand_intervals[0.0-0.3-includes zero]",
+   "analysis/tests/test_spec_tables_3.py::test_td_zero_position_on_hand_intervals[-0.3-0.0-includes zero]",
+   "analysis/tests/test_spec_tables_3.py::test_td_zero_position_on_hand_intervals[0.0-0.0-includes zero]",
+   "analysis/tests/test_spec_tables_3.py::test_td_zero_position_on_hand_intervals[-1.0--1e-09-negative]",
+   "analysis/tests/test_spec_tables_3.py::test_td_zero_position_on_hand_intervals[1e-09-1.0-positive]"
+  ]
+ },
+ {
+  "id": "TD055",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[-0.2-0.2-strictly inside]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[-0.3-0.3-strictly inside]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[-0.6--0.4-wholly below]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[-0.6--0.32-wholly below]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[0.4-0.6-wholly above]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[0.32-0.9-wholly above]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[-0.31-0.2-touches or crosses]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[-0.2-0.31-touches or crosses]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[-0.5--0.31-touches or crosses]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[0.31-0.5-touches or crosses]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[-0.4-0.4-touches or crosses]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[-0.5-0.1-touches or crosses]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[0.1-0.5-touches or crosses]",
+   "analysis/tests/test_spec_tables_3.py::test_td_band_position_on_hand_intervals[-0.31-0.31-touches or crosses]"
+  ]
+ },
+ {
+  "id": "TD056",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_main_world_rows_unit"
+  ]
+ },
+ {
+  "id": "TD057",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_constant_margins_all_concordant_all_discordant_and_one_sided_discordance[constant margins-tables0-statuses0]",
+   "analysis/tests/test_spec_tables_3.py::test_td_constant_margins_all_concordant_all_discordant_and_one_sided_discordance[all discordant-tables1-statuses1]",
+   "analysis/tests/test_spec_tables_3.py::test_td_constant_margins_all_concordant_all_discordant_and_one_sided_discordance[one-sided discordance-tables2-statuses2]"
+  ]
+ },
+ {
+  "id": "TD058",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_the_integration_record"
+  ]
+ },
+ {
+  "id": "TD059",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_resolved_stubs_give_the_positions_and_disagreements"
+  ]
+ },
+ {
+  "id": "TD060",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_a_lower_endpoint_that_does_not_converge_suspends_both_conclusions_and_keeps_the_rest"
+  ]
+ },
+ {
+  "id": "TD061",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_at_the_zero_edge_suspends_the_zero_conclusion_only"
+  ]
+ },
+ {
+  "id": "TD062",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_an_endpoint_at_a_band_edge_suspends_the_band_conclusion_only"
+  ]
+ },
+ {
+  "id": "TD063",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_a_passing_stub_has_no_checks_and_resolved_disagreements[0.05-0.6]"
+  ]
+ },
+ {
+  "id": "TD064",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_a_failed_check_is_named_and_withholds_both_conclusions[lower above upper-0.5-0.1]",
+   "analysis/tests/test_spec_tables_3.py::test_td_a_failed_check_is_named_and_withholds_both_conclusions[a limit outside [\\u22121, 1]-0.05-1.2]",
+   "analysis/tests/test_spec_tables_3.py::test_td_a_failed_check_is_named_and_withholds_both_conclusions[the estimate outside the limits-0.05-0.39]"
+  ]
+ },
+ {
+  "id": "TD065",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_zero_included_while_rejects_is_yes_fails_the_check_and_withholds_the_zero_conclusion"
+  ]
+ },
+ {
+  "id": "TD066",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_zero_excluded_while_rejects_is_no_fails_the_check"
+  ]
+ },
+ {
+  "id": "TD067",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_sensitivity_writes_exactly_bounds_and_supplementary_beside_inputs_json"
+  ]
+ },
+ {
+  "id": "TD068",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_supplementary_csv_of_the_main_world"
+  ]
+ },
+ {
+  "id": "TD069",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_supplementary_csv_rows_come_from_the_eligible_blocks_only"
+  ]
+ },
+ {
+  "id": "TD070",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_inputs_json_of_sensitivity_holds_the_integration_settings"
+  ]
+ },
+ {
+  "id": "TD071",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_sensitivity_levels_come_from_the_registry"
+  ]
+ },
+ {
+  "id": "TD072",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_i2_two_runs_of_sensitivity_give_byte_identical_files"
+  ]
+ },
+ {
+  "id": "TD073",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_i1_sensitivity_changes_no_input_and_never_writes_a_matrix_file"
+  ]
+ },
+ {
+  "id": "TD074",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_3.py::test_td_sensitivity_reads_cells_and_pairs_but_not_the_figures_or_the_predictions"
+  ]
+ },
+ {
+  "id": "TD075",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_a_consistent_world_is_accepted_by_each_data_stage[sensitivity]"
+  ]
+ },
+ {
+  "id": "TD076",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_enumerate_needs_no_release_no_root_and_no_lock"
+  ]
+ },
+ {
+  "id": "TD077",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_the_enumeration_does_not_check_the_seal"
+  ]
+ },
+ {
+  "id": "TD078",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables.py::test_tb_i2_two_runs_into_two_results_roots_give_byte_identical_inputs_json[sensitivity]"
+  ]
+ },
+ {
+  "id": "TD079",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_tables_2.py::test_tc_a_sealed_world_is_accepted_and_its_seal_files_are_listed[sensitivity]",
+   "analysis/tests/test_spec_tables_2.py::test_tc_the_matrix_files_are_checked_by_results_only[instrument]"
+  ]
+ }
+]

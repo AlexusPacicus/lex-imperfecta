@@ -23,6 +23,7 @@ import tables
 from tables import confirmatory, cost, describe, entry, levels, svg
 
 import tables2_builders as T
+import tables3_builders as T3
 import tables_builders as B
 from tables_builders import World, norm, sha
 
@@ -245,6 +246,8 @@ def test_tc_a_sealed_world_is_accepted_and_its_seal_files_are_listed(mk, stage):
     checked, the matrix release's commit the seal commit) is accepted by every data stage, and `inputs.json` lists `S1/SEALED.md` and
     `extract/t2.json` with their SHA-256."""
     w = mk()
+    if stage == "sensitivity":
+        T3.make_consistent(w)           # CHANGED in cycle 3: `sensitivity` refuses cells that disagree with pairs.csv
     folder = accepted(w, run(w, stage))
     files = inputs_of(folder)["files"]
     assert files.get("S1/SEALED.md") == sha(B.git_show(w.repo, "SEALED.md"))
@@ -360,7 +363,7 @@ def test_tc_the_enumeration_does_not_check_the_seal(mk):
     folder = accepted(w, run(w, "enumerate"))
     assert "S1/SEALED.md" not in inputs_of(folder)["files"]
     assert "extract/t2.json" not in inputs_of(folder)["files"]
-    assert sorted(p.name for p in folder.iterdir()) == ["inputs.json"]
+    assert sorted(p.name for p in folder.iterdir()) == T3.ENUMERATE_FILES      # CHANGED in cycle 3
 
 
 def test_tc_the_seal_order_t2_unreadable_comes_before_the_seal_words(mk):
@@ -484,7 +487,7 @@ def test_tc_each_refusal_of_item_2_exits_2_names_its_word_and_writes_nothing(mk,
     refused(w, run(w, "results"), before, word)
 
 
-@pytest.mark.parametrize("stage", ["instrument", "sensitivity"])
+@pytest.mark.parametrize("stage", ["instrument"])          # CHANGED in cycle 3: `sensitivity` reads cells.csv and pairs.csv (test_td_sensitivity_reads_cells_and_pairs...)
 def test_tc_the_matrix_files_are_checked_by_results_only(mk, stage):
     """Item 2: `results` only. `instrument` and `sensitivity` accept a world whose cells.csv header and `matrix.svg` are wrong and whose
     PREDICTIONS.md is absent at HEAD (they still read the seal's files)."""

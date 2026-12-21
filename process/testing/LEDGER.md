@@ -2493,3 +2493,33 @@ headings; a missing F3 block keeps its schedule rows; `value unknown` only for a
 --suite analysis/tests`: exit 0; 47 red entries fail at the base and pass at the final commit, each alone, 6 guard entries pass at
 both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-tables2-1-6d400f9.txt`.
 The repository has no CI.
+
+## analysis/tests, the tables (cycle 3: R24–R26)
+
+The third cycle of `specs/tables.md` ("Cycle 3 in detail" items 1–10: the outputs of `enumerate` and `sensitivity`, the configuration enumeration of R24, the missing-data bounds of R25, the reconstruction
+of a–d, the exact p, the Fay–Lumbard interval and its numerics with M8's ladder, the positions and checks, `supplementary.csv` and its `integration` record; M2–M8, I1–I2, section 9 items 6, 7, 8 and 10, and
+`binary_sensitivity.md` R1–R9) was written test-first, blind, by a Sonnet subagent that read the record, the skeleton (`0f693cc`: `mcnemar`, `sensitivity`, every function returning an empty value), cycles 1 and 2's
+green code and tests, `matrix.py`'s layouts and R's reference fixture (`bafd0e5`), and nothing else. `test_spec_tables_3.py` and `tables3_builders.py` cover: the enumeration (6,750 tables, C(m + 3, 3) per m, each
+once and in order, hand-chosen tables of each m against `matrix.proportions` and `matrix.letter`, the swap of b and c, the counts by letter and sign with zeros, the levels of m = 16…20); the bounds (a hand case, 24
+seeded sets against a brute force over every completion, the eligible denominator, invalid blocks per hypothesis, each M6 flag on its own case, fixed unknowns, zero eligible pairs, the cell's m and letter copied, an end to end world with
+every kind of unknown and invalid row); the reconstruction and each refusal of item 4, unit and end to end; exact p for all 955 inputs and the threshold; `incbeta`, `density`, the 16-point rule, the tails against the record's
+branches, the endpoints, the closed forms, the 955 limits against the fixture with both positions, the swap, the named shapes, M8's ladder on stubs; the positions; the supplementary rows (the main world, constant margins, all discordant,
+one-sided, stubbed unresolved boundaries suspending only the conclusion they affect, failed checks withholding); `inputs.json`'s `integration`; I1, I2; guards on the record's sentences (29), on `binary_sensitivity.md` (10), on the
+skeleton's constants, on the fixture's three files and on the builders' layouts. 303 cases in the new file (261 red, 42 guard).
+
+**Changed earlier tests** (`enumerate` and `sensitivity` now write more than `inputs.json`, and `sensitivity` refuses a cell that disagrees with its `pairs.csv`): `test_tb_a_consistent_world_is_accepted_by_each_data_stage[sensitivity]` (the
+world's cells are made consistent with `T3.make_consistent`; the folder holds `bounds.csv` and `supplementary.csv`; red); `test_tb_enumerate_needs_no_release_no_root_and_no_lock` and `test_tc_the_enumeration_does_not_check_the_seal`
+(the folder holds the three enumeration files; red); `test_tb_i2_two_runs_into_two_results_roots_give_byte_identical_inputs_json[sensitivity]` and `test_tc_a_sealed_world_is_accepted_and_its_seal_files_are_listed[sensitivity]`
+(consistent cells; pass at the skeleton); `test_tc_the_matrix_files_are_checked_by_results_only` (`sensitivity` dropped from its parameters: it reads `cells.csv` and `pairs.csv`; the new
+`test_td_sensitivity_reads_cells_and_pairs_but_not_the_figures_or_the_predictions` keeps the rest of its claim). Entries TC002's `[sensitivity]` of `red_green_tables_2.json` is thus a red case at the skeleton now.
+
+**Red.** `~/.venvs/actuarii/bin/python3 -m pytest analysis/tests/test_spec_tables.py analysis/tests/test_spec_tables_2.py analysis/tests/test_spec_tables_3.py -q -p no:cacheprovider --basetemp=<scratch>/pt-red` (HOME in a temporary folder) at the
+skeleton `0f693cc`: 264 failed, 442 passed (706 cases): the 261 red cases of the new file and the 3 changed earlier cases fail, each in an assertion of its own (junit: no `ImportError`, `NameError`, `TypeError`, `KeyError`,
+`IndexError`, `FileNotFoundError` or fixture error); the 42 new guards, the 2 changed earlier cases that pass and the 400 unchanged earlier cases pass. `process/testing/red_green_tables_3.json`: 79 entries (72 red, 7 guard, 309 node ids).
+To check the tests, a throwaway `mcnemar.py` written from the record in a scratch copy of the repository (never in it, not kept as the green) passed every test that needs only `mcnemar`: the 955 limits against the fixture with both
+positions, the swap, the tails, the ladder stubs. The `sensitivity` tests and the entry's wiring were not run against any implementation.
+
+**Guards.** Each of the 29 sentence guards was shown red alone on a copy of the record (`LEX_SPEC`, whitespace normalised, the last character of its sentence changed); each of the 10 `binary_sensitivity.md` guards likewise (`LEX_BINARY`); the constants guard
+with the `status` sentence changed; the fixture guard on a copy of the fixture folder with one limit changed (`LEX_FIXTURE_DIR`). The builders' layout guard compares with the repository's `matrix.py` and was not shown red.
+
+Left untested: the exit 3; separate processes for I2; non-finite limits (the check on finiteness); m above 20; the wording of `checks`; the endpoint rows of N cells in `integration`; a stub whose position flips after accreditation at an edge; whether `levels` of a closed form is 0 or absent; the chain where an unknown `strict_compliance` is forced `no` beside an unknown `governed_completion`; the exact 1/80 threshold (never reached by an integer p); the order of the refusals of item 4 among themselves.

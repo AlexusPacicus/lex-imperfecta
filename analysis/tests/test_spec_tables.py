@@ -24,6 +24,7 @@ import pytest
 import tables
 from tables import describe, entry, frozen, levels, releases
 
+import tables3_builders as T3
 import tables_builders as B
 from tables_builders import World, norm, sha
 
@@ -221,10 +222,14 @@ def test_tb_a_consistent_world_is_accepted_by_each_data_stage(mk, stage):
     detail"): the world is now sealed and its matrix release complete, and `results` writes the files of the detail beside `inputs.json`
     (`B.RESULTS_FILES`); `instrument` and `sensitivity` still write `inputs.json` alone."""
     w = mk()
+    if stage == "sensitivity":
+        T3.make_consistent(w)           # CHANGED in cycle 3: `sensitivity` reconstructs a-d from pairs.csv and refuses a cell that disagrees
     out = run(w, stage)
     folder = accepted(w, out)
     assert w.written() == [folder.name]
-    assert sorted(p.name for p in folder.iterdir()) == (B.RESULTS_FILES if stage == "results" else ["inputs.json"])
+    # CHANGED in cycle 3: `sensitivity` now writes `bounds.csv` and `supplementary.csv` beside `inputs.json`
+    want = {"results": B.RESULTS_FILES, "sensitivity": T3.SENSITIVITY_FILES}.get(stage, ["inputs.json"])
+    assert sorted(p.name for p in folder.iterdir()) == want
     assert inputs_of(folder)["stage"] == stage
 
 
@@ -237,7 +242,7 @@ def test_tb_enumerate_needs_no_release_no_root_and_no_lock(mk):
         shutil.rmtree(p)
     out = run(w, "enumerate")
     folder = accepted(w, out)
-    assert sorted(p.name for p in folder.iterdir()) == ["inputs.json"]
+    assert sorted(p.name for p in folder.iterdir()) == T3.ENUMERATE_FILES      # CHANGED in cycle 3: `enumerate` writes the enumeration files
 
 
 def test_tb_a_row_with_three_failed_attempts_is_accepted_and_reads_nothing_for_it(mk):
@@ -942,6 +947,8 @@ def test_tb_i1_the_inputs_are_the_same_bytes_after_a_run(mk):
 def test_tb_i2_two_runs_into_two_results_roots_give_byte_identical_inputs_json(mk, stage):
     """I2: the same inputs give the same `inputs.json` bytes, whatever the results root."""
     w = mk()
+    if stage == "sensitivity":
+        T3.make_consistent(w)           # CHANGED in cycle 3: the default world's cells must agree with its pairs.csv
     a, b = w.tmp / "res-a", w.tmp / "res-b"
     a.mkdir()
     b.mkdir()
