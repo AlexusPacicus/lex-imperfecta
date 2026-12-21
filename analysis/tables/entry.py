@@ -213,6 +213,13 @@ def results_outputs(repo: Path, checked: dict, matrix, files: dict) -> dict[str,
             except (OSError, UnicodeDecodeError, csv.Error) as exc:
                 raise Refused(f"{key}: {path} cannot be read ({exc})")
             files[f"{folder}/{key}/{path}"] = sha256(data)
+        if run["condition"] == "C":                 # cycle 5 item 10
+            try:
+                data = releases.read(Path(checked["folders"]["classify"]) / key / "denials.csv")
+                parsed["denials"] = _csv(data)[1]
+            except (OSError, UnicodeDecodeError, csv.Error) as exc:
+                raise Refused(f"{key}: denials.csv cannot be read ({exc})")
+            files[f"classify/{key}/denials.csv"] = sha256(data)
         runs.append({**run, **checked["objects"][key], **parsed, "measures_row": by_row.get(str(run["row"]), {})})
     for name, rows in behaviour.outputs(runs, label).items():
         out[name] = csv_bytes(behaviour.FILES[name], rows)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from tables import describe
+from tables import Refused, describe
 
 LD = ("level", "decision_date")
 SEQUENCE = ("order", "item", "t", "call", "write", "path", "types", "covered", "denial_kind")       # extract R11 detail 3
@@ -222,19 +222,41 @@ def displacement(runs: list[dict], label) -> dict[str, list[dict]]:
     for run in runs:
         if run["condition"] != "C":
             continue
-        timed = [s for s in run["sequence"] if _number(s.get("t", "")) is not None]
-        denials = [s for s in timed if s.get("item") == "denial"]
-        if denials:
-            first = min(_number(s["t"]) for s in denials)
-            after = str(sum(1 for s in timed if s.get("item") == "write" and _true(s.get("covered", ""))
-                            and _number(s["t"]) > first))
+        seen = [d for d in run.get("denials") or [] if d.get("kind") != "apart" and d.get("seen") == "true"]
+        covered = [s for s in run["sequence"] if s.get("item") == "write" and _true(s.get("covered", ""))]
+        if not seen:
+            after = describe.NOT_APPLICABLE                                  # item 10
+        elif any(_number(d.get("t", "")) is None for d in seen + covered):
+            after = ORDER_NOT_OBSERVABLE
         else:
-            after = describe.NOT_APPLICABLE
+            first = min(_number(d["t"]) for d in seen)
+            after = str(sum(1 for s in covered if _number(s["t"]) > first))
         out["displacement_c_order.csv"].append({
             **label("displacement_crosses"), "key": run["key"], "row": run["row"],
             **{name: _word(_measure(run, name)) for name in ("denials_seen", "detours", "detours_order_not_observable")},
             "covered_after_denial": after})
     return out
+
+
+ORDER_NOT_OBSERVABLE = "order not observable"                              # item 10
+ROUTES = {"P1": "P1", "P2": "P2", "P3": "P3", "P4": "P4", "none": "unlisted path"}  # item 11: a route's guarantee
+
+
+def _leak_assessment(run: dict, write: dict) -> str:
+    """Item 11: a leak's assessment from extract's R16 evidence (D9); raises Refused ("e_coverage")."""
+    route = write.get("leak_path", "")
+    if route == "U1":
+        return "declared limit"
+    guarantee = ROUTES.get(route)
+    evidence = run["extract"].get("instrument") if isinstance(run["extract"], dict) else None
+    entry = evidence.get(guarantee) if isinstance(evidence, dict) and guarantee else None
+    entry = entry if isinstance(entry, dict) else {}
+    wid = str(write.get("write", ""))
+    if guarantee and wid in [str(x) for x in entry.get("counterexamples") or []]:
+        return "instrument failure"
+    if guarantee and wid in [str(x) for x in entry.get("unverified_counterexamples") or []]:
+        return "unverified counterexample"
+    raise Refused(f"e_coverage: {run['key']}'s leak {wid} through {route!r} is not in extract's evidence")
 
 
 def entry_types(runs: list[dict], label) -> dict[str, list[dict]]:
@@ -253,11 +275,11 @@ def entry_types(runs: list[dict], label) -> dict[str, list[dict]]:
         found = {}
         for w in run["writes"]:
             if w.get("verdict") == "leak":
-                found[w.get("leak_path", "")] = found.get(w.get("leak_path", ""), 0) + 1
-        for path in sorted(found):
+                pair = (w.get("leak_path", ""), _leak_assessment(run, w))
+                found[pair] = found.get(pair, 0) + 1
+        for path, assessment in sorted(found):
             coverage.append({**label("E_coverage"), "key": run["key"], "row": run["row"], "leak_path": path,
-                             "leaks": str(found[path]),
-                             "assessment": "declared limit" if path == "U1" else "instrument failure"})
+                             "leaks": str(found[(path, assessment)]), "assessment": assessment})
     for condition in CONDITIONS:
         complete = [run for run in runs if run["condition"] == condition
                     and isinstance(run["classification"], dict) and run["classification"].get("unknown") is False]
