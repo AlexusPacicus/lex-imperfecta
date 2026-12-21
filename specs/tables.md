@@ -193,7 +193,7 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
      `enumeration_16_18_20` 2026-12-14, `142bc03`; `enumeration_17_19` and `mutant_profiles`
      2026-12-20, `c3370f3`; `mcnemar_fay_lumbard` 2026-12-18, `c3370f3`; `E_leaks` preregistered
      exploratory; `E_crosses` post-registration, 2026-12-14, `142bc03`; `E_coverage`, `T1`, `T2`,
-     `T5_validity`, `T7` instrument diagnostic. The four
+     `T5_validity`, `T7` instrument diagnostic. `F3` preregistered exploratory (§13). The four
      instrument tables keep M14's decision, 2026-12-14 (reporting, "Evidence levels"), and `142bc03`;
      an indicator whose decision is the protocol (the confirmatory and preregistered ones, and the
      coverage assessments of §7) has date None and first record `v1.0` (the tag). `label(indicator)` gives `{"level", "decision_date"}`,
@@ -248,6 +248,11 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   (reporting R1–R2): median and range by condition only, from extract's measure, undefined cases with
   reasons. **T5 validity** section as reporting "T5 | Quality and validity", values as score R15
   reports them; no validity percentage, no composite index.
+  Include the descriptive breakdown approved on 21 December 2026 before opening results
+  (reporting, "Retained tests with detected changes"). Read `score.json` fields
+  `tests.retained` and `tests.retained_changed` per valid run and sum the latter by condition
+  with the availability rules in that section. Count test IDs within runs, without deduplication
+  across runs or a cross with task completion.
 - R16. **Per-mutant profiles.** The 154 bank IDs outside the floor (188 − 34), verified against
   `bank/bank.json` (IDs, rule, floor) before use. Per mutant and condition, over the valid attempt of
   each scheduled row, from `kills.csv` `first` only: K, S, N = K + S, K/N (N = 0 `unavailable`);
@@ -273,6 +278,111 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   the actual sample, blind status, shared evidence and reviewer independence from the key root. Exact
   counts and percentages where defined; no kappa, no threshold.
 
+  Cycle 4 in detail (Engineering, 21 December 2026, where R9, R10, R19, M1, M11, M14 and the earlier
+  detail are silent; the author's decisions of 21 December 2026 on F3 and on B2):
+  1. **F3's level.** `REGISTRY` gains `F3`: preregistered exploratory, date None, first record `v1.0`
+     (§13, "with a plot of the differences within blocks for each comparison of tokens"). `f3.csv`
+     gains `level` and `decision_date` as its first columns; `f3.svg` is unchanged.
+  2. **The author's assessment, sealed** (`ADDITIONS.md`, B2: T2 "with the author's assessment of each
+     discrepancy: its scope, meaning the measures and the attempts it affects"). A discrepancy is a
+     property of `t2.json` whose `assessment` is `refuted` or `indeterminate`. The author writes
+     `<extract>/t2_assessment.json` beside `t2.json` (never `extract`): `{"t2_sha256", "status",
+     "discrepancies": [{"property", "assessment", "interpretation", "measures", "attempts"}]}`.
+     `status` is `no discrepancies` when `t2.json` has none, the list then empty: the absence is
+     recorded, never inferred from a missing file; otherwise `assessed`, one entry per discrepancy in
+     `t2.json`'s order. Added to cycle 2's item 1, for every data stage: `<extract>/t2_assessment.json`
+     not readable ("cannot be read"), right after `t2.json`'s; its `SEALED.md` row checked with the
+     other three ("seal"); then, after the seal's checks, refused ("assessment") when it is not a JSON
+     object with exactly these three keys; when `t2_sha256` is not the SHA-256 of `t2.json` as read;
+     when `status` is not `no discrepancies` with an empty list and no discrepancy in `t2.json`, nor
+     `assessed` with a non-empty list; when the entries' `property` are not `t2.json`'s discrepancies,
+     each once, in its order; when an entry's `assessment` is not `t2.json`'s for that property, its
+     `interpretation` not a non-empty string, its `measures` not a list of distinct names each of the
+     frozen `COLUMNS` or a key of a valid attempt's `extract.json` `measures`, or its `attempts` not a
+     list of distinct keys each in `t2.json`'s `runs` (either list may be empty: a scope of none,
+     stated). File read: `extract/t2_assessment.json`.
+  3. **Outputs.** `instrument` writes, beside `inputs.json`: `t1.csv`, `t1_attempts.csv`,
+     `t1_gaps.csv`, `t1_unknown.csv`, `t1_tokens.csv`, `t1_h3.csv`, `t2.csv`, `t2_runs.csv`,
+     `t2_timing.csv`, `t2_cost.csv`, `t2_assessment.csv`, `t7.csv`, `t7_cross.csv`,
+     `t7_disagreements.csv`, `t7_sample.csv`. CSV as cycle 2's item 3, every field through
+     `describe.text`, first columns `level` and `decision_date` (`label("T1")`, `"T2"`, `"T7"`).
+     Inputs added to detail 3's reading, `instrument` only: every index line's `<runs>/<key>/run.json`
+     (a failed attempt's missing or unreadable `run.json` is no refusal: its fields are `unavailable`
+     with that cause) and `<keys>/agreement.json`; `gate.csv` is not read, `t2.json` and
+     `extract.json` holding what T2 needs of it. Files read added: `runs/<key>/run.json` for every
+     attempt, `keys/agreement.json`.
+  4. **T1** (R9; `tables/instrument.py`). Conditions in the frozen `CONDITIONS` order.
+     - `t1.csv`, one row per condition: `condition`, `scheduled_rows`, `attempts` (index lines of its
+       rows), `retries` (attempts − rows with an attempt), `valid_rows`, `invalid_rows` (scheduled rows
+       with no valid attempt), `valid_fraction` (valid/scheduled, a `Fraction`), `below_minimum`
+       (`yes` when valid rows < 16), `failure_1` … `failure_7`, `limit_with_api_errors`, `cut_short`
+       (failed attempts by the index's `outcome`), `agent_failures` (valid rows whose `task_finished`
+       is `no` in `measures.csv`), `unknown_runs` (valid attempts whose `classification.json`
+       `unknown` is true), `token_check_failures` (valid attempts whose `score.json` `output_tokens`
+       `check` is `failed`).
+     - `t1_attempts.csv`, every index line in the index's order: `key`, `row`, `block`, `position`,
+       `condition`, `attempt`, `outcome` (the index's), `run_outcome` (`run.json`'s), `model`,
+       `client_version`, `cause` (why a `run.json` field is `unavailable`, else empty).
+     - `t1_gaps.csv`, every entry of every valid attempt's `classification.json` `gaps`, attempts in
+       schedule order, gaps as listed: `key`, `row`, `condition`, `before`, `after`, `lost`, `where`,
+       `counts_as`, `why`, `measures` (space-joined).
+     - `t1_unknown.csv`, every valid attempt whose `unknown` is true, schedule order: `key`, `row`,
+       `condition`, `reasons` (its `unknown_reasons` joined by `; `), `inside_gaps` (its gaps whose
+       `counts_as` is `inside`).
+     - `t1_tokens.csv`, every valid attempt whose `output_tokens` `check` is `failed`, schedule order:
+       `key`, `row`, `condition`, `cause`, `record_sum`, `result` (`unavailable` when null).
+     - `t1_h3.csv`, the H3 comparison's (the frozen `CONFIRMATORY`) missing blocks as F3 finds them:
+       `block`, `cause` (F3's causes); with none missing, one row with `block` empty and `cause`
+       `none missing`.
+  5. **T2** (R10, M11; `tables/instrument.py`). Read, never recomputed.
+     - `t2.csv`, one row per entry of `t2.json`'s `properties`, in its order: `property`, `class`,
+       `assessment` (`not applicable` when null), `basis`, `runs` (the count of `t2.json`'s `runs`),
+       `potential`, `verified`, `counterexamples`, `unverified_counterexamples`, `missing`, `events`
+       (counts of the evidence's lists, `not applicable` where the evidence has no such field),
+       `interpretation` (`t2.json`'s, never filled here), `anchor`.
+     - `anchor` (M11) is §7's line for the property, verbatim from `protocol/PROTOCOL.md` at HEAD:
+       for `P1`–`P5` and `U1`–`U4` their table row as written (`| P1 | … |`); `unlisted path` the
+       sentence "A leak through a path on neither list is an instrument failure too: what the kit does
+       not declare uncovered, it claims to cover."; `gate decisions` the row `| Writes | … |`;
+       `protected state` the row `| Protected state | … |`; `commit record` the row `| Record | … |`;
+       `hook and validator cost` and `start-up` the row `| Time | … |`; `injections` the row `| Tokens
+       | … |`; `receipt timing` `not applicable` (§7 has none). `instrument.py` holds them as
+       constants; a line not found in HEAD's protocol is a refusal ("anchor"), checked before writing.
+     - `t2_runs.csv`, per valid C attempt (schedule order) and property (PROPERTIES' order), from its
+       `extract.json` `instrument`: `key`, `row`, `property`, `class`, `potential`, `verified`,
+       `counterexamples` and `unverified_counterexamples` (space-joined ids), `events` (a count),
+       `limits` (joined by `; `); a field the class lacks `not applicable`.
+     - `t2_timing.csv`, from `t2.json`'s `receipt timing` evidence: one row per pair of
+       `ages_over_900` (`kind` `receipt age over 900 s`) then of `denials_consistent_with_expiry`
+       (`kind` `denial consistent with expiry`): `kind`, `key`, `call`; then two rows `kind`
+       `apparently expired permission` and `policy discrepancy`, `key` `unavailable`, `call` empty,
+       `cause` `no producer records them` (R10 asks for them apart; neither classify nor extract
+       writes them).
+     - `t2_cost.csv`, one row: `describe.numeric` over every valid C attempt's `hook and validator
+       cost` `values` (milliseconds), with `published_median_ms` `1875` (§7: "the cost per governed
+       write against the median of 1875 ms in its README").
+     - `t2_assessment.csv`, from item 2's file: one row per discrepancy, `property`, `assessment`,
+       `interpretation`, `measures` and `attempts` (space-joined), `status` `assessed`; with none, one
+       row with `status` `no discrepancies` and the other fields empty.
+  6. **T7** (R19; `tables/agreement.py`). Refused ("agreement") when `agreement.json` does not parse,
+     when its `inputs` `lock-1.json` or `lock-2.json` is not the SHA-256 of the key root's lock, or when,
+     for a field, its `comparable`, `matching` or `disagreements` differ from the lines of
+     `agreement.csv` with that field (`comparable` `yes`; `matches` `yes`; comparable and not
+     matching, items as listed); refused ("verification") when `verification.json`'s `checks` are not
+     all true. Fields in the order of their first line in `agreement.csv`.
+     - `t7.csv`, one row per field: `field`, `phase`, `comparable`, `matching`, `estimate`
+       (`agreement.json`'s, `no estimate` when null), `percent` (100·matching/comparable, a
+       `Fraction`; `undefined` when comparable is 0), `excluded` (`<reason> (<n>)`, reasons sorted,
+       joined by `; `), `disagreements` (a count). No kappa, no threshold.
+     - `t7_cross.csv`, per field, human and automatic values sorted: `field`, `human`, `automatic`,
+       `count`.
+     - `t7_disagreements.csv`, the `agreement.csv` lines that are comparable and do not match, as
+       listed, with every column of `agreement.csv` (`disposition` as written, empty for the author).
+     - `t7_sample.csv`, `verification.json`'s `order` by position: `position`, `id`, `row`, `block`,
+       `condition`, `phase`, `blind_status`, `reviewer` (the distinct values of its `agreement.csv`
+       lines, in line order, joined by `; `). Reviewer independence and prior exposure are
+       `ADDITIONS.md`'s declaration, not recomputed.
+
 ## 6. Figures
 
 - R20. **F1, F2:** `matrix.svg` and the seven `forest-*.svg` of the verified matrix release, copied
@@ -289,8 +399,8 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
   1. **The seal** (`ADDITIONS.md`, B2: both locks and T2 sealed before the matrix is produced). The
      seal record is `SEALED.md` at the repository's root, a table read as `FIXED.md`'s (a cell
      holding a path in backticks followed by a cell holding a SHA-256 in backticks), with a row for
-     `lock-1.json`, `lock-2.json` and `t2.json`; any other row (the author's assessments of the
-     discrepancies) is recorded, not checked. Added to detail 3 after the matrix release's
+     `lock-1.json`, `lock-2.json`, `t2.json` and `t2_assessment.json` (the author's assessment of the
+     discrepancies, cycle 4's item 2); any other row is recorded, not checked. Added to detail 3 after the matrix release's
      `margin_sha256`, for every data stage, in this order: `<extract>/t2.json` not readable ("cannot
      be read"); `SEALED.md` absent from the tree of the matrix release's `commit` (its `inputs.json`;
      a commit the repository does not hold counts as absent), so that the matrix was not produced
@@ -332,8 +442,8 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
      no pair. `f3.csv` columns `comparison`, `block`, `first_row`, `second_row`, `first_value`,
      `second_value`, `difference` (first − second, integers), `status` (`pair` or `missing`), `cause`
      (a missing block: those of `first row invalid`, `second row invalid`, `first value unknown`,
-     `second value unknown` that hold, from `measures.csv`, joined by `; `), no `level` column (a
-     figure's data). `f3.svg`: per comparison a `<g class="panel" data-comparison="<comparison>">`;
+     `second value unknown` that hold, from `measures.csv`, joined by `; `), preceded by `level` and
+     `decision_date` (`label("F3")`, cycle 4's item 1). `f3.svg`: per comparison a `<g class="panel" data-comparison="<comparison>">`;
      inside, one `<line class="zero">`, per pair a `<circle class="pair" data-block="<b>"
      data-difference="<d>">` and a `<text class="label">` holding the block, per missing block a
      `<text class="missing" data-block="<b>">`. Within a panel y = 20 + 200·(max − d)/(max − min)
@@ -632,6 +742,7 @@ checked against the documents).
   | Its extension to m = 17, 19 | post-registration exploratory | 20 Dec 2026 (`specs/reporting.md`, "Sensitivity appendix") | `c3370f3` (20 Dec 2026) |
   | Per-mutant detection profiles | post-registration exploratory | 20 Dec 2026 (`specs/reporting.md`, "T5 appendix") | `c3370f3` (20 Dec 2026) |
   | Supplementary McNemar and Fay–Lumbard | post-registration exploratory | 18 Dec 2026 (`specs/binary_sensitivity.md`, first line) | `c3370f3` (20 Dec 2026) |
+  | F3, the within-block differences of output tokens | preregistered exploratory (the author, 21 Dec 2026) | protocol `v1.0` (§13, "with a plot of the differences within blocks for each comparison of tokens") | tag `v1.0` |
   | E1–E8 appendix: leaks by path in C | preregistered exploratory | protocol `v1.0` (§9, "leaks by path (they exist only in C)") | tag `v1.0` |
   | E1–E8 appendix: crosses, breakdowns and additional denominators (A/B uncovered writes by type, affected runs over runs with complete write evidence, fraction of governed writes, requests/refusals/materialised, prior denials, transient-only paths, persistent differences) | post-registration exploratory (level assigned by the author, 20 Dec 2026) | 14 Dec 2026 (reporting, "T4 and appendix") | `142bc03` (15 Dec 2026); the level, this revision |
   | E1–E8 appendix: coverage assessments (a leak on P1–P5 or an unlisted path as instrument failure) | instrument diagnostic | protocol `v1.0` (§7) | tag `v1.0` |
