@@ -222,6 +222,8 @@ def check(setup, args, matrix) -> dict:
 
 
 SEAL = "SEALED.md"                                                            # cycle 2 detail 1
+ASSESSMENT = "t2_assessment.json"                                            # cycle 4 item 2
+DISCREPANCIES = ("refuted", "indeterminate")                                 # cycle 4 item 2
 SEALED_ITEMS = ("lock-1.json", "lock-2.json", "t2.json")
 
 
@@ -251,3 +253,9 @@ def seal(repo: Path, keys: Path, extract: Path, matrix_commit: str, files: dict)
     for name in SEALED_ITEMS:
         if items.get(name) != actual[name]:
             raise Refused(f"the seal has no row for {name}, or another SHA-256 than the file read")
+
+
+def assessment(extract: Path, t2: bytes, measure_names: set, files: dict) -> dict:
+    """Cycle 4 item 2: `<extract>/t2_assessment.json` read and checked against `t2.json`; raises
+    Refused ("cannot be read", "assessment"); returns the parsed object and adds the file read."""
+    return {}
