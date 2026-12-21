@@ -313,8 +313,7 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
      `displacement`, `value`, `count`, every pair of values present (unknowns kept), sorted.
      `displacement_c_order.csv` (`label("displacement_crosses")`), per valid C run: `key`, `row`,
      `denials_seen`, `detours`, `detours_order_not_observable` (only where order is observable: the
-     last counted apart), `covered_after_denial` (covered writes of its `governed_sequence.csv` after
-     its first denial, both with a time; `not applicable` with no denial with a time).
+     last counted apart), `covered_after_denial` (corrected, item 10).
   9. **E1–E8 appendix** (R14), types E1–E8 and `none` in that order; each file holds one level (M14).
      `e_leaks.csv` (`label("E_leaks")`), per valid C run and type: `key`, `row`, `type`, `governed`,
      `leaks` (`entry_types`' `not_covered`). `e_breakdown.csv` (`label("E_crosses")`), per condition and
@@ -326,8 +325,25 @@ library only, as D3 of `specs/analysis.md`. Tests in `analysis/tests/`, syntheti
      `unavailable` (`denials.csv` gives an entry type to sandbox denials only), `cause` `no producer
      records a request's or a refusal's entry type`. `e_coverage.csv` (`label("E_coverage")`), per valid C run and each
      `leak_path` value of its `writes.csv` leaks (`verdict` `leak`): `key`, `row`, `leak_path`, `leaks`,
-     `assessment` (`instrument failure` for `P1`–`P5` and `none`, an unlisted path; `declared limit`
-     for `U1`), sorted by `leak_path`.
+     `assessment` (corrected, item 11).
+  10. **`covered_after_denial`, corrected** (the author, 21 December 2026). The denials the agent saw
+     are the rows of the run's classify `denials.csv` whose `kind` is not `apart` and whose `seen` is
+     `true` (an E6 sandbox denial, never seen, is excluded). With none: `not applicable`. When one of
+     them has no `t`, or a write of the run's `governed_sequence.csv` whose `covered` is `true` has no
+     `t`, the count cannot be established: `order not observable`. Else: the covered writes of
+     `governed_sequence.csv` whose `t` is strictly after the earliest `t` of the seen denials. Read for
+     each valid C run, `results` only: `classify/<key>/denials.csv` (not readable: "cannot be
+     read"). Times compare as numbers.
+  11. **`e_coverage.csv`'s assessment, corrected** (the author, 21 December 2026; D9 of
+     `specs/extraction.md`). A leak through `U1` is a `declared limit`. A leak through `P1`–`P4` or
+     `none` is a counterexample of the guarantee its route names (`none`: `unlisted path`), and its
+     assessment is read from the run's `extract.json` `instrument` (R16's evidence; nothing is
+     re-decided, no producer changed): `instrument failure` when its `write` is among that
+     guarantee's `counterexamples`, `unverified counterexample` when among its
+     `unverified_counterexamples` (an unknown attempt whose evidence depends on what was lost). A leak
+     in neither, or through another route, is refused ("e_coverage"). Rows per valid C run and each
+     (`leak_path`, `assessment`) present, sorted by both. So the appendix calls a leak an instrument
+     failure only where T2 counts a verified counterexample, and never contradicts T2's assessment.
 
 - R15. **T5 Quality**, by run and rule: frozen bank counts, floor, reference, exclusions, grades A–F
   (no E), breadth, depth, uncapped normalised scores with and without assertions, repeat discrepancies,
