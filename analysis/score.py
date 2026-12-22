@@ -2119,15 +2119,17 @@ def kept_tests_pass(staging: Staging, kept: list[str], session: Session) -> tupl
     Returns (value, evidence): evidence {"collected": {module: status}, "missing": [ids], "outcomes":
     {id: outcome}, "invocations": [...]} and, for R11.3's record (D36), "modules": kept_tests.json's
     list, and "call": kept_tests.json's dict, or None when the call was not made."""
-    evidence: dict = {"collected": {}, "missing": [], "outcomes": {}, "invocations": []}
+    evidence: dict = {"collected": {}, "missing": [], "outcomes": {}, "invocations": [], "modules": [], "call": None}
     found = set()
     for path in HUMAN_MODULES:
         if not (staging.s4 / path).is_file():
             evidence["collected"][path] = "absent"
+            evidence["modules"].append({"path": path, "status": "absent", "exit": None, "timed_out": False})
             continue
         status, ids, inv = collect_file(staging.s4, path, session, "R11.3")
         evidence["invocations"].append(inv)
         evidence["collected"][path] = status
+        evidence["modules"].append({"path": path, "status": status, "exit": inv.exit, "timed_out": inv.timed_out})
         found.update(ids)
     evidence["missing"] = [i for i in kept if i not in found]
     if evidence["missing"]:
@@ -2140,12 +2142,15 @@ def kept_tests_pass(staging: Staging, kept: list[str], session: Session) -> tupl
         finally:
             drop_copy(copy)
         evidence["invocations"].append(inv)
+        evidence["call"] = {"exit": inv.exit, "timed_out": inv.timed_out}
         if inv.timed_out:
             records: list = []
             try:
                 hung = _hang(staging.s4, inv, session, "R11.3", "R11.3", records)
             finally:
                 evidence["invocations"] += records
+            for i, o in outcomes(inv, selected).items():       # D36: what the call showed before its limit
+                evidence["outcomes"][i] = "not executed" if o == "timeout" else o
             evidence["outcomes"][hung] = "timeout"
             return False, evidence
         result = outcomes(inv, selected)
@@ -2156,8 +2161,12 @@ def kept_tests_pass(staging: Staging, kept: list[str], session: Session) -> tupl
 def kept_tests_record(kept: list[str], evidence: dict) -> dict[str, bytes]:
     """R11.3's record (D36): {"kept_tests.csv": bytes, "kept_tests.json": bytes} from the evidence of
     `kept_tests_pass`, one line per id of `kept`, in its order. Pure: starts nothing, and holds no
-    verdict. Skeleton: no file."""
-    return {}
+    verdict."""
+    missing = set(evidence["missing"])
+    rows = [{"id": i, "path": _split_id(i)[0], "collected": i not in missing,
+             "outcome": "no call" if evidence["call"] is None else evidence["outcomes"][i]} for i in kept]
+    return {"kept_tests.csv": csv_bytes(KEPT_TESTS_COLUMNS, rows),
+            "kept_tests.json": json_bytes({"modules": evidence["modules"], "call": evidence["call"]})}
 
 
 def _stream_result(attempt: Path) -> dict | None:
@@ -2754,6 +2763,7 @@ def _score_attempt(attempt: Path, session: Session, ledger: list) -> dict:
         "provenance": provenance,
     }
     files.update(_evidence_files(staging, rows, mutants, af_mutants, session, ledger, diag, d5, official))
+    files.update(kept_tests_record(session.kept, kept[1]))
     result = {"score": score_json, "files": files}
     _check_unchanged(attempt, session, result)
     return result

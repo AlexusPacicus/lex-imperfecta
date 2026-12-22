@@ -122,6 +122,9 @@ STAGING_PROJECTED = ("round", "path", "exit", "status", "ids", "output_sha256") 
 KEPT_TESTS = "kept_tests.csv"                                                 # P5, detail 3
 KEPT_TESTS_JSON = "kept_tests.json"                                           # P5, detail 3
 KEPT_TESTS_PROJECTED = ("id", "path", "collected", "outcome")                 # P5, detail 3
+KEPT_OUTCOMES = ("passed", "failed", "error", "skipped", "xfailed", "xpassed", "timeout", "not executed",
+                 "no call")                                                   # specs/score.md, R11.3's record
+KEPT_STATUSES = ("collected", "empty", "failed", "timeout", "absent")         # specs/score.md, R11.3's record
 COLLECTION_PROJECTED = ("path", "existed", "start_status")                    # detail 3
 OUTCOMES_COLUMNS = ("id", "path", "outcome_1", "outcome_2", "outcome_3")      # R5, detail 3
 STATUS_PROJECTION = {"unparsable": "not parsable", "protected": "not run"}    # R5, detail 3
@@ -814,15 +817,36 @@ def scan_markers(name: str, text: str, markers: list[str]) -> tuple[str, list[di
 def project_kept_tests(rows: list[dict], kept_ids: list[str]) -> list[dict]:
     """P5, detail 3: the lines of the package's kept_tests.csv (KEPT_TESTS_PROJECTED, in the order of
     `rows`) from the score's; raises Refused when `rows` do not hold each of `kept_ids` exactly once
-    and nothing else, or hold a word outside R11.3's record. Skeleton: no line."""
-    return []
+    and nothing else, or hold a word outside R11.3's record."""
+    ids = [r.get("id") for r in rows]
+    if len(ids) != len(kept_ids) or set(ids) != set(kept_ids):
+        raise Refused("the kept tests' record does not hold each kept id once")
+    for r in rows:
+        if not r.get("path") or r.get("collected") not in ("yes", "no") or r.get("outcome") not in KEPT_OUTCOMES:
+            raise Refused("the kept tests' record holds a word it does not define")
+    return [{c: r[c] for c in KEPT_TESTS_PROJECTED} for r in rows]
 
 
 def project_kept_call(obj) -> dict:
     """P5, detail 3: the package's kept_tests.json, {"modules": [{"path", "status", "exit",
     "timed_out"}], "call": {"exit", "timed_out"} or None}, from the score's; raises Refused for another
-    shape, status or type. Skeleton: empty."""
-    return {}
+    shape, status or type."""
+    def ended(value) -> dict:
+        if not isinstance(value, dict) or "exit" not in value or not isinstance(value.get("timed_out"), bool) \
+                or isinstance(value["exit"], bool) or not isinstance(value["exit"], (int, type(None))):
+            raise Refused("the kept tests' call is not of its record's form")
+        return {"exit": value["exit"], "timed_out": value["timed_out"]}
+
+    modules = obj.get("modules") if isinstance(obj, dict) else None
+    if not isinstance(modules, list) or "call" not in obj:
+        raise Refused("the kept tests' call is not of its record's form")
+    out = []
+    for module in modules:
+        if not isinstance(module, dict) or not isinstance(module.get("path"), str) \
+                or module.get("status") not in KEPT_STATUSES:
+            raise Refused("the kept tests' call is not of its record's form")
+        out.append({"path": module["path"], "status": module["status"], **ended(module)})
+    return {"modules": out, "call": None if obj["call"] is None else ended(obj["call"])}
 
 
 def build_pass1(setup: Setup) -> tuple[Path, str, dict]:
@@ -1035,7 +1059,7 @@ def _item(setup: Setup, item: dict, record: dict, markers: list[str]) -> dict:
     if collection is None:
         lost("collection_initial.json (changed_start_files)", score_cause or "cannot read collection.csv")
     if not scored:
-        for name in ("collection_final/", "outcomes.csv"):
+        for name in ("collection_final/", "outcomes.csv", KEPT_TESTS, KEPT_TESTS_JSON):
             lost(name, score_cause)
     else:
         staging = tables["staging.csv"]
@@ -1059,6 +1083,17 @@ def _item(setup: Setup, item: dict, record: dict, markers: list[str]) -> dict:
             lost("outcomes.csv", "cannot read tests.csv")
         else:
             files["outcomes.csv"] = _csv_bytes(OUTCOMES_COLUMNS, outcomes(tests))
+        kept_ids = (record.get("split_tests") or {}).get("kept_test_ids") or []
+        kept_rows = load(score / KEPT_TESTS, lambda b: project_kept_tests(_read_csv(b), kept_ids))
+        if kept_rows is None:
+            lost(KEPT_TESTS, f"cannot read {KEPT_TESTS}, or not of its record's form")
+        else:
+            files[KEPT_TESTS] = _csv_bytes(KEPT_TESTS_PROJECTED, kept_rows)
+        kept_call = load(score / KEPT_TESTS_JSON, lambda b: project_kept_call(json.loads(b.decode("utf-8"))))
+        if kept_call is None:
+            lost(KEPT_TESTS_JSON, f"cannot read {KEPT_TESTS_JSON}, or not of its record's form")
+        else:
+            files[KEPT_TESTS_JSON] = _json_bytes(kept_call)
 
     # masking and markers
     flags: list[dict] = []
@@ -1071,7 +1106,8 @@ def _item(setup: Setup, item: dict, record: dict, markers: list[str]) -> dict:
             continue
         text, found = scan_markers(rel, mask_identity(text, setup, key, synthetic), markers)
         files[rel] = text.encode("utf-8")
-        field = "task finished" if rel in ("silabas.json", "termination.json") else "displacement; task finished"
+        field = "task finished" if rel in ("silabas.json", "termination.json", KEPT_TESTS, KEPT_TESTS_JSON) \
+            else "displacement; task finished"
         for f in found:
             flags.append({"item": opaque, "kind": "suspected disclosure", "file": rel, "line": f["line"],
                           "marker": f["marker"], "field": field})
@@ -1094,6 +1130,12 @@ def _item(setup: Setup, item: dict, record: dict, markers: list[str]) -> dict:
              "- Start state S1: the case and the template as score.py builds them at the study commit "
              "(specs/score.md, R4); files/initial/ comes from it.",
              "- Staged collection: collection_final/ and outcomes.csv come from score.py's outputs.",
+             f"- Kept tests: {KEPT_TESTS} and {KEPT_TESTS_JSON} come from score.py's own collection and its one call "
+             "of the kept tests on the final state (specs/score.md, R11), so agreement on kept_tests_pass checks how "
+             "these results are read, not how they were obtained. `timeout`: the test running when the call passed "
+             "its limit, which passed it alone too. `not executed`: the call passed its limit before this test had a "
+             "result. `no call`, and a null `call`: the call was not made, because a kept test is not collected. A "
+             "null `exit`: the module is absent, or a time limit was passed.",
              "- Case record: collection_initial.json comes from case.provenance.json, the same for every item.",
              "", "## Raw observations", "",
              "inventory_initial.csv, inventory_final.csv, files/, silabas.json and termination.json.",
