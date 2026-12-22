@@ -539,6 +539,12 @@ runs, the initial collection from the case's frozen record.
      from the item's; when a value is outside these words; or when `measures.csv` has no line for
      the item's row, or one whose `condition` differs, whose `valid` is not `yes`, or whose
      `classify_commit` or `score_commit` does not begin the `provenance` `commit` of the files read.
+     **The row's form** (22 December 2026). `key.json` holds the row as an integer; the harness writes
+     it in `run.json` as text (`"12"`), and the classification and the score copy it. Both forms name
+     one row: a JSON integer from 1, or a text of ASCII digits with no leading zero, is that integer;
+     anything else (another number, a boolean, null, a text with a sign, a space, a leading zero or a
+     decimal point) is no row, and is refused as a `row` that differs. The rows are then compared as
+     integers; `key` and `condition` are compared as written.
   3. **Pairs.** A value is known when it is `yes`, `no` or a count. A pair is comparable when both
      are known, and matches when they are equal. Any other pair is excluded, for the first reason
      that applies: `insufficient evidence` or `not applicable` (the human value), `score
@@ -650,6 +656,10 @@ acceptance fixtures of `specs/human_review.md` list them.
    differs from the write record's, or a duplicate key.
 8. R11: cross tables with no comparable pair (no estimate), an `insufficient evidence` value
    (excluded with its reason), a disagreement. Red: a wrong count, or an automatic value overwritten.
+   Detail 2's row (22 December 2026): a classification and a score whose `row` is the text of the
+   item's join as those with the integer do, byte for byte in `agreement.csv`; another row, as text or
+   integer, in either file, and each form that is no row, are refused, nothing written. Red: a real
+   record refused, or an inconsistent row accepted.
 9. Pilot: packages of pass 1 and 2 built from the four pilot attempts (read only by their paths,
    copied to a disposable kept root, classified and scored there), and read by Claude for direct and
    indirect disclosures, file by file, before the phase 2 review. Red: a disclosure not flagged.
@@ -726,3 +736,15 @@ loss of blinding are declared.
 **P4 · A lock validated by code** (the author). Completeness, uniqueness, domains, justifications,
 evidence references, manifest and files are checked before the lock; the lock records hashes,
 reviewer, time and the builder's commit.
+
+## Wording replaced on 22 December 2026
+
+The version replaced is commit `1dfafd5` (SHA-256 `bf33ff5e802ce38a8e38b4867abc275bb7d483a301faef4fc9714fbd998bc6f2`), with
+`analysis/review_packages.py` at `d344962` (SHA-256
+`347c3676fd45d0273a495d661151e425622578e121f78ca5b55c57f87352a4a4`). No package, lock or join of the
+schedule had been made. Reasons and hashes are also in `ADDITIONS.md`, "Corrections before opening".
+
+- `join` detail 2: "when `classification.json`'s or `score.json`'s `key`, `row` or `condition` […]
+  differ from the item's", with no word on the row's form. The code compared the text the harness
+  writes with `key.json`'s integer, so it refused every real record; the tests' records held integers.
+  Now the row's form is stated.
