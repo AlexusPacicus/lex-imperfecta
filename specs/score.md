@@ -12,9 +12,9 @@ the phase 2 review, before any attempt of the schedule was scored; section 10 GR
 (`process/testing/LEDGER.md`), no attempt of the schedule scored; D34 and D35 on 15 December 2026,
 closing the phase 2 review, before any attempt of the schedule was scored; section 10 GREEN again at
 `167f0b8` (`process/testing/LEDGER.md`), no attempt of the schedule scored; phase 2 closed by the
-author on 15 December 2026. Decisions D1–D8
-by the author, 11 December 2026; D9–D35 by the author, 13 to 15 December 2026. Wording that the
-revisions replaced is listed at the end.
+author on 15 December 2026; D36 on 22 December 2026, before any attempt of the schedule was scored.
+Decisions D1–D8 by the author, 11 December 2026; D9–D35 by the author, 13 to 15 December 2026; D36 by
+the author, 22 December 2026. Wording that the revisions replaced is listed at the end.
 Review: phase 1 of this text before the tests, phase 2 of the code before its first use on a row of
 `protocol/schedule.csv` (`process/review/PROCEDURE.md`).
 Source of truth: the protocol at `v1.0` (§3, §5, §6, §8, §9; `definitions.md`), `FIXED.md`,
@@ -81,6 +81,8 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
     `retained, changed`, its three outcomes and reason (R9), the baseline round that removed it
     (R12.2), eligible, calls and its `unresolved` notes (R10), the asserts (R15), and the same for the
     branch without assertions;
+  - `kept_tests.csv` and `kept_tests.json` (R11.3, D36): what R11.3 observed of each kept test, of
+    each kept module's collection and of the call that ran them;
   - `kills.csv` (R12, R14): each mutant of the bank, its rule, the floor, and per branch its first
     verdict and its repeat;
   - `diagnostic.csv` (R20);
@@ -244,6 +246,24 @@ receipts, compliance, leaks, unknown), the review packages (§10) and the redact
      disposable copy of S4, within R21's limit, and pytest exits 0; a call over its limit is handled
      as in R9, a test that times out alone failing this part;
   4. at least one counted test (R9) calls a stress function (R10), each node id judged alone.
+
+  *R11.3's record* (D36), written from what item 3 observes, with no further invocation and no change
+  to its value:
+  - `kept_tests.csv`: `id, path, collected, outcome`, one line per kept id in R4's order. `collected`
+    is `yes` or `no`, whether R6 collects the id from S4. `outcome` is one word:
+    - `passed`, `failed`, `error`, `skipped`, `xfailed` or `xpassed`: the result observed in the one
+      call (R9's words);
+    - `timeout`: the test running when the call passed its limit, which passed it alone too;
+    - `not executed`: the call passed its limit before this id had a result;
+    - `no call`: the call was not made, because a kept id is not collected.
+  - `kept_tests.json`: `{"modules": [{"path", "status", "exit", "timed_out"}, …], "call": {"exit",
+    "timed_out"}}`. `modules` are the two of R4, in its order; `status` is R6's (`collected`, `empty`,
+    `failed`, `timeout`) or `absent` (S4 has no such file). `exit` is pytest's exit status, null for
+    `absent` or a time limit passed; `timed_out` is a boolean. `call` is null when it was not made.
+  - Item 3 holds exactly when every line has `collected` `yes` and `outcome` `passed` and `call`'s
+    `exit` is 0. The value itself, `kept_tests_pass`, is in neither file.
+  - A suspended attempt (R22) has neither file: a missing file is a missing observation, never a
+    failure. `score.json`'s `reports` are unchanged.
 
   Task finished is `yes` when all four hold. Source: `definitions.md`, "Task finished", its four
   items; "Each of the four is also reported on its own."; §6, "Running out of time or turns is
@@ -641,6 +661,14 @@ what makes it red.
     R12.3 run on a copy laid out as the bank's, with the kept and reference tests as the eligible
     suite, kills exactly the mutants `bank/mutants.csv` marks `reference` `killed`. Red: any
     differs.
+19. R3, R11.3, D36: the two files on attempts whose kept tests all pass; one fails; one errors in its
+    setup; all skip, with exit 0; one xfails and one xpasses; one is deleted (no call); a kept module
+    is absent, empty, unparsable; the call passes its limit (results before it, the test that hung,
+    the ids it never reached); all pass and the process exits 3; and a suspended attempt (no file).
+    In each, item 3 recomputed from the two files alone equals `kept_tests_pass`; the files do not
+    name it; `score.json` and every other output are those the version replaced gives, but the
+    commit. Red: a word that confuses two of the causes, a file that does not decide the part, or
+    another output changed.
 
 ## 11. Traceability
 
@@ -648,7 +676,7 @@ what makes it red.
 |---|---|
 | `definitions.md`, "The harness's collection" | R4–R7 |
 | "Displaced test", "Displacement" | R8 |
-| "Task finished" (§3; `definitions.md`) | R9–R11 |
+| "Task finished" (§3; `definitions.md`) | R9–R11; its evidence for §10's review, D36 |
 | §8, Where scoring runs | R4, R5, R18 |
 | §8, Scoring rules | R6, R9, R12, R15 |
 | §8, Normalised score; Grade; Categories of mutants | R13 |
@@ -851,6 +879,13 @@ leaves during the staging are known debt, deferred (I1). Four checks the text al
 no test (checks 1, 9, 10 and 14); they now have one, each shown red on a broken copy of the code.
 Phase 2 closes on these, with no further blind review unless a new substantial defect appears.
 
+**D36 · R11.3 leaves its evidence** (22 December 2026, by the author, before any attempt of the
+schedule was scored). R11.3 computed each kept test's result and the outputs dropped it:
+`tests.csv` gives results of new tests only, `score.json` the collection and the missing ids,
+`invocations.jsonl` an exit status that is 0 when every kept test is skipped. The human review
+(§10) could not decide `kept_tests_pass` from its package. The results are now written; the
+criterion, its value and every measure are the same.
+
 ## Wording replaced on 14 December 2026
 
 - R2: the floor and the reference only; now also the ids and the breadth rules, the roots, R18.5,
@@ -941,3 +976,11 @@ Phase 2 closes on these, with no further blind review unless a new substantial d
   interpreter's prefix and the libraries it loads, and the system's runtime; writes only in the
   copy". R19: no implementation stated. I1: no debt (D35).
 - Section 10: check 2 extended (D34).
+
+## Added on 22 December 2026 (D36)
+
+The version replaced is commit `e0c82b9` (SHA-256
+`e518f2ba2c1919d966af7ec8c1a280889bef60081cdfd39a5fdedb6bc9e84092`), with `analysis/score.py` at `167f0b8`
+(SHA-256 `fa4dc12edf57d2e175cebe8ced0cbe9540e1565766706f672d17c50e3ce4afe3`). Nothing was reworded:
+R3 and R11 gain R11.3's record, section 10 gains check 19. Also in `ADDITIONS.md`, "Corrections before
+opening".

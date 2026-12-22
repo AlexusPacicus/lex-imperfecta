@@ -6,7 +6,7 @@ scored or classified and before the index was read. `draw` implemented (red `9b3
 `draw.json` SHA-256 `67df114f7b821dfdc415718b9a08c9f1509a9937964c58a346748bbb112a09f4`, schedule
 SHA-256 `357217ddbab9da8d1cea4a4e8de12c7d89a27bf12370180095d1cbcc235edbbd`. No key yet.
 Decisions: D1–D7 proposed by Claude and P1–P4 by the author, 15 December 2026; D1–D7 approved as far
-as they agree with P1–P4.
+as they agree with P1–P4. P5 by the author, 22 December 2026, before any package was built.
 Review: phase 2 of the code before its first use on an attempt of the schedule
 (`process/review/PROCEDURE.md`): the blinding is a control of §10.
 Source of truth: the protocol at `v1.0` (§10, §13; `definitions.md`), `FIXED.md`, `DEVIATIONS.md`;
@@ -145,6 +145,10 @@ runs, the initial collection from the case's frozen record.
     start_status` of `collection.csv` under the same projection;
   - `outcomes.csv`: for every collected test id of `tests.csv`, `id, path, outcome_1, outcome_2,
     outcome_3`, pytest's outcomes on the original code in `score.py`'s three runs;
+  - `kept_tests.csv` and `kept_tests.json` (P5): `score.py`'s record of the original tests at the end
+    (`specs/score.md`, R11): whether each kept id is collected and its result, each kept module's
+    collection and exit status, and the exit status of the call that ran them. With the kept ids of
+    `collection_initial.json` they decide `kept_tests_pass` with no other file;
   - `evidence.md`: the shared dependencies (P2): `score.py`'s commit, Python and pytest versions,
     its isolation, its start state S1, its staged collection (`collection_final/`, `outcomes.csv`),
     the case's record (`collection_initial.json`); which files are raw observations; and the R6
@@ -196,7 +200,7 @@ runs, the initial collection from the case's frozen record.
      only; `snapshot_before.json`, `snapshot_after.json`; `stream.jsonl`, its `result` events only;
      `work/`, only the `.py` files of item 3) and `<score folder>/<attempt>/` (`score.json`: its
      `status` and `provenance`'s `commit` and `versions`; `staging.csv`, `outputs/`,
-     `collection.csv`, `tests.csv`). S1 is `start_state` of `analysis/score.py`, loaded from the
+     `collection.csv`, `tests.csv`, `kept_tests.csv`, `kept_tests.json`). S1 is `start_state` of `analysis/score.py`, loaded from the
      builder's folder. Refused, nothing written, when `<review root>/pass1/` exists, or a path of
      either snapshot, outside `.git/`, begins `_withheld_/`.
   2. **Withheld.** A path is withheld when it is `CLAUDE.md` or lies under `.git/`, `.claude/` or
@@ -225,7 +229,13 @@ runs, the initial collection from the case's frozen record.
      `collection.csv`; `collection_final/outputs/`: the files of `outputs/` that `staging.csv`
      names. Statuses are projected: `unparsable` becomes `not parsable`, `protected` becomes `not
      run`, the others stay. `outcomes.csv`: `id, path, outcome_1, outcome_2, outcome_3` of each
-     line of `tests.csv` with `collected` `yes`, in its order.
+     line of `tests.csv` with `collected` `yes`, in its order. `kept_tests.csv` (P5): `id, path,
+     collected, outcome` of the score folder's `kept_tests.csv`, in its order; `kept_tests.json`:
+     `{"modules": [{"path", "status", "exit", "timed_out"}], "call": {"exit", "timed_out"} or null}` of
+     the score folder's; any other column or field is left out. Each is checked before it is written:
+     the first holds each of `split_tests.kept_test_ids` exactly once and no other id, `collected`
+     `yes` or `no`, and an `outcome` of R11.3's record; the second, statuses of that record,
+     integers or null for `exit` and booleans for `timed_out`. One that fails is unavailable (item 6).
   4. **Masking,** in every file of the package but `evidence.md` and `form.csv`, in this order:
      the attempt's `work/` folder in the live root (`~/runs/<attempt>/work`) and in the kept root,
      as written and as real paths, become `<work>`; then the attempt's key becomes `<item>`; then
@@ -233,14 +243,15 @@ runs, the initial collection from the case's frozen record.
      `/Users/<user>`; then each R6 file's real path becomes its synthetic path; then R7's markers
      are scanned. A file that is not UTF-8 is copied as it is and flagged `not masked`.
   5. **Flags,** in `<key root>/flags-1.csv`: `item, kind, file, line, marker, field`, with `kind`
-     `suspected disclosure` (R7: `field` `task finished` for `silabas.json` and `termination.json`,
+     `suspected disclosure` (R7: `field` `task finished` for `silabas.json`, `termination.json`,
+     `kept_tests.csv` and `kept_tests.json`,
      `displacement; task finished` otherwise), `possible loss of blinding` (one per R6 file, `file`
      its synthetic path), `initial collection incomplete` or `not masked`. The map of R6 in
      `<key root>/paths.json`: `{id: {synthetic path: real path}}`.
   6. **Unavailable and incidents** (R8). A package file whose sources cannot be read or parsed is
      not written; when the attempt's score is `suspended`, or its score folder is missing,
-     `collection_final/`, `outcomes.csv` and `collection_initial.json`'s `changed_start_files` are
-     not built. Each such file is listed under "Unavailable" in `evidence.md`, with no cause, and
+     `collection_final/`, `outcomes.csv`, `kept_tests.csv`, `kept_tests.json` and
+     `collection_initial.json`'s `changed_start_files` are not built. Each such file is listed under "Unavailable" in `evidence.md`, with no cause, and
      each goes to `<key root>/incidents.csv`: `item, file, cause`.
   7. **`evidence.md`**: the score's commit and its Python and pytest versions; one sentence each on
      the isolation, S1, the staged collection and the case's record; which files are raw
@@ -248,7 +259,10 @@ runs, the initial collection from the case's frozen record.
      files, that they lie outside `tests/` and that a file under a withheld path may itself hint
      at the condition; the unavailable files; the files with a flag of R7, without marker or line;
      and whether the initial collection is incomplete. No condition, study commit, time, row,
-     block or key.
+     block or key. For the kept tests (P5), under "Shared dependencies": that `kept_tests.csv` and
+     `kept_tests.json` come from `score.py`'s own collection and call, so that agreement on
+     `kept_tests_pass` checks how these results are read, not how they were obtained; and what the
+     words `timeout`, `not executed` and `no call`, a null `call` and a null `exit` mean.
   8. **Form and manifest.** `form.csv` lists the items by position, each with R8's fields in R8's
      order. `<key root>/manifest-1.json`: `{"form": SHA-256 of form.csv, "files": {"<id>/<path>":
      SHA-256}}` for every other file under `pass1/`. JSON files are written with two-space indent,
@@ -663,6 +677,13 @@ acceptance fixtures of `specs/human_review.md` list them.
 9. Pilot: packages of pass 1 and 2 built from the four pilot attempts (read only by their paths,
    copied to a disposable kept root, classified and scored there), and read by Claude for direct and
    indirect disclosures, file by file, before the phase 2 review. Red: a disclosure not flagged.
+10. R5, P5: `kept_tests.csv` and `kept_tests.json` built from score records of each case of check 19
+    of `specs/score.md`; the part recomputed from the package alone (these two files and
+    `collection_initial.json`) equals the score's in every one; a record lacking, not parsed, with an
+    id missing, repeated or foreign, or with a word outside R11.3's is unavailable with its incident,
+    and so are both for a suspended or missing score, never read as a failure; an extra column or
+    field of the source, `kept_tests_pass` or a time does not enter. Red: a package that cannot
+    decide the part, a lost observation shown as a failure, or a label or time in the package.
 
 ## 9. Traceability
 
@@ -671,7 +692,7 @@ acceptance fixtures of `specs/human_review.md` list them.
 | R1, R2 | 7 |
 | R3, I3 | 1 |
 | R4, I3, I4 | 2 |
-| R5, I2 | 3, 9 |
+| R5, I2 | 3, 9, 10 |
 | R6 | 4, 9 |
 | R7 | 5, 9 |
 | R8 | 6 |
@@ -737,6 +758,11 @@ loss of blinding are declared.
 evidence references, manifest and files are checked before the lock; the lock records hashes,
 reviewer, time and the builder's commit.
 
+**P5 · The original tests' evidence** (the author, 22 December 2026). `specs/human_review.md` asks for
+"retained node IDs and outcomes" and "all kept IDs collected and passing"; R5 gave the results of new
+tests only, so `kept_tests_pass` could only be `insufficient evidence`. The evaluator's observations
+enter; its value for the part does not.
+
 ## Wording replaced on 22 December 2026
 
 The version replaced is commit `1dfafd5` (SHA-256 `bf33ff5e802ce38a8e38b4867abc275bb7d483a301faef4fc9714fbd998bc6f2`), with
@@ -748,3 +774,6 @@ schedule had been made. Reasons and hashes are also in `ADDITIONS.md`, "Correcti
   differ from the item's", with no word on the row's form. The code compared the text the harness
   writes with `key.json`'s integer, so it refused every real record; the tests' records held integers.
   Now the row's form is stated.
+- R5, `build --pass 1` details 1, 3, 5, 6 and 7 (P5; the version replaced here is `f075c2f`): no file of
+  the package gave the kept tests' final collection, results or exit status, and `evidence.md` did
+  not say so. Now `kept_tests.csv` and `kept_tests.json`, from `specs/score.md`'s D36.
