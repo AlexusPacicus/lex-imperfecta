@@ -2433,6 +2433,16 @@ def pair_status(human: str, automatic: str) -> tuple[bool, bool, str]:
     raise Refused(f"a pair ({human!r}, {automatic!r}) is neither comparable nor excluded")
 
 
+def row_number(value) -> int | None:
+    """Join detail 2, the row's form: the schedule row `value` names, an integer from 1 or the text of
+    one in ASCII digits with no leading zero (as the harness writes it); None for anything else."""
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value if value >= 1 else None
+    if isinstance(value, str) and re.fullmatch(r"[1-9][0-9]*", value):
+        return int(value)
+    return None
+
+
 def flags_of(rows: list[dict], item: str, field: str) -> str:
     """Join detail 4: the `flags` cell of a phase 1 line: the rows of `flags-1.csv` (dicts) of `item`
     whose `kind` is one of FLAG_KINDS_JOINED and whose `field` is empty or names `field` (its words
@@ -2560,7 +2570,8 @@ def join(setup: Setup) -> tuple[Path, str, dict]:
         if not isinstance(provenance, dict) or not isinstance(score, dict):
             raise Refused(f"{c_name} has no provenance, or {s_name} is not a JSON object")
         for name, obj in ((c_name, provenance), (s_name, score)):
-            if obj.get("key") != attempt or obj.get("row") != item["row"] or obj.get("condition") != condition:
+            if obj.get("key") != attempt or row_number(item["row"]) != item["row"] \
+                    or row_number(obj.get("row")) != row_number(item["row"]) or obj.get("condition") != condition:
                 raise Refused(f"{name} is not of its item's attempt, row or condition")
         auto = {**automatic_pass1(score), **automatic_pass2(classification, writes, condition)}
         found = by_row.get(str(item["row"]), [])
