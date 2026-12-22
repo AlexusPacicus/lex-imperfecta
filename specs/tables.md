@@ -1,6 +1,10 @@
 # The companion tables and figures (Normative Specification)
 
-Status: DRAFT, 20 December 2026, written by Claude at the author's request before any experimental
+Status: implementation closed by the author on 22 December 2026, on synthetic data and the pilot only;
+no experimental result opened. Section 11's cycles 1 to 6 GREEN at `4980335`, `6d400f9`, `462e90d`,
+`b5857ef`, `9d6ef4b` and `e9acd55`, the corrective cycle of the T4 appendices at `59415cf`; cycle 7
+(check 11) run at `7e09395` and approved by the author (`process/testing/LEDGER.md`). Its history:
+draft of 20 December 2026, written by Claude at the author's request before any experimental
 result was opened. Revised the same day: the author approved the architecture (section 2) and the cycles
 (section 11), resolved M1–M14 as proposed in the first draft (`e4055fc`), and asked for four
 corrections (R2's valid attempts, acceptance criterion 7, M6 split, M14's dates checked against the
@@ -9,7 +13,7 @@ with the decision date apart from the first documentary record (`c39d4d2`); then
 (zero eligible pairs), M8 (convergence check, tolerances below) and the E1–E8 levels. It implements,
 without changing them, three documents committed unchanged by the author's authorisation in `c3370f3`
 (SHA-256 prefixes): `specs/reporting.md` `5b52a93d2928dd44`, `REPORT_TEMPLATE.md` `3350de7f5347de34`,
-`specs/binary_sensitivity.md` `ae92b4112bbfb4e2`. First TDD cycle authorised, synthetic data only.
+`specs/binary_sensitivity.md` `ae92b4112bbfb4e2`.
 Source of truth: the protocol at `v1.0`, `FIXED.md`, `DEVIATIONS.md`, `ERRATA.md`, then the three
 documents above, `specs/analysis.md`, `specs/human_review.md` and the producers' records. They prevail.
 Decisions are marked **[Mn]** and stated in section 10.

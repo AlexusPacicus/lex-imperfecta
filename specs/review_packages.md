@@ -1,8 +1,13 @@
 # The human review packages (Normative Specification)
 
 Status: revised 15 December 2026 with the author's P1–P4, before any attempt of the schedule was
-scored or classified and before the index was read. `draw` implemented (red `9b3bced`, green
-`d40fc11`); the other commands not yet. Draw frozen 16 December 2026 at `626ee54`, Python 3.11.6:
+scored or classified and before the index was read. All seven commands implemented, each GREEN
+(`process/testing/LEDGER.md`): `draw` `d40fc11`, `select` `0654397`,
+`build --pass 1` `311bb8a` (masking `847609b`), `lock` `2dfe462` and `2b54dbb`, `build --pass 2`
+`3a3fe29` (R9 revised, `44d75ae`; after the phase 2 review, `d344962`), `join` `a1588dd`, `verify`
+`e44f490`. Phase 2 closed by the author, 18 December 2026. Implementation closed by the author on
+22 December 2026, after cycle 7; no command but `draw` run on the schedule.
+Draw frozen 16 December 2026 at `626ee54`, Python 3.11.6:
 `draw.json` SHA-256 `67df114f7b821dfdc415718b9a08c9f1509a9937964c58a346748bbb112a09f4`, schedule
 SHA-256 `357217ddbab9da8d1cea4a4e8de12c7d89a27bf12370180095d1cbcc235edbbd`. No key yet.
 Decisions: D1–D7 proposed by Claude and P1–P4 by the author, 15 December 2026; D1–D7 approved as far

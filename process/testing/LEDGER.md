@@ -2890,3 +2890,26 @@ McNemar p and the bounds' denominators. A prediction with no heading, or with tw
 
 **Not covered.** A run of the schedule; the author's own reading of a package; a repeat discrepancy on real data (the
 pilots have none); values of the tables on real data beyond four rows, whose 42 cells are N.
+
+### Approval and limits (22 December 2026)
+
+The author approved cycle 7 and closed the implementation of the analysis. The status line of
+`specs/review_packages.md`, named above, is corrected, as are those of `specs/score.md` and `specs/tables.md`. The
+44 flags per package and the rules that raise them stay as they are; the custodian gets a grouped view, made outside
+the repository from a read-only copy of the record.
+
+What the two campaigns do not show:
+- **Four attempts, one per condition, all valid.** With real data there was no replacement within a condition, no
+  item of a full sample of 16, no suspended score, no repeat discrepancy and no unknown attempt. Those paths rest on
+  synthetic tests.
+- **R11.3's record.** `timeout`, `not executed`, `no call` and `unavailable` were checked on synthetic attempts.
+- **The forms** were filled by a script with invented values. The counts of agreement in campaign A say nothing
+  about how a person reads a package, how long it takes or how often two readings differ.
+- **Campaign B starts at the measures.** Its 80 rows did not pass through `classify.py`, the scoring of `score.py`,
+  the packages or `extract.py`, so no run of the whole chain has had 80 attempts: its time and disk use are not
+  measured (scoring the four pilots took 185 s).
+- **Seal, assessment and predictions** were fictitious. T3's reading of the real `protocol/PREDICTIONS.md` is
+  not tested: a heading other than the expected one would leave its cell empty with its cause.
+- **Repetition.** The four table stages were run twice; scoring and classifying, once each in this cycle.
+- **Not compared** between the two versions of `score.py`: `timings.json` and `raw/`.
+- **One machine,** the study's own, with one version of macOS, Python and pytest.

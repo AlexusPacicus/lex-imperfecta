@@ -1,6 +1,8 @@
 # The scoring (Normative Specification)
 
-Status: draft for phase 1, 11 December 2026, written before the first row of
+Status: implementation closed by the author on 22 December 2026, after cycle 7
+(`process/testing/LEDGER.md`); the code is `fa2e9ef`'s; no attempt of the schedule scored. Its
+history: draft for phase 1, 11 December 2026, written before the first row of
 `protocol/schedule.csv` ran; revised 14 December 2026, before `score.py` existed and before any
 attempt of the schedule was scored; section 10 GREEN at `856ea96` (`process/testing/LEDGER.md`), no
 attempt of the schedule scored; revised again on 14 December 2026 (D23–D30), before any attempt of
