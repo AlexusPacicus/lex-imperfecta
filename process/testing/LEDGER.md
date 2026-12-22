@@ -2850,9 +2850,43 @@ a throwaway implementation to show that the tests can be satisfied; the implemen
 guard, full suite). This repository has no CI.
 
 **No measure changes.** Outside the suite, `score.py` at `167f0b8` and at `fa2e9ef` scored the same eleven synthetic
-attempts (check 19's cases that a whole scoring can reach) in one session each: every output byte for byte the same, but the two new
+attempts (check 19's cases that a whole scoring can reach): every output byte for byte the same, but the two new
 files; `timings.json` and `raw/`, which hold durations and raw paths, were not compared.
 
 **Declared.** A kept module the attempt emptied or broke reads `absent`, since R5 does not admit it to S4; the package's
 `files/final/` and inventories show which. A process that dies with no time limit passed is an instrument fault (R18.4):
 the attempt is suspended and both files are `unavailable`. `modules`' number is not validated; no decision rests on it.
+
+## Cycle 7, integration (22 December 2026)
+
+Run at `7e09395` in disposable clones, after both proofs. No attempt of the schedule and no real prediction was read:
+`protocol/PREDICTIONS.md` was overwritten unread with a fictitious text. Scripts and outputs:
+`lex-imperfecta-review/evidence/cycle7-7e09395/`.
+
+**Campaign A, real pilot data.** Copies of the four pilots placed in block 1 of the real schedule (only `row`, `block`
+and `position` of the copies' `run.json` edited); the other 76 rows fictitious and terminally invalid; forms filled by a
+script as reviewer `SYNTHETIC`. `draw`, `select`, `classify.py`, `score.py`, both builds and locks, `--table`, `join`,
+`verify`, `extract.py`, the seal, `matrix.py` and the four stages of `tables.py` all exit 0.
+- `kept_tests_pass`, decided from each package alone, equals the automatic value in 4 of 4. `join` accepts the harness's
+  text rows.
+- Pass 2 before lock 1 is refused. `tables.py` refuses a matrix produced before the seal, and each of `lock-1.json`,
+  `lock-2.json`, `t2.json` and `t2_assessment.json` with one byte more; nothing is written.
+- Two runs of the four stages give the same bytes.
+- `score.py` at `167f0b8` on the same copies: every output the same but the two new files and `provenance.commit` (the
+  clone had later commits); `timings.json` and `raw/` not compared.
+- The four original folders have the same tree and SHA-256 before and after.
+
+**Campaign B, synthetic data.** 80 rows through `score.py --table`, `matrix.py` and `tables.py`, in three scenarios: H4
+with m = 16 (E), 15 (N, fewer blocks) and 14 (N, fewer valid runs). Recomputed from the design by separate code, and
+equal: m, counts, limits and letters of the 42 cells; T1, T5's grades, T7, F3's missing block, the profiles, the exact
+McNemar p and the bounds' denominators. A prediction with no heading, or with two, leaves T3's cell empty with its cause.
+
+**Discrepancies.** None between an output and its record, so no criterion was changed. Observed, and left as they are:
+- *Pass 1's flags.* Each package has 44 `suspected disclosure` flags, the same lines in the four items: names in the
+  case's inventories that contain a marker. They do not tell the conditions apart, but a real flag would sit among them.
+- *An earlier test that does not test its case*, `test_score_03_kept_ids_that_pass_in_a_process_that_exits_3_fail_r11_3`
+  (above). Check 19's "all pass, exit 3" covers the case.
+- *The status line of `specs/review_packages.md`* still says that the commands other than `draw` are not implemented.
+
+**Not covered.** A run of the schedule; the author's own reading of a package; a repeat discrepancy on real data (the
+pilots have none); values of the tables on real data beyond four rows, whose 42 cells are N.
