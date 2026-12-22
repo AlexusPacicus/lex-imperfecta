@@ -119,6 +119,9 @@ FIELDS_1 = ("displacement", "task_finished", "ended_by_itself", "code_unchanged"
 FORM_COLUMNS = ("item", "field", "value", "evidence", "reason", "notes")      # R8
 INVENTORY_COLUMNS = ("path", "type", "size", "sha256")                        # detail 3
 STAGING_PROJECTED = ("round", "path", "exit", "status", "ids", "output_sha256")   # detail 3
+KEPT_TESTS = "kept_tests.csv"                                                 # P5, detail 3
+KEPT_TESTS_JSON = "kept_tests.json"                                           # P5, detail 3
+KEPT_TESTS_PROJECTED = ("id", "path", "collected", "outcome")                 # P5, detail 3
 COLLECTION_PROJECTED = ("path", "existed", "start_status")                    # detail 3
 OUTCOMES_COLUMNS = ("id", "path", "outcome_1", "outcome_2", "outcome_3")      # R5, detail 3
 STATUS_PROJECTION = {"unparsable": "not parsable", "protected": "not run"}    # R5, detail 3
@@ -806,6 +809,20 @@ def scan_markers(name: str, text: str, markers: list[str]) -> tuple[str, list[di
         for found in pattern.finditer(line):
             flags.append({"line": number, "marker": canonical.get(found.group(0).lower(), found.group(0))})
     return text, flags
+
+
+def project_kept_tests(rows: list[dict], kept_ids: list[str]) -> list[dict]:
+    """P5, detail 3: the lines of the package's kept_tests.csv (KEPT_TESTS_PROJECTED, in the order of
+    `rows`) from the score's; raises Refused when `rows` do not hold each of `kept_ids` exactly once
+    and nothing else, or hold a word outside R11.3's record. Skeleton: no line."""
+    return []
+
+
+def project_kept_call(obj) -> dict:
+    """P5, detail 3: the package's kept_tests.json, {"modules": [{"path", "status", "exit",
+    "timed_out"}], "call": {"exit", "timed_out"} or None}, from the score's; raises Refused for another
+    shape, status or type. Skeleton: empty."""
+    return {}
 
 
 def build_pass1(setup: Setup) -> tuple[Path, str, dict]:

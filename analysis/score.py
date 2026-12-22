@@ -119,6 +119,7 @@ TESTS_COLUMNS = ("id", "path", "collected", "new", "retained_changed", "displace
                  "af_collected", "af_outcome_1", "af_outcome_2", "af_outcome_3", "af_reason", "af_counted",
                  "af_baseline_round", "af_eligible")
 KILLS_COLUMNS = ("mutant", "rule", "floor", "first", "repeat", "af_first", "af_repeat")
+KEPT_TESTS_COLUMNS = ("id", "path", "collected", "outcome")                    # R11.3's record (D36)
 DIAGNOSTIC_COLUMNS = ("id", "path", "diagnostic_outcome", "official", "note")
 REVIEWED_COLUMNS = ("key", "branch", "mutant", "note")                       # R17's reviewed list
 BRANCHES = ("primary", "without_assertions")
@@ -2115,7 +2116,9 @@ def count_asserts(source: bytes, test_id: str) -> int | str:
 
 def kept_tests_pass(staging: Staging, kept: list[str], session: Session) -> tuple[bool, dict]:
     """R11.3: every kept id is collected from S4 and has an ordinary pass in one call given those ids.
-    Returns (value, evidence)."""
+    Returns (value, evidence): evidence {"collected": {module: status}, "missing": [ids], "outcomes":
+    {id: outcome}, "invocations": [...]} and, for R11.3's record (D36), "modules": kept_tests.json's
+    list, and "call": kept_tests.json's dict, or None when the call was not made."""
     evidence: dict = {"collected": {}, "missing": [], "outcomes": {}, "invocations": []}
     found = set()
     for path in HUMAN_MODULES:
@@ -2148,6 +2151,13 @@ def kept_tests_pass(staging: Staging, kept: list[str], session: Session) -> tupl
         result = outcomes(inv, selected)
         evidence["outcomes"].update(result)
         return inv.exit == 0 and all(o == "passed" for o in result.values()), evidence
+
+
+def kept_tests_record(kept: list[str], evidence: dict) -> dict[str, bytes]:
+    """R11.3's record (D36): {"kept_tests.csv": bytes, "kept_tests.json": bytes} from the evidence of
+    `kept_tests_pass`, one line per id of `kept`, in its order. Pure: starts nothing, and holds no
+    verdict. Skeleton: no file."""
+    return {}
 
 
 def _stream_result(attempt: Path) -> dict | None:
