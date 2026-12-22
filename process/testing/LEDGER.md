@@ -2791,3 +2791,23 @@ evidence and refuses a leak it does not hold.
 --suite analysis/tests`: exit 0; 24 red entries fail at the base and pass at the final commit, each alone, 13 guard entries pass
 at both, the full suite passes at the final. Log: `~/Documents/NGI/lex-imperfecta-review/evidence/verify-tables5b-1-59415cf.txt`.
 The repository has no CI.
+
+## analysis/tests, the join (the row's form)
+
+`analysis/tests/test_spec_join_row.py` (55 cases; `process/testing/red_green_join_row.json`: JR01–JR04 red, 11 node ids; JR05–JR07 guard, 44) covers `join` detail 2, "The row's form" (22 December 2026), and the row part of check 8, end to end on `join_builders`' synthetic worlds, against the present `analysis/review_packages.py`. Written blind.
+
+- **JR01–JR03 (red).** One world joined with integer rows, then joined again with only `row` rewritten as text in the classification, the score or both: `agreement.csv` byte for byte the same, `agreement.json` the same but for the digests of the rewritten files. Text rows in both files through `main` and through the command line (exit 0, the two output lines). The row 1 as text. Catches: a harness record refused, or a different output for it.
+- **JR04 (red).** A JSON `12.0`, and `true` where the row is 1, in either file, refused with nothing written. The present code accepts both (Python equality).
+- **JR05 (guard).** Another row (33, another item's), as text or integer, in either file.
+- **JR06 (guard).** Forms that are no row: space before or after, newline after, leading zero, plus, minus, `12.0` as text, empty, `1e1`, `1.2e1`, `1_2`, full-width, Arabic-Indic and superscript digits, null, two lists, a missing key. Catches a green that converts with `int()` or `float()`, or matches with `$`.
+- **JR07 (guard).** Another `key` or `condition` while both rows are text.
+
+Each refusal is checked through the function and the command line (exit 2, empty stdout, the whole state unchanged), and then the changed field is put back and the same world must join, so no refusal message is relied on.
+
+**Red.** 11 failed, 44 passed; the 11 are all `AssertionError` (7: `join` refused a text row, five as "join refused: … row or condition" and two as exit 2 instead of 0; 4: "join accepted the world instead of refusing it"). The 395 cases of `test_spec_join.py` pass.
+
+**Guards shown red** on throwaway copies of the tree with a mutated module (outside the repository): with no row comparison, all of JR05 and JR06; with `int(float(v))`, 20 of JR06's 36 (spaces, newline, leading zero, plus, `12.0`, `1.2e1`, `1_2`, full-width, Arabic-Indic); with a correct row reading and no key or condition comparison, all of JR07. A correct row reading alone passes all 55, so the tests can be satisfied.
+
+**The shared world.** `join_builders`' `score_json` and `classification_json` still write the row as an integer: making text the default would turn the earlier success tests red at this cycle's base without adding a case. The harness writes text, so the default could move to text in the green, recorded as a changed builder.
+
+Left untested: `0`, a negative or very large integer as the row (none can equal an item's row); the row's form in `key.json` (the record says it holds an integer) and in `measures.csv`; the wording of the refusal; real data.

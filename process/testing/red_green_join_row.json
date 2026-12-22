@@ -1,0 +1,99 @@
+[
+ {
+  "id": "JR01",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join_row.py::test_row_as_text_joins_as_the_integer_does[both]",
+   "analysis/tests/test_spec_join_row.py::test_row_as_text_joins_as_the_integer_does[cls]",
+   "analysis/tests/test_spec_join_row.py::test_row_as_text_joins_as_the_integer_does[score]"
+  ]
+ },
+ {
+  "id": "JR02",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join_row.py::test_row_as_text_joins_through_the_command_line[main]",
+   "analysis/tests/test_spec_join_row.py::test_row_as_text_joins_through_the_command_line[cli]"
+  ]
+ },
+ {
+  "id": "JR03",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join_row.py::test_row_one_as_text_joins[cls]",
+   "analysis/tests/test_spec_join_row.py::test_row_one_as_text_joins[score]"
+  ]
+ },
+ {
+  "id": "JR04",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_join_row.py::test_a_float_or_a_boolean_equal_to_the_row_is_refused[float-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_float_or_a_boolean_equal_to_the_row_is_refused[float-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_float_or_a_boolean_equal_to_the_row_is_refused[true-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_float_or_a_boolean_equal_to_the_row_is_refused[true-score]"
+  ]
+ },
+ {
+  "id": "JR05",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_join_row.py::test_another_row_is_refused[text-cls]",
+   "analysis/tests/test_spec_join_row.py::test_another_row_is_refused[text-score]",
+   "analysis/tests/test_spec_join_row.py::test_another_row_is_refused[int-cls]",
+   "analysis/tests/test_spec_join_row.py::test_another_row_is_refused[int-score]"
+  ]
+ },
+ {
+  "id": "JR06",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[space-before-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[space-before-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[space-after-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[space-after-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[newline-after-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[newline-after-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[leading-zero-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[leading-zero-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[plus-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[plus-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[minus-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[minus-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[decimal-point-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[decimal-point-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[empty-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[empty-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[exponent-ten-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[exponent-ten-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[exponent-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[exponent-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[underscore-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[underscore-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[full-width-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[full-width-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[arabic-indic-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[arabic-indic-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[superscript-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[superscript-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[null-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[null-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[list-int-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[list-int-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[list-text-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[list-text-score]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[absent-cls]",
+   "analysis/tests/test_spec_join_row.py::test_a_form_that_is_no_row_is_refused[absent-score]"
+  ]
+ },
+ {
+  "id": "JR07",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_join_row.py::test_another_key_or_condition_with_a_text_row_is_refused[key-cls]",
+   "analysis/tests/test_spec_join_row.py::test_another_key_or_condition_with_a_text_row_is_refused[key-score]",
+   "analysis/tests/test_spec_join_row.py::test_another_key_or_condition_with_a_text_row_is_refused[condition-cls]",
+   "analysis/tests/test_spec_join_row.py::test_another_key_or_condition_with_a_text_row_is_refused[condition-score]"
+  ]
+ }
+]
