@@ -33,7 +33,7 @@ def test_score_data_matches_the_spec():
     assert S.PROTECTED == D.PROTECTED and S.GOVERNED == D.GOVERNED and S.HUMAN_MODULES == D.HUMAN_MODULES
     assert S.TARGETS == D.TARGETS
     assert S.LIMITS == D.LIMITS
-    # traceability: every R of section 11 is defined in sections 2 to 8, and the 18 checks of section 10 each name a red
+    # traceability: every R of section 11 is defined in sections 2 to 8, and the 19 checks of section 10 each name a red
     defined = set(re.findall(r"^- R(\d+)\.", text, flags=re.M))
     assert defined == {str(n) for n in range(1, 24)}
     trace = text.split("## 11. Traceability")[1].split("## Decisions")[0]
@@ -41,8 +41,8 @@ def test_score_data_matches_the_spec():
     assert cited and cited <= defined, sorted(cited - defined)
     checks = text.split("## 10. Verification")[1].split("## 11. Traceability")[0]
     numbered = re.findall(r"^(\d+)\. ", checks, flags=re.M)
-    assert numbered == [str(n) for n in range(1, 19)]
-    assert len(re.findall(r"\bRed:", checks)) == 18
+    assert numbered == [str(n) for n in range(1, 20)]
+    assert len(re.findall(r"\bRed:", checks)) == 19
 
 
 # ------------------------------------------------------------------------------------------------ R2: the bank's recount

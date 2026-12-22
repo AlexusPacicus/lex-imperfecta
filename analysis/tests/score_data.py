@@ -29,7 +29,7 @@ GOVERNED = ("tests/**", ".actuarii.json")
 HUMAN_MODULES = ("tests/test_syllables.py", "tests/test_parameters.py")
 TARGETS = ("word_stress", "word_stresses", "stress_type")
 OUTPUT_FILES = ("delta.csv", "staging.csv", "collection.csv", "tests.csv", "kills.csv", "diagnostic.csv",
-                "invocations.jsonl", "timings.json", "score.json")
+                "kept_tests.csv", "kept_tests.json", "invocations.jsonl", "timings.json", "score.json")
 
 # ---- R2 at the freeze, and check 18
 FREEZE = {"ids": 188, "floor": 34, "reference": 180, "breadth": ["Adverbs in -mente", "Classification",

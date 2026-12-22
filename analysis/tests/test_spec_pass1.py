@@ -115,13 +115,14 @@ def test_pass1_data_matches_the_spec(tmp_path, M, p1_template):
     sk = B.load_module(REPO, "review_packages_skeleton_for_the_pass1_guard")
     for name in ("PASS1", "WITHHELD_FOLDERS", "WITHHELD_FILES", "SYNTHETIC", "MARKERS", "MARKER_FILES", "CASE_RECORD", "FIELDS_1",
                  "FORM_COLUMNS", "INVENTORY_COLUMNS", "STAGING_PROJECTED", "COLLECTION_PROJECTED", "OUTCOMES_COLUMNS",
-                 "STATUS_PROJECTION", "FLAG_COLUMNS", "INCIDENT_COLUMNS", "FLAGS_1", "PATHS", "INCIDENTS", "MANIFEST_1"):
+                 "KEPT_TESTS", "KEPT_TESTS_JSON", "KEPT_TESTS_PROJECTED", "STATUS_PROJECTION", "FLAG_COLUMNS", "INCIDENT_COLUMNS", "FLAGS_1", "PATHS", "INCIDENTS", "MANIFEST_1"):
         assert getattr(sk, name) == getattr(PD, name), name
     assert (sk.SEED, sk.CONDITIONS, sk.KEY) == (PD.SEED, PD.CONDITIONS, PD.KEY)
     score = _load_score()
     assert score.STAGING_COLUMNS == PD.SCORE_STAGING_COLUMNS
     assert score.COLLECTION_COLUMNS == PD.SCORE_COLLECTION_COLUMNS
     assert score.TESTS_COLUMNS == PD.SCORE_TESTS_COLUMNS
+    assert score.KEPT_TESTS_COLUMNS == PD.SCORE_KEPT_TESTS_COLUMNS
     assert score.STATUSES == PD.SCORE_STATUSES
     assert set(PD.STATUS_PROJECTION) <= set(PD.SCORE_STATUSES)
     assert set(PD.STAGING_PROJECTED) <= set(PD.SCORE_STAGING_COLUMNS)
@@ -675,7 +676,8 @@ def test_pass1_each_package_holds_exactly_the_listed_files(rich, name):
 KINDS = {"inventories": lambda p: p.startswith("inventory_"), "files": lambda p: p.startswith("files/"),
          "silabas.json": lambda p: p == "silabas.json", "termination.json": lambda p: p == "termination.json",
          "collection_initial.json": lambda p: p == "collection_initial.json",
-         "collection_final": lambda p: p.startswith("collection_final/"), "outcomes.csv": lambda p: p == "outcomes.csv"}
+         "collection_final": lambda p: p.startswith("collection_final/"), "outcomes.csv": lambda p: p == "outcomes.csv",
+         "kept_tests": lambda p: p.startswith("kept_tests.")}
 
 
 @pytest.mark.parametrize("name", ITEMS)
@@ -1287,7 +1289,7 @@ def test_pass1_evidence_lists_the_files_a_suspension_or_a_missing_score_makes_un
     text = unavail.files[name]["evidence.md"].decode("utf-8")
     section = P.unavailable_section(text)
     assert section.strip(), "no Unavailable section"
-    for needle in ("collection_final", "outcomes.csv", "changed_start_files"):
+    for needle in ("collection_final", "outcomes.csv", "kept_tests.csv", "kept_tests.json", "changed_start_files"):
         assert needle in section, needle
     for word in ("suspend", "fault", "zz"):
         assert word not in text.lower(), word
@@ -1321,7 +1323,7 @@ def test_pass1_incidents_go_to_the_key_root_with_item_file_and_cause(unavail):
     assert set(by_item) == {unavail.by[n].id for n in ("plain2", "plain3", "plain4", "plain5")}
     for n in ("plain2", "plain3"):
         files = " ".join(by_item[unavail.by[n].id])
-        for needle in ("collection_final", "outcomes.csv", "changed_start_files"):
+        for needle in ("collection_final", "outcomes.csv", "kept_tests.csv", "kept_tests.json", "changed_start_files"):
             assert needle in files, (n, needle)
     assert len(by_item[unavail.by["plain4"].id]) == 1 and by_item[unavail.by["plain4"].id][0].endswith("termination.json")
     assert sorted(f.rsplit("/", 1)[-1] for f in by_item[unavail.by["plain5"].id]) == ["test_gone.py", "test_link.py", "test_plain.py"]

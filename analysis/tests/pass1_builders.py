@@ -2,7 +2,7 @@
 (a temporary git repository holding copies of analysis/review_packages.py, analysis/score.py, protocol/schedule.csv and
 specs/review_packages.md, a synthetic case/, conditions/ and case.provenance.json, committed), synthetic kept attempts
 (`<kept root>/<key>/`: run.json, both snapshots, stream.jsonl, work/ and files the package must never carry), a synthetic score
-folder (`<score>/<key>/`: score.json, staging.csv, collection.csv, tests.csv, outputs/), a key.json whose SHA-256 is written into
+folder (`<score>/<key>/`: score.json, staging.csv, collection.csv, tests.csv, kept_tests.csv, kept_tests.json, outputs/), a key.json whose SHA-256 is written into
 the status line of the temporary record, and the independent reference of what each item's package holds, computed below from
 the record's words and never by the module. Every sentinel that must not reach a package starts with `ZZ`."""
 from __future__ import annotations
@@ -154,6 +154,9 @@ class Att:
     work_missing: tuple = ()
     after_entries: dict = field(default_factory=dict)    # path -> entry (None removes) of snapshot_after.json
     before_entries: dict = field(default_factory=dict)
+    kept: list | None = None                             # rows of kept_tests.csv; None: every kept id collected and passed
+    kept_obj: dict | None = None                         # kept_tests.json; None: both modules collected, the call exit 0
+    kept_raw: dict = field(default_factory=dict)         # file name -> bytes written as they are, or None: not written
 
 
 def fmt(text, w, att: Att) -> str:
@@ -257,6 +260,30 @@ def write_kept(w, att: Att) -> None:
         (d / rel).write_text(text, encoding="utf-8")
 
 
+def kept_rows(att: Att) -> list[dict]:
+    """The score folder's kept_tests.csv (specs/score.md, R11's record)."""
+    if att.kept is not None:
+        return att.kept
+    return [{"id": i, "path": i.split("::")[0], "collected": "yes", "outcome": "passed"} for i in KEPT_IDS]
+
+
+def kept_object(att: Att) -> dict:
+    """The score folder's kept_tests.json."""
+    if att.kept_obj is not None:
+        return att.kept_obj
+    return {"modules": [{"path": p, "status": "collected", "exit": 0, "timed_out": False}
+                        for p in ("tests/test_syllables.py", "tests/test_parameters.py")],
+            "call": {"exit": 0, "timed_out": False}}
+
+
+def kept_source(att: Att) -> dict[str, bytes]:
+    """The two files as score.py writes them (LF CSV; JSON as score.json), then `kept_raw` over them."""
+    out = {"kept_tests.csv": csv_text(PD.SCORE_KEPT_TESTS_COLUMNS, kept_rows(att)).encode("utf-8"),
+           "kept_tests.json": (json.dumps(kept_object(att), indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")}
+    out.update(att.kept_raw)
+    return {name: data for name, data in out.items() if data is not None}
+
+
 def output_texts(w, att: Att) -> dict[str, str]:
     """label -> the normalised output's text (tokens resolved)."""
     return {label: fmt(text, w, att) for label, text in att.outputs.items()}
@@ -313,6 +340,9 @@ def write_score(w, att: Att) -> None:
     (d / "staging.csv").write_text(csv_text(PD.SCORE_STAGING_COLUMNS, resolved(att.staging, w, att)), encoding="utf-8")
     (d / "collection.csv").write_text(csv_text(PD.SCORE_COLLECTION_COLUMNS, att.collection), encoding="utf-8")
     (d / "tests.csv").write_text(csv_text(PD.SCORE_TESTS_COLUMNS, att.tests), encoding="utf-8")
+    if att.score == "scored":                            # a suspended attempt has neither file (R22)
+        for name, data in kept_source(att).items():
+            (d / name).write_bytes(data)
     for label, sha in output_shas(w, att).items():
         (d / "outputs" / f"{sha}.txt").write_text(output_texts(w, att)[label], encoding="utf-8")
     (d / "outputs" / ("ZZ" + "9" * 62 + ".txt")).write_text("ZZUNNAMED output no staging row names\n", encoding="utf-8")
@@ -683,7 +713,8 @@ def r_hits(text: str, markers: list[str]) -> list[tuple[int, str]]:
 
 
 def r_flag_field(name: str) -> str:
-    return PD.FIELD_TASK if name in ("silabas.json", "termination.json") else PD.FIELD_BOTH
+    return PD.FIELD_TASK if name in ("silabas.json", "termination.json", "kept_tests.csv", "kept_tests.json") \
+        else PD.FIELD_BOTH
 
 
 @dataclass
@@ -738,7 +769,7 @@ def ref_item(w, att: Att, *, mask_comments: bool = True, mask_order_home_first: 
         incomplete = any(c["start_status"] == "collected" for c in changed)
         ci["initial_collection_incomplete"] = incomplete
     else:
-        unavailable += ["collection_final/", "outcomes.csv", "changed_start_files"]
+        unavailable += ["collection_final/", "outcomes.csv", "kept_tests.csv", "kept_tests.json", "changed_start_files"]
         ci["initial_collection_incomplete"] = False
     pre["collection_initial.json"] = json_text(ci).encode()
     if scored:
@@ -753,6 +784,12 @@ def ref_item(w, att: Att, *, mask_comments: bool = True, mask_order_home_first: 
                 pre[f"collection_final/outputs/{sha}.txt"] = texts[label].encode()
         pre["outcomes.csv"] = csv_text(PD.OUTCOMES_COLUMNS, [{c: r[c] for c in PD.OUTCOMES_COLUMNS} for r in tests
                                                               if r["collected"] == "yes"]).encode()
+        pre["kept_tests.csv"] = csv_text(PD.KEPT_TESTS_PROJECTED, [{c: r[c] for c in PD.KEPT_TESTS_PROJECTED}
+                                                                  for r in kept_rows(att)]).encode()
+        obj = kept_object(att)
+        pre["kept_tests.json"] = json_text({
+            "modules": [{k: m[k] for k in ("path", "status", "exit", "timed_out")} for m in obj["modules"]],
+            "call": None if obj["call"] is None else {k: obj["call"][k] for k in ("exit", "timed_out")}}).encode()
     markers = r_markers(w.repo)
     files: dict[str, bytes] = {}
     flags: list = []

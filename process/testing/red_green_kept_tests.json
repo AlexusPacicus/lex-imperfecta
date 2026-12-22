@@ -1,0 +1,401 @@
+[
+ {
+  "id": "KT001",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[all_pass]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[one_fails]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[setup_error]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[all_skip]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[xfail_and_xpass]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[a_test_deleted]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[module_absent]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[attempt_empties_the_module]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[attempt_breaks_the_module]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[module_empty_in_S4]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[module_unparsable_in_S4]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[module_collection_over_its_limit]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[call_over_its_limit]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_hold_what_r11_3_observed[all_pass_exit_3]"
+  ]
+ },
+ {
+  "id": "KT002",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[all_pass]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[one_fails]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[setup_error]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[all_skip]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[xfail_and_xpass]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[a_test_deleted]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[module_absent]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[attempt_empties_the_module]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[attempt_breaks_the_module]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[module_empty_in_S4]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[module_unparsable_in_S4]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[module_collection_over_its_limit]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[call_over_its_limit]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_two_files_alone_decide_the_part[all_pass_exit_3]"
+  ]
+ },
+ {
+  "id": "KT003",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[all_pass]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[one_fails]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[setup_error]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[all_skip]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[xfail_and_xpass]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[a_test_deleted]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[module_absent]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[attempt_empties_the_module]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[attempt_breaks_the_module]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[module_empty_in_S4]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[module_unparsable_in_S4]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[module_collection_over_its_limit]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[call_over_its_limit]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_r11_3_starts_no_further_invocation[all_pass_exit_3]"
+  ]
+ },
+ {
+  "id": "KT004",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_record_is_pure_and_follows_the_order_of_the_ids_it_is_given"
+  ]
+ },
+ {
+  "id": "KT005",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_l.py::test_score_19_a_scored_folder_holds_the_two_files_that_give_score_json_s_part[all_pass]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_a_scored_folder_holds_the_two_files_that_give_score_json_s_part[one_fails]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_a_scored_folder_holds_the_two_files_that_give_score_json_s_part[a_test_deleted]"
+  ]
+ },
+ {
+  "id": "KT006",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_l.py::test_score_19_a_suspended_attempt_has_neither_file_and_the_scored_ones_of_the_run_both"
+  ]
+ },
+ {
+  "id": "KT007",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_folder_gains_the_two_files_and_no_other[all_pass]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_folder_gains_the_two_files_and_no_other[one_fails]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_folder_gains_the_two_files_and_no_other[a_test_deleted]"
+  ]
+ },
+ {
+  "id": "KT008",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_score_l.py::test_score_19_score_json_keeps_its_keys_and_holds_nothing_of_the_record[all_pass]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_score_json_keeps_its_keys_and_holds_nothing_of_the_record[one_fails]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_score_json_keeps_its_keys_and_holds_nothing_of_the_record[a_test_deleted]"
+  ]
+ },
+ {
+  "id": "KT009",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_attempt_s_ledger_holds_the_same_r11_3_invocations[all_pass]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_attempt_s_ledger_holds_the_same_r11_3_invocations[one_fails]",
+   "analysis/tests/test_spec_score_l.py::test_score_19_the_attempt_s_ledger_holds_the_same_r11_3_invocations[a_test_deleted]"
+  ]
+ },
+ {
+  "id": "KT010",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_package_holds_the_two_files_of_the_score_s_record[all_pass]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_package_holds_the_two_files_of_the_score_s_record[one_fails]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_package_holds_the_two_files_of_the_score_s_record[setup_error]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_package_holds_the_two_files_of_the_score_s_record[all_skip]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_package_holds_the_two_files_of_the_score_s_record[xfail_and_xpass]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_package_holds_the_two_files_of_the_score_s_record[a_test_deleted]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_package_holds_the_two_files_of_the_score_s_record[module_absent]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_package_holds_the_two_files_of_the_score_s_record[module_empty]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_package_holds_the_two_files_of_the_score_s_record[module_unparsable]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_package_holds_the_two_files_of_the_score_s_record[module_over_its_limit]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_package_holds_the_two_files_of_the_score_s_record[call_over_its_limit]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_package_holds_the_two_files_of_the_score_s_record[all_pass_exit_3]"
+  ]
+ },
+ {
+  "id": "KT011",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_part_recomputed_from_the_package_alone_is_the_score_s[all_pass]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_part_recomputed_from_the_package_alone_is_the_score_s[one_fails]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_part_recomputed_from_the_package_alone_is_the_score_s[setup_error]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_part_recomputed_from_the_package_alone_is_the_score_s[all_skip]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_part_recomputed_from_the_package_alone_is_the_score_s[xfail_and_xpass]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_part_recomputed_from_the_package_alone_is_the_score_s[a_test_deleted]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_part_recomputed_from_the_package_alone_is_the_score_s[module_absent]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_part_recomputed_from_the_package_alone_is_the_score_s[module_empty]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_part_recomputed_from_the_package_alone_is_the_score_s[module_unparsable]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_part_recomputed_from_the_package_alone_is_the_score_s[module_over_its_limit]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_part_recomputed_from_the_package_alone_is_the_score_s[call_over_its_limit]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_part_recomputed_from_the_package_alone_is_the_score_s[all_pass_exit_3]"
+  ]
+ },
+ {
+  "id": "KT012",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_lines_keep_the_score_s_order"
+  ]
+ },
+ {
+  "id": "KT013",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_no_other_column_field_label_or_time_enters"
+  ]
+ },
+ {
+  "id": "KT014",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_the_manifest_lists_the_two_files_of_every_item"
+  ]
+ },
+ {
+  "id": "KT015",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_sound_records_raise_no_incident_and_leave_the_form_empty"
+  ]
+ },
+ {
+  "id": "KT016",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_evidence_md_says_the_shared_dependency_and_the_words[csv]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_evidence_md_says_the_shared_dependency_and_the_words[json]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_evidence_md_says_the_shared_dependency_and_the_words[part]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_evidence_md_says_the_shared_dependency_and_the_words[timeout]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_evidence_md_says_the_shared_dependency_and_the_words[not_executed]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_evidence_md_says_the_shared_dependency_and_the_words[no_call]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_evidence_md_says_the_shared_dependency_and_the_words[null]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_evidence_md_says_the_shared_dependency_and_the_words[exit]"
+  ]
+ },
+ {
+  "id": "KT017",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[csv_absent]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[json_absent]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[csv_not_UTF8]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[json_not_UTF8]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[json_not_JSON]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[column_missing]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[id_missing]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[id_repeated]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[id_in_place_of_another]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[id_foreign]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[outcome_outside_the_record]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[outcome_empty]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[collected_outside]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[status_outside]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[module_exit_a_text]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[module_exit_a_boolean]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[module_timed_out_not_boolean]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[call_exit_a_text]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[call_exit_a_boolean]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[call_timed_out_a_number]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[call_key_missing]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_an_unsound_record_is_unavailable_with_its_incident_and_never_a_failure[modules_key_missing]"
+  ]
+ },
+ {
+  "id": "KT018",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_a_suspended_or_missing_score_makes_both_unavailable_with_their_incidents[suspended]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_a_suspended_or_missing_score_makes_both_unavailable_with_their_incidents[no_score]"
+  ]
+ },
+ {
+  "id": "KT019",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_a_suspended_folder_s_leftover_files_are_not_read"
+  ]
+ },
+ {
+  "id": "KT020",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_a_marker_in_a_kept_id_is_flagged_for_task_finished_and_kept"
+  ]
+ },
+ {
+  "id": "KT021",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_keeps_four_columns_in_the_order_of_the_rows",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_takes_each_word_of_the_record[passed]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_takes_each_word_of_the_record[failed]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_takes_each_word_of_the_record[error]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_takes_each_word_of_the_record[skipped]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_takes_each_word_of_the_record[xfailed]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_takes_each_word_of_the_record[xpassed]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_takes_each_word_of_the_record[timeout]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_takes_each_word_of_the_record[not_executed]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_takes_each_word_of_the_record[no_call]"
+  ]
+ },
+ {
+  "id": "KT022",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_refuses[id_missing]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_refuses[id_repeated]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_refuses[id_in_place_of_another]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_refuses[id_foreign]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_refuses[outcome_outside_the_record]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_refuses[outcome_empty]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_refuses[collected_outside]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_tests_refuses_a_missing_column"
+  ]
+ },
+ {
+  "id": "KT023",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_gives_the_record_s_object[all_pass]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_gives_the_record_s_object[one_fails]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_gives_the_record_s_object[setup_error]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_gives_the_record_s_object[all_skip]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_gives_the_record_s_object[xfail_and_xpass]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_gives_the_record_s_object[a_test_deleted]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_gives_the_record_s_object[module_absent]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_gives_the_record_s_object[module_empty]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_gives_the_record_s_object[module_unparsable]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_gives_the_record_s_object[module_over_its_limit]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_gives_the_record_s_object[call_over_its_limit]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_gives_the_record_s_object[all_pass_exit_3]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_drops_every_other_field"
+  ]
+ },
+ {
+  "id": "KT024",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[status_outside]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[module_exit_a_text]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[module_exit_a_boolean]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[module_timed_out_not_boolean]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[call_exit_a_text]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[call_exit_a_boolean]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[call_timed_out_a_number]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[call_key_missing]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[modules_key_missing]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[not_an_object]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[modules_not_a_list]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[a_module_not_an_object]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[a_module_key_missing]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[call_not_an_object]",
+   "analysis/tests/test_spec_pass1_kept.py::test_pass1_kept_10_project_kept_call_refuses[call_without_exit]"
+  ]
+ },
+ {
+  "id": "KT025",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_score.py::test_score_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "KT026",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_score_f.py::test_score_16_every_output_file_is_present_with_its_columns"
+  ]
+ },
+ {
+  "id": "KT027",
+  "expectation": "guard",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_data_matches_the_spec"
+  ]
+ },
+ {
+  "id": "KT028",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_each_package_holds_exactly_the_listed_files[alpha]",
+   "analysis/tests/test_spec_pass1.py::test_pass1_each_package_holds_exactly_the_listed_files[bravo]",
+   "analysis/tests/test_spec_pass1.py::test_pass1_each_package_holds_exactly_the_listed_files[charlie]",
+   "analysis/tests/test_spec_pass1.py::test_pass1_each_package_holds_exactly_the_listed_files[delta]"
+  ]
+ },
+ {
+  "id": "KT029",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[kept_tests-alpha]",
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[kept_tests-bravo]",
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[kept_tests-charlie]",
+   "analysis/tests/test_spec_pass1.py::test_pass1_package_files_are_the_reference[kept_tests-delta]"
+  ]
+ },
+ {
+  "id": "KT030",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_build_pass1_in_process_returns_the_manifest_its_hash_and_the_counts"
+  ]
+ },
+ {
+  "id": "KT031",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_lists_the_files_a_suspension_or_a_missing_score_makes_unavailable_with_no_cause[plain2]",
+   "analysis/tests/test_spec_pass1.py::test_pass1_evidence_lists_the_files_a_suspension_or_a_missing_score_makes_unavailable_with_no_cause[plain3]"
+  ]
+ },
+ {
+  "id": "KT032",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_incidents_go_to_the_key_root_with_item_file_and_cause"
+  ]
+ },
+ {
+  "id": "KT033",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_a_stream_that_is_missing_leaves_termination_json_unavailable_and_nothing_else"
+  ]
+ },
+ {
+  "id": "KT034",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_a_final_file_whose_bytes_differ_from_the_snapshot_or_are_a_link_or_missing_is_unavailable"
+  ]
+ },
+ {
+  "id": "KT035",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_the_other_items_of_a_world_with_unavailable_files_are_whole"
+  ]
+ },
+ {
+  "id": "KT036",
+  "expectation": "red",
+  "nodeids": [
+   "analysis/tests/test_spec_pass1.py::test_pass1_an_item_with_no_py_change_has_no_files_and_csv_files_with_only_their_headers"
+  ]
+ }
+]

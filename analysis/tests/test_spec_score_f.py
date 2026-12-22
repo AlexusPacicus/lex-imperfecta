@@ -101,11 +101,12 @@ def test_score_16_every_output_file_is_present_with_its_columns(full):
         need(folder / name)
     assert (folder / "outputs").is_dir()
     for name, cols in (("delta.csv", S.DELTA_COLUMNS), ("staging.csv", S.STAGING_COLUMNS), ("collection.csv", S.COLLECTION_COLUMNS),
-                       ("tests.csv", S.TESTS_COLUMNS), ("kills.csv", S.KILLS_COLUMNS), ("diagnostic.csv", S.DIAGNOSTIC_COLUMNS)):
+                       ("tests.csv", S.TESTS_COLUMNS), ("kills.csv", S.KILLS_COLUMNS), ("diagnostic.csv", S.DIAGNOSTIC_COLUMNS),
+                       ("kept_tests.csv", S.KEPT_TESTS_COLUMNS)):
         raw = need(folder / name).decode("utf-8")
         assert raw.splitlines()[0] == ",".join(cols), name
         assert "\r" not in raw and raw.endswith("\n")
-    for name in ("score.json", "timings.json"):
+    for name in ("score.json", "timings.json", "kept_tests.json"):
         text = need(folder / name).decode("utf-8")
         assert text == json.dumps(json.loads(text), indent=1, sort_keys=True, ensure_ascii=False) + "\n", name
 
