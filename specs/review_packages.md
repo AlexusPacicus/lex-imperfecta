@@ -7,6 +7,7 @@ scored or classified and before the index was read. `draw` implemented (red `9b3
 SHA-256 `357217ddbab9da8d1cea4a4e8de12c7d89a27bf12370180095d1cbcc235edbbd`. No key yet.
 Decisions: D1–D7 proposed by Claude and P1–P4 by the author, 15 December 2026; D1–D7 approved as far
 as they agree with P1–P4. P5 by the author, 22 December 2026, before any package was built.
+`join`'s row form GREEN at `d69a565` and P5 at `fa2e9ef`, 22 December 2026 (`process/testing/LEDGER.md`).
 Review: phase 2 of the code before its first use on an attempt of the schedule
 (`process/review/PROCEDURE.md`): the blinding is a control of §10.
 Source of truth: the protocol at `v1.0` (§10, §13; `definitions.md`), `FIXED.md`, `DEVIATIONS.md`;

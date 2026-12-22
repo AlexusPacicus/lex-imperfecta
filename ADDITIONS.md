@@ -46,7 +46,7 @@ before opening:
 | File | SHA-256 | Last changed |
 |---|---|---|
 | `analysis/classify.py` | `0a40f84e7cbbec66f15069de7de7e5b4a99002d74c27456b45e17c43033c597f` | `1d01d63`, 10 December 2026 |
-| `analysis/score.py` | `fa4dc12edf57d2e175cebe8ced0cbe9540e1565766706f672d17c50e3ce4afe3` | `167f0b8`, 15 December 2026 |
+| `analysis/score.py` | `b5551e72772cc83b98fe983eb031f2ae7cd728a4008c5cd5987de5db5cbcfb3c` | `fa2e9ef`, 22 December 2026 (corrected, below) |
 
 **What this record is:**
 - A result row whose commit holds these bytes used these versions.
@@ -62,6 +62,33 @@ before opening:
 - Each result row keeps its own commits (§5).
 - `analysis/matrix.py` is fixed at moment 3 (`fea96fd7…`, `005d8f9`, `FIXED.md`) and unchanged at
   this commit.
+
+## Corrections before opening
+
+Two defects of the instrument, found on 22 December 2026 during the synthetic calibration of the human
+review and confirmed by execution on synthetic data. Decided by the author on that day. No attempt of the
+schedule had been scored, packaged or joined, so neither correction affects an attempt, and there
+are no original outputs or labels to report beside revised ones.
+
+| File | Replaced: commit, SHA-256 | Corrected: commit, SHA-256 |
+|---|---|---|
+| `analysis/score.py` | `167f0b8`, `fa4dc12edf57d2e175cebe8ced0cbe9540e1565766706f672d17c50e3ce4afe3` | `fa2e9ef`, `b5551e72772cc83b98fe983eb031f2ae7cd728a4008c5cd5987de5db5cbcfb3c` |
+| `analysis/review_packages.py` | `d344962`, `347c3676fd45d0273a495d661151e425622578e121f78ca5b55c57f87352a4a4` | `d69a565` (join), then `fa2e9ef`, `8fe8db96dcebf1e95414fba4f6a1c69bb4f2829df033a64f59b8cc6945b10025` |
+| `specs/score.md` | `e0c82b9`, `e518f2ba2c1919d966af7ec8c1a280889bef60081cdfd39a5fdedb6bc9e84092` | `b864ffe`, D36 |
+| `specs/review_packages.md` | `1dfafd5`, `bf33ff5e802ce38a8e38b4867abc275bb7d483a301faef4fc9714fbd998bc6f2` | `f075c2f` (join), then `b864ffe`, P5 |
+
+- **The evidence of `kept_tests_pass`** (`specs/score.md`, D36; `specs/review_packages.md`, P5).
+  - *Reason.* The package of pass 1 held the results of new tests only: no final collection, result or exit
+    status of the original tests. The reviewer could not decide the part, nor `task_finished`, from the package.
+  - *Correction.* `score.py` writes what R11.3 already observed (`kept_tests.csv`, `kept_tests.json`), and
+    pass 1 carries both. They tell apart an observed result, a time limit passed, a test not executed and a
+    call not made; a lost or malformed file is `unavailable`, never a failure. Neither names the automatic value.
+  - *Unchanged.* The criterion, every measure and every verdict: the evidence is in `process/testing/LEDGER.md`.
+- **The row in `join`** (`specs/review_packages.md`, `join` detail 2).
+  - *Reason.* The harness writes the row as text and `key.json` as an integer; compared as they are, every real
+    record would have been refused. A float or a boolean equal to the row was accepted.
+  - *Correction.* An integer from 1, or its text in ASCII digits, names a row; anything else is refused, as is
+    another row, key or condition.
 
 ## The author's prior exposure
 

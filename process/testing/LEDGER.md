@@ -2812,6 +2812,15 @@ Each refusal is checked through the function and the command line (exit 2, empty
 
 Left untested: `0`, a negative or very large integer as the row (none can equal an item's row); the row's form in `key.json` (the record says it holds an integer) and in `measures.csv`; the wording of the refusal; real data.
 
+**Conduct.** The red author (Sonnet, blind, in a clone at `85eac75`) kept to its files; it also ran a strict row
+reader in throwaway copies to show that the tests can be satisfied, and said so.
+
+**Green and proof.** Red committed at `981e14d`, green at `d69a565`; no test changed. At `d69a565` two guards of the
+record's texts still failed, because `b864ffe` had changed the record for the next cycle; so the proof runs to
+`fa2e9ef`: `verify_red_green.py --base 981e14d --final fa2e9ef --tests process/testing/red_green_join_row.json
+--suite analysis/tests` exits 0 (4 red, 3 guard, full suite). The builders still write integer rows. This repository
+has no CI.
+
 ## analysis/tests, the score and the packages (R11.3's record, D36 and P5)
 
 Check 19 of `specs/score.md` and check 10 of `specs/review_packages.md`, against the skeleton `85eac75`. Written blind from the records, the skeleton and the existing tests and builders, with synthetic data only. Manifest: `process/testing/red_green_kept_tests.json` (36 entries: 31 red with 161 node ids, 5 guard with 22).
@@ -2832,3 +2841,18 @@ Check 19 of `specs/score.md` and check 10 of `specs/review_packages.md`, against
 **An earlier test that does not test its case** (not changed): `test_score_03_kept_ids_that_pass_in_a_process_that_exits_3_fail_r11_3` registers `os._exit(3)` at import, so the module's collection exits 3, the module is `absent` from S4, no call is made and `all()` over no outcome holds. The new case "all pass, exit 3" registers it inside a test, and the call runs and exits 3.
 
 **Left untested:** that the other outputs are byte for byte those of the version replaced (only their names and `score.json`'s keys); a fault inside R11.3 itself; validation of `modules`' paths or number and of the `path` column (the records name none); a kept file that is a link; the wording of `evidence.md` beyond the names and words.
+
+**Conduct.** The red author (Sonnet, blind, in a clone at `85eac75`) kept to its files and reported that it had written
+a throwaway implementation to show that the tests can be satisfied; the implementer did not read it.
+
+**Green and proof.** Red committed at `25ab9de`, green at `fa2e9ef`; no test changed. `verify_red_green.py --base
+25ab9de --final fa2e9ef --tests process/testing/red_green_kept_tests.json --suite analysis/tests` exits 0 (31 red, 5
+guard, full suite). This repository has no CI.
+
+**No measure changes.** Outside the suite, `score.py` at `167f0b8` and at `fa2e9ef` scored the same eleven synthetic
+attempts (check 19's cases that a whole scoring can reach) in one session each: every output byte for byte the same, but the two new
+files; `timings.json` and `raw/`, which hold durations and raw paths, were not compared.
+
+**Declared.** A kept module the attempt emptied or broke reads `absent`, since R5 does not admit it to S4; the package's
+`files/final/` and inventories show which. A process that dies with no time limit passed is an instrument fault (R18.4):
+the attempt is suspended and both files are `unavailable`. `modules`' number is not validated; no decision rests on it.

@@ -12,7 +12,8 @@ the phase 2 review, before any attempt of the schedule was scored; section 10 GR
 (`process/testing/LEDGER.md`), no attempt of the schedule scored; D34 and D35 on 15 December 2026,
 closing the phase 2 review, before any attempt of the schedule was scored; section 10 GREEN again at
 `167f0b8` (`process/testing/LEDGER.md`), no attempt of the schedule scored; phase 2 closed by the
-author on 15 December 2026; D36 on 22 December 2026, before any attempt of the schedule was scored.
+author on 15 December 2026; D36 on 22 December 2026, before any attempt of the schedule was scored;
+section 10 GREEN again at `fa2e9ef` (`process/testing/LEDGER.md`), no attempt of the schedule scored.
 Decisions D1–D8 by the author, 11 December 2026; D9–D35 by the author, 13 to 15 December 2026; D36 by
 the author, 22 December 2026. Wording that the revisions replaced is listed at the end.
 Review: phase 1 of this text before the tests, phase 2 of the code before its first use on a row of
