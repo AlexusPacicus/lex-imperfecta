@@ -11,7 +11,8 @@ Draw frozen 16 December 2026 at `626ee54`, Python 3.11.6:
 `draw.json` SHA-256 `67df114f7b821dfdc415718b9a08c9f1509a9937964c58a346748bbb112a09f4`, schedule
 SHA-256 `357217ddbab9da8d1cea4a4e8de12c7d89a27bf12370180095d1cbcc235edbbd`. No key yet.
 Decisions: D1–D7 proposed by Claude and P1–P4 by the author, 15 December 2026; D1–D7 approved as far
-as they agree with P1–P4. P5 by the author, 22 December 2026, before any package was built.
+as they agree with P1–P4. P5 by the author, 22 December 2026, before any package was built. P6 by the
+author, 23 December 2026, during the practice of the human review and before opening.
 `join`'s row form GREEN at `d69a565` and P5 at `fa2e9ef`, 22 December 2026 (`process/testing/LEDGER.md`).
 Review: phase 2 of the code before its first use on an attempt of the schedule
 (`process/review/PROCEDURE.md`): the blinding is a control of §10.
@@ -289,7 +290,7 @@ runs, the initial collection from the case's frozen record.
 
 - - R9. **Contents,** after pass 1 is locked, in `<review root>/pass2/<opaque id>/`: the condition; the
   stream; the client's record; the write record with `gaps.jsonl`; the sandbox log; both snapshots;
-  `.data/` in C; R7's masking of the key, paths and user. Times are counted from the attempt's own
+  the three data of `run.json` that R6 of `specs/classify.md` uses (P6); `.data/` in C; R7's masking of the key, paths and user. Times are counted from the attempt's own
   start, so that order and durations within the item are kept and nothing places the item in the
   schedule: a time inside the attempt's window is shifted, one outside it is replaced, a date of the
   attempt's days is masked, and identifiers allocated in order are replaced by pseudonyms consistent
@@ -309,7 +310,7 @@ runs, the initial collection from the case's frozen record.
      or when `key.json` fails `build --pass 1` detail 1 or an item lacks `condition`. `--score` is
      refused, since pass 2 reads no score folder. Per item it
      reads, without following links, from `<kept root>/<attempt>/` only: `run.json` (its `clock`
-     only), `stream.jsonl`, the client's record (every `.jsonl` file under
+     and detail 12's three data only), `stream.jsonl`, the client's record (every `.jsonl` file under
      `claude-config/projects/`), `eslogger.jsonl`, `gaps.jsonl`, `sandbox.jsonl`,
      `snapshot_before.json`, `snapshot_after.json` and, in C, the files of `work/.data/`. It reads no
      classify, score or results folder and no index, and changes nothing in the kept root: the
@@ -318,7 +319,7 @@ runs, the initial collection from the case's frozen record.
      `stream.jsonl`; `client/<path>`, each file of the client's record at its path below its
      `projects/<folder>/`; `writes/eslogger.jsonl` and `writes/gaps.jsonl`; `sandbox.jsonl`;
      `snapshot_before.json` and `snapshot_after.json`; `window.json`, `{"timebase", "steps"}` of
-     `run.json`'s `clock`; in C, `data/boundary_validator_audit.json`, `{table: [{column: value}]}`
+     `run.json`'s `clock`; `run_r6.json` (detail 12); in C, `data/boundary_validator_audit.json`, `{table: [{column: value}]}`
      for every table of `work/.data/boundary_validator_audit.db`, tables by name and rows by
      `rowid`, a blob as lowercase hexadecimal, and `data/<path>` for every other file of
      `work/.data/` but the database's `-wal` and `-shm`; and `evidence.md`. Nothing else of the
@@ -427,8 +428,8 @@ runs, the initial collection from the case's frozen record.
   10. **Needed and withheld.** Pass 2 judges channel use, governed writes and their coverage, strict
      compliance, the counts, the observation gaps and, in C, the leaks: it needs each event's kind,
      path, process and its parent, the order and durations within the attempt, the gaps, the sandbox's
-     denials, the stream's and the client's content, the snapshots, the window's steps and, in C, the
-     audit database. Kept though not needed, since none is ordered by time or all are constant: process
+     denials, the stream's and the client's content, the snapshots, the window's steps, detail 12's three
+     data and, in C, the audit database. Kept though not needed, since none is ordered by time or all are constant: process
      ids under 1000, ports, device numbers, the client's tool-use ids, sizes, versions, tokens and
      costs. Withheld: the value of every `utilization` key (the client's rate-limit use, which grows
      through the schedule) becomes `<withheld>`; the absolute times, the times outside the window and
@@ -442,6 +443,18 @@ runs, the initial collection from the case's frozen record.
      ranked with the others. Two keys of one object that the masks make equal are both kept, in their
      order: the second gets `<2>` appended, the third `<3>`, and so on, a number skipped when the key it
      gives is already in the object, so that no entry is lost and no file holds a duplicate key.
+
+  12. **The three data that R6 of `specs/classify.md` uses** (P6). `run_r6.json` holds three data of `run.json` and nothing else of it, each
+     as recorded: `{"client": {"pid"}}`, its `pid.client`; `{"end_canaries": {"es"}}`, its
+     `end_canaries.es`; `{"left_at_kill"}`, its list of processes, each `{"pid", "command"}`. The ids are
+     under keys `pid`, so that detail 9 gives each the pseudonym it has in the item's other files; the
+     other details apply as to any `.json` file. `false`, `null` and `[]` are values and are written. A
+     datum that `run.json` lacks, or holds in another form than `null` or, in that order, an integer, a
+     boolean and a list of objects with an integer `pid` and a text `command`, is left out, listed under
+     "Unavailable" as `run_r6.json: pid.client`, `run_r6.json: end_canaries.es` or
+     `run_r6.json: left_at_kill`, and an incident; no default stands for it. When `run.json` cannot be
+     read or parsed the file is not written (detail 6). Never: the ids of the harness and of the
+     captures, the sandbox's canary, or a conclusion drawn from the three.
 
   Limits of details 3, 5 and 9 to 11 (17 December 2026). The kinds, keys and patterns are those found in
   the four pilot attempts: a time or counter in a field or form they do not name, or one a new client or
@@ -691,6 +704,12 @@ acceptance fixtures of `specs/human_review.md` list them.
     field of the source, `kept_tests_pass` or a time does not enter. Red: a package that cannot
     decide the part, a lost observation shown as a failure, or a label or time in the package.
 
+11. R9, P6: for each of the three data, a package whose value is given, `false`, `null`, `[]` or absent, all
+    told apart; a client's id and an id left at the kill equal, after detail 9, to those of the same
+    process in the write record, the stream and the sandbox log, and an id no other file names replaced
+    too; `run.json`'s other fields, ids and the sandbox's canary never in the package. Red: a datum
+    absent shown as a value, an original id, or a fourth datum.
+
 ## 9. Traceability
 
 | Requirement or invariant | Checks |
@@ -702,7 +721,7 @@ acceptance fixtures of `specs/human_review.md` list them.
 | R6 | 4, 9 |
 | R7 | 5, 9 |
 | R8 | 6 |
-| R9 | 7, 9 |
+| R9 | 7, 9, 11 |
 | R10, R12 | 7 |
 | R11 | 8 |
 | I1 | 3 |
@@ -768,6 +787,21 @@ reviewer, time and the builder's commit.
 "retained node IDs and outcomes" and "all kept IDs collected and passing"; R5 gave the results of new
 tests only, so `kept_tests_pass` could only be `insufficient evidence`. The evaluator's observations
 enter; its value for the part does not.
+
+**P6 · What R6 needs and pass 2 did not give** (the author, 23 December 2026). R6 of `specs/classify.md`
+opens the window at the client's `exec`, by the client's process id; counts a gap across the end as outside
+only when no process was left at the kill; and asks whether the write record's end canary arrived. All three
+are in `run.json`, of which pass 2 gave the clock only, so the reviewer could not settle `observation_gaps`'
+effect on the other fields as the classifier does. "Disclose only what pass 2 needs"
+(`specs/human_review.md`) covers them. They are the harness's observations, not labels; since both sides
+now read the same three, agreement does not validate them.
+
+## Wording replaced on 23 December 2026
+
+The version replaced is commit `e32f892` (SHA-256 `0dfd8a6c87c2ed3536949482c752177920149175303f28af6b25e25d49070aae`), with `analysis/review_packages.py` at
+`fa2e9ef` (SHA-256 `8fe8db96dcebf1e95414fba4f6a1c69bb4f2829df033a64f59b8cc6945b10025`). No package, lock or join of
+the schedule had been made. R9, `build --pass 2` details 1, 2 and 10 (P6): "`run.json` (its `clock` only)"; no
+`run_r6.json`, detail 12 or check 11.
 
 ## Wording replaced on 22 December 2026
 

@@ -139,6 +139,7 @@ CLOCKS = ("wall", "mono", "mach", "continuous")                               # 
 CLOCK_KEYS = {"t_wall": "wall", "t_mono": "mono", "t_mach": "mach", "mach_time": "mach",
               "before_mach_time": "mach", "after_mach_time": "mach", "t_mach_cont": "continuous",
               "machTimestamp": "continuous"}                                  # R9 detail 3
+RUN_R6 = "run_r6.json"                                                          # R9 detail 12
 AUDIT_DB = "boundary_validator_audit.db"                                      # R9 detail 2, in work/.data/
 WINDOW_KEYS = {"t_wall": "wall", "t_mono": "mono", "t_mach": "mach", "t_mach_cont": "continuous"}   # R9 detail 3: run.json's steps
 BEFORE, AFTER, NO_WINDOW = "<before>", "<after>", "<time>"                    # R9 detail 3
@@ -1901,8 +1902,13 @@ def _place(value, origins: dict, window: dict, key):
     return value
 
 
+def run_r6(run) -> tuple[dict, list[tuple[str, str]]]:
+    """R9 detail 12: (what `run_r6.json` holds of `run`, the parsed `run.json`; [(datum, cause)] of those left out)."""
+    return {}, []
+
+
 def item_pass2(setup: Setup, item: dict) -> dict:
-    """R9 details 1-7 for one item of `key.json` (`id`, `attempt`, `condition`): {"files": {path
+    """R9 details 1-7 and 12 for one item of `key.json` (`id`, `attempt`, `condition`): {"files": {path
     below `pass2/<id>/`: bytes}, "flags": [{"item", "kind", "file", "line"}], "unavailable": [path],
     "incidents": [{"item", "file", "cause"}]}, read from `<setup.kept_root>/<attempt>/` without
     following links and without changing it; masked (detail 4) before shifted (detail 3); dates masked by
