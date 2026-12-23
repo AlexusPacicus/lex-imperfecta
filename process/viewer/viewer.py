@@ -461,8 +461,84 @@ def read_processes(events: list[dict]) -> list[dict]:
 
 
 def read_descent(events: list[dict], root: str) -> dict:
-    """The processes the record links to `root` by its own fork lines, each once, in depth-first order."""
-    return {"root": root, "rows": [], "by_number": [], "broken": []}
+    """The processes the record links to `root` by its own fork lines, each once, depth first, `root` being the reviewer's
+    choice. The pairs that exec lines join under one pid are one process, whichever of them is asked for. Nothing is filled
+    in: a line that lacks one end, or that would join two pids, is told in `broken`; a process with no fork line whose recorded
+    parent number is that of one shown is told in `by_number` and not added. A pair with no pidversion could be several
+    processes, so it is shown and not followed. An exit is a line, and its absence is only that."""
+    order = lambda e: (e["seq"] is None, e["seq"] or 0, e["line"])                      # noqa: E731
+    bare = lambda key: key.endswith(".?")                                               # noqa: E731
+    at = lambda e: {k: e[k] for k in ("line", "seq", "sec", "at")}                      # noqa: E731
+    both = lambda e: at(e) | {"from": e["proc"], "to": e["other"], "from_exe": e["exe"], "to_exe": e["other_exe"]}   # noqa: E731
+    broken, forks_of, forks_to, execs, group, own = [], {}, {}, {}, {}, {}
+    for e in sorted(events, key=order):
+        for key in (e["proc"], e["other"]):
+            if key:
+                group.setdefault(key, [key])
+        if e["proc"]:
+            own.setdefault(e["proc"], []).append(e)
+        why, end = None, {"fork": "child", "exec": "target"}.get(e["type"])
+        if e["type"] is None:
+            why = "not readable"
+        elif end and not e["other"]:
+            why = f"{e['type']} without its {end}"
+        elif end and not e["proc"]:
+            why = f"{e['type']} without its process"
+        elif e["type"] == "exec" and e["proc"].split(".")[0] != e["other"].split(".")[0]:
+            why = "exec that names two pids"
+        elif e["type"] == "exec" and bare(e["proc"]) != bare(e["other"]):
+            why = "exec without a pidversion"
+        if why:
+            broken.append({**at(e), "why": why})
+        elif e["type"] == "fork":
+            forks_of.setdefault(e["proc"], []).append(e)
+            forks_to.setdefault(e["other"], []).append(e)
+        elif e["type"] == "exec":
+            execs.setdefault(e["proc"], []).append(e)
+            one, two = group[e["proc"]], group[e["other"]]
+            if one is not two:
+                one += two
+                for key in two:
+                    group[key] = one
+    if root not in group:
+        raise Refused("el registro no nombra ese proceso")
+
+    def found(table, keys):
+        return sorted((e for key in keys for e in table.get(key, [])), key=order)
+    rows, shown, pending = [], {}, [(root, 0, None, None)]
+    while pending:
+        key, depth, parent, line = pending.pop()
+        if key in shown:                                                       # a second fork line, or one that names an ancestor
+            shown[parent]["again"].append(line)
+            continue
+        keys, lines = group[key], found(own, group[key])
+        exits, changes, born = [e for e in lines if e["type"] == "exit"], found(execs, keys), found(forks_to, keys)
+        pairs = {(e["proc"], e["other"]) for e in changes if e["proc"] != e["other"]}
+        last = max((e["seq"] for e in exits if e["seq"] is not None), default=None)
+        notes = [text for text, holds in (
+            ("no fork line", not born), ("several fork lines", len(born) > 1), ("no exit line", not exits), ("no pidversion", any(map(bare, keys))),
+            ("several execs of one pair", len({a for a, _ in pairs}) < len(pairs) or len({b for _, b in pairs}) < len(pairs)),
+            ("lines after its exit", last is not None and any(e["seq"] is not None and e["seq"] > last for e in lines))) if holds]
+        programs = [e["other_exe"] for e in born] + [x for e in lines for x in (e["exe"], e["other_exe"] if e["type"] == "exec" else "")]
+        row = {"depth": depth, "parent": parent, "proc": key, "keys": list(keys), "exes": [x for x in dict.fromkeys(programs) if x],
+               "forks": [both(e) for e in born], "execs": [both(e) for e in changes], "exits": [at(e) for e in exits], "again": [], "notes": notes}
+        rows.append(row)
+        shown.update(dict.fromkeys(keys, row))
+        if "no pidversion" not in notes:
+            pending += [(e["other"], depth + 1, e["proc"], both(e)) for e in reversed(found(forks_of, keys))]
+    pids: dict[str, list] = {}
+    for key in shown:
+        pids.setdefault(key.split(".")[0], []).append(key)
+    by_number, told = [], set()
+    for e in sorted(events, key=order):
+        key = e["proc"]
+        if not key or key in shown or key in told or found(forks_to, group[key]):
+            continue
+        same = [k for n in dict.fromkeys((str(e["oppid"]), str(e["ppid"]))) for k in pids.get(n, [])]
+        if same:
+            told.update(group[key])
+            by_number.append({"proc": key, "line": e["line"], "ppid": e["ppid"], "oppid": e["oppid"], "same_number": same})
+    return {"root": root, "rows": rows, "by_number": by_number, "broken": broken}
 
 
 def subtract(first: int, last: int, numbers: list[int]) -> list[list[int]]:
@@ -661,6 +737,12 @@ class Viewer:
         broken = [k for k, v in data.items() if v.decode("utf-8", "replace") != v.decode("utf-8", "surrogateescape")]
         return {"item": name, "files": files, "not_utf8": broken, "derived": derive(files) if self.package.n == 2 else None}
 
+    def descent(self, name: str, proc: str) -> dict:
+        if name not in self.package.items or self.package.n != 2:
+            raise Refused("no such item")
+        files = {k: split_lines(v) for k, v in self.package.files(name).items() if k in ("window.json", "writes/eslogger.jsonl")}
+        return read_descent(read_events(files.get("writes/eslogger.jsonl", []), Clock(_json("\n".join(files.get("window.json", []))))), proc)
+
 
 def handler(viewer: Viewer, port: int):
     origins = {f"http://127.0.0.1:{port}", f"http://localhost:{port}"}
@@ -704,6 +786,9 @@ def handler(viewer: Viewer, port: int):
                     self.reply(200, viewer.info())
                 elif url.path == "/api/item":
                     self.reply(200, viewer.item(parse_qs(url.query)["id"][0]))
+                elif url.path == "/api/descent":
+                    asked = parse_qs(url.query)
+                    self.reply(200, viewer.descent(asked["id"][0], asked["proc"][0]))
                 elif url.path == "/api/export":
                     name = f"form-pase-{viewer.package.n}.csv"
                     self.reply(200, viewer.drafts.export(), "text/csv; charset=utf-8", [("Content-Disposition", f'attachment; filename="{name}"')])
