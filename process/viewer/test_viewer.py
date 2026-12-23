@@ -288,6 +288,130 @@ def test_snapshots_name_the_fields_that_differ_at_their_lines(world, d):
                 assert json.dumps(r["path"]) in files[name][r[side]["line"] - 1]
 
 
+# ------------------------------------------------------------------------------------------ the descent view
+def kin(*rows):
+    """Events for the descent tests: (seq, process, kind[, other]); a process is (pid, pidversion[, program])."""
+    def tok(p):
+        out = {"audit_token": {"pid": p[0]} | ({} if p[1] is None else {"pidversion": p[1]}), "ppid": 1, "original_ppid": 1,
+               "executable": {"path": p[2] if len(p) > 2 else f"/bin/p{p[0]}"}}
+        return out
+    lines = []
+    for seq, proc, kind, *other in rows:
+        body = {} if not other else {"child" if kind == "fork" else "target": tok(other[0]) if other[0] else None}
+        lines.append({"global_seq_num": seq, "mach_time": tk(seq), "process": tok(proc), "event": {kind: body}})
+    return lines
+
+
+def descent(lines, root):
+    window = {"timebase": {"numer": 125, "denom": 3}}
+    return V.read_descent(V.read_events(V.split_lines(jsonl(lines)), V.Clock(window)), root)
+
+
+def shape(out):
+    return [(r["depth"], r["parent"], r["proc"]) for r in out["rows"]]
+
+
+ROOT, KID, KID2, GRAND, GREAT = (50, 1), (60, 1), (60, 2, "/bin/zsh"), (70, 1), (80, 1)
+FAMILY = [(1, ROOT, "fork", KID), (2, KID, "exec", KID2), (3, KID2, "fork", GRAND), (4, GRAND, "fork", GREAT), (5, GREAT, "exit"),
+          (6, GRAND, "exit"), (7, (99, 1), "fork", (98, 1)), (8, KID2, "exit")]
+
+
+def test_descent_of_several_levels_with_the_record_of_each_relation():
+    out = descent(kin(*FAMILY), "50.1")
+    assert shape(out) == [(0, None, "50.1"), (1, "50.1", "60.1"), (2, "60.2", "70.1"), (3, "70.1", "80.1")]      # 99 and 98 are not of it
+    kid = out["rows"][1]
+    assert kid["forks"] == [{"line": 1, "seq": 1, "sec": pytest.approx(1), "at": "", "from": "50.1", "to": "60.1", "from_exe": "/bin/p50", "to_exe": "/bin/p60"}]
+    assert [(x["line"], x["seq"], x["sec"]) for x in kid["exits"]] == [(8, 8, pytest.approx(8))]
+
+
+def test_an_exec_is_a_change_of_image_and_no_child():
+    out = descent(kin(*FAMILY), "50.1")
+    kid = out["rows"][1]
+    assert kid["keys"] == ["60.1", "60.2"] and "60.2" not in [r["proc"] for r in out["rows"]]
+    assert [(x["line"], x["from"], x["to"], x["from_exe"], x["to_exe"]) for x in kid["execs"]] == [(2, "60.1", "60.2", "/bin/p60", "/bin/zsh")]
+    assert shape(descent(kin(*FAMILY), "60.2"))[0] == (0, None, "60.2")                 # chosen by its later image: the same process,
+    assert descent(kin(*FAMILY), "60.2")["rows"][0]["keys"] == ["60.1", "60.2"]         # its earlier image included
+    three = kin((1, ROOT, "exec", (50, 2)), (2, (50, 2), "exec", (50, 3)), (3, (50, 3), "fork", KID))
+    assert [r["keys"] for r in descent(three, "50.1")["rows"]] == [["50.1", "50.2", "50.3"], ["60.1"]]
+
+
+def test_an_exec_that_keeps_the_pair_is_shown_and_makes_no_cycle():
+    out = descent(kin((1, ROOT, "exec", (50, 1, "/bin/sh")), (2, ROOT, "fork", KID)), "50.1")
+    assert shape(out) == [(0, None, "50.1"), (1, "50.1", "60.1")] and out["rows"][0]["keys"] == ["50.1"] and len(out["rows"][0]["execs"]) == 1
+
+
+def test_a_reused_pid_is_another_process():
+    out = descent(kin((1, ROOT, "fork", KID), (2, KID, "exit"), (3, (99, 1), "fork", (60, 9)), (4, (60, 9), "fork", GRAND)), "50.1")
+    assert shape(out) == [(0, None, "50.1"), (1, "50.1", "60.1")]
+    both = descent(kin((1, ROOT, "fork", KID), (2, KID, "exit"), (3, ROOT, "fork", (60, 9)), (4, (60, 9), "fork", GRAND)), "50.1")
+    assert shape(both) == [(0, None, "50.1"), (1, "50.1", "60.1"), (1, "50.1", "60.9"), (2, "60.9", "70.1")]
+
+
+def test_without_a_pidversion_the_process_is_told_and_not_followed():
+    out = descent(kin((1, ROOT, "fork", (60, None)), (2, (60, None), "exit"), (3, (60, None), "fork", GRAND)), "50.1")
+    assert shape(out) == [(0, None, "50.1"), (1, "50.1", "60.?")] and "no pidversion" in out["rows"][1]["notes"]
+
+
+def test_a_process_without_an_exit_line_is_told_and_nothing_is_concluded():
+    out = descent(kin((1, ROOT, "fork", KID), (2, ROOT, "exit")), "50.1")
+    assert [("no exit line" in r["notes"], r["exits"] == []) for r in out["rows"]] == [(False, False), (True, True)]
+    keys = {k for r in out["rows"] for k in r} | set(out)
+    assert keys == {"root", "rows", "by_number", "broken", "depth", "parent", "proc", "keys", "exes", "forks", "execs", "exits", "again", "notes"}
+
+
+def test_a_root_without_a_fork_line_says_so():
+    out = descent(kin(*FAMILY), "50.1")
+    assert ["no fork line" in r["notes"] for r in out["rows"]] == [True, False, False, False]
+
+
+def test_no_process_twice_and_no_cycle():
+    out = descent(kin((1, ROOT, "fork", KID), (1, ROOT, "fork", KID), (2, KID, "fork", GRAND), (3, GRAND, "fork", ROOT), (4, ROOT, "fork", GRAND)), "50.1")
+    assert sorted(r["proc"] for r in out["rows"]) == ["50.1", "60.1", "70.1"]
+    rows = {r["proc"]: r for r in out["rows"]}
+    assert [x["line"] for x in rows["60.1"]["forks"]] == [1, 2] and "several fork lines" in rows["60.1"]["notes"]
+    assert [x["line"] for x in rows["70.1"]["again"]] == [4]                             # a fork of the root itself: told, not followed
+    assert {x["from"] for x in rows["70.1"]["forks"]} == {"60.1", "50.1"} and "several fork lines" in rows["70.1"]["notes"]
+
+
+def test_activity_after_the_exit_and_two_images_of_one_are_told():
+    out = descent(kin((1, ROOT, "exit"), (2, ROOT, "fork", KID)), "50.1")
+    assert "lines after its exit" in out["rows"][0]["notes"]
+    out = descent(kin((1, ROOT, "exec", (50, 2)), (2, ROOT, "exec", (50, 3))), "50.1")
+    assert "several execs of one pair" in out["rows"][0]["notes"]
+
+
+def test_incomplete_relations_are_told_and_never_filled_in():
+    lines = kin((1, ROOT, "fork", KID), (2, ROOT, "fork", None), (3, KID, "exec", None), (4, KID, "exec", (61, 1)), (5, GRAND, "exit")) + ["torn"]
+    lines[4]["process"].update(ppid=1, original_ppid=60)                                 # no fork line: only a number that is the same
+    out = descent(lines, "50.1")
+    assert shape(out) == [(0, None, "50.1"), (1, "50.1", "60.1")]
+    assert [(x["line"], x["why"]) for x in out["broken"]] == [(2, "fork without its child"), (3, "exec without its target"),
+                                                             (4, "exec that names two pids"), (6, "not readable")]
+    assert out["by_number"] == [{"proc": "70.1", "line": 5, "ppid": 1, "oppid": 60, "same_number": ["60.1"]}]
+
+
+def test_a_process_with_its_own_fork_line_elsewhere_is_not_told_by_number():
+    lines = kin((1, ROOT, "fork", KID), (2, (99, 1), "fork", GRAND), (3, GRAND, "exit"))
+    lines[2]["process"].update(ppid=60, original_ppid=60)
+    assert descent(lines, "50.1")["by_number"] == []
+
+
+def test_a_long_chain_does_not_exhaust_the_stack():
+    out = descent(kin(*[(n, (n, 1), "fork", (n + 1, 1)) for n in range(1, 3000)]), "1.1")
+    assert len(out["rows"]) == 3000 and out["rows"][-1]["depth"] == 2999
+
+
+def test_the_descent_is_asked_for_by_the_reviewer_and_its_references_hold(world, web):
+    assert "descent" not in world.item(C)["derived"]                                     # no root is chosen for them
+    status, body, _ = web("GET", f"/api/descent?id={C}&proc=1000.1")
+    out = json.loads(body)
+    assert status == 200 and [r["keys"] for r in out["rows"]] == [["1000.1"], ["2001.5", "2001.6"]]      # line 1's exec names two pids
+    refs = [f"writes/eslogger.jsonl:{x['line']}" for r in out["rows"] for k in ("forks", "execs", "exits") for x in r[k]]
+    row = {"item": C, "field": "channel_use", "value": "yes", "evidence": ";".join(refs), "reason": "", "notes": ""}
+    assert refs and V.faults(row, world.drafts.lines(C)) == []
+    assert web("GET", f"/api/descent?id={C}&proc=5.5")[0] == 400 and web("GET", "/api/descent?id=../pass1&proc=1000.1")[0] == 400
+
+
 # ------------------------------------------------------------------------------------------ C: the comparator
 def test_every_pair_is_there_in_order_and_none_is_chosen(d):
     c = d["comparator"]

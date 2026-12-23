@@ -460,6 +460,11 @@ def read_processes(events: list[dict]) -> list[dict]:
     return list(table.values())
 
 
+def read_descent(events: list[dict], root: str) -> dict:
+    """The processes the record links to `root` by its own fork lines, each once, in depth-first order."""
+    return {"root": root, "rows": [], "by_number": [], "broken": []}
+
+
 def subtract(first: int, last: int, numbers: list[int]) -> list[list[int]]:
     """The ranges of first..last without `numbers`."""
     out, start = [], first
