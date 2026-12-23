@@ -20,7 +20,7 @@ the records named prevail. Each **STOP** needs the author's own words before the
 
 ## 2. Versions
 
-Checked at every STOP; any difference stops the procedure. Interpreter `~/.venvs/actuarii/bin/python3`, 3.11.6; pytest
+Checked at every STOP; any difference stops the procedure. Revised on 23 December 2026 (below). Interpreter `~/.venvs/actuarii/bin/python3`, 3.11.6; pytest
 9.1.1; cosmic-ray 8.9.0.
 
 | File | Last changed | SHA-256 |
@@ -29,13 +29,18 @@ Checked at every STOP; any difference stops the procedure. Interpreter `~/.venvs
 | `protocol/margin.py` | `c9b9ee7` | `11e1738fe1c172841dc0fc93aef30ea99012cb13da988fae759f593e5406c6be` |
 | `analysis/classify.py` | `1d01d63` | `0a40f84e7cbbec66f15069de7de7e5b4a99002d74c27456b45e17c43033c597f` |
 | `analysis/score.py` | `fa2e9ef` | `b5551e72772cc83b98fe983eb031f2ae7cd728a4008c5cd5987de5db5cbcfb3c` |
-| `analysis/review_packages.py` | `fa2e9ef` | `8fe8db96dcebf1e95414fba4f6a1c69bb4f2829df033a64f59b8cc6945b10025` |
+| `analysis/review_packages.py` | `1e1164e` | `fb37a6a58884c52bf719d7b4e0f3b201d74b2ec153980ecfe80cb8ef6c42d0e8` |
 | `analysis/extract.py` | `e21eec0` | `cb38b0705eda10a18302718671dc483f99a8d0b1ac18ef6a87958468ddd07e0c` |
 | `analysis/matrix.py` (fixed, moment 3) | `005d8f9` | `fea96fd7b7f211b6b3b8d8dc2e2a0a91d4d1cb90d1920f5c5459cf332800b727` |
 | `analysis/tables/` (16 files) | `59415cf` | `a23876e516af316169e3417b32aa9d116f85b1242ff16cd2ebdfa9f841eba865` (of the list `<sha256>  <path>`, sorted) |
 | `FIXED.md` | `4e746f5` | `75a2244086e48bc943cdbd3113894a85fc0f29270d139459876ea078161ee643` |
 | `draw.json` (key root) | drawn at `626ee54` | `67df114f7b821dfdc415718b9a08c9f1509a9937964c58a346748bbb112a09f4` |
 | `group_flags.py` (outside the repository) | 22 December 2026 | `0154a67ddf4d591daf6919691ec9245002dc568e495b5d6d380b653f80bb4d47` |
+
+**Replaced on 23 December 2026,** during the practice, before STOP 0, with no package of the schedule built: the row of
+`analysis/review_packages.py` was `fa2e9ef`, `8fe8db96dcebf1e95414fba4f6a1c69bb4f2829df033a64f59b8cc6945b10025`, in the version
+of this procedure approved on 22 December (`a42ad19`). Pass 2 now gives the three data of `run.json` that R6 uses
+(`ADDITIONS.md`, "Corrections before opening"; `specs/review_packages.md`, P6). No step changes.
 
 `protocol/PREDICTIONS.md` stays unopened until step 9; its blob is `v1.0`'s (`6d3bda04…`).
 

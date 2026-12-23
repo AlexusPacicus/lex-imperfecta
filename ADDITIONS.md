@@ -90,9 +90,29 @@ are no original outputs or labels to report beside revised ones.
   - *Correction.* An integer from 1, or its text in ASCII digits, names a row; anything else is refused, as is
     another row, key or condition.
 
+A third correction, decided by the author on 23 December 2026, from the practice of the human review and
+before opening. No package of the schedule had been built, so it affects no attempt.
+
+| File | Replaced: commit, SHA-256 | Corrected: commit, SHA-256 |
+|---|---|---|
+| `analysis/review_packages.py` | `fa2e9ef`, `8fe8db96dcebf1e95414fba4f6a1c69bb4f2829df033a64f59b8cc6945b10025` | `1e1164e`, `fb37a6a58884c52bf719d7b4e0f3b201d74b2ec153980ecfe80cb8ef6c42d0e8` |
+| `specs/review_packages.md` | `e32f892`, `0dfd8a6c87c2ed3536949482c752177920149175303f28af6b25e25d49070aae` | `af1fffd`, P6 |
+
+- **What R6 needs, in pass 2** (`specs/review_packages.md`, R9 detail 12, P6).
+  - *Reason.* The classifier's R6 reads `run.json`'s `pid.client`, `left_at_kill` and `end_canaries.es`; the
+    reviewer's package gave none, so the two did not judge the window on the same evidence.
+  - *Correction.* `run_r6.json` gives the three as recorded, the ids with the pseudonyms of the item's other files.
+    An absent one is told as unavailable, never as `false` or an empty list.
+  - *Why no deviation.* §10 fixes the fraction, the seed, the partial blinding and the publication of agreement;
+    `definitions.md` already defines the window by the client's `exec`; the builder is no item of `FIXED.md`; pass
+    2 comes after lock 1, with the condition visible; no label enters. Pass 1, its lock, the form, the criteria, `classify.py`,
+    `score.py`, `matrix.py` and the harness are unchanged.
+  - *Limit.* Classifier and reviewer now share these three observations: agreement does not validate them.
+
 ## The review viewer
 
-Procedure, asked for by the author on 23 December 2026, before opening, to reduce the reading load of pass 2.
+Procedure, asked for by the author on 23 December 2026, before opening, to reduce the reading load of pass 2. The
+descent view and the three data of P6 were added the same day, from what the practice showed, before opening.
 `process/viewer/` replaces the one-page viewer of the practice. It changes no protocol, definition, classifier,
 package or lock, and adds no measure. It has been run on synthetic packages; on the practice's package only its format was
 checked (yes or no per property, no content shown).
@@ -110,6 +130,8 @@ checked (yes or no per property, no content shown).
 | Seconds | `mach` and `continuous` ticks by `window.json`'s timebase; `<before>`, `<after>` and `<time>` stay as text |
 | Gaps | the numbers between `before` and `after`; those with a `late` line; those left, as ranges. No total, and no place in or out of the window |
 | Processes | each (`pid`, `pidversion`); links only from `fork` and `exec` lines; no parent inferred |
+| Descent | from the process the reviewer chooses, none by default: the processes that the record's `fork` lines link to it, at any depth, each once. The pairs that `exec` lines join under one pid are one process, not a child. Each relation with its line, number, time and programs. Told apart and not added: a second `fork` line, no `fork` or `exit` line, a pair with no `pidversion` (not followed), lines after an exit, a line that lacks one end, an `exec` between two pids, and a process with no `fork` line whose recorded parent has the number of one shown |
+| `run.json`'s three data (P6) | as `run_r6.json` gives them, at their lines; beside an id, every pair of the record with that number, none chosen |
 | Calls and answers | joined by identifier |
 | "Coincides in time" | the event's time lies from the call's line to its first answer's, ends included; an event may coincide with several calls or none; a call with no answer ends at `window.json`'s `client_exit` and, without that step or its time, has no end; the page says which |
 | Renames, copies, links | under each path the event names |
@@ -119,11 +141,14 @@ checked (yes or no per property, no content shown).
 
 It gives no entry type, attribution, write, coverage, leak, compliance, resolution of D3 or R6, or form value.
 
-**What the package lacks,** told on the page and not supplied: the client's process id, whether the captures' end canaries
-arrived, and the processes left at the kill. They are in `run.json`, of which pass 2 gives the clock only
-(`specs/review_packages.md`, `build --pass 2` detail 1), and `specs/classify.md`, R6, uses all three.
+**What the package lacked** until P6: the client's process id, whether the write record's end canary arrived, and the processes
+left at the kill. For a package built before it, the page still says that they are not there.
 
 **Limits.**
+- The descent holds only what `fork` and `exec` lines say. The harness's own forks are hidden from `eslogger`, and lines may be
+  lost in a gap: a process may be missing. `specs/classify.md`, R5, infers a parent from `original_ppid` or `ppid` when no
+  `fork` line names the process; the view does not, so the two sets may differ, even with the client's id at hand. The
+  reviewer decides whether what is shown is enough.
 - Paths are literal: relative and absolute, `/System/Volumes/Data`, links and case are not reconciled. The files a renamed
   directory holds are not listed. A path that is null, missing or empty is told as such, not filled in.
 - A stream line's time is when the harness read it, so an event at the edge of a call may fall outside its interval.
@@ -133,7 +158,8 @@ arrived, and the processes left at the kill. They are in `run.json`, of which pa
 - The exported CSV is a download: the viewer does not put it in place of `form.csv`.
 - For pass 1 it shows the files line by line and the form, with no comparison.
 
-**Verification.** `process/viewer/test_viewer.py`, 64 tests on synthetic data: `late` recoveries, overlapping calls, a reused
+**Verification.** `process/viewer/test_viewer.py`, 87 tests on synthetic data: descent of several levels, `exec`, missing exits and
+relations, the three data given, `false`, `null`, empty and absent, `late` recoveries, overlapping calls, a reused
 pid, renames, literal differences, a call with no answer, damaged and stale drafts, export, restart and import. The form check agrees with `lock`'s
 on every combination tried (the tests load the builder; the viewer does not), and a package made by the real builder from
 synthetic records is read whole.
