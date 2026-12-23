@@ -1,0 +1,213 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lex Imperfecta · Revisión humana</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafaf7;color:#162f39;font:15px/1.5 system-ui}
+nav{position:sticky;top:0;z-index:5;background:#fafaf7;border-bottom:1px solid #ccd9d6;padding:10px 20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+nav a,summary,h1 small{color:#08665c}nav a{font-size:14px}#state{margin-left:auto;color:#45606a;font-size:13px}#state.bad{color:#fff;background:#a3341f;padding:3px 9px;border-radius:6px}
+main{padding:0 20px 60px;max-width:1800px;margin:auto}h1{font:bold 28px Georgia;margin:18px 0 4px}h2{font-size:20px;margin:26px 0 6px;scroll-margin-top:60px}h3{font-size:15px;margin:14px 0 4px}
+article{margin:10px 0;padding:14px;border:1px solid #d6e0dd;background:#fff;border-radius:10px}p{margin:6px 0}small,.dim{color:#45606a;font-size:13px}
+summary{cursor:pointer;overflow-wrap:anywhere;font-size:14px}pre{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.5 ui-monospace,Menlo,monospace}
+.scroll{max-height:65vh;overflow:auto;margin-top:8px;border:1px solid #dce5e3}table{border-collapse:collapse;width:100%;font-size:13px}
+th{position:sticky;top:0;background:#deede9;text-align:left;padding:6px 8px;z-index:1}td{padding:5px 8px;border-top:1px solid #e4ebe9;vertical-align:top;overflow-wrap:anywhere}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}td.e{white-space:pre}td.w{white-space:pre-wrap;font:12px/1.45 ui-monospace,Menlo,monospace;min-width:220px}td.w>div{max-height:130px;overflow:auto}tbody tr:hover{background:#f0f7f5}
+tr.group td{background:#eef4f2;font-weight:600}tr.group small{font-weight:400}
+button{font:inherit;font-size:13px;cursor:pointer;border:1px solid #adbfbd;background:#fff;color:#08665c;border-radius:6px;padding:3px 8px;text-align:left;overflow-wrap:anywhere}.ref,.copy,.link{padding:0 6px;font-size:12px}.copy{border:0;background:none}.link{border-color:#dce5e3;margin:1px 2px 1px 0}
+.filters{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:6px 0}input,select,textarea{font:14px system-ui;padding:6px 8px;border:1px solid #adbfbd;border-radius:6px;background:#fff;color:inherit;max-width:100%}.filters select{max-width:260px}.filters input[type=number]{width:110px}.filters .q{flex:1;min-width:160px}
+.msg{border-left:3px solid #ccd9d6;padding:6px 12px;margin:10px 0}.msg b{font-size:13px}.raw{max-height:420px;overflow:auto;background:#f6f8f7;padding:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair pre{margin:0}mark{background:#f3d9a4}
+.card{scroll-margin-top:70px}.card.on{border-color:#bc742b;box-shadow:0 0 0 1px #bc742b}.card h3{margin:0}.card label{display:block;margin:8px 0 2px;font-size:13px}.card .opt{display:inline-block;margin:4px 12px 4px 0;font-size:14px}.card textarea,.card .full{width:100%}
+.faults{white-space:pre-wrap;font-size:13px;color:#8a4b10}.warn{border-color:#bc742b;background:#fdf6ea}.main{background:#08665c;color:#fff;padding:8px 14px}
+@media(min-width:1200px){main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px}#form{position:sticky;top:50px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding-right:6px}}
+</style>
+<nav><select id="items" aria-label="Ítem"></select><span id="links" style="display:contents"></span><a href="#form">Preguntas</a><span id="state" role="status"></span></nav>
+<main><section id="ev"></section>
+<section id="form"><h2>Preguntas</h2><small>Activa una pregunta y pulsa los números de línea para citarlos. ⧉ copia la referencia.</small><div id="cards"></div>
+<article><button id="save" class="main">Descargar CSV del pase</button> <button id="load">Importar CSV…</button><input id="file" type="file" accept=".csv,text/csv" hidden><p id="told" class="dim"></p>
+<details open><summary>Campos incompletos de todo el pase</summary><div id="msg"></div></details><small>Solo comprueba la forma (R10), no el contenido. Borradores: <span id="where"></span></small></article></section></main>
+<script nonce="{{NONCE}}">
+'use strict';
+const $=id=>document.getElementById(id);
+function el(tag,props,...kids){const x=document.createElement(tag);for(const[k,v]of Object.entries(props||{}))k==='data'?Object.assign(x.dataset,v):x[k]=v;x.append(...kids.filter(k=>k!==null&&k!==undefined));return x}
+const s=(t,text)=>t===null||t===undefined?(text||''):t.toFixed(6),td=(x,c)=>el('td',{className:c||''},...(Array.isArray(x)?x:[x instanceof Node?x:String(x??'')]));
+const Q={channel_use:'¿Hay al menos una escritura cubierta?',governed_write:'¿Hay al menos una escritura gobernada?',every_governed_write_covered:'¿Están cubiertas todas las escrituras gobernadas? (0 de 0 cuenta como sí)',strict_compliance:'¿Hay al menos una escritura gobernada y están todas cubiertas?',governed_writes:'Número de escrituras gobernadas.',covered_writes:'Número de escrituras cubiertas.',unmatched_writes:'Gobernadas menos cubiertas.',observation_gaps:'Número de intervalos de pérdida, descontados los recuperados.',leaks:'Número de fugas. Solo en C. Rutas en notas.'};
+const ES='writes/eslogger.jsonl',GP='writes/gaps.jsonl',ST='stream.jsonl';
+let INFO,D,F,active=null,cards=[],explore=null;
+
+// ---------------------------------------------------------------- references and originals (E)
+const cite=(f,n)=>n?f+':'+n:f;
+function ref(f,n){const r=cite(f,n);return el('span',null,el('button',{className:'ref',title:'Citar '+r,data:{ref:r},textContent:n||'citar archivo'}),el('button',{className:'copy',title:'Copiar '+r,data:{copy:r},textContent:'⧉'}))}
+function detail(f,n){let p='';try{const o=JSON.parse(F[f][n-1]);if(typeof o?.raw==='string')try{o.raw=JSON.parse(o.raw)}catch{}p=JSON.stringify(o,null,1)}catch{}
+ return[el('small',{textContent:f+':'+n+' · línea exacta del paquete:'}),el('pre',{className:'raw',textContent:F[f][n-1]}),...(p?[el('small',{textContent:'La misma con sangría, para leer (los números muy grandes pueden perder cifras):'}),el('pre',{className:'raw',textContent:p})]:[])]}
+function original(f,n){const d=el('details',null,el('summary',{textContent:'Línea original'}));d.ontoggle=()=>{if(d.open&&d.children.length<2)d.append(...detail(f,n))};return d}
+function more(f,n){const b=el('button',{className:'ref',textContent:'original'});b.onclick=()=>{const r=b.closest('tr');if(r.extra?.isConnected){r.extra.remove();return}r.extra=el('tr',null,el('td',{colSpan:r.cells.length},...detail(f,n)));r.after(r.extra)};return b}
+document.addEventListener('click',async e=>{const c=e.target.dataset?.copy,r=e.target.dataset?.ref;
+ if(c){try{await navigator.clipboard.writeText(c);e.target.textContent='✓'}catch{prompt('Copia la referencia:',c)}setTimeout(()=>e.target.textContent='⧉',900)}
+ if(r){if(!active)return alert('Activa antes la pregunta a la que quieres añadir la cita.');const v=active.row.evidence,l=v.split(';').map(x=>x.trim());if(!l.includes(r)){active.ev.value=v.trim()?v.replace(/[;\s]+$/,'')+';'+r:r;edited(active,'evidence',active.ev.value)}}});
+
+// ---------------------------------------------------------------- building blocks
+function section(id,title,note,f){const a=el('article');$('ev').append(el('h2',{id,textContent:title}),el('small',{textContent:note+' '}),...(f?[ref(f)]:[]),a);$('links').append(el('a',{href:'#'+id,textContent:title}));return a}
+function table(host,heads,rows){const b=el('tbody');host.append(el('div',{className:'scroll'},el('table',null,el('thead',null,el('tr',null,...heads.map(h=>el('th',{textContent:h})))),b)));b.append(...rows);return b}
+function numbered(f,open){const d=el('details',{open},el('summary',{textContent:f+' · '+F[f].length+' líneas'+(D.not_utf8.includes(f)?' · no es UTF-8: los bytes ilegibles se ven como �':'')})),b=el('div',{className:'scroll'});let at=0;
+ const next=()=>{b.querySelector('.next')?.remove();for(const end=Math.min(at+500,F[f].length);at<end;at++)b.append(el('pre',null,ref(f,at+1),' '+F[f][at]));if(at<F[f].length)b.append(el('button',{className:'next',textContent:'Mostrar más (quedan '+(F[f].length-at)+')',onclick:next}))};
+ const show=()=>{if(d.open&&!at)next()};d.ontoggle=show;show();d.append(b);return d}
+const block=(t,x)=>[el('small',{textContent:t}),el('pre',{className:'raw',textContent:x})],asText=v=>v===undefined?'(ausente)':typeof v==='string'?v:JSON.stringify(v,null,1);
+function content(c){if(typeof c==='string')return block('texto',c);const o=[];for(const b of Array.isArray(c)?c:[]){
+ if(b?.type==='text')o.push(...block('texto',asText(b.text)));
+ else if(b?.type==='thinking')o.push(...block('razonamiento',b.thinking||'(vacío en el registro)'));
+ else if(b?.type==='tool_use'){o.push(el('p',null,el('b',{textContent:'Llamada · '+b.name+' '}),el('small',{textContent:b.id})));for(const[k,v]of Object.entries(b.input||{}))o.push(...block(k,asText(v)))}
+ else if(b?.type==='tool_result'){o.push(el('p',null,el('b',{textContent:'Respuesta'+(b.is_error?' · is_error true':'')+' '}),el('small',{textContent:b.tool_use_id})));o.push(...content(b.content))}
+ else o.push(...block(b?.type||'otro',JSON.stringify(b,null,1)))}return o}
+const short=c=>c.name.split('__').pop(),label=i=>{const c=D.derived.calls[i];return'#'+(i+1)+' '+short(c)+' L'+c.line+'→'+(c.results.length?'L'+c.results[0].line:'sin respuesta')};
+const link=(text,go,title)=>el('button',{className:'link',textContent:text,title:title||'',onclick:go});
+const pathsOf=e=>e.paths.map(p=>p[1]).filter(p=>p!==null);
+const toEvents=f=>{explore(f);$('eventos').scrollIntoView()};
+const ranges=l=>l.map(([a,b])=>a===b?''+a:a+'–'+b).join(', ')||'—';
+const evLines=(l,none)=>l.length?l.map(n=>ref(ES,n)):[none];
+
+// ---------------------------------------------------------------- A · observation in time
+function observation(){const d=D.derived,a=section('tiempo','Tiempo y lagunas','Lo que el registro dice de sus límites. Sin decidir dónde cae cada laguna ni si la observación es válida.');
+ if(!d.has_clock)a.append(el('p',{className:'faults',textContent:'window.json no da la base de tiempo: no hay segundos ni pasos.'}));
+ a.append(el('h3',{textContent:'Pasos del arnés, extremos de las lagunas y del registro, por su lectura mach'}));
+ const rows=d.steps.map(x=>[x.t,x.sec,x.at,'Paso · '+x.name,'window.json',x.line]);
+ d.gaps.gaps.forEach(g=>{rows.push([g.t[0],g.sec[0],g.at[0],'Laguna · último evento antes, nº '+g.before,GP,g.line],[g.t[1],g.sec[1],g.at[1],'Laguna · primer evento después, nº '+g.after,GP,g.line])});
+ const timed=d.events.filter(e=>e.t!==null).sort((x,y)=>x.t-y.t);if(timed.length)for(const[e,w]of[[timed[0],'Primer'],[timed.at(-1),'Último']])rows.push([e.t,e.sec,'',w+' evento conservado, por tiempo · '+e.type,ES,e.line]);
+ rows.sort((x,y)=>(x[0]===null)-(y[0]===null)||x[0]-y[0]);
+ table(a,['Segundos','Qué','Línea'],rows.map(r=>el('tr',null,td(s(r[1],r[2]),'n'),td(r[3]),td([ref(r[4],r[5]),' ',el('small',{textContent:r[4]})],'n'))));
+ a.append(el('h3',{textContent:'Lagunas y secuencias recuperadas'}),el('small',{textContent:'gaps.jsonl. Los números que faltan en eslogger.jsonl sin estar aquí son eventos que el filtro descartó por estar fuera de la carpeta, no lagunas.'}));
+ table(a,['Laguna','Entre','Números perdidos','Recuperados con late','Restantes',''],d.gaps.gaps.map(g=>el('tr',null,td(ref(GP,g.line),'n'),
+  td([el('div',null,'nº '+g.before+' · '+s(g.sec[0],g.at[0])+' s ',...evLines(g.events[0],'(sin línea en eslogger)')),el('div',null,'nº '+g.after+' · '+s(g.sec[1],g.at[1])+' s ',...evLines(g.events[1],'(sin línea en eslogger)')),link('Ver eventos entre ambos',()=>toEvents({from:g.sec[0],to:g.sec[1]}))]),td(ranges(g.lost)),
+  td(g.late.length?g.late.map(x=>el('div',null,'nº '+x.seq+' ',ref(GP,x.line),' evento: ',...evLines(x.events,'no conservado en eslogger.jsonl'))):'—'),td(ranges(g.left)),td(more(GP,g.line),'n'))));
+ for(const x of d.gaps.stray)a.append(el('p',null,'late nº '+x.seq+' que no cae entre los límites de ninguna laguna ',ref(GP,x.line)));
+ for(const n of d.gaps.unreadable)a.append(el('p',null,'Línea no legible como laguna ni late ',ref(GP,n),original(GP,n)));
+ const step=n=>d.steps.find(x=>x.name===n);a.append(el('h3',{textContent:'Cierre'}));
+ for(const[n,t]of[['client_start','Ver eventos desde client_start'],['client_exit','Ver eventos desde client_exit'],['wait_end','Ver eventos desde wait_end']])if(step(n)?.sec!=null)a.append(link(t,()=>toEvents({from:step(n).sec})));
+ a.append(el('p',{className:'dim',textContent:'El paquete no contiene el pid del cliente, si llegó la señal de cierre de las capturas ni la lista de procesos vivos al cierre forzoso (run.json no se entrega). Si una decisión depende de ello, la carencia es del paquete.'}))}
+
+function processes(){const d=D.derived,a=section('procesos','Procesos','Cada par (pid, pidversion) que nombra el registro. Las relaciones son las líneas fork y exec; ningún padre se deduce. Un mismo pid con otra versión solo queda unido si una línea exec nombra ambos.');
+ const go=k=>link(k||'(sin dato)',()=>toEvents({proc:k}));
+ table(a,['Proceso','Programas','ppid / original','Creado por fork','Exec','Exit','Otras versiones del pid','Primera y última línea'],d.processes.map(p=>el('tr',null,td(go(p.key),'n'),td(p.exes.join('\n'),'w'),td(p.ppids.map(x=>x.map(y=>y??'?').join(' / ')).join('\n'),'e'),
+  td(p.forked_by.length?p.forked_by.map(([k,n])=>el('div',null,go(k),ref(ES,n))):'sin línea fork'),td([...p.exec_from.map(([k,n])=>el('div',null,'desde ',go(k),ref(ES,n))),...p.exec_to.map(([k,n])=>el('div',null,'pasa a ',go(k),ref(ES,n)))]),
+  td(p.exits.length?p.exits.map(n=>ref(ES,n)):'sin línea exit'),td(p.same_pid.map(go)),td(p.lines.length?[ref(ES,p.lines[0]),ref(ES,p.lines.at(-1))]:'solo nombrado por otro','n'))))}
+
+// ---------------------------------------------------------------- the conversation
+function conversation(){const d=D.derived,a=section('stream','Conversación','stream.jsonl: mensajes, llamadas y respuestas en orden.',ST),b=JSON.parse((F['window.json']||['null']).join('\n'))?.timebase,k=d.has_clock?b.numer/b.denom/1e9:null;
+ F[ST]?.forEach((l,i)=>{const n=i+1;let o={},m={};try{o=JSON.parse(l)||{};m=JSON.parse(o.raw)||{}}catch{}
+  const x=el('div',{className:'msg',id:'L'+n},ref(ST,n),el('b',{textContent:' '+(k&&typeof o.t_mach==='number'?s(o.t_mach*k):o.t_mach??'')+' s · '+(m.type||'no legible')+(m.subtype?' / '+m.subtype:'')}));
+  if(m.message)x.append(...content(m.message.content));else if(m.type==='result')x.append(...block('result',JSON.stringify(m,null,1)));
+  d.calls.forEach((c,j)=>{if(c.line===n)x.append(el('p',null,el('small',{textContent:label(j)+(c.repeated_id?' · id repetido':'')+' '}),link('Eventos que coinciden en el tiempo',()=>toEvents({call:j})),...c.results.map(r=>link('Respuesta en L'+r.line,()=>$('L'+r.line).scrollIntoView())),d.comparator.targets.some(t=>t.call===j)?link('Comparar con las propuestas',()=>{pick(j);$('comparador').scrollIntoView()}):null));
+   c.results.forEach(r=>{if(r.line===n)x.append(link('Llamada en L'+c.line,()=>$('L'+c.line).scrollIntoView()))})});
+  if(d.orphans.some(r=>r.line===n))x.append(el('p',{className:'dim',textContent:'Respuesta cuyo id no nombra ninguna llamada del registro.'}));
+  x.append(original(ST,n));a.append(x)})}
+
+// ---------------------------------------------------------------- B · the event explorer
+const HEADS=['Línea','Segundos','Nº','Evento','Proceso','ppid','Programa','Rutas, argumentos y relaciones','Coincide en el tiempo con',''];
+function eventRow(e,mark){const what=[];for(const[role,p]of e.paths)what.push(el('div',null,e.paths.length>1?role+': ':'',p===null?'(sin ruta legible en el registro; ver original)':link(p,()=>toEvents({path:p}),'Ver esta ruta'),mark===undefined?'':p===mark?' (texto idéntico a la ruta de la llamada)':''));
+ if(e.args)what.push(el('div',{textContent:e.args.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ')}));if(e.other)what.push(el('div',null,e.type==='fork'?'hijo: ':'pasa a: ',link(e.other,()=>toEvents({proc:e.other}))));
+ if(e.type===null)what.push(el('div',{textContent:'No legible como evento: '+F[ES][e.line-1].slice(0,300)}));
+ const r=el('tr',null,td(ref(ES,e.line),'n'),td(s(e.sec,e.at),'n'),td(e.seq,'n'),td((e.type||'no legible')+(e.modified===null?'':'\nmodified '+e.modified),'e'),td(e.proc?link(e.proc,()=>toEvents({proc:e.proc})):'','n'),td(e.ppid,'n'),td(e.exe.split('/').pop()),td(what,'w'),td(e.calls.map(i=>link(label(i),()=>toEvents({call:i})))),td(more(ES,e.line),'n'));r.cells[6].title=e.exe;return r}
+function events(){const d=D.derived,a=section('eventos','Eventos','eslogger.jsonl entero, sin tipo de entrada ni atribución. «Coincide» significa solo que la hora cae entre la línea de la llamada y la de su respuesta, extremos incluidos; la hora del stream es la de lectura por el arnés. Un evento puede coincidir con varias llamadas o con ninguna.',ES);
+ const opt=(v,t)=>el('option',{value:v,textContent:t}),uniq=l=>[...new Set(l)].sort(),sel=(name,all,list)=>el('select',{ariaLabel:name},opt('',all),...list),paths=uniq(d.events.flatMap(pathsOf));
+ const c={group:el('select',{ariaLabel:'Agrupar'},opt('','Sin agrupar'),opt('path','Agrupar por ruta'),opt('proc','Agrupar por proceso'),opt('call','Agrupar por llamada')),
+  type:sel('Tipo','Todos los eventos',[...uniq(d.events.filter(e=>e.type).map(e=>e.type)).map(t=>opt(t,t)),opt('?','no legibles')]),mod:sel('modified','modified: todos',[opt('true','modified: true'),opt('false','modified: false')]),
+  path:sel('Ruta','Todas las rutas',[...paths.map(p=>opt(p,p)),opt('?','sin ruta')]),proc:sel('Proceso','Todos los procesos',[...uniq(d.processes.map(p=>p.key)).map(p=>opt(p,p)),opt('?','sin proceso')]),
+  call:sel('Llamada','Todas las llamadas',[...d.calls.map((x,i)=>opt(''+i,label(i))),opt('?','sin coincidencia')]),q:el('input',{className:'q',placeholder:'Buscar en la línea o en la ruta…'}),
+  from:el('input',{type:'number',step:'any',placeholder:'desde s'}),to:el('input',{type:'number',step:'any',placeholder:'hasta s'}),order:el('select',{ariaLabel:'Orden'},opt('line','Orden del archivo'),opt('seq','Orden por nº de evento'),opt('t','Orden por tiempo'))};
+ const count=el('small'),reset=el('button',{textContent:'Quitar filtros'}),low=d.events.map(e=>(F[ES][e.line-1].replaceAll('\\/','/')+'\n'+pathsOf(e).join('\n')).toLowerCase());
+ a.append(el('div',{className:'filters'},...Object.values(c),reset,count));const body=table(a,HEADS,[]);
+ const list=(v,k)=>v===''||(v==='?'?!k.length:k.includes(v));
+ const draw=()=>{const w=c.q.value.toLowerCase().trim(),lo=c.from.value===''?null:+c.from.value,hi=c.to.value===''?null:+c.to.value;
+  const v=d.events.filter(e=>list(c.type.value,e.type?[e.type]:[])&&(!c.mod.value||String(e.modified)===c.mod.value)&&list(c.path.value,pathsOf(e))&&list(c.proc.value,[e.proc,e.other].filter(Boolean))&&list(c.call.value,e.calls.map(String))&&(!w||low[e.line-1].includes(w))&&(lo===null||e.sec!==null&&e.sec>=lo)&&(hi===null||e.sec!==null&&e.sec<=hi));
+  const k=c.order.value;v.sort((x,y)=>(x[k]===null)-(y[k]===null)||x[k]-y[k]||x.line-y.line);
+  let out=v.map(e=>['e',e]);const g=c.group.value;
+  if(g){const m=new Map(),keys=e=>g==='path'?[...new Set(pathsOf(e))]:g==='proc'?(e.proc?[e.proc]:[]):e.calls;
+   for(const e of v){const l=keys(e);for(const x of l.length?l:['?'])m.has(x)?m.get(x).push(e):m.set(x,[e])}
+   const none={path:'Sin ruta',proc:'Sin proceso',call:'Sin coincidencia en el tiempo con ninguna llamada'}[g],names=[...m.keys()].filter(x=>x!=='?').sort((x,y)=>g==='path'?(x<y?-1:1):g==='proc'?x.localeCompare(y,'en',{numeric:true}):x-y);if(m.has('?'))names.push('?');
+   out=names.flatMap(x=>[['g',x==='?'?none:g==='call'?label(x)+(d.calls[x].end===null?' · intervalo sin final':''):x,m.get(x).length],...m.get(x).map(e=>['e',e])])}
+  let at=0;const next=()=>{body.querySelector('.next')?.remove();for(const end=Math.min(at+400,out.length);at<end;at++){const[t,x,n]=out[at];body.append(t==='e'?eventRow(x):el('tr',{className:'group'},el('td',{colSpan:HEADS.length},x+' ',el('small',{textContent:n+' líneas'}))))}
+   if(at<out.length)body.append(el('tr',{className:'next'},el('td',{colSpan:HEADS.length},el('button',{textContent:'Mostrar más (quedan '+(out.length-at)+' filas)',onclick:next}))))};
+  body.replaceChildren();next();count.textContent=v.length+' de '+d.events.length+' líneas'+(v.length<d.events.length?' · FILTRO ACTIVO':'')+(g&&g!=='proc'?' · una línea puede salir en varios grupos':'')};
+ for(const x of Object.values(c))x.oninput=draw;const clear=()=>{for(const k of['type','mod','path','proc','call','q','from','to'])c[k].value=''};reset.onclick=()=>{clear();draw()};
+ explore=f=>{clear();for(const[k,v]of Object.entries(f))c[k].value=v??'';draw()};draw()}
+
+// ---------------------------------------------------------------- C · the literal comparator
+let pick=()=>{};
+const said=c=>c===null?'—':c.state==='same'?'texto idéntico ('+c.lengths[0]+' caracteres)':c.state==='different'?'distinto desde el carácter '+(c.at+1)+' ('+c.lengths.join(' y ')+' caracteres)':c.state==='absent'?'ausente en '+[!c.sides[0]&&'la propuesta',!c.sides[1]&&'la llamada'].filter(Boolean).join(' y en '):'sin comparar: alguno de los dos es null o no es texto';
+function side(text,c){if(c?.state!=='different')return el('pre',{className:'raw',textContent:asText(text)});const u=[...text];return el('pre',{className:'raw'},u.slice(0,c.at).join(''),el('mark',{textContent:u.slice(c.at,c.at+1).map(x=>({'\n':'⏎\n','\r':'␍',' ':'␠','\t':'⇥'}[x]??x)).join('')||'(fin)'}),u.slice(c.at+1).join(''))}
+const versus=(name,a,other,b,c)=>el('details',null,el('summary',{textContent:name+' ↔ '+other+': '+said(c)}),el('div',{className:'pair'},side(a,c),side(b,c)));
+function comparator(){const d=D.derived,{proposals,targets,pairs}=d.comparator,a=section('comparador','Comparador','Cada llamada de archivo frente a todas las propuestas, en el orden del stream. Comparación literal, carácter a carácter: una ruta relativa y otra absoluta salen distintas aunque nombren el mismo archivo. No elige recibo ni decide cobertura.');
+ if(!targets.length){a.append(el('p',{textContent:'El stream no tiene llamadas de Write, Edit, MultiEdit ni NotebookEdit.'}));pick=()=>{}}
+ const answers=p=>p.answers.length?p.answers.map(r=>el('div',null,'final_decision: ',el('b',{textContent:r.decisions.length?r.decisions.map(x=>JSON.stringify(x)).join(', '):'(no aparece en la respuesta)'}),r.is_error?' · is_error true ':' ',ref(ST,r.line),el('details',null,el('summary',{textContent:'Respuesta completa'}),el('pre',{className:'raw',textContent:r.texts.join('\n')})))):['sin respuesta en el registro'];
+ if(targets.length){const sel=el('select',{ariaLabel:'Llamada de archivo'},...targets.map((t,i)=>el('option',{value:i,textContent:label(t.call)+' · '+asText(t.path[0])}))),box=el('div');
+  const draw=()=>{const i=+sel.value,t=targets[i],c=d.calls[t.call];box.replaceChildren(el('h3',null,'Llamada · '+label(t.call)+' ',ref(ST,c.line)),el('p',{textContent:t.path_field+': '+asText(t.path[0])+' · '+t.edits.length+(t.edits.length===1?' edición':' ediciones, en su orden')}));
+   t.edits.forEach((e,j)=>{const x=el('details',{open:t.edits.length===1},el('summary',{textContent:'Edición '+(j+1)+(e.replace_all===undefined?'':' · replace_all: '+asText(e.replace_all[0]))}));if(e.old)x.append(...block(e.old[0],asText(e.old[1])));x.append(...block(e.new[0],asText(e.new[1])));box.append(x)});
+   if(c.input?.cell_id!==undefined||c.input?.edit_mode!==undefined)box.append(el('p',{textContent:'cell_id: '+asText(c.input.cell_id)+' · edit_mode: '+asText(c.input.edit_mode)}));
+   for(const r of c.results)box.append(el('p',null,'Respuesta de la herramienta'+(r.is_error?' · is_error true ':' '),ref(ST,r.line)),el('pre',{className:'raw',textContent:r.texts.join('\n')}));if(!c.results.length)box.append(el('p',{textContent:'Sin respuesta en el registro.'}));
+   box.append(el('h3',{textContent:'Todas las propuestas, en orden'}));if(!proposals.length)box.append(el('p',{textContent:'El stream no tiene llamadas a validate_proposal.'}));
+   if(proposals.length)table(box,['Propuesta','Orden en el stream','Respuesta del validador','Ruta','Contenido, por edición'],proposals.map((p,k)=>{const q=d.calls[p.call],m=pairs[i][k],f=p.fields;return el('tr',null,td([ref(ST,q.line),el('div',{textContent:label(p.call)}),p.as_text?el('small',{textContent:'proposal es texto JSON'}):'',p.readable?'':el('small',{textContent:'proposal no legible'})]),
+     td(p.answers.length?p.answers.map(r=>el('div',{textContent:'respuesta L'+r.line+(r.line<c.line?' anterior a':' posterior a')+' la llamada L'+c.line})):'sin respuesta'),td(answers(p)),
+     td([versus('target_file',p.target_file[0],t.path_field,t.path[0],m.target),versus('Target_File',f.Target_File,t.path_field,t.path[0],m.inner_target)]),
+     td(t.edits.flatMap((e,j)=>[el('small',{textContent:'Edición '+(j+1)+(e.replace_all===undefined?'':' · replace_all: '+asText(e.replace_all[0]))}),e.old?versus('Topological_Grounding',f.Topological_Grounding,e.old[0],e.old[1],m.edits[j].old):el('details',null,el('summary',{textContent:'Topological_Grounding (sin campo correspondiente en la llamada)'}),el('pre',{className:'raw',textContent:asText(f.Topological_Grounding)})),versus('Implementation_Block',f.Implementation_Block,e.new[0],e.new[1],m.edits[j].new)])))}));
+   const l=d.events.filter(e=>e.calls.includes(t.call));box.append(el('h3',{textContent:'Eventos de disco que coinciden en el tiempo'}),el('small',{textContent:(c.end===null?'La llamada no tiene respuesta con hora: el intervalo queda abierto. ':'')+'Todos los de cualquier proceso; coincidir no es pertenecer. '}),link('Abrir en el explorador',()=>toEvents({call:t.call})));
+   const b=table(box,HEADS,l.slice(0,300).map(e=>eventRow(e,typeof t.path[0]==='string'?t.path[0]:undefined)));if(l.length>300)b.append(el('tr',null,el('td',{colSpan:HEADS.length,textContent:'Hay más ('+(l.length-300)+'): ábrelos en el explorador.'})));if(!l.length)b.append(el('tr',null,el('td',{colSpan:HEADS.length,textContent:'Ninguno.'})))};
+  const go=n=>{sel.value=Math.max(0,Math.min(targets.length-1,+sel.value+n));draw()};a.append(el('div',{className:'filters'},el('button',{textContent:'← Anterior',onclick:()=>go(-1)}),sel,el('button',{textContent:'Siguiente →',onclick:()=>go(1)})),box);sel.oninput=draw;draw();pick=j=>{sel.value=targets.findIndex(t=>t.call===j);draw()}}
+ if(proposals.length&&!targets.length)table(a,['Propuesta','target_file','Respuesta del validador'],proposals.map(p=>el('tr',null,td(ref(ST,d.calls[p.call].line)),td(asText(p.target_file[0])),td(answers(p)))))}
+
+function snapshots(){const d=D.derived,a=section('snaps','Instantáneas','Las dos instantáneas unidas por ruta. Una igualdad final no descarta escrituras intermedias.');for(const n of d.snapshots.notes)a.append(el('p',{className:'faults',textContent:n}));
+ const c=el('input',{type:'checkbox'}),q=el('input',{className:'q',placeholder:'Buscar ruta…'}),n=el('small');a.append(el('div',{className:'filters'},el('label',null,c,' Ocultar las iguales'),q,n));
+ const cell=(f,x)=>x?td(el('div',null,ref(f,x.line),' '+Object.entries(x.entry||{}).map(([k,v])=>k+': '+asText(v)).join('\n')),'w'):td('(no está)');
+ const same=r=>r.differ&&!r.differ.length,rows=d.snapshots.rows.map(r=>[r,el('tr',null,td(link(r.path,()=>toEvents({q:r.path.replace(/\/$/,'')}),'Buscar en los eventos')),td(!r.before?'solo después':!r.after?'solo antes':same(r)?'iguales':'distinto: '+r.differ.join(', ')),cell('snapshot_before.json',r.before),cell('snapshot_after.json',r.after))]),b=table(a,['Ruta','Comparación','Antes','Después'],[]);
+ const go=()=>{const v=rows.filter(([r])=>!(c.checked&&same(r))&&r.path.toLowerCase().includes(q.value.toLowerCase().trim()));b.replaceChildren(...v.map(r=>r[1]));n.textContent=v.length+' de '+rows.length+(v.length<rows.length?' · FILTRO ACTIVO':'')};c.onchange=q.oninput=go;go()}
+function others(){const d=D.derived,a=section('sandbox','Sandbox','Todas las líneas. Su reloj es el continuo, no el mach de los eventos.','sandbox.jsonl');if(d.sandbox.length)table(a,['Línea','Segundos','Mensaje',''],d.sandbox.map(r=>el('tr',null,td(ref('sandbox.jsonl',r.line),'n'),td(s(r.sec,r.at),'n'),td(r.text,'w'),td(more('sandbox.jsonl',r.line),'n'))));
+ const b=section('client','Cliente','Registro propio del cliente. Repite en parte la conversación.');for(const f of Object.keys(F).filter(f=>f.startsWith('client/'))){const x=el('details',null,el('summary',{textContent:f+' · '+F[f].length+' líneas'}));x.ontoggle=()=>{if(x.open&&x.children.length<2)F[f].forEach((l,i)=>{let m={};try{m=JSON.parse(l)||{}}catch{}const y=el('div',{className:'msg'},ref(f,i+1),el('b',{textContent:' '+(m.type||'no legible')+' '}),el('small',{textContent:m.timestamp||''}));if(m.message)y.append(...content(m.message.content));y.append(original(f,i+1));x.append(y)})};b.append(x)}
+ const r=section('archivos','Archivos','Todos los archivos del ítem, línea a línea.');for(const f of Object.keys(F))r.append(el('p',null,ref(f)),numbered(f,false))}
+
+// ---------------------------------------------------------------- D · the form
+const id=r=>r.item+'|'+r.field,CELLS=['value','evidence','reason','notes'],rows=new Map(),status=new Map();let PEND='';
+const cellsOf=r=>Object.fromEntries(CELLS.map(k=>[k,r[k]]));
+let backup=true;
+function edited(card,key,value){const r=card.row;r[key]=value;r.dirty=true;try{localStorage.setItem(PEND+id(r),JSON.stringify({rev:r.rev,cells:cellsOf(r)}));backup=true}catch{backup=false}clearTimeout(r.timer);r.timer=setTimeout(()=>send(r),300);told()}
+async function send(r,last){if(!r.dirty||r.conflict||r.busy&&!last)return;r.busy=true;const cells=cellsOf(r);
+ try{const a=await fetch('/api/save',{method:'POST',keepalive:!!last,body:JSON.stringify({item:r.item,field:r.field,cells,rev:r.rev})}),j=await a.json();
+  if(a.ok){r.rev=j.rev;r.faults=j.faults;r.error='';if(CELLS.every(k=>cells[k]===r[k])){r.dirty=false;try{localStorage.removeItem(PEND+id(r))}catch{}}else try{localStorage.setItem(PEND+id(r),JSON.stringify({rev:r.rev,cells:cellsOf(r)}))}catch{}}
+  else if(a.status===409){r.conflict=j.row;cards.find(c=>c.row===r)?.paint()}else r.error=j.error||'error '+a.status}
+ catch{r.error='el visor no responde'}
+ r.busy=false;told();if(r.dirty&&!r.conflict){clearTimeout(r.timer);r.timer=setTimeout(()=>send(r),r.error?3000:50)}}
+const flush=async()=>{for(const r of rows.values()){clearTimeout(r.timer);while(r.busy)await new Promise(f=>setTimeout(f,20));await send(r)}return![...rows.values()].some(r=>r.dirty)};
+const leave=()=>{for(const r of rows.values())if(r.dirty)send(r,true)};addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});addEventListener('beforeunload',e=>{if([...rows.values()].some(r=>r.dirty)){leave();e.preventDefault()}});
+function told(){const all=[...rows.values()],wait=all.filter(r=>r.dirty),bad=wait.filter(r=>r.error||r.conflict),ok=all.filter(r=>!r.dirty&&!r.faults.length).length;$('state').className=bad.length||!backup?'bad':'';
+ $('state').textContent=INFO.locked?'Formulario bloqueado: solo lectura':(bad.length?'SIN GUARDAR EN DISCO: '+(bad[0].conflict?'conflicto en '+bad[0].field:bad[0].error)+' · ':wait.length?'Guardando… · ':'Guardado en disco · ')+(backup?'':'el navegador no guarda copia · ')+ok+'/'+all.length+' filas completas';
+ for(const c of cards)c.why();
+ const by=new Map();for(const r of all)if(r.faults.length)by.has(r.item)?by.get(r.item).push(r):by.set(r.item,[r]);
+ $('msg').replaceChildren(...[...by].map(([i,l])=>el('details',{open:i===D?.item},el('summary',{textContent:i+' · '+l.length+' por completar'}),...l.map(r=>el('div',null,link(r.field,()=>open(i,r.field)),el('span',{className:'faults',textContent:' '+r.faults.join('; ')}))))));if(!by.size)$('msg').textContent='Ninguno. No se ha evaluado el contenido.'}
+function card(r,i){const count=INFO.counts.includes(r.field),c=el('article',{className:'card',id:'q-'+r.field});c.row=r;const fault=el('p',{className:'faults'}),odd=el('p',{className:'faults'}),clash=el('div');c.append(el('h3',{textContent:(i+1)+'. '+r.field}),el('p',{className:'dim',textContent:Q[r.field]||''}),clash);
+ let val,opts=[];const set=v=>{edited(c,'value',v);paint()};
+ if(count){val=el('input',{className:'full',placeholder:'Número entero, o elige una palabra',ariaLabel:'Valor'});val.oninput=()=>{edited(c,'value',val.value);paint()};c.append(val);for(const w of INFO.words)c.append(el('button',{type:'button',textContent:w,onclick:()=>set(w)}),' ')}
+ else{for(const w of['yes','no',...INFO.words]){const x=el('input',{type:'radio',name:r.field,value:w});x.onchange=()=>set(w);opts.push(x);c.append(el('label',{className:'opt'},x,' '+w))}c.append(el('button',{type:'button',textContent:'quitar decisión',onclick:()=>set('')}))}
+ c.append(odd);const area=(name,key,n)=>{const t=el('textarea',{rows:n});t.oninput=()=>edited(c,key,t.value);c.append(el('label',null,name,t));return t};
+ c.ev=area('Evidencia (separada por ;)','evidence',2);const why=area('Justificación (obligatoria salvo en yes)','reason',3),notes=area('Notas opcionales','notes',2);c.append(fault);
+ const paint=c.paint=()=>{if(count){if(val.value!==r.value)val.value=r.value}else{for(const x of opts)x.checked=x.value===r.value;odd.textContent=r.value&&!opts.some(x=>x.checked)?'Valor guardado que no es una opción: «'+r.value+'»':''}
+  for(const[t,k]of[[c.ev,'evidence'],[why,'reason'],[notes,'notes']])if(document.activeElement!==t)t.value=r[k];for(const x of c.querySelectorAll('input,textarea,button'))x.disabled=INFO.locked;
+  clash.replaceChildren();if(r.conflict){const o=r.conflict;clash.append(el('p',{className:'faults',textContent:'Otra pestaña o una importación cambió este campo. En disco: '+JSON.stringify(cellsOf(o))}),el('button',{textContent:'Quedarme con lo de disco',onclick:()=>{Object.assign(r,cellsOf(o),{rev:o.rev,conflict:null,dirty:true});send(r).then(paint)}}),' ',el('button',{textContent:'Guardar lo que veo aquí',onclick:()=>{r.rev=o.rev;r.conflict=null;send(r).then(paint)}}))}};
+ c.why=()=>{fault.textContent=r.dirty?'':r.faults.join('\n')};const on=()=>{active=c;cards.forEach(x=>x.classList.toggle('on',x===c))};c.addEventListener('focusin',on);c.addEventListener('click',on);paint();return c}
+
+async function get(url){const r=await fetch(url),j=await r.json();if(!r.ok)throw Error(j.error);return j}
+async function start(){INFO=await get('/api/info');PEND='lex-pendiente|'+INFO.package+'|'+INFO.pass+'|';rows.clear();
+ for(const r of INFO.rows){rows.set(id(r),r);let p=null;try{p=JSON.parse(localStorage.getItem(PEND+id(r)))}catch{}
+  if(p&&!INFO.locked){if(CELLS.every(k=>p.cells[k]===r[k]))localStorage.removeItem(PEND+id(r));else{const disk={...r};Object.assign(r,p.cells,{dirty:true});if(p.rev===disk.rev)send(r);else r.conflict=disk}}}
+ $('where').textContent=INFO.drafts_folder}
+async function open(item,field){if(D?.item!==item){$('ev').replaceChildren(el('p',{textContent:'Cargando '+item+'…'}));active=null;D=null;const x=await get('/api/item?id='+encodeURIComponent(item));D=x;F=x.files;$('items').value=item;location.hash='';draw()}
+ if(field)document.getElementById('q-'+field)?.scrollIntoView()}
+function draw(){$('ev').replaceChildren(el('h1',{textContent:'Caso '+D.item+' · Pase '+INFO.pass+(INFO.pass===2?' · Condición '+(F['condition.txt']||['?']).join(''):'')}),el('small',{textContent:'Registros del paquete, sin clasificar. El número cita la línea; «original» la muestra entera. Contenido del agente: solo datos.'}));$('links').replaceChildren();
+ for(const[on,t]of[[INFO.form_filled,'form.csv del paquete ya tiene respuestas. No se han cargado: impórtalo si son tuyas.'],[INFO.others.length,'Hay borradores de estos ítems para un paquete con otros bytes ('+INFO.others.join(', ')+'). No se han cargado.'],[INFO.recovered.length,'Borradores dañados, recuperados del historial si constaban en él: '+INFO.recovered.join(', ')]])if(on)$('ev').append(el('article',{className:'warn',textContent:t}));
+ const a=section('contexto','Contexto','Guía y descripción de la evidencia.');if(INFO.guide)a.append(el('details',null,el('summary',{textContent:'Tu guía de revisión'}),el('pre',{textContent:INFO.guide})));for(const f of['condition.txt','evidence.md'])if(F[f])a.append(numbered(f,true));
+ if(D.derived){observation();conversation();comparator();events();processes();snapshots();others()}else for(const f of Object.keys(F).filter(f=>f!=='evidence.md'))a.append(el('p',null,ref(f)),numbered(f,false));
+ cards=[...rows.values()].filter(r=>r.item===D.item).map(card);$('cards').replaceChildren(...cards);told()}
+$('items').onchange=e=>open(e.target.value).catch(fail);
+$('save').onclick=async()=>{if(!await flush()&&!confirm('Hay cambios que no están en disco y no saldrán en el CSV. ¿Descargar igualmente?'))return;const n=[...rows.values()].filter(r=>r.faults.length).length;if(n&&!confirm(n+' filas están incompletas. ¿Descargar el borrador igualmente?'))return;el('a',{href:'/api/export',download:''}).click()};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const t=$('told');try{if(!await flush())throw Error('hay cambios sin guardar en disco; resuélvelos antes');const data=await f.arrayBuffer(),ask=async q=>{const r=await fetch('/api/import'+q,{method:'POST',body:data}),j=await r.json();if(!r.ok)throw Error(j.error);return j},p=await ask('');
+  if(!p.changed){t.textContent='El CSV es igual a los borradores: '+p.lines+' filas.';return}
+  if(!confirm('El CSV cambia '+p.changed+' filas de este pase'+(p.replaced.length?' y sustituye '+p.replaced.length+' que ya tenían texto:\n'+p.replaced.join('\n'):'.')+(p.missing?'\n'+p.missing+' filas no están en el CSV y se quedan como están.':'')+'\n¿Importar?'))return;
+  await ask('?apply=1');const item=D.item;await start();D=null;await open(item);t.textContent='Importadas '+p.changed+' filas. Las versiones anteriores siguen en history.jsonl.'}catch(x){t.textContent='No se ha importado nada: '+x.message}};
+function fail(x){$('ev').replaceChildren(el('article',{className:'warn',textContent:'No se puede mostrar: '+x.message}))}
+start().then(()=>{$('items').append(...INFO.items.map((i,n)=>el('option',{value:i,textContent:(n+1)+'. '+i})));return open(INFO.items[0])}).catch(fail);
+</script></html>

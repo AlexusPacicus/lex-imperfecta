@@ -90,6 +90,54 @@ are no original outputs or labels to report beside revised ones.
   - *Correction.* An integer from 1, or its text in ASCII digits, names a row; anything else is refused, as is
     another row, key or condition.
 
+## The review viewer
+
+Procedure, asked for by the author on 23 December 2026, before opening, to reduce the reading load of pass 2.
+`process/viewer/` replaces the one-page viewer of the practice. It changes no protocol, definition, classifier,
+package or lock, and adds no measure. It has been run on synthetic packages; on the practice's package only its format was
+checked (yes or no per property, no content shown).
+
+- **Reads** one pass of the review root (packages and `form.csv`), never the key root, and imports nothing from
+  `analysis/`. It never writes in the review root.
+- **Drafts** go to `~/Documents/NGI/lex-imperfecta-review-drafts/<package>/pass<n>/<item>/<field>.json`, with every
+  version in `history.jsonl`. `<package>` is a hash of the package's bytes: other bytes, other drafts. Once the lock
+  makes `form.csv` read-only, drafts no longer change.
+
+**Transformations.** Each derived row links to its original line and gives its reference in R10's form.
+
+| Shown | How it is made |
+|---|---|
+| Seconds | `mach` and `continuous` ticks by `window.json`'s timebase; `<before>`, `<after>` and `<time>` stay as text |
+| Gaps | the numbers between `before` and `after`; those with a `late` line; those left, as ranges. No total, and no place in or out of the window |
+| Processes | each (`pid`, `pidversion`); links only from `fork` and `exec` lines; no parent inferred |
+| Calls and answers | joined by identifier |
+| "Coincides in time" | the event's time lies from the call's line to its first answer's, ends included; an event may coincide with several calls or none; a call with no answer has no end |
+| Renames, copies, links | under each path the event names |
+| Snapshots | joined by path, with the fields that differ |
+| Comparator | every file-tool call beside every proposal, in the stream's order; `target_file` and `Target_File` with the path, `Topological_Grounding` with `old_string`, `Implementation_Block` with `content`, `new_string` or `new_source`; character by character, no normalisation; a null, a missing field and a text are told apart; each edit and its `replace_all` apart |
+| Form check | R10's details 3, 4 and 8: the form only, never the answer |
+
+It gives no entry type, attribution, write, coverage, leak, compliance, resolution of D3 or R6, or form value.
+
+**What the package lacks,** told on the page and not supplied: the client's process id, whether the captures' end canaries
+arrived, and the processes left at the kill. They are in `run.json`, of which pass 2 gives the clock only
+(`specs/review_packages.md`, `build --pass 2` detail 1), and `specs/classify.md`, R6, uses all three.
+
+**Limits.**
+- Paths are literal: relative and absolute, `/System/Volumes/Data`, links and case are not reconciled. The files a renamed
+  directory holds are not listed. A path that is null, missing or empty is told as such, not filled in.
+- A stream line's time is when the harness read it, so an event at the edge of a call may fall outside its interval.
+- The viewer cannot check the manifest, which is in the key root. It refuses a file that changes after it starts.
+- Bytes that are not UTF-8 are shown as U+FFFD, though compared as they are. Editing a cell in the page turns its CR LF into LF.
+- While the server is down, unsaved text is only in the browser, and the page says so.
+- The exported CSV is a download: the viewer does not put it in place of `form.csv`.
+- For pass 1 it shows the files line by line and the form, with no comparison.
+
+**Verification.** `process/viewer/test_viewer.py`, 62 tests on synthetic data: `late` recoveries, overlapping calls, a reused
+pid, renames, literal differences, damaged and stale drafts, export, restart and import. The form check agrees with `lock`'s
+on every combination tried (the tests load the builder; the viewer does not), and a package made by the real builder from
+synthetic records is read whole.
+
 ## The author's prior exposure
 
 Declared before opening, as `specs/human_review.md`, "Draw and custody", asks.
