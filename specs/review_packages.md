@@ -10,6 +10,8 @@ scored or classified and before the index was read. All seven commands implement
 Draw frozen 16 December 2026 at `626ee54`, Python 3.11.6:
 `draw.json` SHA-256 `67df114f7b821dfdc415718b9a08c9f1509a9937964c58a346748bbb112a09f4`, schedule
 SHA-256 `357217ddbab9da8d1cea4a4e8de12c7d89a27bf12370180095d1cbcc235edbbd`. No key yet.
+The key's commitment (STOP 1), 23 December 2026: `key.json` SHA-256
+`f1c9e3e1d2833da863af3dc9ea77ec9142f2d222938d17b4107d3f32e25adeaa`.
 Decisions: D1–D7 proposed by Claude and P1–P4 by the author, 15 December 2026; D1–D7 approved as far
 as they agree with P1–P4. P5 by the author, 22 December 2026, before any package was built. P6 by the
 author, 23 December 2026, during the practice of the human review and before opening.
