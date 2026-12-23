@@ -14,6 +14,7 @@ Decisions: D1–D7 proposed by Claude and P1–P4 by the author, 15 December 202
 as they agree with P1–P4. P5 by the author, 22 December 2026, before any package was built. P6 by the
 author, 23 December 2026, during the practice of the human review and before opening.
 `join`'s row form GREEN at `d69a565` and P5 at `fa2e9ef`, 22 December 2026 (`process/testing/LEDGER.md`).
+P6 GREEN at `1e1164e`, 23 December 2026: its tests written with it, not blind (`ADDITIONS.md`).
 Review: phase 2 of the code before its first use on an attempt of the schedule
 (`process/review/PROCEDURE.md`): the blinding is a control of §10.
 Source of truth: the protocol at `v1.0` (§10, §13; `definitions.md`), `FIXED.md`, `DEVIATIONS.md`;
