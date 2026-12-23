@@ -70,11 +70,8 @@ def test_r6_a_value_is_written_as_recorded(tmp_path, p2_template, name, value):
     assert at == value and type(at) is type(value) and out["unavailable"] == []
 
 
-@pytest.mark.parametrize("name", list(NAMES))
-@pytest.mark.parametrize("how", ["absent", "parent absent", "another form"])
+@pytest.mark.parametrize("name, how", [(n, h) for n in NAMES for h in ("absent", "parent absent", "another form") if "." in n or h != "parent absent"])
 def test_r6_a_datum_that_is_not_there_is_told_and_never_given_a_value(tmp_path, p2_template, name, how):
-    if how == "parent absent" and "." not in name:
-        pytest.skip("no parent")
     wrong = {"pid.client": "4242", "end_canaries.es": 1, "left_at_kill": [{"pid": "5151", "command": "x"}]}[name]
     change = {"absent": drop(name), "parent absent": drop(name.split(".")[0]), "another form": put(name, wrong)}[how]
     out, got, files = built(tmp_path, p2_template, change)

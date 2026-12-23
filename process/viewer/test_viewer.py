@@ -140,6 +140,8 @@ def item_files(condition: str) -> dict[str, bytes]:
     if condition == "C":
         files["data/boundary_validator_audit.json"] = pretty({"receipts": []})
         files["data/blob.bin"] = b"\x00\xff\n\xfe"
+    else:                                                                      # C's package is one built before P6
+        files["run_r6.json"] = pretty({"client": {"pid": 1000}, "end_canaries": {"es": False}, "left_at_kill": [{"pid": 2001, "command": "zsh"}]})
     return files
 
 
@@ -203,6 +205,35 @@ def test_steps_in_time_order_at_their_line(world, d):
     assert [s["name"] for s in d["steps"]] == list(STEPS)
     assert all(f'"{s["name"]}"' in lines[s["line"] - 1] for s in d["steps"])
     assert d["steps"][3]["sec"] == pytest.approx(8.2)
+
+
+def run_r6(**changed):
+    given = {"client": {"pid": 1000}, "end_canaries": {"es": True}, "left_at_kill": [{"pid": 2001, "command": "p"}, {"pid": 77, "command": ""}]} | changed
+    text = V.split_lines(pretty({k: v for k, v in given.items() if v is not ...}))
+    return text, V.read_run_r6(text)
+
+
+def test_the_three_data_are_shown_as_they_are_at_their_lines():
+    text, out = run_r6()
+    assert out["given"] and [(x["source"], x["held"]) for x in out["data"]] == [
+        ("pid.client", [1000]), ("end_canaries.es", [True]), ("left_at_kill", [[{"pid": 2001, "command": "p"}, {"pid": 77, "command": ""}]])]
+    assert [text[x["line"] - 1].strip() for x in out["data"]] == ['"pid": 1000', '"es": true', '"left_at_kill": [']
+    assert [text[n - 1].strip() for n in out["data"][2]["each"]] == ['"pid": 2001', '"pid": 77']
+
+
+@pytest.mark.parametrize("key, value, held", [("end_canaries", {"es": False}, [False]), ("end_canaries", {"es": None}, [None]), ("end_canaries", ..., []),
+                                              ("left_at_kill", [], [[]]), ("left_at_kill", None, [None]), ("left_at_kill", ..., []),
+                                              ("client", {"pid": None}, [None]), ("client", ..., [])])
+def test_an_absent_datum_a_false_one_and_an_empty_list_are_told_apart(key, value, held):
+    _, out = run_r6(**{key: value})
+    row = {"client": 0, "end_canaries": 1, "left_at_kill": 2}[key]
+    assert out["data"][row]["held"] == held and (out["data"][row]["line"] is None) == (held == [])
+    assert json.loads(json.dumps(out)) == out and [len(x["held"]) for n, x in enumerate(out["data"]) if n != row] == [1, 1]
+
+
+def test_a_package_built_before_the_three_data_says_they_are_not_there(world, d):
+    assert d["run_r6"] == {"given": False, "data": []} == V.read_run_r6(None)
+    assert V.read_run_r6(["torn"]) == {"given": False, "data": []}
 
 
 def test_without_a_clock_nothing_is_placed(root, tmp_path):
@@ -679,6 +710,9 @@ def test_a_synthetic_package_from_the_real_builder(tmp_path, p2_template):  # no
         assert len(got["events"]) == len(out["files"]["writes/eslogger.jsonl"]) and all(e["type"] for e in got["events"])
         assert got["snapshots"]["rows"] and all(r[s]["line"] for r in got["snapshots"]["rows"] for s in ("before", "after") if r[s])
         assert [g["left"] for g in got["gaps"]["gaps"]] == [[[43, 43]], []]
+        client = got["run_r6"]["data"][0]
+        assert f"{client['held'][0]}" in {p["pid"] for p in got["processes"]}                        # the package's pseudonym, the same in both files
+        assert [x["held"] for x in got["run_r6"]["data"][1:]] == [[True], [[]]]
     assert tree(w.review) == before
 
 

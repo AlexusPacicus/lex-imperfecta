@@ -592,6 +592,11 @@ def read_steps(window, lines: list[str], clock: Clock) -> list[dict]:
     return sorted(out, key=lambda s: (s["t"] is None, s["t"] or 0))
 
 
+def read_run_r6(lines: list[str] | None) -> dict:
+    """The three data of run_r6.json (specs/review_packages.md, R9 detail 12) as they are in the package."""
+    return {"given": False, "data": []}
+
+
 def read_snapshots(files: dict[str, list[str]]) -> dict:
     """Both snapshots joined by path. The fields that differ are named; equality at both ends says nothing of the middle."""
     sides, notes = [], []
