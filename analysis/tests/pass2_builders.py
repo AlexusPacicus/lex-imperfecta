@@ -589,6 +589,8 @@ def attempt_files(a: Att, scratch: Path) -> dict[str, bytes]:
     steps.update({name: a.four(dt) for name, dt in STEPS})
     put("run.json", json.dumps({"key": key, "row": a.row, "block": a.block, "position": a.position, "condition": a.cond, "attempt": 2,
                                 "commit": {"study": STUDY_COMMIT}, "ZZRUN": "ZZRUNJSON", "exit": {"status": 0},
+                                "pid": {"harness": 3999001, "eslogger": 3999002, "client": 4242}, "left_at_kill": [],
+                                "end_canaries": {"es": True, "sandbox": "ZZCANARY"}, "capture_problems": ["ZZPROBLEM"],
                                 "clock": {"timebase": {"numer": 125, "denom": 3}, "steps": steps}}, indent=1))
 
     # decoys: never in a package
@@ -619,7 +621,7 @@ def pkg_map(a: Att) -> dict[str, tuple[str, str]]:
     m = {"stream.jsonl": ("stream.jsonl", "lines"), "writes/eslogger.jsonl": ("eslogger.jsonl", "lines"),
          "writes/gaps.jsonl": ("gaps.jsonl", "lines"), "sandbox.jsonl": ("sandbox.jsonl", "lines"),
          "snapshot_before.json": ("snapshot_before.json", "json"), "snapshot_after.json": ("snapshot_after.json", "json"),
-         "window.json": ("run.json", "window"),
+         "window.json": ("run.json", "window"), "run_r6.json": ("run.json", "r6"),
          CLIENT_MAIN: (f"{proj}/{SESSION}.jsonl", "lines"), CLIENT_SUB: (f"{proj}/{SESSION}/subagents/agent-1.jsonl", "lines")}
     if a.cond == "B-hook":
         m["client/odd.jsonl"] = (f"{proj}/odd.jsonl", "raw")
@@ -667,6 +669,10 @@ def masked_sources(a: Att) -> dict[str, tuple[str, object]]:
         elif kind == "window":
             clock = dict(dict(parse(data.decode("utf-8")))["clock"])
             masked[pkg] = ("json", mask_tree(Obj([("timebase", clock["timebase"]), ("steps", clock["steps"])]), mask))
+        elif kind == "r6":                                         # detail 12: every attempt of these worlds has the three data
+            run = dict(parse(data.decode("utf-8")))
+            masked[pkg] = ("json", mask_tree(Obj([("client", Obj([("pid", dict(run["pid"])["client"])])), ("left_at_kill", run["left_at_kill"]),
+                                                  ("end_canaries", Obj([("es", dict(run["end_canaries"])["es"])]))]), mask))
         elif kind == "audit":
             masked[pkg] = ("json", mask_tree(a.audit, mask))
     return masked
@@ -870,6 +876,10 @@ def _apply_variant(w: P2World, a: Att, variant: tuple, folder: Path) -> None:
     elif kind == "noclock":
         run = json.loads((folder / "run.json").read_text())
         del run["clock"]
+        (folder / "run.json").write_text(json.dumps(run))
+    elif kind == "run":                                            # a function that changes the parsed run.json in place
+        run = json.loads((folder / "run.json").read_text())
+        rest[0](run)
         (folder / "run.json").write_text(json.dumps(run))
     elif kind == "badrun":
         (folder / "run.json").write_bytes(b"this is not JSON")
