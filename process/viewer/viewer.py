@@ -593,8 +593,23 @@ def read_steps(window, lines: list[str], clock: Clock) -> list[dict]:
 
 
 def read_run_r6(lines: list[str] | None) -> dict:
-    """The three data of run_r6.json (specs/review_packages.md, R9 detail 12) as they are in the package."""
-    return {"given": False, "data": []}
+    """The three data of run_r6.json (specs/review_packages.md, R9 detail 12) as they are in the package, each at its line. `held` is [value],
+    `null`, `false` and `[]` included, or [] when the package does not give it: nothing is put in its place."""
+    obj = _json("\n".join(lines or []))
+    if not isinstance(obj, dict):
+        return {"given": False, "data": []}
+    at, top = {}, None
+    for n, text in enumerate(lines, 1):                       # written with two-space indent (R9 detail 4)
+        if re.match(r'  "', text):
+            top = text.split('"')[1]
+            at[top] = [n]
+        elif re.match(r'(    |      )"(pid|es)":', text) and top:
+            at[top].append(n)
+    client, canary, left = _held(_dict(obj.get("client")), "pid"), _held(_dict(obj.get("end_canaries")), "es"), _held(obj, "left_at_kill")
+    return {"given": True, "data": [
+        {"source": "pid.client", "held": client, "line": at["client"][-1] if client else None},
+        {"source": "end_canaries.es", "held": canary, "line": at["end_canaries"][-1] if canary else None},
+        {"source": "left_at_kill", "held": left, "line": at["left_at_kill"][0] if left else None, "each": at["left_at_kill"][1:] if left else []}]}
 
 
 def read_snapshots(files: dict[str, list[str]]) -> dict:
@@ -711,7 +726,7 @@ def derive(files: dict[str, list[str]]) -> dict:
         obj = _dict(_json(line))
         t = obj.get("machTimestamp")
         sandbox.append({"line": n, "sec": clock.sec(t), "at": t if isinstance(t, str) else "", "text": obj.get("eventMessage") if isinstance(obj.get("eventMessage"), str) else line})
-    return {"has_clock": clock.scale is not None, "steps": steps, "calls": calls, "orphans": orphans,
+    return {"has_clock": clock.scale is not None, "steps": steps, "run_r6": read_run_r6(files.get("run_r6.json")), "calls": calls, "orphans": orphans,
             "unreadable_stream": unread, "events": events, "processes": read_processes(events),
             "gaps": read_gaps(files.get("writes/gaps.jsonl", []), events, clock), "snapshots": read_snapshots(files), "sandbox": sandbox,
             "comparator": comparator(calls)}

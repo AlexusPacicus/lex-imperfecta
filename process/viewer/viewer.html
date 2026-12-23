@@ -81,7 +81,14 @@ function observation(){const d=D.derived,a=section('tiempo','Tiempo y lagunas','
  for(const n of d.gaps.unreadable)a.append(el('p',null,'Línea no legible como laguna ni late ',ref(GP,n),original(GP,n)));
  const step=n=>d.steps.find(x=>x.name===n);a.append(el('h3',{textContent:'Cierre'}));
  for(const[n,t]of[['client_start','Ver eventos desde client_start'],['client_exit','Ver eventos desde client_exit'],['wait_end','Ver eventos desde wait_end']])if(step(n)?.sec!=null)a.append(link(t,()=>toEvents({from:step(n).sec})));
- a.append(el('p',{className:'dim',textContent:'El paquete no contiene el pid del cliente, si llegó la señal de cierre de las capturas ni la lista de procesos vivos al cierre forzoso (run.json no se entrega). Si una decisión depende de ello, la carencia es del paquete.'}))}
+ a.append(el('h3',{textContent:'Tres datos de run.json para la ventana y el cierre'}));const R='run_r6.json';
+ if(!d.run_r6.given)a.append(el('p',{className:'dim',textContent:'Este paquete no contiene run_r6.json: no da el pid del cliente, si llegó la señal de cierre de la captura de escrituras ni la lista de procesos vivos al cierre forzoso. Si una decisión depende de ello, la carencia es del paquete.'}));
+ else{const same=v=>{const l=d.processes.filter(p=>p.pid===String(v));return l.length?l.map(p=>el('div',null,link(p.key,()=>toEvents({proc:p.key})),' ',link('descendencia',()=>descend(p.key)))):['ningún proceso del registro']},NAME={'pid.client':'pid del cliente que inició el arnés','end_canaries.es':'¿llegó el testigo final de la captura de escrituras?','left_at_kill':'procesos del grupo del cliente al cierre forzoso'};
+  a.append(el('small',{textContent:'Tal como los registró el arnés, sin conclusión. «Mismo número» compara solo el pid: con un pid reutilizado salen varios pares y la elección es tuya. Un dato ausente no es false ni una lista vacía.'}));
+  table(a,['Dato','Valor en el paquete','Línea','Mismo número en eslogger.jsonl'],d.run_r6.data.flatMap(x=>{const v=x.held[0],name=el('div',null,x.source,el('br'),el('small',{textContent:NAME[x.source]}));
+   if(!x.held.length)return[el('tr',null,td(name),td('ausente: el paquete no lo da (ver «Unavailable» en evidence.md)'),td(ref(R)),td('—'))];
+   const first=el('tr',null,td(name),td(Array.isArray(v)?(v.length?'lista de procesos':'[] (lista vacía)'):JSON.stringify(v)),td([ref(R,x.line),' ',el('small',{textContent:R})],'n'),td(x.source==='pid.client'&&v!==null?same(v):'—'));
+   return[first,...(Array.isArray(v)?v.map((p,i)=>el('tr',null,td(''),td('pid '+p.pid+' · '+(p.command||'(sin nombre)')),td([ref(R,x.each[i]),' ',el('small',{textContent:R})],'n'),td(same(p.pid)))):[])]}))}}
 
 function processes(){const d=D.derived,a=section('procesos','Procesos','Cada par (pid, pidversion) que nombra el registro. Las relaciones son las líneas fork y exec; ningún padre se deduce. Un mismo pid con otra versión solo queda unido si una línea exec nombra ambos.');
  const go=k=>link(k||'(sin dato)',()=>toEvents({proc:k}));
