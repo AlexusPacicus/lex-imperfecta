@@ -417,12 +417,14 @@ def read_events(lines: list[str], clock: Clock) -> list[dict]:
     return out
 
 
-def coincide(calls: list[dict], events: list[dict]) -> None:
+def coincide(calls: list[dict], events: list[dict], client_exit) -> None:
     """Marks each event with every call whose interval holds its time: from the call's line to its first result's line,
-    both ends included. A call with no result (or no time for it) has no end. Coincidence in time and nothing more."""
+    both ends included. A call with no result (or no time for it) ends at window.json's `client_exit`; without that
+    step, or its time, it has no end. `end_from` says which. Coincidence in time and nothing more."""
     for i, c in enumerate(calls):
         end = c["results"][0]["t"] if c["results"] else None
-        c["end"] = end
+        c["end_from"] = "result" if end is not None else "client_exit" if client_exit is not None else None
+        c["end"] = end = client_exit if end is None else end
         for e in events:
             if e["t"] is not None and c["t"] is not None and c["t"] <= e["t"] and (end is None or e["t"] <= end):
                 e["calls"].append(i)
@@ -616,13 +618,14 @@ def derive(files: dict[str, list[str]]) -> dict:
     clock = Clock(window)
     calls, orphans, unread = read_calls(files.get("stream.jsonl", []), clock)
     events = read_events(files.get("writes/eslogger.jsonl", []), clock)
-    coincide(calls, events)
+    steps = read_steps(window, window_lines, clock)
+    coincide(calls, events, next((s["t"] for s in steps if s["name"] == "client_exit"), None))
     sandbox = []
     for n, line in enumerate(files.get("sandbox.jsonl", []), 1):
         obj = _dict(_json(line))
         t = obj.get("machTimestamp")
         sandbox.append({"line": n, "sec": clock.sec(t), "at": t if isinstance(t, str) else "", "text": obj.get("eventMessage") if isinstance(obj.get("eventMessage"), str) else line})
-    return {"has_clock": clock.scale is not None, "steps": read_steps(window, window_lines, clock), "calls": calls, "orphans": orphans,
+    return {"has_clock": clock.scale is not None, "steps": steps, "calls": calls, "orphans": orphans,
             "unreadable_stream": unread, "events": events, "processes": read_processes(events),
             "gaps": read_gaps(files.get("writes/gaps.jsonl", []), events, clock), "snapshots": read_snapshots(files), "sandbox": sandbox,
             "comparator": comparator(calls)}

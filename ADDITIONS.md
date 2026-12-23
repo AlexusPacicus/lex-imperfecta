@@ -111,7 +111,7 @@ checked (yes or no per property, no content shown).
 | Gaps | the numbers between `before` and `after`; those with a `late` line; those left, as ranges. No total, and no place in or out of the window |
 | Processes | each (`pid`, `pidversion`); links only from `fork` and `exec` lines; no parent inferred |
 | Calls and answers | joined by identifier |
-| "Coincides in time" | the event's time lies from the call's line to its first answer's, ends included; an event may coincide with several calls or none; a call with no answer has no end |
+| "Coincides in time" | the event's time lies from the call's line to its first answer's, ends included; an event may coincide with several calls or none; a call with no answer ends at `window.json`'s `client_exit` and, without that step or its time, has no end; the page says which |
 | Renames, copies, links | under each path the event names |
 | Snapshots | joined by path, with the fields that differ |
 | Comparator | every file-tool call beside every proposal, in the stream's order; `target_file` and `Target_File` with the path, `Topological_Grounding` with `old_string`, `Implementation_Block` with `content`, `new_string` or `new_source`; character by character, no normalisation; a null, a missing field and a text are told apart; each edit and its `replace_all` apart |
@@ -133,8 +133,8 @@ arrived, and the processes left at the kill. They are in `run.json`, of which pa
 - The exported CSV is a download: the viewer does not put it in place of `form.csv`.
 - For pass 1 it shows the files line by line and the form, with no comparison.
 
-**Verification.** `process/viewer/test_viewer.py`, 62 tests on synthetic data: `late` recoveries, overlapping calls, a reused
-pid, renames, literal differences, damaged and stale drafts, export, restart and import. The form check agrees with `lock`'s
+**Verification.** `process/viewer/test_viewer.py`, 64 tests on synthetic data: `late` recoveries, overlapping calls, a reused
+pid, renames, literal differences, a call with no answer, damaged and stale drafts, export, restart and import. The form check agrees with `lock`'s
 on every combination tried (the tests load the builder; the viewer does not), and a package made by the real builder from
 synthetic records is read whole.
 

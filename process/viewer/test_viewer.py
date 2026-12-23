@@ -223,11 +223,23 @@ def test_overlapping_calls_both_keep_the_event_and_no_owner_is_named(d):
                                    "modified", "calls"}
 
 
-def test_a_call_without_a_result_has_no_end(d):
-    last = d["calls"][-1]
-    assert last["name"] == "NotebookEdit" and last["results"] == [] and last["end"] is None
-    m1 = next(i for i, c in enumerate(d["calls"]) if c["name"] == "MultiEdit")
-    assert d["calls"][m1]["end"] is None
+@pytest.mark.parametrize("client_exit, end, end_from, lines", [
+    (8, tk(8), "client_exit", [2, 3]),                                                  # the end included, nothing after it
+    (None, None, None, [2, 3, 4]),                                                      # no such step: open, and told as such
+    ("<after>", None, None, [2, 3, 4])])                                                # the step without a time is no limit either
+def test_a_call_without_an_answer_ends_at_client_exit(client_exit, end, end_from, lines):
+    """Regression: the interval stayed open to the end of the record, so what came after the client's exit coincided too."""
+    steps = {"client_start": {"t_mach": 0}, "wait_end": {"t_mach": tk(9)}}
+    if client_exit is not None:
+        steps["client_exit"] = {"t_mach": client_exit if isinstance(client_exit, str) else tk(client_exit)}
+    stream = [said(1, "assistant", use("a", "Write", {})), said(2, "user", res("a", "ok")), said(3, "assistant", use("b", "Bash", {}))]
+    events = [ev(n, s, CLIENT, "close", {"target": at("x")}) for n, s in enumerate((1.5, 5, 8, 8.5))]
+    out = V.derive({k: V.split_lines(v) for k, v in {"stream.jsonl": jsonl(stream), "writes/eslogger.jsonl": jsonl(events),
+                    "window.json": pretty({"timebase": {"numer": 125, "denom": 3}, "steps": steps})}.items()})
+    answered, open_call = out["calls"]
+    assert (answered["end"], answered["end_from"]) == (tk(2), "result")                  # an answer is the limit when there is one
+    assert (open_call["end"], open_call["end_from"], open_call["results"]) == (end, end_from, [])
+    assert [e["line"] for e in out["events"] if 0 in e["calls"]] == [1] and [e["line"] for e in out["events"] if 1 in e["calls"]] == lines
 
 
 def test_calls_and_results_are_joined_by_id(d):
