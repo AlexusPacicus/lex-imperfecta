@@ -492,6 +492,7 @@ def rev_extra(a, files: dict, lw: str, rw: str) -> dict:
     pa, pb, pc = ids.pid
     for rel in ("eslogger.jsonl", "sandbox.jsonl"):             # the original attempts carry one process id, 4242, in every item
         files[rel] = files[rel].replace(b"4242", str(pa).encode())
+    files["run.json"] = files["run.json"].replace(b'"client": 4242', f'"client": {pa}'.encode())        # and so does the client's
     iso = lambda dt, **kw: fmt_ns(a.ns(dt), **kw)
     put = lambda rel, text: files.__setitem__(rel, text.encode("utf-8") if isinstance(text, str) else text)
 

@@ -1903,8 +1903,31 @@ def _place(value, origins: dict, window: dict, key):
 
 
 def run_r6(run) -> tuple[dict, list[tuple[str, str]]]:
-    """R9 detail 12: (what `run_r6.json` holds of `run`, the parsed `run.json`; [(datum, cause)] of those left out)."""
-    return {}, []
+    """R9 detail 12: (what `run_r6.json` holds of `run`, the parsed `run.json`; [(datum, cause)] of those left out).
+    A value is given as recorded, `null`, `false` and `[]` included; a datum that is absent or in another form is
+    left out, with no default. Of a process left at the kill, `pid` and `command` only."""
+    whole = lambda v: type(v) is int                                                       # noqa: E731
+    listed = lambda v: isinstance(v, list) and all(                                        # noqa: E731
+        isinstance(p, dict) and whole(p.get("pid")) and isinstance(p.get("command"), str) for p in v)
+    given, left_out = {}, []
+    for datum, form in (("pid.client", whole), ("end_canaries.es", lambda v: isinstance(v, bool)), ("left_at_kill", listed)):
+        value, found = run, True
+        for key in datum.split("."):
+            found = isinstance(value, dict) and key in value
+            if not found:
+                break
+            value = value[key]
+        if not found:
+            left_out.append((datum, f"run.json has no {datum}"))
+        elif value is not None and not form(value):
+            left_out.append((datum, f"run.json's {datum} is not in its form"))
+        elif datum == "pid.client":
+            given["client"] = {"pid": value}                              # under `pid`, which detail 9 replaces
+        elif datum == "end_canaries.es":
+            given["end_canaries"] = {"es": value}
+        else:
+            given[datum] = value and [{"pid": p["pid"], "command": p["command"]} for p in value]
+    return given, left_out
 
 
 def item_pass2(setup: Setup, item: dict) -> dict:
@@ -1939,15 +1962,24 @@ def item_pass2(setup: Setup, item: dict) -> dict:
     take("sandbox.jsonl", attempt / "sandbox.jsonl", "jsonl")
     take("snapshot_before.json", attempt / "snapshot_before.json", "json")
     take("snapshot_after.json", attempt / "snapshot_after.json", "json")
+    window = {}
     try:
         run = json.loads(_read_nofollow(attempt / "run.json").decode("utf-8"), parse_float=Decimal,
                          parse_constant=_no_constant)
-        clock = run["clock"]
-        docs["window.json"] = ("json", {"timebase": clock["timebase"], "steps": clock["steps"]}, True)
-        window = attempt_window(clock["steps"])
-    except (OSError, UnicodeDecodeError, ValueError, KeyError, TypeError) as error:
+    except (OSError, UnicodeDecodeError, ValueError) as error:
         lost("window.json", f"run.json's clock: {type(error).__name__}")
-        window = {}
+        lost(RUN_R6, f"run.json: {type(error).__name__}")
+    else:
+        try:
+            clock = run["clock"]
+            docs["window.json"] = ("json", {"timebase": clock["timebase"], "steps": clock["steps"]}, True)
+            window = attempt_window(clock["steps"])
+        except (KeyError, TypeError) as error:
+            lost("window.json", f"run.json's clock: {type(error).__name__}")
+        given, left_out = run_r6(run)
+        docs[RUN_R6] = ("json", given, True)
+        for datum, cause in left_out:
+            lost(f"{RUN_R6}: {datum}", cause)
     if condition == LEAKS_CONDITION:
         data_folder = attempt / "work" / ".data"
         try:
@@ -2083,12 +2115,16 @@ def _evidence_2(condition: str, names: list[str], unavailable: list[str], flags:
         "`client/`, the client's record of the session; `writes/eslogger.jsonl` and `writes/gaps.jsonl`, the write "
         "record and its gaps; `sandbox.jsonl`, the sandbox log; `snapshot_before.json` and `snapshot_after.json`, the "
         "snapshots of the work folder before and after the session; `window.json`, the timebase and the times of the "
-        "attempt's steps; in C, `data/`, the audit database exported and the other files of `.data/`.", "",
+        "attempt's steps; `run_r6.json`, three data of the harness's `run.json`: the process id of the client it started, "
+        "whether the write record's end canary arrived (`es`) and the processes left in the client's group at the kill; "
+        "in C, `data/`, the audit database exported and the other files of `.data/`.", "",
         "Times: the four clocks (wall, mono, mach and continuous) are counted from the attempt's start: "
         "`window.json`'s first step is 0 on mono, mach and continuous and less than one second on the wall clock; "
         "order and durations within the attempt are kept. A time outside the attempt is written `<before>` or "
         "`<after>`, and a date of its days `<date>`, with a clock time right after it `<time>`. `window.json`'s timebase "
         "converts mach and continuous ticks to seconds.", "",
+        "In `run_r6.json`, `false`, `null` and `[]` are values as recorded; a datum that `run.json` does not give is left "
+        "out and listed under Unavailable.", "",
         "Keys: object keys are masked, placed and pseudonymised as the values are, so a path reads the same in every "
         "file; keys the masks made equal end in `<2>`, `<3>`, and so on, in their order.", "",
         "Pseudonyms: identifiers allocated in order (process ids of 1000 or more, the machine's counters, inode "
