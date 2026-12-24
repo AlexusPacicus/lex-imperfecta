@@ -2913,3 +2913,19 @@ What the two campaigns do not show:
 - **Repetition.** The four table stages were run twice; scoring and classifying, once each in this cycle.
 - **Not compared** between the two versions of `score.py`: `timings.json` and `raw/`.
 - **One machine,** the study's own, with one version of macOS, Python and pytest.
+
+## process/viewer, pass 1's views (24 December 2026)
+
+Not blind: the same session wrote the tests and the code, as in the viewer's earlier cycles. Synthetic data only.
+
+- **Red** `3f1a279`, on an empty skeleton: 84 tests, 79 red and 5 guards (four cases of the literal search with nothing to find,
+  and the drafts and export of pass 1, which the viewer already had). Each red fails in its assertion or on
+  reading what the skeleton does not give.
+- **Green** `e3d41fe`: 93 tests, 88 red and 5 guards; the 87 of `test_viewer.py` unchanged.
+- **Tests changed.** Two expectations miscounted the synthetic package: 10 paths in the inventories, not 11, and an id at line 12
+  of `collection_initial.json`, not 11. Both stay red on the skeleton.
+- **Tests added,** seen red before their code: 9: eight on JSON that is there and cannot be read, which the page took for absent,
+  and one on the notice that a test never collected is not among the identifiers.
+- **Proof.** `verify_red_green.py --base 3f1a279 --final e3d41fe --tests process/testing/red_green_viewer_pass1.json --suite
+  process/viewer`: exit 0. This repository has no CI.
+- **Not covered by tests:** the page's own script beyond its text. It was tried by hand in a browser on synthetic packages.

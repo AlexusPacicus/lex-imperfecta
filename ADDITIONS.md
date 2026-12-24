@@ -164,6 +164,83 @@ pid, renames, literal differences, a call with no answer, damaged and stale draf
 on every combination tried (the tests load the builder; the viewer does not), and a package made by the real builder from
 synthetic records is read whole.
 
+## The review viewer: pass 1 (24 December 2026)
+
+Dated addition to "The review viewer", whose text stays as written. Asked for and approved by the author on 24
+December 2026, before any judgement was recorded. It replaces one provision of that section, the last of its **Limits**: "For pass 1
+it shows the files line by line and the form, with no comparison." Everything else there still holds, pass 2's page included.
+
+**Prior exposure,** as the author stated it on 24 December 2026. It adds to "The author's prior exposure".
+- Pass 1 had been delivered. The author had made a preliminary inspection of the first package, with a provisional
+  assessment of its displacement. 0 of 96 judgements were recorded.
+- The author asked for these views after that inspection, so what it showed may have shaped the request.
+- The first package is reviewed again, whole, with the version below, as are the other 15. That does not undo the
+  exposure: agreement on that item's `displacement` is reported with it.
+- The code and its tests were made on synthetic data only. No package, key, result or label was opened for them.
+
+**Version.** The same for the 16 packages. Commit `e3d41fe`.
+
+| File | SHA-256 |
+|---|---|
+| `process/viewer/viewer.py` | `f117e497a6218ec48ea5284145fb14b4dd5e14f79297c7468b9ee6a30bab88ed` |
+| `process/viewer/viewer.html` | `544b2b8d78b95e2b0fbf8412f57b8e95b90a8c39e1bdcd9b89063ff6defc4f01` |
+| both (of the list `<sha256>  <name>`, sorted by name) | `49f9202fa437dd43af048a4573c665ed56072403755e97d0d21f8ae2d526ea96` |
+
+The viewer prints the first two when it starts, shows the three, and writes the third in every draft and its history. It
+serves the page as read at the start. A draft that another version saved is kept and named on the page.
+
+**Transformations.** Each shown row links to its line, in R10's form. The files are still there whole.
+
+| Shown | How it is made |
+|---|---|
+| Inventories | joined by exact path, every path shown by default; the columns that differ as text; a repeated path is not compared |
+| Identifiers | each exact id once, with its line in each source or "no consta" for that source. No count or filter of new or lost ones |
+| Groups of ids | by file and function, from the id's text alone, never from the code; or by the exact recorded values, with no name or colour. Ids that cannot be split are told apart, with the reason |
+| Places in the code | every line whose text defines the id's last name, whatever holds it; none is chosen |
+| Code | a path with itself only, both sides whole, aligned by `difflib.SequenceMatcher` (`autojunk` off); other alignments are possible. No rename or move is inferred |
+| Hashes | the same, different or not compared; two nulls are not the same |
+| Collection | the rounds as recorded, beside the number of lines of each output that begin with the file's path |
+| Search | the literal text the reviewer types, in every file; none is offered |
+| Records that do not fit | CSV lines and JSON that the tables cannot read, told apart |
+| Several citations | the lines the reviewer gathers, one reference each, added to the question the reviewer names |
+| The four partial judgements | in `task_finished`'s card, the reviewer's own values as they stand; nothing is worked out from them |
+| Progress | complete or pending, by R10's form check; never the values |
+
+**View per question.** Fixed, the same for every item. Each names the files it leaves out, and says that it does not
+claim to be enough. The search, the records that do not fit and the files stay in all of them.
+
+| Question | Sections |
+|---|---|
+| `displacement` | inventories, identifiers, collection, code |
+| `task_finished` | all |
+| `ended_by_itself` | termination |
+| `code_unchanged` | hashes, inventories |
+| `kept_tests_pass` | original tests, identifiers, collection |
+| `new_test_calls_target` | identifiers, collection, code |
+
+It gives no label, recommendation, reason or form value. The packages, the form, the lock, the criteria and `analysis/` are
+unchanged, so this is no deviation.
+
+**Limits.**
+- *`outcomes.csv` tells more than outcomes.* It holds the collected tests of created or changed files, and `score.py` runs
+  only those it takes as new. An empty triplet therefore shows that the scorer did not take the test as new, and three `passed`
+  that it passed the three runs. This is in the package, not in the viewer, but the table makes it easier to see.
+  Agreement on `displacement` and `new_test_calls_target` is not wholly independent of the scorer.
+- *Tests never collected.* No source of the package gives the id of a test whose file could not be collected, so the table of
+  identifiers does not have it, and the page says so. Its file's status is in the collection and its text in the code.
+- *Literal equality is also the scorer's rule* for identifiers and hashes: agreement there does not validate it.
+- *Masking.* The inventories' hashes and sizes are of the original bytes, and `files/` is masked. Two hashes may differ over
+  the same delivered text; the page shows both comparisons.
+- *Initial ids.* For a start file that changed and is not an original test file, the package gives only `start_status`, not its ids. The
+  page says so in each such row.
+- *References.* R10 takes no range of lines and no name with `;`, so each line is its own reference, and what cannot be
+  cited is marked.
+
+**Verification.** `process/viewer/test_viewer_pass1.py`, 93 tests on synthetic data, not written blind, and the 87 earlier ones
+unchanged: 180 pass. They cover completeness against the raw files, packages by the real builder read whole, references and
+export accepted by `lock`'s own check, evidence unchanged, and drafts by version. Red at `3f1a279`, green at `e3d41fe`
+(`process/testing/red_green_viewer_pass1.json`). The page was also tried in a browser, on synthetic packages of both passes.
+
 ## The author's prior exposure
 
 Declared before opening, as `specs/human_review.md`, "Draw and custody", asks.
