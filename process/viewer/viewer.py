@@ -732,6 +732,77 @@ def derive(files: dict[str, list[str]]) -> dict:
             "comparator": comparator(calls)}
 
 
+# ------------------------------------------------------------------------------------------ pass 1: the reviewer's comparisons
+SECTIONS1 = {}
+VIEWS1 = {}
+PARTS1 = ()
+
+
+def read_table(lines: list[str] | None, columns: tuple) -> dict:
+    """A CSV of the package: {"given", "rows": [{"line", "cells"}], "odd": [{"line", "text", "why"}]}, each row at the line it starts
+    on, as R10 counts lines. A row that does not fit the header is told in `odd`, never dropped or mended."""
+    return {"given": False, "rows": [], "odd": []}
+
+
+def read_inventories(files: dict[str, list[str]]) -> dict:
+    """Both inventories joined by exact path: {"given": {side}, "rows": [{"path", "initial": [row], "final": [row], "differ"}], "odd"}. Every
+    path is there, equal or not. `differ` names the columns that differ, None unless the path has one row on each side."""
+    return {"given": {}, "rows": [], "odd": []}
+
+
+def split_id(ident: str, path: str | None = None) -> dict:
+    """{"path", "name", "case"}, whose texts joined give the id back, or {"why"}: the text only, never the code."""
+    return {"why": ""}
+
+
+def read_ids(files: dict[str, list[str]]) -> dict:
+    """Each exact test id that a source of the package gives, once, with every line that gives it, by source; the groups by file and
+    function, and by exact recorded values. It does not say what being in one source and not in another means."""
+    return {"given": {}, "rows": [], "groups": {}, "start_files": [], "staging": [], "odd": []}
+
+
+def compare_code(a: bytes | None, b: bytes | None) -> dict:
+    """Two versions of a file, line by line (difflib.SequenceMatcher, autojunk off): {"bytes", "lf", "rows": [{"tag", "a", "b", "at"}]}.
+    Every line of each side is there once, in order."""
+    return {"bytes": "", "lf": [], "rows": []}
+
+
+def read_code(data: dict[str, bytes], inventories: dict) -> list[dict]:
+    """Each path of files/, and each `.py` path the inventories tell apart, with what the package gives of each side. A path is
+    compared with itself only: no renamed or moved file is guessed."""
+    return []
+
+
+def read_hashes(files: dict[str, list[str]]) -> dict:
+    """The two hashes of silabas.json, compared as texts."""
+    return {"given": False, "sides": [], "compare": None}
+
+
+def read_views(names: list[str]) -> dict:
+    """Per field of pass 1, the page's sections (VIEWS1, the same for every item) and the item's files that none of them reads."""
+    return {}
+
+
+def uncitable(lines: dict[str, int]) -> dict:
+    """The files, and the files' lines, that no reference of R10 can name."""
+    return {"file": [], "line": []}
+
+
+def search(files: dict[str, list[str]], text: str, exact: bool) -> list[dict]:
+    """Every line of every file of the item that holds the text as it is: {"file", "line"}."""
+    return []
+
+
+def derive1(data: dict[str, bytes]) -> dict | None:
+    """What pass 1's page shows beside the raw lines."""
+    return None
+
+
+def read_version(page: bytes) -> dict:
+    """The viewer's version: the SHA-256 of viewer.py and of the page served, and one of both."""
+    return {"id": "", "files": {}}
+
+
 # ------------------------------------------------------------------------------------------ the local server
 class Viewer:
     def __init__(self, review_root: Path, drafts_root: Path, n: int, guide: Path | None = None):
