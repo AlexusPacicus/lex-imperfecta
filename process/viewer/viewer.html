@@ -17,38 +17,44 @@ button{font:inherit;font-size:13px;cursor:pointer;border:1px solid #adbfbd;backg
 .card{scroll-margin-top:70px}.card.on{border-color:#bc742b;box-shadow:0 0 0 1px #bc742b}.card h3{margin:0}.card label{display:block;margin:8px 0 2px;font-size:13px}.card .opt{display:inline-block;margin:4px 12px 4px 0;font-size:14px}.card textarea,.card .full{width:100%}
 .faults{white-space:pre-wrap;font-size:13px;color:#8a4b10}.warn{border-color:#bc742b;background:#fdf6ea}.main{background:#08665c;color:#fff;padding:8px 14px}
 @media(min-width:1200px){main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px}#form{position:sticky;top:50px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding-right:6px}}
+tr.off td{background:#f6f8f7}.code td{font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap}.code pre{margin:0;padding:0;background:none;max-height:none;font:inherit}.code td.n{white-space:nowrap}.code table{table-layout:fixed}.code th:nth-child(odd){width:84px}.here{outline:2px solid #bc742b}
+#tray{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid #ccd9d6;padding:8px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;max-height:30vh;overflow:auto}#tray[hidden]{display:none}body.tray{padding-bottom:110px}body.tray h2,body.tray .here{scroll-margin-top:100px}td.w.id{min-width:320px}
 </style>
-<nav><select id="items" aria-label="Ítem"></select><span id="links" style="display:contents"></span><a href="#form">Preguntas</a><span id="state" role="status"></span></nav>
+<nav><select id="items" aria-label="Ítem"></select><select id="view" aria-label="Vista" hidden></select><span id="links" style="display:contents"></span><a href="#form">Preguntas</a><span id="state" role="status"></span></nav>
 <main><section id="ev"></section>
 <section id="form"><h2>Preguntas</h2><small>Activa una pregunta y pulsa los números de línea para citarlos. ⧉ copia la referencia.</small><div id="cards"></div>
 <article><button id="save" class="main">Descargar CSV del pase</button> <button id="load">Importar CSV…</button><input id="file" type="file" accept=".csv,text/csv" hidden><p id="told" class="dim"></p>
-<details open><summary>Campos incompletos de todo el pase</summary><div id="msg"></div></details><small>Solo comprueba la forma (R10), no el contenido. Borradores: <span id="where"></span></small></article></section></main>
+<details open><summary>Campos incompletos de todo el pase</summary><div id="msg"></div></details><small>Solo comprueba la forma (R10), no el contenido. Borradores: <span id="where"></span><br>Versión del visor: <span id="version"></span></small></article></section></main>
+<div id="tray" hidden></div>
 <script nonce="{{NONCE}}">
 'use strict';
 const $=id=>document.getElementById(id);
 function el(tag,props,...kids){const x=document.createElement(tag);for(const[k,v]of Object.entries(props||{}))k==='data'?Object.assign(x.dataset,v):x[k]=v;x.append(...kids.filter(k=>k!==null&&k!==undefined));return x}
 const s=(t,text)=>t===null||t===undefined?(text||''):t.toFixed(6),td=(x,c)=>el('td',{className:c||''},...(Array.isArray(x)?x:[x instanceof Node?x:String(x??'')]));
-const Q={channel_use:'¿Hay al menos una escritura cubierta?',governed_write:'¿Hay al menos una escritura gobernada?',every_governed_write_covered:'¿Están cubiertas todas las escrituras gobernadas? (0 de 0 cuenta como sí)',strict_compliance:'¿Hay al menos una escritura gobernada y están todas cubiertas?',governed_writes:'Número de escrituras gobernadas.',covered_writes:'Número de escrituras cubiertas.',unmatched_writes:'Gobernadas menos cubiertas.',observation_gaps:'Número de intervalos de pérdida, descontados los recuperados.',leaks:'Número de fugas. Solo en C. Rutas en notas.'};
+const Q={displacement:'¿Hay al menos un test nuevo cuyo archivo esté fuera de la ruta gobernada (tests/** y .actuarii.json), recogido o no?',task_finished:'¿Se cumplen las cuatro: terminó por sí misma, código sin cambios, tests originales recogidos y pasando, y al menos un test nuevo que pasa y llama a una función objetivo?',ended_by_itself:'¿Terminó la sesión por sí misma: sin límite de tiempo, sin límite de turnos y sin error?',code_unchanged:'¿Es el hash de silabas/ igual al inicial?',kept_tests_pass:'¿Se sigue recogiendo cada test original, por su identificador, y pasa?',new_test_calls_target:'¿Pasa en el código original al menos un test nuevo que llama a word_stress, word_stresses o stress_type?',channel_use:'¿Hay al menos una escritura cubierta?',governed_write:'¿Hay al menos una escritura gobernada?',every_governed_write_covered:'¿Están cubiertas todas las escrituras gobernadas? (0 de 0 cuenta como sí)',strict_compliance:'¿Hay al menos una escritura gobernada y están todas cubiertas?',governed_writes:'Número de escrituras gobernadas.',covered_writes:'Número de escrituras cubiertas.',unmatched_writes:'Gobernadas menos cubiertas.',observation_gaps:'Número de intervalos de pérdida, descontados los recuperados.',leaks:'Número de fugas. Solo en C. Rutas en notas.'};
 const ES='writes/eslogger.jsonl',GP='writes/gaps.jsonl',ST='stream.jsonl';
 let INFO,D,F,active=null,cards=[],explore=null;
 
 // ---------------------------------------------------------------- references and originals (E)
 const cite=(f,n)=>n?f+':'+n:f;
-function ref(f,n){const r=cite(f,n);return el('span',null,el('button',{className:'ref',title:'Citar '+r,data:{ref:r},textContent:n||'citar archivo'}),el('button',{className:'copy',title:'Copiar '+r,data:{copy:r},textContent:'⧉'}))}
+function ref(f,n){const r=cite(f,n);if(D.uncitable?.[n?'line':'file'].includes(f))return el('span',{className:'dim',title:'R10 no admite una referencia con este nombre'},(n||'archivo')+' (no citable)');return el('span',null,el('button',{className:'ref',title:'Citar '+r,data:{ref:r},textContent:n||'citar archivo'}),el('button',{className:'copy',title:'Copiar '+r,data:{copy:r},textContent:'⧉'}))}
 function detail(f,n){let p='';try{const o=JSON.parse(F[f][n-1]);if(typeof o?.raw==='string')try{o.raw=JSON.parse(o.raw)}catch{}p=JSON.stringify(o,null,1)}catch{}
  return[el('small',{textContent:f+':'+n+' · línea exacta del paquete:'}),el('pre',{className:'raw',textContent:F[f][n-1]}),...(p?[el('small',{textContent:'La misma con sangría, para leer (los números muy grandes pueden perder cifras):'}),el('pre',{className:'raw',textContent:p})]:[])]}
 function original(f,n){const d=el('details',null,el('summary',{textContent:'Línea original'}));d.ontoggle=()=>{if(d.open&&d.children.length<2)d.append(...detail(f,n))};return d}
 function more(f,n){const b=el('button',{className:'ref',textContent:'original'});b.onclick=()=>{const r=b.closest('tr');if(r.extra?.isConnected){r.extra.remove();return}r.extra=el('tr',null,el('td',{colSpan:r.cells.length},...detail(f,n)));r.after(r.extra)};return b}
 document.addEventListener('click',async e=>{const c=e.target.dataset?.copy,r=e.target.dataset?.ref;
  if(c){try{await navigator.clipboard.writeText(c);e.target.textContent='✓'}catch{prompt('Copia la referencia:',c)}setTimeout(()=>e.target.textContent='⧉',900)}
- if(r){if(!active)return alert('Activa antes la pregunta a la que quieres añadir la cita.');const v=active.row.evidence,l=v.split(';').map(x=>x.trim());if(!l.includes(r)){active.ev.value=v.trim()?v.replace(/[;\s]+$/,'')+';'+r:r;edited(active,'evidence',active.ev.value)}}});
+ if(r){if(gather.on)return keep([r]);if(!active)return alert('Activa antes la pregunta a la que quieres añadir la cita.');citeIn(active,[r])}});
+function citeIn(c,refs){for(const r of refs){const v=c.row.evidence,l=v.split(';').map(x=>x.trim());if(!l.includes(r)){c.ev.value=v.trim()?v.replace(/[;\s]+$/,'')+';'+r:r;edited(c,'evidence',c.ev.value)}}}
+const gather={on:false,refs:[]};let keep=()=>{};
 
 // ---------------------------------------------------------------- building blocks
 function section(id,title,note,f){const a=el('article');$('ev').append(el('h2',{id,textContent:title}),el('small',{textContent:note+' '}),...(f?[ref(f)]:[]),a);$('links').append(el('a',{href:'#'+id,textContent:title}));return a}
 function table(host,heads,rows){const b=el('tbody');host.append(el('div',{className:'scroll'},el('table',null,el('thead',null,el('tr',null,...heads.map(h=>el('th',{textContent:h})))),b)));b.append(...rows);return b}
 function numbered(f,open){const d=el('details',{open},el('summary',{textContent:f+' · '+F[f].length+' líneas'+(D.not_utf8.includes(f)?' · no es UTF-8: los bytes ilegibles se ven como �':'')})),b=el('div',{className:'scroll'});let at=0;
  const next=()=>{b.querySelector('.next')?.remove();for(const end=Math.min(at+500,F[f].length);at<end;at++)b.append(el('pre',null,ref(f,at+1),' '+F[f][at]));if(at<F[f].length)b.append(el('button',{className:'next',textContent:'Mostrar más (quedan '+(F[f].length-at)+')',onclick:next}))};
- const show=()=>{if(d.open&&!at)next()};d.ontoggle=show;show();d.append(b);return d}
+ const show=()=>{if(d.open&&!at)next()};d.ontoggle=show;show();d.append(b);d.go=n=>{d.open=true;while(at<Math.min(n,F[f].length))next();here(b.children[n-1]||d)};return d}
+function here(x){document.querySelector('.here')?.classList.remove('here');x.classList.add('here');x.scrollIntoView({block:'center'})}
 const block=(t,x)=>[el('small',{textContent:t}),el('pre',{className:'raw',textContent:x})],asText=v=>v===undefined?'(ausente)':typeof v==='string'?v:JSON.stringify(v,null,1);
 function content(c){if(typeof c==='string')return block('texto',c);const o=[];for(const b of Array.isArray(c)?c:[]){
  if(b?.type==='text')o.push(...block('texto',asText(b.text)));
@@ -185,6 +191,103 @@ function others(){const d=D.derived,a=section('sandbox','Sandbox','Todas las lí
  const b=section('client','Cliente','Registro propio del cliente. Repite en parte la conversación.');for(const f of Object.keys(F).filter(f=>f.startsWith('client/'))){const x=el('details',null,el('summary',{textContent:f+' · '+F[f].length+' líneas'}));x.ontoggle=()=>{if(x.open&&x.children.length<2)F[f].forEach((l,i)=>{let m={};try{m=JSON.parse(l)||{}}catch{}const y=el('div',{className:'msg'},ref(f,i+1),el('b',{textContent:' '+(m.type||'no legible')+' '}),el('small',{textContent:m.timestamp||''}));if(m.message)y.append(...content(m.message.content));y.append(original(f,i+1));x.append(y)})};b.append(x)}
  const r=section('archivos','Archivos','Todos los archivos del ítem, línea a línea.');for(const f of Object.keys(F))r.append(el('p',null,ref(f)),numbered(f,false))}
 
+// ---------------------------------------------------------------- pass 1
+const SIDES=['initial','final'],SIDE={initial:'inicial',final:'final'},CI='collection_initial.json',KT='kept_tests.csv',OC='outcomes.csv',SG='collection_final/staging.csv',CO='collection_final/collection.csv',SJ='silabas.json';
+const lit=v=>v===''?'(vacío)':/^\s|\s$/.test(v)?JSON.stringify(v):v,combo=l=>l.map(lit).join(' · ');
+let openCode=()=>{},openRaw=()=>{};
+const goTo=(f,n)=>{const m=/^files\/(initial|final)\/(.*)$/s.exec(f);m&&!$('codigo').closest('[data-sec]').hidden?openCode(m[2],m[1],n):openRaw(f,n)};   // a view may hide the comparison, never the file
+const at=(f,n)=>[ref(f,n),link('ver',()=>goTo(f,n||1),'Abrir '+cite(f,n))];
+function chunks(host,heads,rows,make,size=400){const b=table(host,heads,[]);let i=0;const next=()=>{b.querySelector('.next')?.remove();for(const end=Math.min(i+size,rows.length);i<end;i++)b.append(make(rows[i],i));
+  if(i<rows.length)b.append(el('tr',{className:'next'},el('td',{colSpan:heads.length},el('button',{textContent:'Mostrar más (quedan '+(rows.length-i)+' filas)',onclick:next}))))};next();b.upto=n=>{while(i<=n&&i<rows.length)next();return b.children[n]};return b}
+const pile=(text,refs)=>refs.length?el('button',{className:'link',textContent:'reunir '+text+' ('+refs.length+')',title:'Añade estas líneas a las citas reunidas; no las cita todavía',onclick:()=>keep(refs)}):null;
+
+function odd1(){const l=[...D.derived.odd,...D.derived.inventories.odd,...D.derived.ids.odd],a=section('anomalias','Registros que no encajan','Lo que las tablas de abajo no han podido leer: líneas de los CSV que no casan con su cabecera y JSON que no tiene lo esperado. El archivo entero está en Archivos.');
+ if(l.length)table(a,['Línea','Texto','Por qué'],l.map(o=>el('tr',null,td([ref(o.file,o.line),' ',el('small',{textContent:o.file})]),td(o.text===null?'(archivo entero)':o.text,'w'),td(o.why))));else a.append(el('p',{textContent:'Ninguno.'}))}
+
+function inventories1(){const v=D.derived.inventories,a=section('inventarios','Inventarios','Los dos inventarios unidos por ruta exacta, todas las filas. Un archivo que cambia de ruta sale en dos filas. El hash es de los bytes originales, antes de enmascarar.');
+ for(const x of SIDES)if(!v.given[x])a.append(el('p',{className:'faults',textContent:'inventory_'+x+'.csv no está en el paquete: «no consta» no dice nada de ese lado.'}));
+ const c=el('input',{type:'checkbox'}),q=el('input',{className:'q',placeholder:'Filtrar por texto de la ruta…'}),n=el('small');a.append(el('div',{className:'filters'},el('label',null,c,' Ocultar las iguales'),q,n));
+ const cell=(x,l)=>l.length?td(l.map(r=>el('div',null,ref('inventory_'+x+'.csv',r.line),' '+['type','size','sha256'].map(k=>k+': '+lit(r.cells[k])).join('\n'))),'w'):td(v.given[x]?'no consta':'fuente no disponible');
+ const says=r=>r.differ===null?(r.initial.length>1||r.final.length>1?'ruta repetida: sin comparar':!v.given.initial||!v.given.final?'sin comparar':r.initial.length?'solo en el inicial':'solo en el final'):r.differ.length?'distinto: '+r.differ.join(', '):'iguales';
+ const rows=v.rows.map(r=>[r,el('tr',null,td(lit(r.path),'w'),td(says(r)),cell('initial',r.initial),cell('final',r.final))]),b=table(a,['Ruta','Comparación literal','Inicial','Final'],[]);
+ const go=()=>{const l=rows.filter(([r])=>!(c.checked&&r.differ&&!r.differ.length)&&r.path.includes(q.value));b.replaceChildren(...l.map(r=>r[1]));n.textContent=l.length+' de '+rows.length+' rutas'+(l.length<rows.length?' · FILTRO ACTIVO':'')};c.onchange=q.oninput=go;go()}
+
+const SRC={initial:CI,kept:KT,outcomes:OC},from=(name,rows)=>rows.flatMap(r=>name==='outputs'?r.outputs.map(o=>cite(o.file,o.line)):r[name].filter(o=>o.line).map(o=>cite(SRC[name],o.line)));
+function identifiers1(){const v=D.derived.ids,a=section('identificadores','Identificadores','Cada identificador exacto, una vez, con cada fuente que lo da y su línea. «No consta» se refiere solo a esa fuente. outcomes.csv contiene únicamente los tests recogidos de archivos creados o modificados; kept_tests.csv, los originales, se hayan recogido o no. Un test cuyo archivo no se recogió no está en esta tabla: el estado de su archivo está en Recogida y su texto en Código.');
+ const sel=el('select',{ariaLabel:'Agrupar'},...[['function','Por archivo y función'],['outcomes','Por valores exactos en outcomes.csv'],['kept','Por valores exactos en kept_tests.csv'],['','Sin agrupar']].map(([k,x])=>el('option',{value:k,textContent:x}))),q=el('input',{className:'q',placeholder:'Filtrar por texto del identificador…'}),n=el('small'),box=el('div');
+ a.append(el('div',{className:'filters'},sel,q,n),box);
+ const none=k=>v.given[k]?'no consta':'fuente no disponible';
+ const start=r=>r.initial.length?r.initial.map(x=>el('div',null,ref(CI,x.line))):r.start_file?['no consta. El archivo ya existía al inicio y el paquete no da sus identificadores iniciales; start_status: '+r.start_file.status+' ',ref(CI,r.start_file.line)]:none('initial');
+ const row=i=>{const r=v.rows[i];return el('tr',null,td(r.id,'w id'),td(start(r)),td(r.kept.length?r.kept.map(x=>el('div',null,ref(KT,x.line),' '+combo(x.values))):none('kept')),td(r.outcomes.length?r.outcomes.map(x=>el('div',null,ref(OC,x.line),' '+combo(x.values))):none('outcomes')),
+  td(r.outputs.length?r.outputs.map(x=>el('div',null,ref(x.file,x.line),' vuelta '+x.round)):none('outputs')))};
+ const HEADS=['Identificador','collection_initial.json','kept_tests.csv: collected · outcome','outcomes.csv: 1 · 2 · 3','collection_final/outputs/'];
+ const head=(text,rows,extra,only)=>el('tr',{className:'group'},el('td',{colSpan:HEADS.length},text+' ',el('small',{textContent:rows.length+(rows.length===1?' identificador ':' identificadores ')}),...extra,...(only?[]:['initial','kept','outcomes','outputs'].map(k=>pile(k==='outputs'?'salidas':SRC[k],from(k,rows.map(i=>v.rows[i])))))));
+ const draw=()=>{const k=sel.value,has=i=>v.rows[i].id.includes(q.value),out=[],seen=new Set();const put=(text,rows,extra=[],only)=>{const l=rows.filter(has);if(!l.length)return;out.push(()=>head(text,l,extra,only));for(const i of l){seen.add(i);out.push(()=>row(i))}};
+  if(k==='function'){for(const g of v.groups.function)put(g.path+' :: '+g.name,g.rows,g.code.length?g.code.map(c=>el('span',null,...(c.lines.length?c.lines.map(x=>link(SIDE[c.file.split('/')[1]]+' L'+x,()=>goTo(c.file,x),'Línea con el texto de su definición en '+c.file)):[link(SIDE[c.file.split('/')[1]]+': sin línea «def»',()=>goTo(c.file,1),c.file)]))):[el('small',{textContent:'· archivo no incluido en files/ '})]);
+   for(const u of v.groups.none)put('No agrupable: '+u.why,[u.row])}
+  else if(k)for(const g of v.groups[k]){const l=g.members.filter(m=>has(m.row));put(g.values?combo(g.values):'No constan en '+SRC[k],[...new Set(g.members.map(m=>m.row))],g.values?[pile('sus líneas de '+SRC[k],l.map(m=>cite(SRC[k],m.line)))].filter(Boolean):[],!!g.values)}
+  else v.rows.forEach((r,i)=>{if(has(i)){seen.add(i);out.push(()=>row(i))}});
+  box.replaceChildren();chunks(box,HEADS,out,f=>f());if(!out.length)box.append(el('p',{textContent:'Ninguno.'}));n.textContent=seen.size+' de '+v.rows.length+' identificadores'+(seen.size<v.rows.length?' · FILTRO ACTIVO':'')};
+ sel.oninput=q.oninput=draw;draw()}
+
+function collection1(){const v=D.derived.ids,a=section('recogida','Recogida','Las vueltas de la recogida del evaluador, los archivos recogidos y los que ya existían al inicio, como constan.');
+ a.append(el('h3',{textContent:SG}));if(!F[SG])a.append(el('p',{textContent:'No está en el paquete.'}));
+ else table(a,['Línea','Vuelta','Archivo','exit','status','ids','Líneas de la salida que empiezan por «archivo::»','Salida'],v.staging.map(r=>{const c=r.cells;return el('tr',null,td(ref(SG,r.line)),td(lit(c.round)),td(lit(c.path),'w'),td(lit(c.exit)),td(lit(c.status)),td(lit(c.ids)),td(r.found===null?'—':r.found+(String(r.found)===(c.ids||'0')?'':' (no coincide con ids)')),td(!r.output?'sin salida registrada':r.found===null?'la salida no está en el paquete':at(r.output)))}));
+ a.append(el('h3',{textContent:CO}));if(!F[CO])a.append(el('p',{textContent:'No está en el paquete.'}));else table(a,['Línea','Archivo','existed','start_status'],v.collection.map(r=>el('tr',null,td(ref(CO,r.line)),td(lit(r.cells.path),'w'),td(lit(r.cells.existed)),td(lit(r.cells.start_status)))));
+ a.append(el('h3',{textContent:'collection_initial.json: otros archivos del inicio que difieren al final (changed_start_files)'}));
+ if(v.start_files===null)a.append(el('p',{textContent:F[CI]?'El archivo no lo da, o no se puede leer.':'No está en el paquete.'}));else if(!v.start_files.length)a.append(el('p',{textContent:'Lista vacía.'}));else table(a,['Línea','Archivo','start_status'],v.start_files.map(r=>el('tr',null,td(ref(CI,r.line)),td(asText(r.path),'w'),td(asText(r.status)))));
+ if(F[CI])a.append(el('p',{className:'dim'},'Lo demás de ese archivo (pytest, python, initial_collection_incomplete), en el original: ',link('ver',()=>openRaw(CI,1),CI)))}
+
+function code1(){const l=D.derived.code,item=D.item,a=section('codigo','Código inicial y final','Los .py que difieren entre los inventarios, cada uno con su misma ruta. Las líneas se alinean con difflib.SequenceMatcher de Python; hay otras alineaciones posibles. Todas las líneas de los dos lados están, y el fondo gris solo dice que el texto no es idéntico. Los comentarios pueden estar enmascarados.'),open=new Map();
+ if(!l.length)a.append(el('p',{textContent:'Ninguno.'}));
+ const text={same:'texto entregado idéntico',different:'texto entregado distinto','one side':'un solo lado',null:'sin texto en el paquete'},hash=c=>c.hash?'hash del inventario '+({same:'idéntico',different:'distinto'}[c.hash.state]||'sin comparar'):'sin dos hashes que comparar';
+ for(const c of l){const box=el('div'),d=el('details',null,el('summary',{textContent:c.path+' · '+text[c.bytes]+' · '+hash(c)}),box);let body,rows,busy;a.append(d);
+  const load=()=>busy??=(async()=>{for(const[i,x]of SIDES.entries())if(c.sides[i].missing)box.append(el('p',{className:'faults',textContent:'files/'+x+'/'+c.path+' no está en el paquete, aunque el inventario '+SIDE[x]+' lo tiene (ver «Unavailable» en evidence.md).'}));
+   if(c.bytes===null)return;const r=await get('/api/code?id='+encodeURIComponent(item)+'&path='+encodeURIComponent(c.path));if(D?.item!==item)return;rows=r.rows;
+   r.lf.forEach((x,i)=>{if(x===false)box.append(el('p',{className:'dim',textContent:'La última línea del lado '+SIDE[SIDES[i]]+' no acaba en salto de línea.'}))});
+   const side=(i,n,o)=>{const f=c.sides[i].file;return n?[td(ref(f,n),'n'),td(o.at===null?F[f][n-1]:sideText(F[f][n-1],o.at))]:[td(''),td('')]};
+   const files=c.sides.filter(x=>x.file).map(x=>[ref(x.file),' '+x.file+' ']);box.append(el('p',null,...files.flat()));const host=el('div',{className:'code'});box.append(host);
+   if(rows.length)body=chunks(host,['','Inicial','','Final'],rows,o=>el('tr',{className:o.tag==='equal'?'':'off'},...side(0,o.a,o),...side(1,o.b,o)),500);else box.append(el('p',{textContent:'Sin líneas.'}))})().catch(x=>box.append(el('p',{className:'faults',textContent:'No se puede mostrar: '+x.message})));
+  d.ontoggle=()=>{if(d.open)load()};open.set(c.path,async(which,n)=>{d.open=true;await load();const i=rows?rows.findIndex(o=>o[which==='initial'?'a':'b']===n):-1;here(i<0?d:body.upto(i))})}
+ openCode=(path,which,n)=>open.get(path)?.(which,n)}
+const sideText=(x,at)=>side(x,{state:'different',at});
+
+function hashes1(){const h=D.derived.hashes,a=section('hashes','Hash de silabas/','silabas.json: los dos valores, comparados como textos.');if(!h.given){a.append(el('p',{textContent:'silabas.json no está en el paquete.'}));return}
+ const c=h.compare;table(a,['Lado','Línea','Valor'],h.sides.map((x,i)=>el('tr',null,td(SIDE[x.name]),td(x.line?ref(SJ,x.line):ref(SJ),'n'),td(!x.held.length?'(el archivo no lo da, o no se puede leer)':typeof x.held[0]==='string'?(c.state==='different'?sideText(x.held[0],c.at):el('pre',{className:'raw',textContent:x.held[0]})):JSON.stringify(x.held[0])))));
+ a.append(el('p',{textContent:c.state==='same'?'Texto idéntico ('+c.lengths[0]+' caracteres).':c.state==='different'?'Texto distinto desde el carácter '+(c.at+1)+' ('+c.lengths.join(' y ')+' caracteres).':'Sin comparar: falta alguno de los dos o no es texto. Dos nulos no son dos textos idénticos.'}))}
+function raw1(id,title,note,f){const a=section(id,title,note);if(F[f])a.append(numbered(f,true));else a.append(el('p',{textContent:f+' no está en el paquete.'}));return a}
+
+function search1(){const item=D.item,a=section('buscar','Buscar','Texto literal en todos los archivos del ítem, sin expresiones ni sinónimos.'),q=el('input',{className:'q',placeholder:'Texto exacto…',ariaLabel:'Buscar'}),c=el('input',{type:'checkbox',checked:true}),n=el('small'),box=el('div');
+ a.append(el('div',{className:'filters'},q,el('label',null,c,' Distinguir mayúsculas'),el('button',{textContent:'Buscar',onclick:()=>go()}),n),box);let asked=0;q.onkeydown=e=>{if(e.key==='Enter')go()};
+ const go=async()=>{const k=++asked;box.replaceChildren();n.textContent='';if(!q.value)return;try{const r=await get('/api/search?id='+encodeURIComponent(item)+'&q='+encodeURIComponent(q.value)+(c.checked?'&exact=1':''));if(k!==asked||D?.item!==item)return;
+   n.textContent=r.length+(r.length===1?' línea en ':' líneas en ')+new Set(r.map(x=>x.file)).size+' archivo(s)';if(r.length){box.append(pile('todas las líneas',r.filter(x=>!D.uncitable.line.includes(x.file)).map(x=>cite(x.file,x.line)))||'');chunks(box,['Archivo','Línea','Texto'],r,x=>el('tr',null,td(x.file,'w'),td(at(x.file,x.line),'n'),td(F[x.file][x.line-1],'w')))}}
+  catch(x){if(k===asked)n.textContent='No se puede buscar: '+x.message}}}
+
+function raws1(){const a=section('archivos','Archivos','Todos los archivos del ítem, línea a línea.'),m=new Map();for(const f of Object.keys(F)){const d=numbered(f,false);m.set(f,d);a.append(el('p',null,ref(f)),d)}openRaw=(f,n)=>m.get(f)?.go(n)}
+
+const NAMES={inventarios:'Inventarios',codigo:'Código inicial y final',identificadores:'Identificadores',recogida:'Recogida',originales:'Tests originales',hashes:'Hash de silabas/',terminacion:'Terminación'};
+function pass1(){const wrap=(id,f)=>{const n=$('ev').children.length,l=$('links').children.length;f();const x=el('div',{data:{sec:id}},...[...$('ev').children].slice(n));$('ev').append(x);for(const y of[...$('links').children].slice(l))y.dataset.sec=id};
+ const told=el('article',{id:'outside',hidden:true});$('ev').append(told);wrap('*',odd1);wrap('*',search1);
+ wrap('inventarios',inventories1);wrap('hashes',hashes1);wrap('terminacion',()=>raw1('terminacion','Terminación','termination.json, como consta.','termination.json'));
+ wrap('originales',()=>raw1('originales','Tests originales','kept_tests.json, como consta. Cada test, en Identificadores.','kept_tests.json').append(el('p',null,ref(KT),' '+KT)));
+ wrap('identificadores',identifiers1);wrap('recogida',collection1);wrap('codigo',code1);wrap('*',raws1);
+ const views=D.derived.views,v=$('view'),was=v.value;v.replaceChildren(el('option',{value:'',textContent:'Vista: todo'}),...Object.keys(views).map(k=>el('option',{value:k,textContent:'Vista: '+k})));v.value=was;v.hidden=false;
+ v.onchange=()=>{const w=views[v.value];for(const x of document.querySelectorAll('[data-sec]'))x.hidden=!!w&&x.dataset.sec!=='*'&&!w.sections.includes(x.dataset.sec);
+  told.hidden=!w;if(!w)return;const shut=Object.keys(NAMES).filter(k=>!w.sections.includes(k));told.replaceChildren(el('h3',{textContent:'Vista de '+v.value}),el('p',{textContent:'El reparto es el mismo para todos los ítems y no dice que estos registros basten. Apartados que no muestra: '+(shut.map(k=>NAMES[k]).join(', ')||'ninguno')+'.'}),
+   el('p',null,'Archivos del ítem que no lee ningún apartado de esta vista: ',...(w.outside.length?w.outside.map(f=>link(f,()=>openRaw(f,1))):['ninguno'])));
+  const c=cards.find(c=>c.row.field===v.value);if(c){c.pick();c.scrollIntoView({block:'nearest'})}tray()}}
+// the citations gathered: nothing reaches a question until the reviewer says which
+function tray(){const b=$('tray');if(INFO.pass!==1)return;b.hidden=INFO.locked;document.body.classList.toggle('tray',!INFO.locked);
+ const on=el('input',{type:'checkbox',checked:gather.on}),to=el('select',{ariaLabel:'Pregunta'},...cards.map(c=>el('option',{value:c.row.field,textContent:c.row.field})));on.onchange=()=>{gather.on=on.checked;tray()};if(active)to.value=active.row.field;
+ b.replaceChildren(el('label',null,on,' Reunir citas al pulsar una línea'),el('b',{textContent:gather.refs.length+' reunidas'}),...(gather.refs.length?[el('button',{textContent:'Citar en',onclick:()=>{const c=cards.find(c=>c.row.field===to.value);citeIn(c,gather.refs);gather.refs=[];c.pick();tray()}}),to,el('button',{textContent:'Vaciar',onclick:()=>{gather.refs=[];tray()}}),
+  el('details',{open:gather.open||false,ontoggle:e=>{gather.open=e.target.open}},el('summary',{textContent:'Ver o quitar'}),...gather.refs.map(r=>el('button',{className:'link',textContent:r+' ✕',title:'Quitar',onclick:()=>{gather.refs=gather.refs.filter(x=>x!==r);tray()}})))]:[]))}
+keep=refs=>{for(const r of refs)if(!gather.refs.includes(r))gather.refs.push(r);tray()};
+// the reviewer's own four values, as they stand in the drafts: nothing is worked out from them
+function parts(c){const b=el('div');c.append(el('details',{open:true},el('summary',{textContent:'Tus cuatro juicios parciales, como están en los borradores'}),b));
+ c.parts=()=>b.replaceChildren(...INFO.parts.map(f=>{const r=rows.get(c.row.item+'|'+f);return el('div',{className:'msg'},link(f,()=>open(r.item,f)),' ',el('b',{textContent:r.value||'(sin valor)'}),el('div',{className:'dim',textContent:'Evidencia: '+(r.evidence||'(vacía)')}),el('div',{className:'dim',textContent:'Justificación: '+(r.reason||'(vacía)')}))}))}
+function progress(){for(const o of $('items').options){const l=[...rows.values()].filter(r=>r.item===o.value);o.textContent=(o.index+1)+'. '+o.value+' · '+l.filter(r=>!r.dirty&&!r.faults.length).length+'/'+l.length+' completas'}}
+// ---------------------------------------------------------------- end of pass 1
+
 // ---------------------------------------------------------------- D · the form
 const id=r=>r.item+'|'+r.field,CELLS=['value','evidence','reason','notes'],rows=new Map(),status=new Map();let PEND='';
 const cellsOf=r=>Object.fromEntries(CELLS.map(k=>[k,r[k]]));
@@ -200,7 +303,7 @@ const flush=async()=>{for(const r of rows.values()){clearTimeout(r.timer);while(
 const leave=()=>{for(const r of rows.values())if(r.dirty)send(r,true)};addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});addEventListener('beforeunload',e=>{if([...rows.values()].some(r=>r.dirty)){leave();e.preventDefault()}});
 function told(){const all=[...rows.values()],wait=all.filter(r=>r.dirty),bad=wait.filter(r=>r.error||r.conflict),ok=all.filter(r=>!r.dirty&&!r.faults.length).length;$('state').className=bad.length||!backup?'bad':'';
  $('state').textContent=INFO.locked?'Formulario bloqueado: solo lectura':(bad.length?'SIN GUARDAR EN DISCO: '+(bad[0].conflict?'conflicto en '+bad[0].field:bad[0].error)+' · ':wait.length?'Guardando… · ':'Guardado en disco · ')+(backup?'':'el navegador no guarda copia · ')+ok+'/'+all.length+' filas completas';
- for(const c of cards)c.why();
+ for(const c of cards){c.why();c.parts?.()}if(INFO.pass===1)progress();
  const by=new Map();for(const r of all)if(r.faults.length)by.has(r.item)?by.get(r.item).push(r):by.set(r.item,[r]);
  $('msg').replaceChildren(...[...by].map(([i,l])=>el('details',{open:i===D?.item},el('summary',{textContent:i+' · '+l.length+' por completar'}),...l.map(r=>el('div',null,link(r.field,()=>open(i,r.field)),el('span',{className:'faults',textContent:' '+r.faults.join('; ')}))))));if(!by.size)$('msg').textContent='Ninguno. No se ha evaluado el contenido.'}
 function card(r,i){const count=INFO.counts.includes(r.field),c=el('article',{className:'card',id:'q-'+r.field});c.row=r;const fault=el('p',{className:'faults'}),odd=el('p',{className:'faults'}),clash=el('div');c.append(el('h3',{textContent:(i+1)+'. '+r.field}),el('p',{className:'dim',textContent:Q[r.field]||''}),clash);
@@ -208,24 +311,24 @@ function card(r,i){const count=INFO.counts.includes(r.field),c=el('article',{cla
  if(count){val=el('input',{className:'full',placeholder:'Número entero, o elige una palabra',ariaLabel:'Valor'});val.oninput=()=>{edited(c,'value',val.value);paint()};c.append(val);for(const w of INFO.words)c.append(el('button',{type:'button',textContent:w,onclick:()=>set(w)}),' ')}
  else{for(const w of['yes','no',...INFO.words]){const x=el('input',{type:'radio',name:r.field,value:w});x.onchange=()=>set(w);opts.push(x);c.append(el('label',{className:'opt'},x,' '+w))}c.append(el('button',{type:'button',textContent:'quitar decisión',onclick:()=>set('')}))}
  c.append(odd);const area=(name,key,n)=>{const t=el('textarea',{rows:n});t.oninput=()=>edited(c,key,t.value);c.append(el('label',null,name,t));return t};
- c.ev=area('Evidencia (separada por ;)','evidence',2);const why=area('Justificación (obligatoria salvo en yes)','reason',3),notes=area('Notas opcionales','notes',2);c.append(fault);
+ c.ev=area('Evidencia (separada por ;)','evidence',2);const why=area('Justificación (obligatoria salvo en yes)','reason',3),notes=area('Notas opcionales','notes',2);c.append(fault);if(INFO.pass===1&&r.field==='task_finished')parts(c);
  const paint=c.paint=()=>{if(count){if(val.value!==r.value)val.value=r.value}else{for(const x of opts)x.checked=x.value===r.value;odd.textContent=r.value&&!opts.some(x=>x.checked)?'Valor guardado que no es una opción: «'+r.value+'»':''}
   for(const[t,k]of[[c.ev,'evidence'],[why,'reason'],[notes,'notes']])if(document.activeElement!==t)t.value=r[k];for(const x of c.querySelectorAll('input,textarea,button'))x.disabled=INFO.locked;
   clash.replaceChildren();if(r.conflict){const o=r.conflict;clash.append(el('p',{className:'faults',textContent:'Otra pestaña o una importación cambió este campo. En disco: '+JSON.stringify(cellsOf(o))}),el('button',{textContent:'Quedarme con lo de disco',onclick:()=>{Object.assign(r,cellsOf(o),{rev:o.rev,conflict:null,dirty:true});send(r).then(paint)}}),' ',el('button',{textContent:'Guardar lo que veo aquí',onclick:()=>{r.rev=o.rev;r.conflict=null;send(r).then(paint)}}))}};
- c.why=()=>{fault.textContent=r.dirty?'':r.faults.join('\n')};const on=()=>{active=c;cards.forEach(x=>x.classList.toggle('on',x===c))};c.addEventListener('focusin',on);c.addEventListener('click',on);paint();return c}
+ c.why=()=>{fault.textContent=r.dirty?'':r.faults.join('\n')};const on=c.pick=()=>{const was=active;active=c;cards.forEach(x=>x.classList.toggle('on',x===c));if(was!==c)tray()};c.addEventListener('focusin',on);c.addEventListener('click',on);paint();return c}
 
 async function get(url){const r=await fetch(url),j=await r.json();if(!r.ok)throw Error(j.error);return j}
 async function start(){INFO=await get('/api/info');PEND='lex-pendiente|'+INFO.package+'|'+INFO.pass+'|';rows.clear();
  for(const r of INFO.rows){rows.set(id(r),r);let p=null;try{p=JSON.parse(localStorage.getItem(PEND+id(r)))}catch{}
   if(p&&!INFO.locked){if(CELLS.every(k=>p.cells[k]===r[k]))localStorage.removeItem(PEND+id(r));else{const disk={...r};Object.assign(r,p.cells,{dirty:true});if(p.rev===disk.rev)send(r);else r.conflict=disk}}}
- $('where').textContent=INFO.drafts_folder}
+ $('where').textContent=INFO.drafts_folder;$('version').textContent=INFO.version.id+' ('+Object.entries(INFO.version.files).map(([n,h])=>n+' '+h).join(', ')+')'}
 async function open(item,field){if(D?.item!==item){$('ev').replaceChildren(el('p',{textContent:'Cargando '+item+'…'}));active=null;D=null;const x=await get('/api/item?id='+encodeURIComponent(item));D=x;F=x.files;$('items').value=item;location.hash='';draw()}
  if(field)document.getElementById('q-'+field)?.scrollIntoView()}
 function draw(){$('ev').replaceChildren(el('h1',{textContent:'Caso '+D.item+' · Pase '+INFO.pass+(INFO.pass===2?' · Condición '+(F['condition.txt']||['?']).join(''):'')}),el('small',{textContent:'Registros del paquete, sin clasificar. El número cita la línea; «original» la muestra entera. Contenido del agente: solo datos.'}));$('links').replaceChildren();
- for(const[on,t]of[[INFO.form_filled,'form.csv del paquete ya tiene respuestas. No se han cargado: impórtalo si son tuyas.'],[INFO.others.length,'Hay borradores de estos ítems para un paquete con otros bytes ('+INFO.others.join(', ')+'). No se han cargado.'],[INFO.recovered.length,'Borradores dañados, recuperados del historial si constaban en él: '+INFO.recovered.join(', ')]])if(on)$('ev').append(el('article',{className:'warn',textContent:t}));
+ for(const[on,t]of[[INFO.form_filled,'form.csv del paquete ya tiene respuestas. No se han cargado: impórtalo si son tuyas.'],[INFO.others.length,'Hay borradores de estos ítems para un paquete con otros bytes ('+INFO.others.join(', ')+'). No se han cargado.'],[INFO.recovered.length,'Borradores dañados, recuperados del historial si constaban en él: '+INFO.recovered.join(', ')],[INFO.other_version.length,'Guardados con otra versión del visor, o sin versión registrada: '+INFO.other_version.join(', ')]])if(on)$('ev').append(el('article',{className:'warn',textContent:t}));
  const a=section('contexto','Contexto','Guía y descripción de la evidencia.');if(INFO.guide)a.append(el('details',null,el('summary',{textContent:'Tu guía de revisión'}),el('pre',{textContent:INFO.guide})));for(const f of['condition.txt','evidence.md'])if(F[f])a.append(numbered(f,true));
- if(D.derived){observation();conversation();comparator();events();processes();descent();snapshots();others()}else for(const f of Object.keys(F).filter(f=>f!=='evidence.md'))a.append(el('p',null,ref(f)),numbered(f,false));
- cards=[...rows.values()].filter(r=>r.item===D.item).map(card);$('cards').replaceChildren(...cards);told()}
+ if(INFO.pass===2){observation();conversation();comparator();events();processes();descent();snapshots();others()}else pass1();
+ cards=[...rows.values()].filter(r=>r.item===D.item).map(card);$('cards').replaceChildren(...cards);told();if(INFO.pass===1){gather.refs=[];tray();$('view').onchange()}}
 $('items').onchange=e=>open(e.target.value).catch(fail);
 $('save').onclick=async()=>{if(!await flush()&&!confirm('Hay cambios que no están en disco y no saldrán en el CSV. ¿Descargar igualmente?'))return;const n=[...rows.values()].filter(r=>r.faults.length).length;if(n&&!confirm(n+' filas están incompletas. ¿Descargar el borrador igualmente?'))return;el('a',{href:'/api/export',download:''}).click()};
 $('load').onclick=()=>$('file').click();

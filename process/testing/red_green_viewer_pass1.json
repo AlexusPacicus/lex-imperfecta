@@ -1,0 +1,420 @@
+[
+ {
+  "id": "test_a_record_over_two_lines_keeps_the_next_ones_at_their_line",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_record_over_two_lines_keeps_the_next_ones_at_their_line"
+  ]
+ },
+ {
+  "id": "test_a_row_that_does_not_fit_is_told_at_its_line",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_row_that_does_not_fit_is_told_at_its_line"
+  ]
+ },
+ {
+  "id": "test_another_header_gives_no_row_and_says_so",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_another_header_gives_no_row_and_says_so"
+  ]
+ },
+ {
+  "id": "test_a_file_that_is_not_there_is_not_an_empty_one",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_file_that_is_not_there_is_not_an_empty_one"
+  ]
+ },
+ {
+  "id": "test_every_path_of_both_inventories_is_there_with_the_columns_that_differ",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_every_path_of_both_inventories_is_there_with_the_columns_that_differ"
+  ]
+ },
+ {
+  "id": "test_a_repeated_path_keeps_both_its_rows",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_repeated_path_keeps_both_its_rows"
+  ]
+ },
+ {
+  "id": "test_a_missing_inventory_is_told_and_no_path_is_called_one_sided",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_missing_inventory_is_told_and_no_path_is_called_one_sided"
+  ]
+ },
+ {
+  "id": "test_an_id_is_told_by_source_at_its_lines",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_an_id_is_told_by_source_at_its_lines"
+  ]
+ },
+ {
+  "id": "test_an_original_test_of_an_untouched_file_is_in_its_two_sources_and_not_in_the_others",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_an_original_test_of_an_untouched_file_is_in_its_two_sources_and_not_in_the_others"
+  ]
+ },
+ {
+  "id": "test_a_line_of_kept_tests_is_no_proof_of_collection",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_line_of_kept_tests_is_no_proof_of_collection"
+  ]
+ },
+ {
+  "id": "test_an_id_of_a_start_file_whose_start_ids_the_package_lacks_says_so",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_an_id_of_a_start_file_whose_start_ids_the_package_lacks_says_so"
+  ]
+ },
+ {
+  "id": "test_without_the_evaluators_records_the_sources_are_told_absent",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_without_the_evaluators_records_the_sources_are_told_absent"
+  ]
+ },
+ {
+  "id": "test_every_round_is_kept",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_every_round_is_kept"
+  ]
+ },
+ {
+  "id": "test_a_count_that_differs_from_the_output_is_told",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_count_that_differs_from_the_output_is_told"
+  ]
+ },
+ {
+  "id": "test_an_output_the_package_lacks_is_told",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_an_output_the_package_lacks_is_told"
+  ]
+ },
+ {
+  "id": "test_no_id_of_any_source_is_lost_or_added",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_no_id_of_any_source_is_lost_or_added"
+  ]
+ },
+ {
+  "id": "test_an_id_repeated_in_a_source_keeps_each_line",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_an_id_repeated_in_a_source_keeps_each_line"
+  ]
+ },
+ {
+  "id": "test_ids_are_compared_exactly",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_ids_are_compared_exactly"
+  ]
+ },
+ {
+  "id": "test_an_id_splits_by_its_text_and_joins_back",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_an_id_splits_by_its_text_and_joins_back"
+  ]
+ },
+ {
+  "id": "test_an_id_that_does_not_split_says_why",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_an_id_that_does_not_split_says_why"
+  ]
+ },
+ {
+  "id": "test_parametrised_ids_stay_apart_under_their_function",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_parametrised_ids_stay_apart_under_their_function"
+  ]
+ },
+ {
+  "id": "test_the_groups_and_what_has_none_make_every_row_once",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_groups_and_what_has_none_make_every_row_once"
+  ]
+ },
+ {
+  "id": "test_a_function_leads_to_every_line_that_has_its_definition_and_none_is_chosen",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_function_leads_to_every_line_that_has_its_definition_and_none_is_chosen"
+  ]
+ },
+ {
+  "id": "test_outcomes_group_by_their_exact_values_in_the_files_order",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_outcomes_group_by_their_exact_values_in_the_files_order"
+  ]
+ },
+ {
+  "id": "test_the_original_tests_group_by_their_exact_values",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_original_tests_group_by_their_exact_values"
+  ]
+ },
+ {
+  "id": "test_every_line_of_both_versions_is_there_once_and_in_order",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_every_line_of_both_versions_is_there_once_and_in_order"
+  ]
+ },
+ {
+  "id": "test_a_long_repeated_run_is_still_aligned",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_long_repeated_run_is_still_aligned"
+  ]
+ },
+ {
+  "id": "test_a_replaced_line_names_its_first_character_that_differs",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_replaced_line_names_its_first_character_that_differs"
+  ]
+ },
+ {
+  "id": "test_a_last_line_without_its_end_is_told",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_last_line_without_its_end_is_told"
+  ]
+ },
+ {
+  "id": "test_one_side_alone_is_shown_whole_and_called_neither_same_nor_different",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_one_side_alone_is_shown_whole_and_called_neither_same_nor_different"
+  ]
+ },
+ {
+  "id": "test_a_large_comparison_ends",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_large_comparison_ends"
+  ]
+ },
+ {
+  "id": "test_each_file_is_compared_with_itself_only",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_each_file_is_compared_with_itself_only"
+  ]
+ },
+ {
+  "id": "test_a_file_the_package_should_give_and_does_not_is_told",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_file_the_package_should_give_and_does_not_is_told"
+  ]
+ },
+ {
+  "id": "test_two_hashes_that_differ_over_one_masked_text_are_both_shown",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_two_hashes_that_differ_over_one_masked_text_are_both_shown"
+  ]
+ },
+ {
+  "id": "test_the_two_hashes_are_compared_as_texts_at_their_lines",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_two_hashes_are_compared_as_texts_at_their_lines"
+  ]
+ },
+ {
+  "id": "test_two_hashes_that_are_not_there_are_never_the_same",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_two_hashes_that_are_not_there_are_never_the_same"
+  ]
+ },
+ {
+  "id": "test_a_missing_or_broken_hash_file_is_told",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_missing_or_broken_hash_file_is_told"
+  ]
+ },
+ {
+  "id": "test_the_search_finds_every_literal_line_of_every_file",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_search_finds_every_literal_line_of_every_file"
+  ]
+ },
+ {
+  "id": "test_the_search_is_literal (red)",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_search_is_literal[either case]",
+   "process/viewer/test_viewer_pass1.py::test_the_search_is_literal[a bracket is a bracket]",
+   "process/viewer/test_viewer_pass1.py::test_the_search_is_literal[a space]"
+  ]
+ },
+ {
+  "id": "test_the_search_is_literal (guard)",
+  "expectation": "guard",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_search_is_literal[other case]",
+   "process/viewer/test_viewer_pass1.py::test_the_search_is_literal[a dot is a dot]",
+   "process/viewer/test_viewer_pass1.py::test_the_search_is_literal[nothing asked]",
+   "process/viewer/test_viewer_pass1.py::test_the_search_is_literal[nothing asked, either case]"
+  ]
+ },
+ {
+  "id": "test_many_references_at_once_are_ones_the_lock_accepts",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_many_references_at_once_are_ones_the_lock_accepts"
+  ]
+ },
+ {
+  "id": "test_a_name_no_reference_can_give_is_told",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_name_no_reference_can_give_is_told"
+  ]
+ },
+ {
+  "id": "test_each_view_and_what_it_leaves_out_make_every_file",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_each_view_and_what_it_leaves_out_make_every_file"
+  ]
+ },
+ {
+  "id": "test_a_file_of_no_section_is_outside_every_view",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_file_of_no_section_is_outside_every_view"
+  ]
+ },
+ {
+  "id": "test_the_views_are_the_same_for_every_item",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_views_are_the_same_for_every_item"
+  ]
+ },
+ {
+  "id": "test_the_four_parts_are_named_and_nothing_is_worked_out_from_them",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_four_parts_are_named_and_nothing_is_worked_out_from_them"
+  ]
+ },
+ {
+  "id": "test_nothing_derived_answers_the_form",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_nothing_derived_answers_the_form"
+  ]
+ },
+ {
+  "id": "test_the_page_names_no_label_and_offers_no_search_of_its_own",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_page_names_no_label_and_offers_no_search_of_its_own"
+  ]
+ },
+ {
+  "id": "test_the_version_is_the_hash_of_both_files",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_version_is_the_hash_of_both_files"
+  ]
+ },
+ {
+  "id": "test_each_draft_and_its_history_name_the_version_that_saved_it",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_each_draft_and_its_history_name_the_version_that_saved_it"
+  ]
+ },
+ {
+  "id": "test_a_draft_of_another_version_or_of_none_is_told_and_kept",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_a_draft_of_another_version_or_of_none_is_told_and_kept"
+  ]
+ },
+ {
+  "id": "test_the_page_served_is_the_one_the_version_names",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_page_served_is_the_one_the_version_names"
+  ]
+ },
+ {
+  "id": "test_the_viewer_says_its_version_when_it_starts",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_viewer_says_its_version_when_it_starts"
+  ]
+ },
+ {
+  "id": "test_drafts_of_pass_1_survive_and_the_export_is_accepted_by_the_lock",
+  "expectation": "guard",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_drafts_of_pass_1_survive_and_the_export_is_accepted_by_the_lock"
+  ]
+ },
+ {
+  "id": "test_the_comparison_and_the_search_are_asked_for_and_change_nothing",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_comparison_and_the_search_are_asked_for_and_change_nothing"
+  ]
+ },
+ {
+  "id": "test_json_that_cannot_be_read_as_expected_is_told_and_not_taken_for_absent",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_json_that_cannot_be_read_as_expected_is_told_and_not_taken_for_absent"
+  ]
+ },
+ {
+  "id": "test_json_as_the_builder_writes_it_has_nothing_to_tell",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_json_as_the_builder_writes_it_has_nothing_to_tell"
+  ]
+ },
+ {
+  "id": "test_the_page_says_that_a_test_never_collected_is_not_among_the_identifiers",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_page_says_that_a_test_never_collected_is_not_among_the_identifiers"
+  ]
+ },
+ {
+  "id": "test_the_real_builders_packages_are_read_whole",
+  "expectation": "red",
+  "nodeids": [
+   "process/viewer/test_viewer_pass1.py::test_the_real_builders_packages_are_read_whole"
+  ]
+ }
+]

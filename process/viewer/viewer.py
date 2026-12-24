@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The human reviewer's viewer (ADDITIONS.md, "The review viewer"; specs/human_review.md; specs/review_packages.md, R5, R9, R10).
+"""The human reviewer's viewer (ADDITIONS.md, "The review viewer" and "The review viewer: pass 1"; specs/human_review.md;
+specs/review_packages.md, R5, R9, R10).
 
     python3 process/viewer/viewer.py --pass 2 [--review-root R] [--drafts-root D] [--guide G] [--port 8765]
 
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import difflib
 import hashlib
 import io
 import json
@@ -28,6 +30,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent
+CODE = Path(__file__).read_bytes()                                             # the code this process runs, for its version
 REPO = HERE.parents[1]
 NGI = Path.home() / "Documents" / "NGI"
 COLUMNS = ("item", "field", "value", "evidence", "reason", "notes")
@@ -160,24 +163,26 @@ def faults(row: dict, lines: dict[str, int]) -> list[str]:
 class Drafts:
     """One file per package, pass, item and field, and `history.jsonl` with every version ever saved."""
 
-    def __init__(self, root: Path, package: Package):
-        self.root, self.package = Path(root), package
+    def __init__(self, root: Path, package: Package, viewer: str = ""):
+        self.root, self.package, self.viewer = Path(root), package, viewer
         self.folder = self.root / package.id / f"pass{package.n}"
         self.folder.mkdir(parents=True, exist_ok=True)
-        self.guard, self.rows, self.recovered = threading.RLock(), {}, []
+        self.guard, self.rows, self.recovered, self.saved_by = threading.RLock(), {}, [], {}
         last = self._history()
         for item, field in package.expected:
-            path, row = self._path(item, field), None
+            path, row, by = self._path(item, field), None, None
             try:
-                row = self._clean(json.loads(path.read_text(encoding="utf-8")))
+                obj = json.loads(path.read_text(encoding="utf-8"))
+                row, by = self._clean(obj), obj.get("viewer")
             except FileNotFoundError:
                 pass
             except (ValueError, KeyError, TypeError, OSError):
                 self.recovered.append(f"{item} · {field}")
             kept = last.get((item, field))
-            if kept and (row is None or kept["rev"] > row["rev"]):       # a stop between the history and the draft
-                row = kept
+            if kept and (row is None or kept[0]["rev"] > row["rev"]):    # a stop between the history and the draft
+                row, by = kept
             self.rows[item, field] = row or {**dict.fromkeys(CELLS, ""), "rev": 0}
+            self.saved_by[item, field] = by
 
     @staticmethod
     def _clean(obj: dict) -> dict:
@@ -198,7 +203,7 @@ class Drafts:
         for line in lines:
             try:
                 obj = json.loads(line)
-                out[obj["item"], obj["field"]] = self._clean(obj)
+                out[obj["item"], obj["field"]] = self._clean(obj), obj.get("viewer")
             except (ValueError, KeyError, TypeError):
                 continue                                                  # a line cut short by a stop
         return out
@@ -207,6 +212,10 @@ class Drafts:
         """Drafts of this pass and these items kept for a package with other bytes: told, never loaded."""
         return sorted(p.parent.name for p in self.root.glob(f"*/pass{self.package.n}") if p.parent.name != self.package.id
                       and any((p / i).is_dir() for i in self.package.items))
+
+    def other_version(self) -> list[str]:
+        """The drafts whose last change another version of the viewer saved, or one that did not say which: told, and kept."""
+        return [f"{i} · {f}" for i, f in self.package.expected if self.rows[i, f]["rev"] and self.saved_by[i, f] != self.viewer]
 
     def save(self, item: str, field: str, cells: dict, rev: int | None) -> dict:
         """Durable before it returns. `rev` is the revision the page edited; None (an import) replaces any."""
@@ -227,7 +236,7 @@ class Drafts:
             if all(cells[c] == old[c] for c in CELLS):
                 return old
             row = {c: cells[c] for c in CELLS} | {"rev": old["rev"] + 1}
-            record = {"package": self.package.id, "pass": self.package.n, "item": item, "field": field, **row,
+            record = {"package": self.package.id, "pass": self.package.n, "viewer": self.viewer, "item": item, "field": field, **row,
                       "saved": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
             history = self.folder / "history.jsonl"
             torn = history.exists() and history.stat().st_size and not history.read_bytes().endswith(b"\n")
@@ -243,7 +252,7 @@ class Drafts:
                 f.flush()
                 os.fsync(f.fileno())
             os.replace(tmp, path)
-            self.rows[item, field] = row
+            self.rows[item, field], self.saved_by[item, field] = row, self.viewer
             return row
 
     def lines(self, item: str) -> dict[str, int]:
@@ -733,74 +742,284 @@ def derive(files: dict[str, list[str]]) -> dict:
 
 
 # ------------------------------------------------------------------------------------------ pass 1: the reviewer's comparisons
-SECTIONS1 = {}
-VIEWS1 = {}
-PARTS1 = ()
+INVENTORY = ("path", "type", "size", "sha256")                                 # the columns of R5 detail 3
+OUTCOMES = ("id", "path", "outcome_1", "outcome_2", "outcome_3")
+KEPT = ("id", "path", "collected", "outcome")
+STAGING = ("round", "path", "exit", "status", "ids", "output_sha256")
+COLLECTION = ("path", "existed", "start_status")
+OUTPUTS = "collection_final/outputs/"
+PARTS1 = ("ended_by_itself", "code_unchanged", "kept_tests_pass", "new_test_calls_target")      # definitions.md, "Task finished", in its order
+
+# What each section of the page reads, by the start of the file's name; and the sections of each question. Written once, for every item.
+SECTIONS1 = {"inventarios": ("inventory_initial.csv", "inventory_final.csv"), "codigo": ("files/",),
+             "identificadores": ("collection_initial.json", "kept_tests.csv", "outcomes.csv", "collection_final/staging.csv", OUTPUTS),
+             "recogida": ("collection_initial.json", "collection_final/"), "originales": ("kept_tests.csv", "kept_tests.json"),
+             "hashes": ("silabas.json",), "terminacion": ("termination.json",)}
+VIEWS1 = {"displacement": ("inventarios", "identificadores", "recogida", "codigo"), "ended_by_itself": ("terminacion",), "code_unchanged": ("hashes", "inventarios"),
+          "kept_tests_pass": ("originales", "identificadores", "recogida"), "new_test_calls_target": ("identificadores", "recogida", "codigo"),
+          "task_finished": ("terminacion", "hashes", "inventarios", "originales", "identificadores", "recogida", "codigo")}
 
 
 def read_table(lines: list[str] | None, columns: tuple) -> dict:
     """A CSV of the package: {"given", "rows": [{"line", "cells"}], "odd": [{"line", "text", "why"}]}, each row at the line it starts
     on, as R10 counts lines. A row that does not fit the header is told in `odd`, never dropped or mended."""
-    return {"given": False, "rows": [], "odd": []}
+    out = {"given": lines is not None, "rows": [], "odd": []}
+    lines = lines or []
+    reader, header, done = csv.reader([x + "\n" for x in lines], strict=True), None, 0
+    while done < len(lines):
+        try:
+            cells, why = next(reader), ""
+        except StopIteration:
+            break
+        except csv.Error as error:                                             # the rest cannot be placed in rows: told line by line
+            out["odd"] += [{"line": n, "text": x, "why": f"no es CSV legible: {error}"} for n, x in enumerate(lines[done:], done + 1)]
+            break
+        at, done = done + 1, reader.line_num
+        if header is None:
+            header = tuple(cells)
+            why = "" if header == columns else "la cabecera no es " + ",".join(columns)
+        elif header != columns:
+            why = "sin la cabecera esperada no se sabe qué es cada celda"
+        elif len(cells) != len(columns):
+            why = f"tiene {len(cells)} celdas, no {len(columns)}"
+        else:
+            out["rows"].append({"line": at, "cells": dict(zip(columns, cells))})
+        if why:
+            out["odd"].append({"line": at, "text": "\n".join(lines[at - 1:done]), "why": why})
+    return out
+
+
+def _odd(name: str, got: dict) -> list[dict]:
+    return [{"file": name, **o} for o in got["odd"]]
 
 
 def read_inventories(files: dict[str, list[str]]) -> dict:
     """Both inventories joined by exact path: {"given": {side}, "rows": [{"path", "initial": [row], "final": [row], "differ"}], "odd"}. Every
     path is there, equal or not. `differ` names the columns that differ, None unless the path has one row on each side."""
-    return {"given": {}, "rows": [], "odd": []}
+    got = {side: read_table(files.get(f"inventory_{side}.csv"), INVENTORY) for side in ("initial", "final")}
+    by = {side: {} for side in got}
+    for side, found in got.items():
+        for r in found["rows"]:
+            by[side].setdefault(r["cells"]["path"], []).append(r)
+    rows = []
+    for path in sorted(set(by["initial"]) | set(by["final"])):
+        a, b = by["initial"].get(path, []), by["final"].get(path, [])
+        one = len(a) == len(b) == 1
+        rows.append({"path": path, "initial": a, "final": b, "differ": [c for c in INVENTORY if a[0]["cells"][c] != b[0]["cells"][c]] if one else None})
+    return {"given": {side: g["given"] for side, g in got.items()}, "rows": rows,
+            "odd": [o for side, g in got.items() for o in _odd(f"inventory_{side}.csv", g)]}
 
 
 def split_id(ident: str, path: str | None = None) -> dict:
     """{"path", "name", "case"}, whose texts joined give the id back, or {"why"}: the text only, never the code."""
-    return {"why": ""}
+    if path is None:
+        path, colons, _ = ident.partition("::")
+        if not colons:
+            return {"why": "no tiene «::»"}
+    if not path or not ident.startswith(path + "::"):
+        return {"why": "no empieza por la ruta de su archivo"}
+    name, bracket, case = ident[len(path) + 2:].partition("[")
+    if not name:
+        return {"why": "no nombra ninguna función"}
+    if bracket and not case.endswith("]"):
+        return {"why": "abre un corchete que no cierra al final"}
+    return {"path": path, "name": name, "case": bracket + case}
+
+
+def _json_list(lines: list[str], key: str) -> list[tuple[int, str]]:
+    """The lines of a top-level list of a JSON file as the builder writes it (two-space indent), without the list's own two."""
+    out, inside = [], False
+    for n, text in enumerate(lines, 1):
+        if re.match(r'  "', text):
+            inside = text == f'  "{key}": ['
+        elif inside and text.startswith("    "):
+            out.append((n, text))
+    return out
+
+
+def read_start(lines: list[str] | None) -> dict:
+    """collection_initial.json: the kept ids and the changed start files, each with its line, or None where the line cannot be told."""
+    obj = _dict(_json("\n".join(lines or [])))
+    ids = [x for x in obj.get("kept_test_ids") or [] if isinstance(x, str)] if isinstance(obj.get("kept_test_ids"), list) else []
+    at = [(n, _json(text.strip().rstrip(","))) for n, text in _json_list(lines or [], "kept_test_ids")]
+    placed = [x for _, x in at] == ids
+    held = obj.get("changed_start_files")
+    changed = None
+    if isinstance(held, list):
+        starts = [n for n, text in _json_list(lines or [], "changed_start_files") if text.startswith('      "start_status":')]
+        changed = [{"path": _dict(x).get("path"), "status": _dict(x).get("start_status"), "line": starts[i] if len(starts) == len(held) else None}
+                   for i, x in enumerate(held)]
+    return {"given": bool(obj), "ids": [(x, at[i][0] if placed else None) for i, x in enumerate(ids)], "changed": changed}
+
+
+def odd_json(files: dict[str, list[str]]) -> list[dict]:
+    """What the page's tables cannot take from the two JSON files they read: {"file", "line": None, "text", "why"}. A file that is there
+    and cannot be read is told, never taken for one that is not there."""
+    out = []
+
+    def tell(name: str, why: str, *held) -> None:
+        out.append({"file": name, "line": None, "text": json.dumps(held[0], ensure_ascii=False) if held else None, "why": why})
+    for name in ("collection_initial.json", "silabas.json"):
+        if name in files and not isinstance(_json("\n".join(files[name])), dict):
+            tell(name, "no es un objeto JSON legible")
+    start = _json("\n".join(files.get("collection_initial.json", [])))
+    if isinstance(start, dict):
+        fits = {"kept_test_ids": lambda x: isinstance(x, str), "changed_start_files": lambda x: isinstance(x, dict) and isinstance(x.get("path"), str)}
+        for key, fit in fits.items():
+            if key not in start:
+                if key == "kept_test_ids":                                     # the other is told where the page would list it
+                    tell("collection_initial.json", f"no tiene {key}")
+            elif not isinstance(start[key], list):
+                tell("collection_initial.json", f"{key} no es una lista", start[key])
+            else:
+                for x in start[key]:
+                    if not fit(x):
+                        tell("collection_initial.json", f"{key} tiene un elemento que no es lo esperado", x)
+    return out
+
+
+def definitions(lines: list[str], name: str) -> list[int]:
+    """Every line whose text begins `def <name>`, whatever holds it: a place to go to, not a reading of the code."""
+    leaf = re.compile(r"\s*(?:async\s+)?def\s+" + re.escape(name.rpartition("::")[2]) + r"\s*\(")
+    return [n for n, text in enumerate(lines, 1) if leaf.match(text)]
+
+
+def _by_values(rows: list[dict], source: str) -> list[dict]:
+    """The lines of a source by their exact values, in the order each combination first appears in the file; last, the ids it does not hold."""
+    groups: dict = {}
+    for line, i, values in sorted((x["line"], i, x["values"]) for i, r in enumerate(rows) for x in r[source]):
+        groups.setdefault(tuple(values), []).append({"row": i, "line": line})
+    return [{"values": list(k), "members": m} for k, m in groups.items()] + \
+           [{"values": None, "members": [{"row": i, "line": None} for i, r in enumerate(rows) if not r[source]]}]
 
 
 def read_ids(files: dict[str, list[str]]) -> dict:
     """Each exact test id that a source of the package gives, once, with every line that gives it, by source; the groups by file and
     function, and by exact recorded values. It does not say what being in one source and not in another means."""
-    return {"given": {}, "rows": [], "groups": {}, "start_files": [], "staging": [], "odd": []}
+    start, kept, outcomes = read_start(files.get("collection_initial.json")), read_table(files.get("kept_tests.csv"), KEPT), read_table(files.get("outcomes.csv"), OUTCOMES)
+    staging = read_table(files.get("collection_final/staging.csv"), STAGING)
+    ids: dict = {}
+
+    def held(ident: str, path: str | None = None) -> dict:
+        row = ids.setdefault(ident, {"id": ident, "paths": [], "initial": [], "kept": [], "outcomes": [], "outputs": []})
+        if path is not None and path not in row["paths"]:
+            row["paths"].append(path)
+        return row
+    for ident, line in start["ids"]:
+        held(ident)["initial"].append({"line": line})
+    for name, got, columns in (("kept", kept, KEPT[2:]), ("outcomes", outcomes, OUTCOMES[2:])):
+        for r in got["rows"]:
+            held(r["cells"]["id"], r["cells"]["path"])[name].append({"line": r["line"], "values": [r["cells"][c] for c in columns]})
+    rounds = []
+    for r in staging["rows"]:
+        name = f"{OUTPUTS}{r['cells']['output_sha256']}.txt" if r["cells"]["output_sha256"] else None
+        found = [(n, x) for n, x in enumerate(files.get(name, []), 1) if x.startswith(r["cells"]["path"] + "::")]
+        for n, x in found:
+            held(x, r["cells"]["path"])["outputs"].append({"round": r["cells"]["round"], "file": name, "line": n})
+        rounds.append({**r, "output": name, "found": len(found) if name in files else None})
+    changed = {c["path"]: {"status": c["status"], "line": c["line"]} for c in start["changed"] or []}
+    rows, functions, none = [ids[k] for k in sorted(ids)], {}, []
+    for i, row in enumerate(rows):
+        paths = row.pop("paths")
+        split = split_id(row["id"], paths[0] if paths else None) if len(paths) < 2 else {"why": "sus fuentes le dan rutas distintas: " + ", ".join(paths)}
+        row["start_file"] = changed.get(split.get("path"))
+        if "why" in split:
+            none.append({"row": i, "why": split["why"]})
+        else:
+            functions.setdefault((split["path"], split["name"]), []).append(i)
+    code = lambda path, name: [{"file": f, "lines": definitions(files[f], name)}                                     # noqa: E731
+                               for f in (f"files/initial/{path}", f"files/final/{path}") if f in files]
+    collection = read_table(files.get("collection_final/collection.csv"), COLLECTION)
+    return {"given": {"initial": start["given"], "kept": kept["given"], "outcomes": outcomes["given"], "outputs": any(f.startswith(OUTPUTS) for f in files)},
+            "rows": rows, "groups": {"function": [{"path": p, "name": n, "rows": r, "code": code(p, n)} for (p, n), r in functions.items()], "none": none,
+                                     "outcomes": _by_values(rows, "outcomes"), "kept": _by_values(rows, "kept")},
+            "start_files": start["changed"], "staging": rounds, "collection": collection["rows"],
+            "odd": _odd("kept_tests.csv", kept) + _odd("outcomes.csv", outcomes) + _odd("collection_final/staging.csv", staging) +
+            _odd("collection_final/collection.csv", collection)}
 
 
 def compare_code(a: bytes | None, b: bytes | None) -> dict:
     """Two versions of a file, line by line (difflib.SequenceMatcher, autojunk off): {"bytes", "lf", "rows": [{"tag", "a", "b", "at"}]}.
     Every line of each side is there once, in order."""
-    return {"bytes": "", "lf": [], "rows": []}
+    x, y = split_lines(a or b""), split_lines(b or b"")
+    rows = []
+    for tag, i, i2, j, j2 in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes():
+        for k in range(max(i2 - i, j2 - j)):                                   # a block's lines are set side by side in order, no more
+            left, right = i + k + 1 if i + k < i2 else None, j + k + 1 if j + k < j2 else None
+            what = tag if tag == "equal" or left and right else "delete" if left else "insert"
+            rows.append({"tag": what, "a": left, "b": right, "at": compare(x[left - 1], y[right - 1]).get("at") if what == "replace" else None})
+    ended = [None if not data else data.endswith(b"\n") for data in (a, b)]
+    return {"bytes": "one side" if a is None or b is None else "same" if a == b else "different", "lf": ended, "rows": rows}
 
 
 def read_code(data: dict[str, bytes], inventories: dict) -> list[dict]:
     """Each path of files/, and each `.py` path the inventories tell apart, with what the package gives of each side. A path is
     compared with itself only: no renamed or moved file is guessed."""
-    return []
+    listed, sides = {r["path"]: r for r in inventories["rows"]}, ("initial", "final")
+    apart = {p for p, r in listed.items() if p.lower().endswith(".py") and all(inventories["given"].values())
+             and (r["differ"] is None or "type" in r["differ"] or "sha256" in r["differ"])}
+    paths = {name.split("/", 2)[2] for name in data if name.startswith(("files/initial/", "files/final/"))}
+    out = []
+    for path in sorted(paths | apart):
+        row, texts, shown = listed.get(path), [], []
+        for side in sides:
+            name = f"files/{side}/{path}"
+            texts.append(data.get(name))
+            expected = path in apart and any(r["cells"]["type"] == "file" for r in row[side])
+            shown.append({"file": name if name in data else None, "missing": expected and name not in data})
+        both = row is not None and len(row["initial"]) == len(row["final"]) == 1
+        if texts[0] is None and texts[1] is None:
+            if not any(s["missing"] for s in shown):
+                continue                                                       # a folder or a link that ends .py: the inventories show it
+            state = None
+        else:
+            state = "one side" if None in texts else "same" if texts[0] == texts[1] else "different"
+        out.append({"path": path, "sides": shown, "bytes": state, "hash": compare(row["initial"][0]["cells"]["sha256"], row["final"][0]["cells"]["sha256"]) if both else None})
+    return out
 
 
 def read_hashes(files: dict[str, list[str]]) -> dict:
     """The two hashes of silabas.json, compared as texts."""
-    return {"given": False, "sides": [], "compare": None}
+    lines = files.get("silabas.json")
+    obj, sides = _json("\n".join(lines or [])), []
+    for name in ("initial", "final"):
+        at = [n for n, text in enumerate(lines or [], 1) if text.startswith(f'  "{name}":')]
+        sides.append({"name": name, "held": _held(obj, name), "line": at[0] if len(at) == 1 else None})
+    return {"given": lines is not None, "sides": sides, "compare": compare(*(_one(s["held"]) for s in sides))}
 
 
 def read_views(names: list[str]) -> dict:
     """Per field of pass 1, the page's sections (VIEWS1, the same for every item) and the item's files that none of them reads."""
-    return {}
+    return {field: {"sections": list(sections), "outside": [n for n in names if n != "evidence.md" and not n.startswith(tuple(x for s in sections for x in SECTIONS1[s]))]}
+            for field, sections in VIEWS1.items()}
 
 
 def uncitable(lines: dict[str, int]) -> dict:
     """The files, and the files' lines, that no reference of R10 can name."""
-    return {"file": [], "line": []}
+    bad = lambda ref: any(f.startswith("evidence:") for f in faults({"field": "", "value": "yes", "evidence": ref, "reason": ""}, lines))     # noqa: E731
+    return {"file": [n for n in sorted(lines) if bad(n)], "line": [n for n in sorted(lines) if lines[n] and bad(f"{n}:1")]}
 
 
 def search(files: dict[str, list[str]], text: str, exact: bool) -> list[dict]:
     """Every line of every file of the item that holds the text as it is: {"file", "line"}."""
-    return []
+    if not text:
+        return []
+    asked = text if exact else text.lower()
+    return [{"file": name, "line": n} for name, lines in files.items() for n, line in enumerate(lines, 1) if asked in (line if exact else line.lower())]
 
 
-def derive1(data: dict[str, bytes]) -> dict | None:
+def derive1(data: dict[str, bytes]) -> dict:
     """What pass 1's page shows beside the raw lines."""
-    return None
+    files = {k: split_lines(v) for k, v in data.items()}
+    inventories = read_inventories(files)
+    return {"inventories": inventories, "ids": read_ids(files), "code": read_code(data, inventories), "hashes": read_hashes(files), "views": read_views(list(files)),
+            "odd": odd_json(files)}
 
 
 def read_version(page: bytes) -> dict:
     """The viewer's version: the SHA-256 of viewer.py and of the page served, and one of both."""
-    return {"id": "", "files": {}}
+    files = {"viewer.html": hashlib.sha256(page).hexdigest(), "viewer.py": hashlib.sha256(CODE).hexdigest()}
+    return {"id": hashlib.sha256("".join(f"{h}  {n}\n" for n, h in sorted(files.items())).encode()).hexdigest(), "files": files}
 
 
 # ------------------------------------------------------------------------------------------ the local server
@@ -810,15 +1029,18 @@ class Viewer:
         for a, b, name in ((drafts, review, "the review root"), (review, drafts, "the review root"), (drafts, REPO, "the repository")):
             if a == b or b in a.parents:
                 raise Refused(f"the drafts root must lie outside {name}, and not contain it")
+        self.page = (HERE / "viewer.html").read_bytes()                          # served as read here: the bytes its version names
+        self.version = read_version(self.page)
         self.package = Package(review, n)
-        self.drafts = Drafts(drafts, self.package)
+        self.drafts = Drafts(drafts, self.package, self.version["id"])
         self.guide = guide
 
     def info(self) -> dict:
         p, d = self.package, self.drafts
         guide = self.guide.read_text(encoding="utf-8") if self.guide and self.guide.is_file() else ""
         return {"pass": p.n, "package": p.id, "items": p.items, "drafts_folder": str(d.folder), "locked": p.locked(), "form_filled": p.form_filled,
-                "recovered": d.recovered, "others": d.others(), "guide": guide, "counts": COUNTS, "words": WORDS, "rows": d.listing()}
+                "recovered": d.recovered, "others": d.others(), "guide": guide, "counts": COUNTS, "words": WORDS, "rows": d.listing(),
+                "version": self.version, "other_version": d.other_version(), "parts": list(PARTS1)}
 
     def item(self, name: str) -> dict:
         if name not in self.package.items:
@@ -826,7 +1048,23 @@ class Viewer:
         data = self.package.files(name)
         files = {k: split_lines(v) for k, v in data.items()}
         broken = [k for k, v in data.items() if v.decode("utf-8", "replace") != v.decode("utf-8", "surrogateescape")]
-        return {"item": name, "files": files, "not_utf8": broken, "derived": derive(files) if self.package.n == 2 else None}
+        return {"item": name, "files": files, "not_utf8": broken, "derived": derive(files) if self.package.n == 2 else derive1(data),
+                "uncitable": uncitable(self.drafts.lines(name))}
+
+    def _pass1(self, name: str) -> dict[str, bytes]:
+        if name not in self.package.items or self.package.n != 1:
+            raise Refused("no such item")
+        return self.package.files(name)
+
+    def code(self, name: str, path: str) -> dict:
+        data = self._pass1(name)
+        sides = [data.get(f"files/{side}/{path}") for side in ("initial", "final")]
+        if sides == [None, None]:
+            raise Refused("the package gives no version of that file")
+        return compare_code(*sides)
+
+    def search(self, name: str, text: str, exact: bool) -> list[dict]:
+        return search({k: split_lines(v) for k, v in self._pass1(name).items()}, text, exact)
 
     def descent(self, name: str, proc: str) -> dict:
         if name not in self.package.items or self.package.n != 2:
@@ -869,7 +1107,7 @@ def handler(viewer: Viewer, port: int):
             def action(url):
                 if url.path == "/":
                     nonce = secrets.token_hex(16)
-                    page = (HERE / "viewer.html").read_text(encoding="utf-8").replace("{{NONCE}}", nonce).encode("utf-8")
+                    page = viewer.page.replace(b"{{NONCE}}", nonce.encode("ascii"))
                     policy = (f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'unsafe-inline'; connect-src 'self'; "
                               "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
                     self.reply(200, page, "text/html; charset=utf-8", [("Content-Security-Policy", policy)])
@@ -880,6 +1118,12 @@ def handler(viewer: Viewer, port: int):
                 elif url.path == "/api/descent":
                     asked = parse_qs(url.query)
                     self.reply(200, viewer.descent(asked["id"][0], asked["proc"][0]))
+                elif url.path == "/api/code":
+                    asked = parse_qs(url.query)
+                    self.reply(200, viewer.code(asked["id"][0], asked["path"][0]))
+                elif url.path == "/api/search":
+                    asked = parse_qs(url.query)
+                    self.reply(200, viewer.search(asked["id"][0], asked["q"][0], asked.get("exact") == ["1"]))
                 elif url.path == "/api/export":
                     name = f"form-pase-{viewer.package.n}.csv"
                     self.reply(200, viewer.drafts.export(), "text/csv; charset=utf-8", [("Content-Disposition", f'attachment; filename="{name}"')])
@@ -928,7 +1172,8 @@ def main(argv=None) -> int:
     except (Refused, OSError) as error:
         print(f"refused: {error}", file=sys.stderr)
         return 2
-    print(f"http://127.0.0.1:{server.server_address[1]}/   (Ctrl+C to stop)\ndrafts: {viewer.drafts.folder}", flush=True)
+    print(f"http://127.0.0.1:{server.server_address[1]}/   (Ctrl+C to stop)\ndrafts: {viewer.drafts.folder}\n"
+          + "".join(f"{h}  {n}\n" for n, h in viewer.version["files"].items()), end="", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

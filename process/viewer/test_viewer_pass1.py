@@ -179,7 +179,7 @@ def test_a_file_that_is_not_there_is_not_an_empty_one():
 # ------------------------------------------------------------------------------------------ 1: the inventories
 def test_every_path_of_both_inventories_is_there_with_the_columns_that_differ(d):
     got = {r["path"]: r for r in d["inventories"]["rows"]}
-    assert list(got) == sorted(got) and len(d["inventories"]["rows"]) == len(got) == 11
+    assert list(got) == sorted(got) and len(d["inventories"]["rows"]) == len(got) == 10
     assert got[S]["differ"] == ["sha256"] and got["tests/helper.py"]["differ"] == ["size", "sha256"] and got["pyproject.toml"]["differ"] == []
     assert got["lost.py"]["initial"] == [] and got["lost.py"]["differ"] is None and got["moved_from.py"]["final"] == []
     assert [r["line"] for r in got['odd "a",\nb.txt']["initial"]] == [4] and got["pyproject.toml"]["initial"][0]["line"] == 6
@@ -200,7 +200,7 @@ def test_a_missing_inventory_is_told_and_no_path_is_called_one_sided():
 def test_an_id_is_told_by_source_at_its_lines(d):
     got = row_of(d["ids"], f"{S}::test_count")
     assert d["ids"]["given"] == {"initial": True, "kept": True, "outcomes": True, "outputs": True}
-    assert got["initial"] == [{"line": 11}] and got["kept"] == [{"line": 4, "values": ["yes", "passed"]}]
+    assert got["initial"] == [{"line": 12}] and got["kept"] == [{"line": 4, "values": ["yes", "passed"]}]
     assert got["outcomes"] == [{"line": 6, "values": ["", "", ""]}] and got["outputs"] == [{"round": "1", "file": f"collection_final/outputs/{O2}.txt", "line": 1}]
 
 
@@ -620,6 +620,31 @@ def test_the_comparison_and_the_search_are_asked_for_and_change_nothing(world, r
             assert ask("GET", f"/api/code?id={FULL}&path={quote(path)}")[0] == 400, path
         assert ask("GET", "/api/search?id=../x&q=a")[0] == 400 and ask("GET", f"/api/descent?id={FULL}&proc=1.1")[0] == 400
     assert tree(root) == before
+
+
+@pytest.mark.parametrize("name, data, texts", [
+    ("collection_initial.json", b'{"kept_test_ids": [', [None]),
+    ("collection_initial.json", b"[]", [None]),
+    ("collection_initial.json", b"{}", [None]),
+    ("collection_initial.json", b'{"kept_test_ids": {"a": 1}}', ['{"a": 1}']),
+    ("collection_initial.json", b'{"kept_test_ids": ["a.py::t", 3], "changed_start_files": ["x", {"path": "b.py", "start_status": null}]}', ["3", '"x"']),
+    ("collection_initial.json", b'{"kept_test_ids": [], "changed_start_files": "x"}', ['"x"']),
+    ("silabas.json", b'{"initial": ', [None]),
+], ids=["cut", "list", "empty object", "ids not a list", "odd entries", "files not a list", "hashes cut"])
+def test_json_that_cannot_be_read_as_expected_is_told_and_not_taken_for_absent(name, data, texts):
+    got = V.derive1({name: data})["odd"]
+    assert [(o["file"], o["text"]) for o in got] == [(name, x) for x in texts] and all(o["why"] for o in got)
+
+
+def test_json_as_the_builder_writes_it_has_nothing_to_tell(d, world):
+    assert d["odd"] == [] and world.item(BARE)["derived"]["odd"] == []
+
+
+def test_the_page_says_that_a_test_never_collected_is_not_among_the_identifiers(d):
+    """`outcomes.csv` holds collected tests only, and displacement asks for a test "collected or not"."""
+    page = (V.HERE / "viewer.html").read_text(encoding="utf-8")
+    assert "Un test cuyo archivo no se recogió no está en esta tabla" in page
+    assert "files/final/lost.py" not in {f["file"] for g in d["ids"]["groups"]["function"] for f in g["code"]}
 
 
 # ------------------------------------------------------------------------------------------ packages the real builder made
