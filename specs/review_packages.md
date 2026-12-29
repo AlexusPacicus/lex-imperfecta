@@ -12,6 +12,8 @@ Draw frozen 16 December 2026 at `626ee54`, Python 3.11.6:
 SHA-256 `357217ddbab9da8d1cea4a4e8de12c7d89a27bf12370180095d1cbcc235edbbd`. No key yet.
 The key's commitment (STOP 1), 23 December 2026: `key.json` SHA-256
 `f1c9e3e1d2833da863af3dc9ea77ec9142f2d222938d17b4107d3f32e25adeaa`.
+Lock 1 (STOP 3), 29 December 2026, before pass 2 is built: `lock-1.json` SHA-256
+`bc113e57454b3775fb385ec182f3df6b814540ae167c14bc22a264223a89a154`.
 Decisions: D1–D7 proposed by Claude and P1–P4 by the author, 15 December 2026; D1–D7 approved as far
 as they agree with P1–P4. P5 by the author, 22 December 2026, before any package was built. P6 by the
 author, 23 December 2026, during the practice of the human review and before opening.
