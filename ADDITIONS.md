@@ -178,6 +178,13 @@ it shows the files line by line and the form, with no comparison." Everything el
   exposure: agreement on that item's `displacement` is reported with it.
 - The code and its tests were made on synthetic data only. No package, key, result or label was opened for them.
 
+**Clarification, 29 December 2026,** after lock 1. "0 of 96 judgements were recorded", here and in the opening procedure
+(section 2), is not exact. The viewer's history holds one earlier draft: a provisional value for the first package's
+`displacement`, with no evidence and no reason, saved on 24 December 2026 at 10:21:51 UTC with the viewer then in use, before
+the version below. It is consistent with the provisional assessment stated above. The author replaced it with
+the version below, which saved all 96 drafts of the locked form. When these views were approved no judgement was complete by
+R10's form check. The text above stays as written.
+
 **Version.** The same for the 16 packages. Commit `e3d41fe`.
 
 | File | SHA-256 |
